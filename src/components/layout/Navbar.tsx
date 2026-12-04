@@ -52,6 +52,7 @@ const PUBLIC_NAV_LINKS: { href: string; label: string; badge?: boolean }[] = [
   { href: '/ai-native', label: 'AI-Native' },
   { href: '/solutions', label: 'Solutions' },
   { href: '/thinking', label: 'Thinking' },
+  { href: '/approach', label: 'Approach' },
   { href: '/about', label: 'About' },
 ]
 

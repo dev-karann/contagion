@@ -95,7 +95,7 @@ export const AmbitionSection: React.FC<AmbitionSectionProps> = ({
 
                 {/* Lemon Display Word */}
                 <span
-                  className={`order-1 lg:order-2 heading-lemon !text-[clamp(64px,18vw,190px)] !leading-[0.75] select-none ${
+                  className={`order-1 lg:order-2 heading-lemon !font-extrabold !text-[clamp(64px,18vw,190px)] !leading-[0.75] select-none ${
                     row.highlight ? 'text-primary' : 'text-white'
                   }`}
                 >

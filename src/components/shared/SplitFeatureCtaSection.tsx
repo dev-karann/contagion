@@ -6,6 +6,7 @@ import PrimaryButton from '@/components/ui/PrimaryButton'
 export interface SplitFeatureCtaSectionProps {
   imageSrc: string
   imageAlt: string
+  imagePosition?: 'left' | 'right'
   eyebrow?: string
   title: React.ReactNode
   description: string
@@ -13,12 +14,14 @@ export interface SplitFeatureCtaSectionProps {
   ctaSubtitle: string
   ctaLabel: string
   ctaHref: string
+  className?: string
   ariaLabel?: string
 }
 
 export const SplitFeatureCtaSection: React.FC<SplitFeatureCtaSectionProps> = ({
   imageSrc,
   imageAlt,
+  imagePosition = 'left',
   eyebrow,
   title,
   description,
@@ -26,14 +29,22 @@ export const SplitFeatureCtaSection: React.FC<SplitFeatureCtaSectionProps> = ({
   ctaSubtitle,
   ctaLabel,
   ctaHref,
+  className = '',
   ariaLabel = 'Feature highlight',
 }) => {
   return (
-    <section className="w-full bg-white pt-[100px] pb-[100px]" aria-label={ariaLabel}>
+    <section
+      className={`w-full bg-white pt-[100px] pb-[100px] ${className}`.trim()}
+      aria-label={ariaLabel}
+    >
       <div className="wrap flex flex-col items-center">
         {/* Split Feature Card */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 bg-[#FAFAFA] rounded-md shadow-[0_18px_48px_rgba(0,0,0,0.08)] overflow-hidden">
-          <div className="relative w-full aspect-square">
+          <div
+            className={`relative w-full aspect-square ${
+              imagePosition === 'right' ? 'lg:order-2' : ''
+            }`}
+          >
             <Image
               src={imageSrc}
               alt={imageAlt}
@@ -43,7 +54,11 @@ export const SplitFeatureCtaSection: React.FC<SplitFeatureCtaSectionProps> = ({
             />
           </div>
 
-          <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+          <div
+            className={`flex flex-col justify-center p-8 sm:p-12 lg:p-16 ${
+              imagePosition === 'right' ? 'lg:order-1' : ''
+            }`}
+          >
             {eyebrow && (
               <p className="flex items-start gap-2.5 text-[16px] uppercase text-[var(--muted-dark)] mb-5">
                 <span

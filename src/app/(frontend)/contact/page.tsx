@@ -2,9 +2,11 @@ import React from 'react'
 import { LogoCarousel } from '@/components/shared'
 import HeroBanner from '@/components/shared/HeroBanner'
 import PrinciplesStackSection, { PrincipleItem } from '@/components/shared/PrinciplesStackSection'
+import SplitFeatureCtaSection from '@/components/shared/SplitFeatureCtaSection'
 import ContactIntroSection from './_components/ContactIntroSection'
 import SendBriefFormSection from './_components/SendBriefFormSection'
 import StartWithProblemSection from './_components/StartWithProblemSection'
+import UsefulDetailsSection from './_components/UsefulDetailsSection'
 
 const CONTACT_PRINCIPLES: PrincipleItem[] = [
   {
@@ -66,6 +68,34 @@ export default async function ContactPage() {
       />
 
       <StartWithProblemSection />
+
+      <UsefulDetailsSection />
+
+      <SplitFeatureCtaSection
+        imageSrc={cdnAsset('/images/homepage-cards-stack-2.webp')}
+        imageAlt="Privacy and production note"
+        imagePosition="right"
+        title={
+          <>
+            Privacy and
+            <br />
+            production note
+          </>
+        }
+        description="Before launch, the contact form needs an approved privacy notice, spam protection, consent and data-retention rules, an accessible submission state, and a real email or CRM destination."
+        ctaTitle={
+          <>
+            Make your
+            <br />
+            business contagious.
+          </>
+        }
+        ctaSubtitle="Start with a short conversation about your brand."
+        ctaLabel="Work With Us"
+        ctaHref="#brief"
+        className="!pt-[60px]"
+        ariaLabel="Privacy and production note"
+      />
     </>
   )
 }

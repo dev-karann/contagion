@@ -1,0 +1,34 @@
+@keyframes dotSpread {
+  0%, 100% {
+    background-color: rgba(0, 0, 0, 0.08);
+    transform: scale(1);
+  }
+  18%, 72% {
+    background-color: var(--gold);
+    transform: scale(1.06);
+  }
+  88% {
+    background-color: rgba(0, 0, 0, 0.08);
+    transform: scale(1);
+  }
+}
+
+.dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.08);
+  animation: dotSpread 7s ease-in-out infinite;
+  will-change: background-color, transform;
+}
+
+.dotOrigin {
+  background-color: var(--gold);
+}
+
+@media (max-width: 767px) {
+  .dot {
+    width: 20px;
+    height: 20px;
+  }
+}

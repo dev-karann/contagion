@@ -1,0 +1,740 @@
+[
+  [
+    {
+      "mn": "M0",
+      "title": "Orientation",
+      "mh": "4 h",
+      "mbStyle": "grid-column:2 / -1;width:20%",
+      "bars": [
+        {
+          "width": "75%",
+          "bg": "#132855"
+        },
+        {
+          "width": "25%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M1",
+      "title": "AI landscape",
+      "mh": "8 h",
+      "mbStyle": "grid-column:2 / -1;width:40%",
+      "bars": [
+        {
+          "width": "50%",
+          "bg": "#132855"
+        },
+        {
+          "width": "37.5%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "12.5%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M2",
+      "title": "How models work",
+      "mh": "10 h",
+      "mbStyle": "grid-column:2 / -1;width:50%",
+      "bars": [
+        {
+          "width": "50%",
+          "bg": "#132855"
+        },
+        {
+          "width": "40%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "10%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M3",
+      "title": "Power user and model mastery",
+      "mh": "20 h",
+      "mbStyle": "grid-column:2 / -1;width:100%",
+      "bars": [
+        {
+          "width": "45%",
+          "bg": "#132855"
+        },
+        {
+          "width": "20%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "25%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "10%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M4",
+      "title": "Prompting and context",
+      "mh": "8 h",
+      "mbStyle": "grid-column:2 / -1;width:40%",
+      "bars": [
+        {
+          "width": "37.5%",
+          "bg": "#132855"
+        },
+        {
+          "width": "12.5%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "37.5%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "12.5%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M5",
+      "title": "Research and evidence",
+      "mh": "8 h",
+      "mbStyle": "grid-column:2 / -1;width:40%",
+      "bars": [
+        {
+          "width": "37.5%",
+          "bg": "#132855"
+        },
+        {
+          "width": "12.5%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "37.5%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "12.5%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M6",
+      "title": "Quick automation",
+      "mh": "10 h",
+      "mbStyle": "grid-column:2 / -1;width:50%",
+      "bars": [
+        {
+          "width": "30%",
+          "bg": "#132855"
+        },
+        {
+          "width": "40%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "20%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "10%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M7",
+      "title": "AI-native thinking",
+      "mh": "6 h",
+      "mbStyle": "grid-column:2 / -1;width:30%",
+      "bars": [
+        {
+          "width": "50%",
+          "bg": "#132855"
+        },
+        {
+          "width": "33.33333333333333%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M8",
+      "title": "Safe AI use",
+      "mh": "3 h",
+      "mbStyle": "grid-column:2 / -1;width:15%",
+      "bars": [
+        {
+          "width": "33.33333333333333%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "66.66666666666666%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M9",
+      "title": "Level 1 gate",
+      "mh": "3 h",
+      "mbStyle": "grid-column:2 / -1;width:15%",
+      "bars": [
+        {
+          "width": "33.33333333333333%",
+          "bg": "#132855"
+        },
+        {
+          "width": "33.33333333333333%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "33.33333333333333%",
+          "bg": "#fffc6a"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "mn": "M10",
+      "title": "Process, service, BPMN",
+      "mh": "12 h",
+      "mbStyle": "grid-column:2 / -1;width:60%",
+      "bars": [
+        {
+          "width": "50%",
+          "bg": "#132855"
+        },
+        {
+          "width": "8.333333333333332%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "25%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M11",
+      "title": "AI-native product design",
+      "mh": "18 h",
+      "mbStyle": "grid-column:2 / -1;width:90%",
+      "bars": [
+        {
+          "width": "50%",
+          "bg": "#132855"
+        },
+        {
+          "width": "11.11111111111111%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "22.22222222222222%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M12",
+      "title": "Ingestion and RAG",
+      "mh": "18 h",
+      "mbStyle": "grid-column:2 / -1;width:90%",
+      "bars": [
+        {
+          "width": "44.44444444444444%",
+          "bg": "#132855"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "22.22222222222222%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M13",
+      "title": "Multimodal",
+      "mh": "10 h",
+      "mbStyle": "grid-column:2 / -1;width:50%",
+      "bars": [
+        {
+          "width": "40%",
+          "bg": "#132855"
+        },
+        {
+          "width": "10%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "20%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "30%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M14",
+      "title": "Tech stack essentials",
+      "mh": "6 h",
+      "mbStyle": "grid-column:2 / -1;width:30%",
+      "bars": [
+        {
+          "width": "50%",
+          "bg": "#132855"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "33.33333333333333%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M15",
+      "title": "APIs and n8n",
+      "mh": "12 h",
+      "mbStyle": "grid-column:2 / -1;width:60%",
+      "bars": [
+        {
+          "width": "41.66666666666667%",
+          "bg": "#132855"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "25%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M16",
+      "title": "AI-native websites",
+      "mh": "14 h",
+      "mbStyle": "grid-column:2 / -1;width:70%",
+      "bars": [
+        {
+          "width": "35.714285714285715%",
+          "bg": "#132855"
+        },
+        {
+          "width": "21.428571428571427%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "21.428571428571427%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "21.428571428571427%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M17",
+      "title": "Agents",
+      "mh": "20 h",
+      "mbStyle": "grid-column:2 / -1;width:100%",
+      "bars": [
+        {
+          "width": "40%",
+          "bg": "#132855"
+        },
+        {
+          "width": "15%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "25%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "20%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M18",
+      "title": "Evaluation essentials",
+      "mh": "6 h",
+      "mbStyle": "grid-column:2 / -1;width:30%",
+      "bars": [
+        {
+          "width": "33.33333333333333%",
+          "bg": "#132855"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "33.33333333333333%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M19",
+      "title": "Risk essentials",
+      "mh": "4 h",
+      "mbStyle": "grid-column:2 / -1;width:20%",
+      "bars": [
+        {
+          "width": "50%",
+          "bg": "#132855"
+        },
+        {
+          "width": "25%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "25%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M20",
+      "title": "Integration studio and gate",
+      "mh": "10 h",
+      "mbStyle": "grid-column:2 / -1;width:50%",
+      "bars": [
+        {
+          "width": "40%",
+          "bg": "#132855"
+        },
+        {
+          "width": "30%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "30%",
+          "bg": "#fffc6a"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "mn": "M21",
+      "title": "Advanced agents",
+      "mh": "8 h",
+      "mbStyle": "grid-column:2 / -1;width:40%",
+      "bars": [
+        {
+          "width": "50%",
+          "bg": "#132855"
+        },
+        {
+          "width": "12.5%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "25%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "12.5%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M22",
+      "title": "Evaluation and red teaming",
+      "mh": "10 h",
+      "mbStyle": "grid-column:2 / -1;width:50%",
+      "bars": [
+        {
+          "width": "40%",
+          "bg": "#132855"
+        },
+        {
+          "width": "10%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "30%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "20%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M23",
+      "title": "Responsible AI and assurance",
+      "mh": "10 h",
+      "mbStyle": "grid-column:2 / -1;width:50%",
+      "bars": [
+        {
+          "width": "40%",
+          "bg": "#132855"
+        },
+        {
+          "width": "10%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "30%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "20%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M24",
+      "title": "Security, privacy, IP",
+      "mh": "10 h",
+      "mbStyle": "grid-column:2 / -1;width:50%",
+      "bars": [
+        {
+          "width": "40%",
+          "bg": "#132855"
+        },
+        {
+          "width": "10%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "30%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "20%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M25",
+      "title": "Governance and lifecycle",
+      "mh": "12 h",
+      "mbStyle": "grid-column:2 / -1;width:60%",
+      "bars": [
+        {
+          "width": "41.66666666666667%",
+          "bg": "#132855"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "25%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M26",
+      "title": "Enterprise diagnosis",
+      "mh": "12 h",
+      "mbStyle": "grid-column:2 / -1;width:60%",
+      "bars": [
+        {
+          "width": "41.66666666666667%",
+          "bg": "#132855"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "25%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "16.666666666666664%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M27",
+      "title": "Delivery and handoffs",
+      "mh": "8 h",
+      "mbStyle": "grid-column:2 / -1;width:40%",
+      "bars": [
+        {
+          "width": "25%",
+          "bg": "#132855"
+        },
+        {
+          "width": "12.5%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "37.5%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "25%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M28",
+      "title": "Enterprise architecture",
+      "mh": "10 h",
+      "mbStyle": "grid-column:2 / -1;width:50%",
+      "bars": [
+        {
+          "width": "40%",
+          "bg": "#132855"
+        },
+        {
+          "width": "10%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "30%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "20%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M29",
+      "title": "Leadership and economics",
+      "mh": "10 h",
+      "mbStyle": "grid-column:2 / -1;width:50%",
+      "bars": [
+        {
+          "width": "50%",
+          "bg": "#132855"
+        },
+        {
+          "width": "10%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "20%",
+          "bg": "#c9b8f2"
+        },
+        {
+          "width": "20%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M30",
+      "title": "Future Lab",
+      "mh": "4 h",
+      "mbStyle": "grid-column:2 / -1;width:20%",
+      "bars": [
+        {
+          "width": "25%",
+          "bg": "#132855"
+        },
+        {
+          "width": "75%",
+          "bg": "#c9b8f2"
+        }
+      ]
+    },
+    {
+      "mn": "M31",
+      "title": "Career readiness",
+      "mh": "4 h",
+      "mbStyle": "grid-column:2 / -1;width:20%",
+      "bars": [
+        {
+          "width": "50%",
+          "bg": "#132855"
+        },
+        {
+          "width": "25%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "25%",
+          "bg": "#fffc6a"
+        }
+      ]
+    },
+    {
+      "mn": "M32",
+      "title": "Capstone and board defence",
+      "mh": "12 h",
+      "mbStyle": "grid-column:2 / -1;width:60%",
+      "bars": [
+        {
+          "width": "41.66666666666667%",
+          "bg": "#132855"
+        },
+        {
+          "width": "25%",
+          "bg": "#7fb0e8"
+        },
+        {
+          "width": "33.33333333333333%",
+          "bg": "#fffc6a"
+        }
+      ]
+    }
+  ]
+]

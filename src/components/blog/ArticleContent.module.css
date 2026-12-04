@@ -1,0 +1,74 @@
+/* Longform Editorial Typography for Studio Incubator Articles */
+
+.proseSi {
+  color: var(--fg-2);
+}
+
+.proseSi h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 36px 0 16px;
+  line-height: 1.2;
+}
+
+.proseSi h3 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 28px 0 10px;
+  line-height: 1.3;
+}
+
+.proseSi p,
+.proseSi li {
+  color: var(--fg-2);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.proseSi p + p {
+  margin-top: 14px;
+}
+
+.proseSi strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.proseSi ul {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.proseSi ul li {
+  padding-left: 20px;
+  position: relative;
+}
+
+.proseSi ul li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  width: 8px;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+.proseSi a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.proseSi a:hover {
+  color: var(--blue-link);
+}

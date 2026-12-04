@@ -1,0 +1,58 @@
+@keyframes scrollDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrollUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.marqueeMask {
+  height: 230px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 26%,
+    #000 74%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 26%,
+    #000 74%,
+    transparent 100%
+  );
+}
+
+.trackDown {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: scrollDown 26s linear infinite;
+  will-change: transform;
+}
+
+.trackUp {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: scrollUp 26s linear infinite;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .marqueeMask {
+    height: 190px;
+  }
+}

@@ -1,0 +1,49 @@
+@keyframes logoScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marqueeMask {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  width: -moz-max-content;
+  width: max-content;
+  animation: logoScroll 40s linear infinite;
+  will-change: transform;
+}
+
+.logoItem {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+}
+
+.logoItem img {
+  height: 28px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .track {
+    gap: 36px;
+  }
+  .logoItem img {
+    height: 22px;
+    max-width: 110px;
+  }
+}

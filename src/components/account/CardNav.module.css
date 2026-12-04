@@ -1,0 +1,58 @@
+/* Shared Account Card Navigation Styles */
+
+.adots {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.adots a {
+  width: 26px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(19, 40, 85, 0.14);
+  transition: all 0.2s ease;
+}
+
+.adots a.done {
+  background: var(--ink);
+}
+
+.adots a.now {
+  background: var(--yellow);
+  box-shadow: 0 0 0 1px rgba(160, 150, 0, 0.6);
+}
+
+.nextstep {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 28px;
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+  .nextstep {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nbar {
+  width: min(320px, 100%);
+  height: 6px;
+  background: rgba(19, 40, 85, 0.1);
+  overflow: hidden;
+  border-radius: 99px;
+}
+
+.nbar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--ink);
+}
+

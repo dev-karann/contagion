@@ -1,0 +1,257 @@
+/* Account Programme Co-located CSS Module */
+
+.ahero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+
+@media (max-width: 991px) {
+  .ahero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.acollage {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  height: clamp(260px, 28vw, 380px);
+}
+
+@media (max-width: 640px) {
+  .acollage {
+    height: 220px;
+    max-width: 460px;
+  }
+}
+
+.acollage img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 26px;
+  box-shadow: 0 24px 50px -24px rgba(19, 40, 85, 0.45);
+  border: 4px solid #fff;
+}
+
+.p1 {
+  width: 58%;
+  height: 86%;
+  right: 0;
+  top: 0;
+}
+
+.p2 {
+  width: 40%;
+  height: 48%;
+  left: 4%;
+  top: 6%;
+}
+
+.p3 {
+  width: 36%;
+  height: 42%;
+  left: 14%;
+  bottom: 0;
+}
+
+.abadge {
+  position: absolute;
+  left: 44%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 14px 30px -14px rgba(120, 112, 0, 0.6);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+/* ---------------------------------------------------- */
+/* DIAGRAMS & LEGEND                                    */
+/* ---------------------------------------------------- */
+.dg {
+  width: 100%;
+  border-radius: 18px;
+  padding: 14px;
+  background: rgba(19, 40, 85, 0.04);
+  border: 1px solid rgba(19, 40, 85, 0.08);
+}
+
+.dg svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dg text {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 10px;
+  fill: var(--ink);
+}
+
+:global(.card.navy) .dg {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+:global(.card.navy) .dg text {
+  fill: #c9d2e3;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: var(--fg-2);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+/* ---------------------------------------------------- */
+/* MODULE ROWS                                          */
+/* ---------------------------------------------------- */
+.mrow {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 40px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.mrow .mn {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.mrow .mh {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 12px;
+  text-align: right;
+  color: var(--fg-2);
+}
+
+.mrow .mb {
+  grid-column: 2 / -1;
+  order: 4;
+  display: flex;
+  height: 8px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(19, 40, 85, 0.06);
+}
+
+.mrow .mb i {
+  display: block;
+  height: 100%;
+}
+
+:global(.navy) .mrow {
+  color: #e6ecf5;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+:global(.navy) .mrow .mh,
+:global(.navy) .mrow .mn {
+  color: #c9d2e3;
+}
+
+:global(.navy) .mrow .mb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------------------------------------------------- */
+/* DONUT BREAKDOWN CARD                                 */
+/* ---------------------------------------------------- */
+.donut {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+}
+
+@media (max-width: 640px) {
+  .donut {
+    grid-template-columns: 1fr;
+  }
+}
+
+.donut svg {
+  width: 140px;
+  height: 140px;
+  flex: none;
+}
+
+.dnNum {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.dnLbl {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  fill: var(--fg-2);
+  text-transform: uppercase;
+}
+
+.donut ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.donut li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.donut li i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+
+.donut li strong {
+  font-size: 18px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.donut li span {
+  color: var(--fg-2);
+}
+

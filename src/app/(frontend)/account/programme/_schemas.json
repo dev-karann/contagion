@@ -1,0 +1,114 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["EducationalOrganization", "LocalBusiness"],
+        "@id": "https://www.studioincubator.com/#organization",
+        "name": "Studio Incubator",
+        "url": "https://www.studioincubator.com",
+        "logo": "https://www.studioincubator.com/images/studio-incubator-logo-navy.png",
+        "image": "https://www.studioincubator.com/images/studio-incubator-logo-navy.png",
+        "description": "Studio Incubator is an in-person design and AI training studio in Shivajinagar, Pune, run by the team behind Qquench. It offers the Professional Certificate Programme in AI Product Design and Agentic AI, with an optional AI-first UI/UX crash course for learners without a design background.",
+        "foundingDate": "2015",
+        "telephone": "+917030508811",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar",
+          "addressLocality": "Shivajinagar, Pune",
+          "addressRegion": "Maharashtra",
+          "postalCode": "411005",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 18.5246,
+          "longitude": 73.8478
+        },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune",
+        "openingHours": ["Mo-Fr 08:00-17:00"],
+        "areaServed": [
+          { "@type": "City", "name": "Pune" },
+          { "@type": "State", "name": "Maharashtra" },
+          { "@type": "Country", "name": "India" }
+        ],
+        "priceRange": "₹₹₹",
+        "sameAs": [
+          "https://in.linkedin.com/company/studio-incubator",
+          "https://www.instagram.com/studio_incubator/",
+          "https://www.facebook.com/PuneStudioIncubator/",
+          "https://twitter.com/Studioincubator",
+          "https://dribbble.com/StudioIncubator"
+        ],
+        "parentOrganization": {
+          "@id": "https://qquench.ai/#organization"
+        },
+        "founder": [
+          { "@type": "Person", "name": "Juily Gite" },
+          { "@type": "Person", "name": "Jitendra Bhavsar (JB)" }
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "admissions",
+            "telephone": "+917030508811",
+            "areaServed": "IN",
+            "availableLanguage": ["en", "hi", "mr"]
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "telephone": "+917030508822",
+            "url": "https://wa.me/917030508822",
+            "areaServed": "IN",
+            "availableLanguage": ["en"]
+          }
+        ],
+        "knowsAbout": [
+          "Agentic AI",
+          "AI product design",
+          "Retrieval-augmented generation",
+          "AI agents",
+          "AI governance",
+          "UI/UX design",
+          "n8n automation"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://qquench.ai/#organization",
+        "name": "Qquench Media Private Limited",
+        "url": "https://qquench.ai",
+        "description": "A global behavioural capability architecture firm: enterprise learning, UX architecture and AI automation.",
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "ISO 9001",
+            "credentialCategory": "certification"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "ISO 27001",
+            "credentialCategory": "certification"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "ISO 14001",
+            "credentialCategory": "certification"
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.studioincubator.com/#website",
+        "url": "https://www.studioincubator.com",
+        "name": "Studio Incubator",
+        "inLanguage": "en-IN",
+        "publisher": {
+          "@id": "https://www.studioincubator.com/#organization"
+        }
+      }
+    ]
+  }
+]
+

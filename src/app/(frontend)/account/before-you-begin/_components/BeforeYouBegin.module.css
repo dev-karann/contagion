@@ -1,0 +1,90 @@
+/* Before You Begin Co-located CSS Module */
+
+.ahero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+
+@media (max-width: 991px) {
+  .ahero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.acollage {
+  position: relative;
+  height: clamp(260px, 28vw, 380px);
+}
+
+@media (max-width: 640px) {
+  .acollage {
+    height: 220px;
+    max-width: 460px;
+  }
+}
+
+.acollage img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 26px;
+  box-shadow: 0 24px 50px -24px rgba(19, 40, 85, 0.45);
+  border: 4px solid #fff;
+}
+
+.p1 {
+  width: 58%;
+  height: 86%;
+  right: 0;
+  top: 0;
+}
+
+.p2 {
+  width: 40%;
+  height: 48%;
+  left: 4%;
+  top: 6%;
+}
+
+.p3 {
+  width: 36%;
+  height: 42%;
+  left: 14%;
+  bottom: 0;
+}
+
+.abadge {
+  position: absolute;
+  left: 44%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 14px 30px -14px rgba(120, 112, 0, 0.6);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.pbar {
+  height: 8px;
+  background: rgba(19, 40, 85, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.pbar i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+

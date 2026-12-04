@@ -3,7 +3,7 @@ import { LogoCarousel, StackingCardsSection, FaqSection } from '@/components/sha
 import HeroBanner from '@/components/shared/HeroBanner'
 import WhatWeBelieveSection from './_components/WhatWeBelieveSection'
 import ConnectTribesSection from './_components/ConnectTribesSection'
-import OurWorkSection from './_components/OurWorkSection'
+import OurWorkSection from '@/components/shared/OurWorkSection'
 import OriginalsSection from './_components/OriginalsSection'
 import CapabilitiesSection from './_components/CapabilitiesSection'
 import AiNativeSection from './_components/AiNativeSection'

@@ -863,6 +863,30 @@ export const INITIAL_FORM_CONFIGS: FormConfigItem[] = [
       inAppAlertsEnabled: false,
     },
   },
+  {
+    id: 'project_brief',
+    name: 'Send Your Brief',
+    slug: 'project_brief',
+    route: '/contact',
+    description: 'Project brief submission form on the Contact page.',
+    badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    dotColor: 'bg-emerald-500',
+    status: 'Live',
+    submissionCount: 0,
+    fields: [
+      { id: 'brief_first_name', label: 'First Name', name: 'firstName', type: 'text', width: '50', required: true, placeholder: 'First name' },
+      { id: 'brief_last_name', label: 'Last Name', name: 'lastName', type: 'text', width: '50', required: false, placeholder: 'Last name' },
+      { id: 'brief_email', label: 'Business Email', name: 'email', type: 'email', width: '50', required: true, placeholder: 'Type here' },
+      { id: 'brief_company', label: 'Company', name: 'company', type: 'text', width: '50', required: true, placeholder: 'Type here' },
+      { id: 'brief_website', label: 'Website', name: 'website', type: 'url', width: '50', required: true, placeholder: 'Type here' },
+      { id: 'brief_country', label: 'Country', name: 'country', type: 'select', width: '50', required: true, options: ['India', 'United States', 'United Kingdom', 'United Arab Emirates', 'Singapore', 'Other'] },
+      { id: 'brief_objective', label: 'Project objective', name: 'objective', type: 'text', width: '50', required: true, placeholder: 'Type here' },
+      { id: 'brief_capabilities', label: 'Capabilities you need', name: 'capabilities', type: 'text', width: '50', required: true, placeholder: 'What are you trying to solve? Share a bit of context.' },
+      { id: 'brief_budget', label: 'Approximate budget (USD)', name: 'budget', type: 'text', width: '50', required: true, placeholder: 'Type here' },
+      { id: 'brief_timeframe', label: 'Intended timeframe', name: 'timeframe', type: 'text', width: '50', required: true, placeholder: 'Type here' },
+      { id: 'brief_details', label: 'Your brief', name: 'brief', type: 'textarea', width: '100', required: true, placeholder: 'Type here..' },
+    ],
+  },
 ]
 
 /**

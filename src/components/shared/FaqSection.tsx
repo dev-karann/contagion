@@ -99,7 +99,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
             </h2>
 
             {subtitle && (
-              <p className="txt !text-white/80">
+              <p className="txt !text-[20px] !text-white">
                 {subtitle}
               </p>
             )}

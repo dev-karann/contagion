@@ -1,4 +1,5 @@
 import React from 'react'
+import PrimaryButton from '@/components/ui/PrimaryButton'
 import { cdnAsset } from '@/lib/cdn'
 import SecondaryButton from '@/components/ui/SecondaryButton'
 import DownIndicator from '@/components/ui/DownIndicator'
@@ -80,6 +81,10 @@ export interface StackingCardsSectionProps {
   showDownIndicator?: boolean
   title?: React.ReactNode
   subtitle?: React.ReactNode
+  ctaHeading?: React.ReactNode
+  ctaSubtitle?: string
+  ctaLabel?: string
+  ctaHref?: string
 }
 
 const STICKY_TOP_BASE = 96
@@ -102,6 +107,10 @@ export const StackingCardsSection: React.FC<StackingCardsSectionProps> = ({
   showDownIndicator = false,
   title,
   subtitle,
+  ctaHeading,
+  ctaSubtitle,
+  ctaLabel,
+  ctaHref = '#contact',
 }) => {
   if (!cards.length) return null
 
@@ -146,7 +155,7 @@ export const StackingCardsSection: React.FC<StackingCardsSectionProps> = ({
               >
                 <article className="relative grid grid-cols-1 md:grid-cols-2 bg-white rounded-[4px] overflow-hidden shadow-[10px_11px_37px_-9px_rgba(0,0,0,0.1)]">
                   {/* Left: 1:1 Square Visual */}
-                  <div className="relative aspect-square w-full overflow-hidden bg-surface">
+                  <div className="relative h-[340px] w-full overflow-hidden bg-surface">
                     <img
                       src={cdnAsset(card.image)}
                       alt={card.imageAlt}
@@ -225,6 +234,18 @@ export const StackingCardsSection: React.FC<StackingCardsSectionProps> = ({
             )
           })}
         </div>
+
+        {(ctaHeading || ctaLabel) && (
+          <div className="mt-16 md:mt-24 flex flex-col items-center text-center space-y-5">
+            {ctaHeading && <h2 className="d1 text-black">{ctaHeading}</h2>}
+            {ctaSubtitle && <p className="txt max-w-2xl">{ctaSubtitle}</p>}
+            {ctaLabel && (
+              <div className="pt-3">
+                <PrimaryButton href={ctaHref}>{ctaLabel}</PrimaryButton>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   )

@@ -1,5 +1,5 @@
 import React from 'react'
-import { LogoCarousel } from '@/components/shared'
+import { LogoCarousel, FaqSection } from '@/components/shared'
 import HeroBanner from '@/components/shared/HeroBanner'
 import PrinciplesStackSection, { PrincipleItem } from '@/components/shared/PrinciplesStackSection'
 import SplitFeatureCtaSection from '@/components/shared/SplitFeatureCtaSection'
@@ -96,6 +96,8 @@ export default async function ContactPage() {
         className="!pt-[60px]"
         ariaLabel="Privacy and production note"
       />
+
+      <FaqSection />
     </>
   )
 }

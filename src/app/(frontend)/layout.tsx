@@ -1,4 +1,5 @@
 import React from 'react'
+import Script from 'next/script'
 import localFont from 'next/font/local'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -168,8 +169,9 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${lemon.variable} ${lemonWide.variable} ${poppins.variable} text-fg bg-[var(--bg)]`} suppressHydrationWarning>
       <head>
-        <script
+        <Script
           id="cdn-config"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `window.__STORAGE_DRIVER__=${JSON.stringify(storageDriver)};window.__CDN_BASE__=${JSON.stringify(cdnBase)};`,
           }}

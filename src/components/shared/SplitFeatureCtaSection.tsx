@@ -10,10 +10,12 @@ export interface SplitFeatureCtaSectionProps {
   eyebrow?: string
   title: React.ReactNode
   description: string
-  ctaTitle: React.ReactNode
-  ctaSubtitle: string
-  ctaLabel: string
-  ctaHref: string
+  secondaryDescription?: string
+  downIndicatorPosition?: 'top' | 'bottom' | 'none'
+  ctaTitle?: React.ReactNode
+  ctaSubtitle?: string
+  ctaLabel?: string
+  ctaHref?: string
   className?: string
   ariaLabel?: string
 }
@@ -25,6 +27,8 @@ export const SplitFeatureCtaSection: React.FC<SplitFeatureCtaSectionProps> = ({
   eyebrow,
   title,
   description,
+  secondaryDescription,
+  downIndicatorPosition = 'bottom',
   ctaTitle,
   ctaSubtitle,
   ctaLabel,
@@ -38,6 +42,12 @@ export const SplitFeatureCtaSection: React.FC<SplitFeatureCtaSectionProps> = ({
       aria-label={ariaLabel}
     >
       <div className="wrap flex flex-col items-center">
+        {downIndicatorPosition === 'top' && (
+          <div className="mb-14 md:mb-20">
+            <DownIndicator />
+          </div>
+        )}
+
         {/* Split Feature Card */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 bg-[#FAFAFA] rounded-md shadow-[0_18px_48px_rgba(0,0,0,0.08)] overflow-hidden">
           <div
@@ -74,24 +84,36 @@ export const SplitFeatureCtaSection: React.FC<SplitFeatureCtaSectionProps> = ({
             </h2>
 
             <p className="text-[16px] text-black/80 leading-relaxed">{description}</p>
+
+            {secondaryDescription && (
+              <p className="text-[14px] text-black/75 leading-relaxed mt-4">
+                {secondaryDescription}
+              </p>
+            )}
           </div>
         </div>
 
         {/* Down Indicator */}
-        <div className="my-[100px]">
-          <DownIndicator />
-        </div>
+        {downIndicatorPosition === 'bottom' && (
+          <div className="my-[100px]">
+            <DownIndicator />
+          </div>
+        )}
 
         {/* Bottom CTA Block */}
-        <div className="flex flex-col items-center text-center space-y-5">
-          <h2 className="d1 text-black">{ctaTitle}</h2>
+        {(ctaTitle || ctaLabel) && (
+          <div className="flex flex-col items-center text-center space-y-5">
+            {ctaTitle && <h2 className="d1 text-black">{ctaTitle}</h2>}
 
-          <p className="txt max-w-lg">{ctaSubtitle}</p>
+            {ctaSubtitle && <p className="txt max-w-lg">{ctaSubtitle}</p>}
 
-          <div className="pt-3">
-            <PrimaryButton href={ctaHref}>{ctaLabel}</PrimaryButton>
+            {ctaLabel && ctaHref && (
+              <div className="pt-3">
+                <PrimaryButton href={ctaHref}>{ctaLabel}</PrimaryButton>
+              </div>
+            )}
           </div>
-        </div>
+        )}
       </div>
     </section>
   )

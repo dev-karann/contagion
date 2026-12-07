@@ -13,6 +13,8 @@
   --black: #000000;
   --muted: #707070;
   --muted-dark: #636363;
+  --mint-bright: #01E1A0;
+  --surface-dark: #242424;
   --surface: #F5F2F2;
   --charcoal: #323232;
   --navy: #1A2A55;
@@ -162,7 +164,7 @@ h4 {
   font-size: clamp(38px, 4.8vw, 64px);
   line-height: 1.02;
   letter-spacing: -0.055em;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .d2 {

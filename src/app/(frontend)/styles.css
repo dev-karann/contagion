@@ -725,6 +725,12 @@ button[type='button'][data-sia-open]:not(.btn):not([class*='btn']):hover {
   transform: rotate(45deg);
 }
 
+@media (max-width: 767px) {
+  .banner-button {
+    font-size: 16px;
+  }
+}
+
 /* ========================================================
    Contagion Primary Button (with sequential side chevrons)
    ======================================================== */

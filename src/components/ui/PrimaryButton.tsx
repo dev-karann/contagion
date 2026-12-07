@@ -11,6 +11,7 @@ export interface PrimaryButtonProps {
   showChevrons?: boolean
   showLeftChevrons?: boolean
   showRightChevrons?: boolean
+  hideChevronsOnMobile?: boolean
   dark?: boolean
   variant?: 'gradient' | 'outline'
 }
@@ -69,6 +70,7 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
   showChevrons = true,
   showLeftChevrons,
   showRightChevrons,
+  hideChevronsOnMobile = false,
   dark = false,
   variant = 'gradient',
 }) => {
@@ -102,7 +104,12 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
   return (
     <div className={`primary-button-group ${className}`.trim()}>
       {renderLeft && (
-        <span className="primary-button-chevrons primary-button-chevrons--left" aria-hidden="true">
+        <span
+          className={`primary-button-chevrons primary-button-chevrons--left ${
+            hideChevronsOnMobile ? 'max-[599px]:!hidden' : ''
+          }`.trim()}
+          aria-hidden="true"
+        >
           <ChevronRightIcon />
           <ChevronRightIcon />
           <ChevronRightIcon />
@@ -111,7 +118,12 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
       )}
       {buttonEl}
       {renderRight && (
-        <span className="primary-button-chevrons primary-button-chevrons--right" aria-hidden="true">
+        <span
+          className={`primary-button-chevrons primary-button-chevrons--right ${
+            hideChevronsOnMobile ? 'max-[599px]:!hidden' : ''
+          }`.trim()}
+          aria-hidden="true"
+        >
           <ChevronLeftIcon />
           <ChevronLeftIcon />
           <ChevronLeftIcon />

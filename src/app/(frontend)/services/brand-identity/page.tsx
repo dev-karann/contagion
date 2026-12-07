@@ -81,6 +81,7 @@ export default async function BrandIdentityPage() {
         text="An identity is not one mark repeated everywhere. It is a system of typography, image-making, color, motion, composition and voice that creates recognition while adapting to different environments."
         ctaLabel="Talk About Brand Identity"
         ctaHref="#contact"
+        hideChevronsOnMobile
         className="!pb-[60px]"
         ariaLabel="Brand identity introduction"
       />

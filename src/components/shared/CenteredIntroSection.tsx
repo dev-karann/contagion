@@ -6,6 +6,7 @@ export interface CenteredIntroSectionProps {
   text: string
   ctaLabel: string
   ctaHref: string
+  hideChevronsOnMobile?: boolean
   className?: string
   ariaLabel?: string
 }
@@ -15,6 +16,7 @@ export const CenteredIntroSection: React.FC<CenteredIntroSectionProps> = ({
   text,
   ctaLabel,
   ctaHref,
+  hideChevronsOnMobile = false,
   className = '',
   ariaLabel = 'Introduction',
 }) => {
@@ -26,11 +28,13 @@ export const CenteredIntroSection: React.FC<CenteredIntroSectionProps> = ({
       <div className="wrap flex flex-col items-center text-center">
         {heading && <h2 className="d1 text-black mb-5">{heading}</h2>}
 
-        <p className="text-[18px] font-light text-black/80 leading-relaxed max-w-3xl mb-8">
+        <p className="text-[18px] font-light text-black leading-relaxed max-w-3xl mb-8">
           {text}
         </p>
 
-        <PrimaryButton href={ctaHref}>{ctaLabel}</PrimaryButton>
+        <PrimaryButton href={ctaHref} hideChevronsOnMobile={hideChevronsOnMobile}>
+          {ctaLabel}
+        </PrimaryButton>
       </div>
     </section>
   )

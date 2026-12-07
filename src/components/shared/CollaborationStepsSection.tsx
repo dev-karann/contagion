@@ -94,7 +94,7 @@ export const CollaborationStepsSection: React.FC<CollaborationStepsSectionProps>
                 {step.title}
               </h3>
 
-              <p className="text-[16px] text-black/80 leading-relaxed max-w-[260px]">
+              <p className="text-[16px] text-black leading-relaxed max-w-[260px]">
                 {step.description}
               </p>
             </div>

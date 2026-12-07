@@ -83,10 +83,10 @@ export const SplitFeatureCtaSection: React.FC<SplitFeatureCtaSectionProps> = ({
               {title}
             </h2>
 
-            <p className="text-[16px] text-black/80 leading-relaxed">{description}</p>
+            <p className="text-[16px] text-black leading-relaxed">{description}</p>
 
             {secondaryDescription && (
-              <p className="text-[14px] text-black/75 leading-relaxed mt-4">
+              <p className="text-[16px] text-black leading-relaxed mt-4">
                 {secondaryDescription}
               </p>
             )}

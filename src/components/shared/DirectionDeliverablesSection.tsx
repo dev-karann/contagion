@@ -37,7 +37,7 @@ export const DirectionDeliverablesSection: React.FC<DirectionDeliverablesSection
             {points.map((point, idx) => (
               <p
                 key={idx}
-                className="py-5 first:pt-0 last:pb-0 text-[16px] text-white/85 leading-relaxed"
+                className="py-5 first:pt-0 last:pb-0 text-[16px] text-white leading-relaxed"
               >
                 {point}
               </p>

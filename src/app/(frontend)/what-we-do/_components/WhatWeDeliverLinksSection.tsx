@@ -2,12 +2,12 @@ import React from 'react'
 import SecondaryButton from '@/components/ui/SecondaryButton'
 
 const DELIVERABLE_LINKS = [
-  { label: 'Brand research and strategy', href: '/what-we-do' },
+  { label: 'Brand research and strategy', href: '/services/brand-strategy' },
   { label: 'Naming and verbal identity', href: '/what-we-do' },
-  { label: 'Identity and logo systems', href: '/what-we-do' },
+  { label: 'Identity and logo systems', href: '/services/brand-identity' },
   { label: 'Packaging and range architecture', href: '/what-we-do' },
-  { label: 'Campaigns and content', href: '/what-we-do' },
-  { label: 'Film and motion', href: '/what-we-do' },
+  { label: 'Campaigns and content', href: '/services/campaigns' },
+  { label: 'Film and motion', href: '/services/film-and-motion' },
   { label: 'Digital experiences and commerce', href: '/what-we-do' },
   { label: 'AI-native creative production', href: '/what-we-do' },
   { label: 'AI agents and automation', href: '/what-we-do' },

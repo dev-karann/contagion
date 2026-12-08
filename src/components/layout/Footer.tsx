@@ -36,7 +36,7 @@ const FOOTER_COLUMNS = [
       { label: 'Packaging', href: '/services/packaging' },
       { label: 'Campaigns', href: '/services/campaigns' },
       { label: 'Film and Motion', href: '/services/film-and-motion' },
-      { label: 'Websites', href: '/what-we-do' },
+      { label: 'Websites', href: '/services/websites-and-digital' },
     ],
   },
   {

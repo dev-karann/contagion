@@ -123,7 +123,7 @@ export const FooterContactForm: React.FC = () => {
                 </a>
               </div>
               <p className="pt-2 text-muted">
-                Global Learning, UX, and AI Automation Partner Operating across North America, Europe, Middle East and Asia
+                A people-first brand design and video studio, Pune, India. Founded 2022. A studio of Qquench Media Pvt. Ltd.
               </p>
             </div>
           </div>

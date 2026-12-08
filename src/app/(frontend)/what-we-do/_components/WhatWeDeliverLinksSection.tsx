@@ -3,15 +3,15 @@ import SecondaryButton from '@/components/ui/SecondaryButton'
 
 const DELIVERABLE_LINKS = [
   { label: 'Brand research and strategy', href: '/services/brand-strategy' },
-  { label: 'Naming and verbal identity', href: '/what-we-do' },
+  { label: 'Naming and verbal identity', href: '/services/naming-and-verbal-identity' },
   { label: 'Identity and logo systems', href: '/services/brand-identity' },
-  { label: 'Packaging and range architecture', href: '/what-we-do' },
+  { label: 'Packaging and range architecture', href: '/services/packaging' },
   { label: 'Campaigns and content', href: '/services/campaigns' },
   { label: 'Film and motion', href: '/services/film-and-motion' },
   { label: 'Digital experiences and commerce', href: '/what-we-do' },
   { label: 'AI-native creative production', href: '/what-we-do' },
   { label: 'AI agents and automation', href: '/what-we-do' },
-  { label: 'Brand intelligence and growth', href: '/what-we-do' },
+  { label: 'Brand intelligence and growth', href: '/services/audience-and-brand-intelligence' },
 ]
 
 export const WhatWeDeliverLinksSection: React.FC = () => {

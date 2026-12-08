@@ -1,10 +1,15 @@
 import React from 'react'
-import { LogoCarousel } from '@/components/shared'
+import { LogoCarousel, FaqSection, FaqItem } from '@/components/shared'
 import HeroBanner from '@/components/shared/HeroBanner'
 import CenteredIntroSection from '@/components/shared/CenteredIntroSection'
 import PrinciplesStackSection, { PrincipleItem } from '@/components/shared/PrinciplesStackSection'
 import DeliverablesTagsSection from '@/components/shared/DeliverablesTagsSection'
 import GoldFeatureSection from '@/components/shared/GoldFeatureSection'
+import InvestigateSection from '@/components/shared/InvestigateSection'
+import SplitFeatureCtaSection from '@/components/shared/SplitFeatureCtaSection'
+import DirectionDeliverablesSection from '@/components/shared/DirectionDeliverablesSection'
+import CollaborationStepsSection from '@/components/shared/CollaborationStepsSection'
+import FrostedBannerCtaSection from '@/components/shared/FrostedBannerCtaSection'
 import OriginalsSection from '../../_components/OriginalsSection'
 import { getAllWebsiteSectionsAction } from '@/app/(admin)/_actions/websiteSectionActions'
 import { cdnAsset } from '@/lib/cdn'
@@ -45,6 +50,39 @@ const FILM_MOTION_DELIVERABLES: string[][] = [
     'AI-assisted and hybrid films',
     'Delivery formats and production specifications',
   ],
+]
+
+const FILM_MOTION_FAQS: FaqItem[] = [
+  {
+    id: 'fm-faq-1',
+    question: 'Can one production yield multiple formats?',
+    answer:
+      'Yes. We plan a modular family of master films, cutdowns, and aspect ratios from the outset so one production serves multiple channels efficiently.',
+  },
+  {
+    id: 'fm-faq-2',
+    question: 'Can we use AI-generated imagery or footage?',
+    answer:
+      'Yes, when a tool is appropriate and rights, consent, brand fit and review requirements are addressed.',
+  },
+  {
+    id: 'fm-faq-3',
+    question: 'Do you create both live-action and AI-assisted films?',
+    answer:
+      'Yes. We choose between live action, 2D/3D animation, AI-assisted generation, or hybrid production based on creative quality, feasibility, and budget.',
+  },
+  {
+    id: 'fm-faq-4',
+    question: 'Can we repurpose one film across formats?',
+    answer:
+      'Yes. We design framing, pacing, and typography so edits adapt cleanly across widescreen, square, and vertical placements.',
+  },
+  {
+    id: 'fm-faq-5',
+    question: 'Who owns the footage and music?',
+    answer:
+      'Ownership, licensing terms, and usage rights for footage, music, and final deliverables are agreed in writing before production begins.',
+  },
 ]
 
 export default async function FilmAndMotionPage() {
@@ -100,6 +138,136 @@ export default async function FilmAndMotionPage() {
       />
 
       <OriginalsSection />
+
+      <InvestigateSection
+        lead="Select a storytelling approach, visual treatment, production pathway, motion language, sound direction and deliverable ratios."
+        body="We present alternatives with their rationale, trade-offs and the practical situations in which each direction would be used. Feedback should address agreed criteria rather than individual taste alone."
+        className="!pt-[60px] !pb-[60px]"
+      />
+
+      <SplitFeatureCtaSection
+        imageSrc={cdnAsset('/images/homepage-cards-stack-1.webp')}
+        imageAlt="The decisions that shape the work"
+        imagePosition="right"
+        title={
+          <>
+            The decisions that
+            <br />
+            shape the work
+          </>
+        }
+        description="Select a storytelling approach, visual treatment, production pathway, motion language, sound direction and deliverable ratios. We present alternatives with their rationale, trade-offs and the practical situations in which each direction would be used. Feedback should address agreed criteria rather than individual taste alone."
+        className="!pt-[60px]"
+        ariaLabel="The decisions that shape the work"
+      />
+
+      <DirectionDeliverablesSection
+        title={
+          <>
+            From direction to
+            <br />
+            usable deliverables
+          </>
+        }
+        points={[
+          'Concept and storyboard, script, animatic where useful, production plan, art direction, editing, motion, subtitles, accessibility versions and approved master exports.',
+          'Each delivery stage has agreed outputs, review points and named approvers.',
+          'Files and handover formats are matched to the actual production and publishing channels.',
+        ]}
+        cardsHeading={
+          <>
+            Where this capability is
+            <br />
+            especially useful
+          </>
+        }
+        cards={[
+          {
+            number: '01',
+            text: 'A launch film introduces an unfamiliar product with one clear human problem.',
+          },
+          {
+            number: '02',
+            text: 'A service business needs an explainer that does not resemble a generic stock montage.',
+          },
+          {
+            number: '03',
+            text: 'A premium brand needs motion principles for titles, transitions and recurring social expressions.',
+          },
+        ]}
+      />
+
+      <SplitFeatureCtaSection
+        imageSrc={cdnAsset('/images/homepage-cards-stack-2.webp')}
+        imageAlt="How we assess whether it works"
+        imagePosition="left"
+        downIndicatorPosition="top"
+        title={
+          <>
+            How we assess whether
+            <br />
+            it works
+          </>
+        }
+        description="The film should have a purpose, a recognizable brand character and an efficient set of cutdowns without becoming a jumble of unrelated clips."
+        secondaryDescription="At review, we check work against the agreed brief, representative real-world applications and any evidence available. Actual business outcomes depend on distribution, adoption, execution and conditions outside a design engagement."
+        className="!pb-[60px]"
+        ariaLabel="How we assess whether it works"
+      />
+
+      <CollaborationStepsSection
+        showDownIndicator
+        steps={[
+          {
+            number: '01',
+            title: 'Discover',
+            description:
+              'Align on objectives, context, stakeholders, evidence and constraints.',
+          },
+          {
+            number: '02',
+            title: 'Define',
+            description:
+              'Agree on strategic or creative direction, application priorities and review criteria.',
+          },
+          {
+            number: '03',
+            title: 'Develop',
+            description:
+              'Build and refine the agreed assets with representative use-case testing.',
+          },
+          {
+            number: '04',
+            title: 'Deliver',
+            description:
+              'Supply approved files, guidance, source documentation and next-step recommendations.',
+          },
+        ]}
+      />
+
+      <FrostedBannerCtaSection
+        titleLines={['SCOPE AND', 'RESPONSIBILITIES']}
+        description="We agree deliverables, revision stages, ownership of supplied materials, production dependencies, usage rights and handoff criteria in writing. Third-party fees, research recruitment, specialist legal/regulatory review, hosting, media spending or ongoing maintenance are included only when expressly scoped. This prevents a creative brief from quietly turning into an unsupported promise."
+        ctaLabel="Lets connect"
+        ctaHref="#contact"
+        ariaLabel="Scope and responsibilities"
+      />
+
+      <CenteredIntroSection
+        heading={
+          <>
+            A useful place
+            <br />
+            to start
+          </>
+        }
+        text="Bring the challenge you are trying to solve, the audiences involved, where the work must appear, the likely launch date and the people who make the final decisions. We can then recommend a focused starting scope rather than selling you a list of assets you do not need."
+        ctaLabel="Start a Project"
+        ctaHref="#contact"
+        ariaLabel="A useful place to start"
+      />
+
+      <FaqSection items={FILM_MOTION_FAQS} />
     </>
   )
 }

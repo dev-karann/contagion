@@ -33,7 +33,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: 'Brand Strategy', href: '/services/brand-strategy' },
       { label: 'Brand Identity', href: '/services/brand-identity' },
-      { label: 'Packaging', href: '/what-we-do' },
+      { label: 'Packaging', href: '/services/packaging' },
       { label: 'Campaigns', href: '/services/campaigns' },
       { label: 'Film and Motion', href: '/services/film-and-motion' },
       { label: 'Websites', href: '/what-we-do' },

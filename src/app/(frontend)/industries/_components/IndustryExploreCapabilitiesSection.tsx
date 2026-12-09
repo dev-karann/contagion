@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { cdnAsset } from '@/lib/cdn'
 
@@ -30,6 +30,11 @@ const AccordionRow: React.FC<AccordionRowProps> = ({
   fullWidthIndexMobileTablet = 0,
 }) => {
   const [openIndex, setOpenIndex] = useState(defaultOpenIndex)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   return (
     <div
@@ -52,7 +57,7 @@ const AccordionRow: React.FC<AccordionRowProps> = ({
             } ${isOpen ? 'lg:flex-[2.2]' : 'lg:flex-[1]'}`}
           >
             <Image
-              src={cdnAsset(card.image)}
+              src={mounted ? cdnAsset(card.image) : card.image}
               alt={card.title}
               fill
               sizes="(max-width: 1023px) 100vw, 50vw"

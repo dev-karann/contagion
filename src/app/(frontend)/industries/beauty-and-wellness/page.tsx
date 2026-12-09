@@ -165,7 +165,7 @@ export default async function BeautyAndWellnessPage() {
         items={BEAUTY_CAPABILITIES}
       />
 
-      <IndustryDecisionsSection items={BEAUTY_DECISIONS} />
+      <nIndustryDecisionsSectio items={BEAUTY_DECISIONS} />
 
       <SplitFeatureCtaSection
         imageSrc={cdnAsset('/images/homepage-cards-stack-4.webp')}

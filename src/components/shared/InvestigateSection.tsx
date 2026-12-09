@@ -4,7 +4,8 @@ import PrimaryButton from '@/components/ui/PrimaryButton'
 
 export interface InvestigateSectionProps {
   eyebrow?: string
-  lead: string
+  lead: React.ReactNode
+  leadClassName?: string
   body: string
   ctaLabel?: string
   ctaHref?: string
@@ -16,6 +17,7 @@ export interface InvestigateSectionProps {
 export const InvestigateSection: React.FC<InvestigateSectionProps> = ({
   eyebrow = 'WHAT WE INVESTIGATE',
   lead,
+  leadClassName = 'text-[22px] md:text-[26px] font-light text-black leading-snug',
   body,
   ctaLabel = 'Lets connect',
   ctaHref = '#contact',
@@ -47,7 +49,7 @@ export const InvestigateSection: React.FC<InvestigateSectionProps> = ({
           </div>
 
           <div className="lg:col-span-7 space-y-6">
-            <p className="text-[22px] md:text-[26px] font-light text-black leading-snug">
+            <p className={leadClassName}>
               {lead}
             </p>
 

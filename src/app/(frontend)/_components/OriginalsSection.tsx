@@ -43,10 +43,24 @@ const DEFAULT_FILMS: OriginalFilmItem[] = [
 
 export interface OriginalsSectionProps {
   films?: OriginalFilmItem[]
+  title?: React.ReactNode
+  subtitle?: string
+  ctaLabel?: string
+  ctaHref?: string
 }
 
 export const OriginalsSection: React.FC<OriginalsSectionProps> = ({
   films = DEFAULT_FILMS,
+  title = (
+    <>
+      Films made
+      <br />
+      to be passed on
+    </>
+  ),
+  subtitle = 'Our own studio films, written by people and produced with AI. Each one turns a single human habit into something you cannot help sharing.',
+  ctaLabel = 'Explore Originals',
+  ctaHref = '/work',
 }) => {
   const [playingId, setPlayingId] = useState<string | null>(null)
 
@@ -60,15 +74,9 @@ export const OriginalsSection: React.FC<OriginalsSectionProps> = ({
             <span>CONTAGION ORIGINALS</span>
           </p>
 
-          <h2 className="d1 text-black max-w-3xl">
-            Films made
-            <br />
-            to be passed on
-          </h2>
+          <h2 className="d1 text-black max-w-3xl">{title}</h2>
 
-          <p className="mt-6 txt max-w-xl">
-            Our own studio films, written by people and produced with AI. Each one turns a single human habit into something you cannot help sharing.
-          </p>
+          <p className="mt-6 txt max-w-xl">{subtitle}</p>
         </div>
 
         {/* 3-Video Grid: 1 Full Width + 2 Half Width */}

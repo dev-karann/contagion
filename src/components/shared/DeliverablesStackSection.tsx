@@ -29,12 +29,12 @@ export const DeliverablesStackSection: React.FC<DeliverablesStackSectionProps> =
       <div className="wrap">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Sticky Heading */}
-          <div className="lg:col-span-5 lg:sticky lg:top-32">
+          <div className="lg:col-span-6 lg:sticky lg:top-32">
             <h2 className="d1 !font-medium text-black">{title}</h2>
           </div>
 
           {/* Right Stacking Cards */}
-          <div className="lg:col-span-7 flex flex-col gap-4">
+          <div className="lg:col-span-6 flex flex-col gap-4">
             {items.map((item, idx) => (
               <div
                 key={item.id}

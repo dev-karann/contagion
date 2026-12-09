@@ -3,11 +3,11 @@ import SecondaryButton from '@/components/ui/SecondaryButton'
 import DownIndicator from '@/components/ui/DownIndicator'
 
 const SPECIALIST_CAPABILITIES = [
-  { label: 'AI Creative Production & Films', href: '#contact' },
-  { label: 'Brand Workflow Automation', href: '#contact' },
-  { label: 'Conversational AI and Agents', href: '#contact' },
-  { label: 'Intelligent Campaign Systems', href: '#contact' },
-  { label: 'AI-Ready Digital Experiences', href: '#contact' },
+  { label: 'AI Creative Production & Films', href: '/ai-native/ai-creative-production-and-films' },
+  { label: 'Brand Workflow Automation', href: '/ai-native/brand-workflow-automation' },
+  { label: 'Conversational AI and Agents', href: '/ai-native/conversational-ai-and-agents' },
+  { label: 'Intelligent Campaign Systems', href: '/ai-native/intelligent-campaign-systems' },
+  { label: 'AI-Ready Digital Experiences', href: '/ai-native/ai-ready-digital-experiences' },
   { label: 'Audience and Brand Intelligence', href: '#contact' },
 ]
 

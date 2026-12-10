@@ -7,6 +7,7 @@ export interface CenteredIntroSectionProps {
   ctaLabel: string
   ctaHref: string
   hideChevronsOnMobile?: boolean
+  showChevrons?: boolean
   className?: string
   ariaLabel?: string
 }
@@ -17,6 +18,7 @@ export const CenteredIntroSection: React.FC<CenteredIntroSectionProps> = ({
   ctaLabel,
   ctaHref,
   hideChevronsOnMobile = false,
+  showChevrons = true,
   className = '',
   ariaLabel = 'Introduction',
 }) => {
@@ -32,7 +34,11 @@ export const CenteredIntroSection: React.FC<CenteredIntroSectionProps> = ({
           {text}
         </p>
 
-        <PrimaryButton href={ctaHref} hideChevronsOnMobile={hideChevronsOnMobile}>
+        <PrimaryButton
+          href={ctaHref}
+          hideChevronsOnMobile={hideChevronsOnMobile}
+          showChevrons={showChevrons}
+        >
           {ctaLabel}
         </PrimaryButton>
       </div>

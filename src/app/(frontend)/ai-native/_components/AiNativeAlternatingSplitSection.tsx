@@ -56,11 +56,12 @@ export const AiNativeAlternatingSplitSection: React.FC<AiNativeAlternatingSplitS
                   isImageLeft ? 'lg:order-1' : 'lg:order-2'
                 }`}
               >
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-surface rounded-sm">
+                <div className="relative w-full aspect-[16/10] min-h-[260px] overflow-hidden bg-surface rounded-sm">
                   <Image
                     src={cdnAsset(item.image)}
                     alt={item.imageAlt}
                     fill
+                    unoptimized
                     sizes="(max-width: 1023px) 100vw, 60vw"
                     className="object-cover object-center"
                   />

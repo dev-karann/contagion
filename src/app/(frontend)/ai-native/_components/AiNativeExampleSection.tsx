@@ -1,10 +1,13 @@
 import React from 'react'
+import PrimaryButton from '@/components/ui/PrimaryButton'
 import { cdnAsset } from '@/lib/cdn'
 
 export interface AiNativeExampleSectionProps {
   title?: React.ReactNode
   description?: string
   imageSrc?: string
+  ctaLabel?: string
+  ctaHref?: string
 }
 
 export const AiNativeExampleSection: React.FC<AiNativeExampleSectionProps> = ({
@@ -21,6 +24,8 @@ export const AiNativeExampleSection: React.FC<AiNativeExampleSectionProps> = ({
   ),
   description = 'Imagine a lifestyle brand launching six products in three markets. The core idea and hero campaign are developed by people. An approved production workflow assists with approved aspect-ratio versions, selected localization drafts, asset naming and review routing. Local language reviewers, brand leads and compliance owners approve materials before release. The gain sought is operational clarity and controlled speed, not an unverified promise of cost savings.',
   imageSrc = '/images/The lady.webp',
+  ctaLabel,
+  ctaHref = '#contact',
 }) => {
   return (
     <section
@@ -35,6 +40,18 @@ export const AiNativeExampleSection: React.FC<AiNativeExampleSectionProps> = ({
             <h2 className="d1 !font-medium text-black">{title}</h2>
 
             <p className="txt max-w-xl">{description}</p>
+
+            {ctaLabel && (
+              <div className="pt-2">
+                <PrimaryButton
+                  href={ctaHref}
+                  showLeftChevrons={false}
+                  variant="outline"
+                >
+                  {ctaLabel}
+                </PrimaryButton>
+              </div>
+            )}
           </div>
 
           {/* Right Column: Portrait flush to bottom */}

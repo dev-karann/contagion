@@ -2,16 +2,19 @@ import React from 'react'
 import SecondaryButton from '@/components/ui/SecondaryButton'
 
 const DELIVERABLE_LINKS = [
-  { label: 'Brand research and strategy', href: '/services/brand-strategy' },
-  { label: 'Naming and verbal identity', href: '/services/naming-and-verbal-identity' },
-  { label: 'Identity and logo systems', href: '/services/brand-identity' },
-  { label: 'Packaging and range architecture', href: '/services/packaging' },
-  { label: 'Campaigns and content', href: '/services/campaigns' },
-  { label: 'Film and motion', href: '/services/film-and-motion' },
-  { label: 'Digital experiences and commerce', href: '/services/websites-and-digital' },
-  { label: 'AI-native creative production', href: '/what-we-do' },
-  { label: 'AI agents and automation', href: '/what-we-do' },
-  { label: 'Brand intelligence and growth', href: '/services/audience-and-brand-intelligence' },
+  { label: 'Brand research and strategy', href: '/what-we-do/brand-strategy' },
+  { label: 'Naming and verbal identity', href: '/what-we-do/naming-and-verbal-identity' },
+  { label: 'Identity and logo systems', href: '/what-we-do/brand-identity' },
+  { label: 'Logos and wordmarks', href: '/what-we-do/logos-and-wordmarks' },
+  { label: 'Brand playbooks and guidelines', href: '/what-we-do/brand-playbooks' },
+  { label: 'Packaging and range architecture', href: '/what-we-do/packaging' },
+  { label: 'Campaigns and content', href: '/what-we-do/campaigns' },
+  { label: 'Film and motion', href: '/what-we-do/film-and-motion' },
+  { label: 'Digital experiences and commerce', href: '/what-we-do/websites-and-digital' },
+  { label: 'AI-native creative production', href: '/ai-native/ai-creative-production-and-films' },
+  { label: 'AI agents and automation', href: '/ai-native/conversational-ai-and-agents' },
+  { label: 'Brand intelligence and growth', href: '/what-we-do/audience-and-brand-intelligence' },
+  { label: 'Growth and activation', href: '/what-we-do/growth-and-activation' },
 ]
 
 export const WhatWeDeliverLinksSection: React.FC = () => {

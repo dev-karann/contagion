@@ -43,7 +43,7 @@ const PATHWAY_CARDS: StackingCardData[] = [
     peopleLead: 'Scope & Focus',
     peopleDesc: 'Brand strategy, audience and competitor research, positioning, and architecture.',
     aiHelps: 'Explore',
-    aiDesc: '/services/brand-strategy/',
+    aiDesc: '/what-we-do/brand-strategy/',
     image: '/images/homepage-cards-stack-1.webp',
   },
   {
@@ -53,7 +53,7 @@ const PATHWAY_CARDS: StackingCardData[] = [
     peopleLead: 'Scope & Focus',
     peopleDesc: 'Names, voice, messaging hierarchies and story systems.',
     aiHelps: 'Explore',
-    aiDesc: '/services/naming-verbal-identity/',
+    aiDesc: '/what-we-do/naming-verbal-identity/',
     image: '/images/homepage-cards-stack-2.webp',
   },
   {
@@ -63,7 +63,7 @@ const PATHWAY_CARDS: StackingCardData[] = [
     peopleLead: 'Scope & Focus',
     peopleDesc: 'Logos, complete visual systems, packaging, ranges and applied production.',
     aiHelps: 'Explore',
-    aiDesc: '/services/brand-identity/',
+    aiDesc: '/what-we-do/brand-identity/',
     image: '/images/homepage-cards-stack-3.webp',
   },
   {
@@ -73,7 +73,7 @@ const PATHWAY_CARDS: StackingCardData[] = [
     peopleLead: 'Scope & Focus',
     peopleDesc: 'Campaign platforms, film, motion, responsive websites and commerce.',
     aiHelps: 'Explore',
-    aiDesc: '/services/campaigns/',
+    aiDesc: '/what-we-do/campaigns/',
     image: '/images/homepage-cards-stack-4.webp',
   },
   {
@@ -83,7 +83,7 @@ const PATHWAY_CARDS: StackingCardData[] = [
     peopleLead: 'Scope & Focus',
     peopleDesc: 'AI-assisted production, controlled adaptation, agents, intelligence and workflows.',
     aiHelps: 'Explore',
-    aiDesc: '/services/ai-native/',
+    aiDesc: '/what-we-do/ai-native/',
     image: '/images/homepage-cards-stack-1.webp',
   },
   {
@@ -93,7 +93,7 @@ const PATHWAY_CARDS: StackingCardData[] = [
     peopleLead: 'Scope & Focus',
     peopleDesc: 'Creative activation, living playbooks and consistent rollout.',
     aiHelps: 'Explore',
-    aiDesc: '/services/growth-activation/',
+    aiDesc: '/what-we-do/growth-activation/',
     image: '/images/homepage-cards-stack-2.webp',
   },
 ]

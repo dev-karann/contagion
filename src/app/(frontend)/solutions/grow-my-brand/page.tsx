@@ -144,6 +144,7 @@ export default async function GrowMyBrandPage() {
       />
 
       <AiNativeSpecialistCapabilitiesSection
+        variant="bullets"
         title={
           <>
             A practical

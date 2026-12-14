@@ -138,6 +138,7 @@ export default async function LaunchABrandPage() {
       />
 
       <AiNativeSpecialistCapabilitiesSection
+        variant="bullets"
         title={
           <>
             A practical

@@ -144,6 +144,7 @@ export default async function LaunchAProductPage() {
       />
 
       <AiNativeSpecialistCapabilitiesSection
+        variant="bullets"
         title={
           <>
             A practical

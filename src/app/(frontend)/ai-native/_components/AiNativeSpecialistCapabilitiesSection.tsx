@@ -14,6 +14,7 @@ const SPECIALIST_CAPABILITIES = [
 export interface AiNativeSpecialistCapabilitiesSectionProps {
   title?: React.ReactNode
   items?: { label: string; href: string }[]
+  variant?: 'links' | 'bullets'
   showDownIndicator?: boolean
   ariaLabel?: string
 }
@@ -31,6 +32,7 @@ export const AiNativeSpecialistCapabilitiesSection: React.FC<
     </>
   ),
   items = SPECIALIST_CAPABILITIES,
+  variant = 'links',
   showDownIndicator = true,
   ariaLabel = 'Explore our AI-native specialist capabilities',
 }) => {
@@ -42,12 +44,22 @@ export const AiNativeSpecialistCapabilitiesSection: React.FC<
             <h2 className="d1 text-black">{title}</h2>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col gap-8">
+          <div className={variant === 'bullets' ? 'lg:col-span-6 flex flex-col gap-6' : 'lg:col-span-6 flex flex-col gap-8'}>
             {items.map((item) => (
-              <div key={item.label}>
-                <SecondaryButton href={item.href} className="!text-[18px] !font-medium">
-                  {item.label}
-                </SecondaryButton>
+              <div
+                key={item.label}
+                className={variant === 'bullets' ? 'border-b border-[#949494] pb-6' : undefined}
+              >
+                {variant === 'bullets' ? (
+                  <div className="flex items-center gap-3 text-[18px] font-medium text-black leading-snug">
+                    <span className="h-1.5 w-1.5 rounded-full bg-black shrink-0" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </div>
+                ) : (
+                  <SecondaryButton href={item.href} className="!text-[18px] !font-medium">
+                    {item.label}
+                  </SecondaryButton>
+                )}
               </div>
             ))}
           </div>

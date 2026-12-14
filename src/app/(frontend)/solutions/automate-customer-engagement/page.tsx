@@ -162,6 +162,7 @@ export default async function AutomateCustomerEngagementPage() {
           { label: 'Tool and workflow integration plan', href: '#contact' },
           { label: 'Testing, monitoring and refinement', href: '#contact' },
         ]}
+        variant="bullets"
         showDownIndicator={false}
         ariaLabel="A practical scope might include"
       />

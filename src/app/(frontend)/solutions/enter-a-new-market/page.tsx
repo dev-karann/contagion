@@ -144,6 +144,7 @@ export default async function EnterANewMarketPage() {
       />
 
       <AiNativeSpecialistCapabilitiesSection
+        variant="bullets"
         title={
           <>
             A practical

@@ -144,6 +144,7 @@ export default async function BuildADigitalPresencePage() {
       />
 
       <AiNativeSpecialistCapabilitiesSection
+        variant="bullets"
         title={
           <>
             A practical

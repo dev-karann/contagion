@@ -146,6 +146,7 @@ export default async function ExpandAProductRangePage() {
       />
 
       <AiNativeSpecialistCapabilitiesSection
+        variant="bullets"
         title={
           <>
             A practical

@@ -51,7 +51,7 @@ export default async function ContactPage() {
           </>
         }
         ctaLabel="Send Your Brief"
-        ctaHref="#contact"
+        ctaHref="#brief"
         ctaPosition="below-title"
       />
 

@@ -10,7 +10,7 @@ export const ContactIntroSection: React.FC = () => {
           the problem and the ambition first than push you toward a predefined package.
         </p>
 
-        <PrimaryButton href="#contact">Send Your Brief</PrimaryButton>
+        <PrimaryButton href="#brief">Send Your Brief</PrimaryButton>
       </div>
     </section>
   )

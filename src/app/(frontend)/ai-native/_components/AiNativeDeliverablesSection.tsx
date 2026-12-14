@@ -3,14 +3,17 @@ import SecondaryButton from '@/components/ui/SecondaryButton'
 import DownIndicator from '@/components/ui/DownIndicator'
 
 const AI_NATIVE_DELIVERABLES = [
-  { label: 'AI film and visual production', href: '#contact' },
-  { label: 'Creative asset adaptation', href: '#contact' },
-  { label: 'Campaign automation design', href: '#contact' },
-  { label: 'AI customer and website agents', href: '#contact' },
-  { label: 'Brand sentiment intelligence', href: '#contact' },
-  { label: 'Brand content workflow automation', href: '#contact' },
-  { label: 'Governed creative playbooks', href: '#contact' },
-  { label: 'AI-enabled product and website interactions', href: '#contact' },
+  { label: 'AI film and visual production', href: '/ai-native/ai-creative-production-and-films' },
+  { label: 'Creative asset adaptation', href: '/ai-native/ai-creative-production-and-films' },
+  { label: 'Campaign automation design', href: '/ai-native/intelligent-campaign-systems' },
+  { label: 'AI customer and website agents', href: '/ai-native/conversational-ai-and-agents' },
+  { label: 'Brand sentiment intelligence', href: '/ai-native/intelligent-campaign-systems' },
+  { label: 'Brand content workflow automation', href: '/ai-native/brand-workflow-automation' },
+  { label: 'Governed creative playbooks', href: '/ai-native/brand-workflow-automation' },
+  {
+    label: 'AI-enabled product and website interactions',
+    href: '/ai-native/ai-ready-digital-experiences',
+  },
 ]
 
 export const AiNativeDeliverablesSection: React.FC = () => {

@@ -13,7 +13,7 @@ const WHAT_WE_DO_PRINCIPLES: PrincipleItem[] = [
     number: '01',
     title: 'One idea, many expressions',
     description:
-      'The foundation of modern enterprise learning. From instructional design to AI-driven learning systems, these services help organisations build engaging, scalable, and measurable learning experiences.',
+      'Your position should shape your identity. Your identity should shape your packaging and website. Your campaign should sound and look like the same brand. We help build those connections from the beginning rather than repair them later.',
   },
   {
     number: '02',

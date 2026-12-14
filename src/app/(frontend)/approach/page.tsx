@@ -12,27 +12,27 @@ import ProcessClarificationSection from './_components/ProcessClarificationSecti
 const APPROACH_PRINCIPLES: PrincipleItem[] = [
   {
     number: '01',
-    title: 'One idea, many expressions',
+    title: 'SENSE / Get closer to the people',
     description:
-      'The foundation of modern enterprise learning. From instructional design to AI-driven learning systems, these services help organisations build engaging, scalable, and measurable learning experiences.',
+      'We listen, review, observe and question. Activities may include stakeholder interviews, research synthesis, category mapping, customer language analysis, journey mapping and opportunity definition. What we do depends on access and project scope.',
   },
   {
     number: '02',
-    title: 'Work with us at the right point',
+    title: 'THINK / Make a choice worth making',
     description:
-      'Engage us at the discovery stage, when you need a complete new brand, for a defined packaging or campaign engagement, or as an ongoing creative partner. We clarify what must be decided before anything is designed.',
+      'We turn evidence into a proposition, a narrative and a creative brief. We identify which audiences matter, what tension we should resolve and how the brand can become distinct.',
   },
   {
     number: '03',
-    title: 'Clarity before production',
+    title: 'MAKE / Bring the idea into the world',
     description:
-      'We document objectives, audience assumptions, decision-makers, success criteria, approvals, deliverables and rollout needs. That protects creative quality and keeps the project focused on business outcomes.',
+      'We explore territories, develop concepts, refine systems and produce the chosen outputs. We test the design against actual applications, production requirements and usability.',
   },
   {
     number: '04',
-    title: 'Expertise, without unnecessary complexity',
+    title: 'SPREAD / Launch and learn',
     description:
-      'You get the right people and disciplines for the challenge. We use emerging tools responsibly where they add value, while maintaining review, intellectual-property considerations and brand quality controls.',
+      'We prepare rollout assets, content and guidelines, coordinate approvals and support measurement or future adaptation where included. Spread is about uptake and advocacy, not the promise of virality.',
   },
 ]
 import { getAllWebsiteSectionsAction } from '@/app/(admin)/_actions/websiteSectionActions'

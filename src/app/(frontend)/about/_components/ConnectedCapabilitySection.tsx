@@ -13,13 +13,12 @@ export const ConnectedCapabilitySection: React.FC = () => {
           {/* Left Column */}
           <div className="lg:col-span-6 lg:self-center py-20 md:py-32 space-y-6">
             <h2 className="d1 !font-medium text-black">
-              Explore a connected
-              <br />
-              capability system
+              More than an audience
+
             </h2>
 
             <p className="txt max-w-xl">
-              Research and strategy define what is worth making. Identity, packaging, campaigns and digital experiences give that meaning form. AI-native capabilities help appropriate work scale, adapt or become interactive. The menu is organized so that a buyer can enter at the point of need without being forced through every service.
+              Research should produce a useful question. Strategy should make choices easier. Identity should make the brand recognizable. Campaigns should give people a reason to engage. Intelligent technology should serve the idea rather than distract from it. The brand is expressive, but the work still has to be practical.
             </p>
           </div>
 

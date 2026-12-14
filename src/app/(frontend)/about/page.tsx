@@ -46,7 +46,7 @@ export default async function AboutPage() {
             <span className="text-gold">MADE.</span>
           </>
         }
-        ctaLabel="Start a Conversation"
+        ctaLabel="Meet Us Through a Brief"
         ctaHref="#contact"
         ctaPosition="below-title"
       />

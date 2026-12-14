@@ -50,7 +50,7 @@ export default async function ContactPage() {
             CONTAGIOUS?
           </>
         }
-        ctaLabel="Work With Us"
+        ctaLabel="Send Your Brief"
         ctaHref="#contact"
         ctaPosition="below-title"
       />
@@ -91,7 +91,7 @@ export default async function ContactPage() {
           </>
         }
         ctaSubtitle="Start with a short conversation about your brand."
-        ctaLabel="Work With Us"
+        ctaLabel="Send Your Brief"
         ctaHref="#brief"
         className="!pt-[60px]"
         ariaLabel="Privacy and production note"

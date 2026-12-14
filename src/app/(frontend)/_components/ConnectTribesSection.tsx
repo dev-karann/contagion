@@ -30,7 +30,7 @@ export const ConnectTribesSection: React.FC = () => {
             </p>
 
             <div className="pt-2">
-              <PrimaryButton href="/contact" showLeftChevrons={false}>
+              <PrimaryButton href="#contact" showLeftChevrons={false}>
                 Lets connect
               </PrimaryButton>
             </div>

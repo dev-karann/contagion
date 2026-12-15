@@ -78,7 +78,7 @@ export default async function AccountStatusNotSelectedPage() {
                 next application.
               </p>
               <Button
-                href="/contact#enquiry"
+                href="/start-a-project#enquiry"
                 variant="ghost"
                 className="btn-sm mt-auto self-start"
               >
@@ -93,7 +93,7 @@ export default async function AccountStatusNotSelectedPage() {
                 cohort with stronger work. We can suggest where to start.
               </p>
               <Button
-                href="/contact#enquiry"
+                href="/start-a-project#enquiry"
                 variant="ghost"
                 className="btn-sm mt-auto self-start"
               >

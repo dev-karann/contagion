@@ -126,7 +126,7 @@ export const KNOWN_ROUTES: DiscoveredRoute[] = [
     defaultChangefreq: 'monthly',
   },
   {
-    routePath: '/contact',
+    routePath: '/start-a-project',
     pageName: 'Contact & Campus Visit',
     category: 'frontend_core',
     sitemapCategory: 'Campus & Studio',

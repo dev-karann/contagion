@@ -280,7 +280,7 @@ export async function updateCampusSettingsAction(
           revalidatePath('/admin/media')
           revalidatePath('/', 'layout')
           revalidatePath('/book-a-session')
-          revalidatePath('/contact')
+          revalidatePath('/start-a-project')
           revalidatePath('/fees')
         } catch (revErr) {
           console.warn('[updateCampusSettingsAction] revalidatePath warning:', revErr)
@@ -304,7 +304,7 @@ export async function updateCampusSettingsAction(
       revalidatePath('/admin/media')
       revalidatePath('/', 'layout')
       revalidatePath('/book-a-session')
-      revalidatePath('/contact')
+      revalidatePath('/start-a-project')
       revalidatePath('/fees')
     } catch (revErr) {
       console.warn('[updateCampusSettingsAction] revalidatePath warning:', revErr)

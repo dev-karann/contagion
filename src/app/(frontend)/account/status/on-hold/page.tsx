@@ -86,7 +86,7 @@ export default async function AccountStatusOnHoldPage() {
 
           {/* Actions */}
           <div className="flex flex-wrap gap-3 mt-2">
-            <Button href="/contact#enquiry" variant="primary">
+            <Button href="/start-a-project#enquiry" variant="primary">
               Talk to us
             </Button>
             <Button href="/account" variant="ghost">

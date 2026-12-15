@@ -284,7 +284,7 @@ export default async function HtmlSitemapPage() {
             </p>
           </div>
           <Link
-            href="/contact"
+            href="/start-a-project"
             className="shrink-0 px-4 py-2 rounded-xl bg-[var(--yellow)] text-ink text-xs font-bold hover:opacity-90 transition-opacity"
           >
             Visit Studio Campus

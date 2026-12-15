@@ -38,7 +38,7 @@ export const InvestigateSection: React.FC<InvestigateSectionProps> = ({
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <p className="spread flex items-center gap-3 text-black">
               <span
                 className="inline-block h-1.5 w-1.5 rounded-full bg-black shrink-0"
@@ -48,7 +48,7 @@ export const InvestigateSection: React.FC<InvestigateSectionProps> = ({
             </p>
           </div>
 
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-6 space-y-6">
             <p className={leadClassName}>
               {lead}
             </p>

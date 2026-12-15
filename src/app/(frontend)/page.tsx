@@ -33,6 +33,7 @@ export default async function HomePage() {
       {/* SECTION 0: FULL-WIDTH HERO BANNER */}
       <HeroBanner
         imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        mobileImageSrc={cdnAsset('/images/Home_Banner_Mobile.webp')}
         imageAlt="Contagion Hero Banner"
         eyebrow="WE DO NOT BUILD BUSINESSES. WE HELP YOU BUILD PEOPLE, AND THEN"
         subtitle="The people build your business."

@@ -57,14 +57,14 @@ export const ScrollReveal = () => {
         const rect = e.getBoundingClientRect()
         // If element is already in the viewport on page mount, trigger smooth entry immediately
         if (rect.top <= H * 0.85 && rect.bottom >= 0) {
-          requestAnimationFrame(() => {
+          setTimeout(() => {
             requestAnimationFrame(() => {
               e.classList.add('in')
               setTimeout(() => {
                 e.classList.remove('rv')
               }, 2000)
             })
-          })
+          }, 120)
         } else {
           // Observe below-the-fold elements on scroll
           observer.observe(e)

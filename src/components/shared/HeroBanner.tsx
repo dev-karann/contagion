@@ -4,6 +4,7 @@ import Link from 'next/link'
 
 export interface HeroBannerProps {
   imageSrc: string
+  mobileImageSrc?: string
   imageAlt: string
   eyebrow?: string
   subtitle?: string
@@ -17,6 +18,7 @@ export interface HeroBannerProps {
 
 export const HeroBanner: React.FC<HeroBannerProps> = ({
   imageSrc,
+  mobileImageSrc,
   imageAlt,
   eyebrow,
   subtitle,
@@ -38,9 +40,19 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
         fill
         priority={priority}
         sizes="100vw"
-        className="object-cover object-center"
+        className={`object-cover object-center ${mobileImageSrc ? 'hidden lg:block' : ''}`.trim()}
       />
-      <div className="relative z-10 wrap pb-[100px] pt-36">
+      {mobileImageSrc && (
+        <Image
+          src={mobileImageSrc}
+          alt={imageAlt}
+          fill
+          priority={priority}
+          sizes="100vw"
+          className="object-cover object-center lg:hidden"
+        />
+      )}
+      <div className="relative z-10 wrap pb-[50px] lg:pb-[100px] pt-36">
         {eyebrow && (
           <p className="flex items-start gap-2.5 text-[clamp(16px,1.25vw,18px)] font-normal uppercase text-white mb-3">
             <span

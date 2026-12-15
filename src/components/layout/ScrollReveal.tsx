@@ -44,7 +44,7 @@ export const ScrollReveal = () => {
             }
           })
         },
-        { rootMargin: '0px 0px -15% 0px' }
+        { rootMargin: '0px 0px -12% 0px' }
       )
       cleanupFns.push(() => observer.disconnect())
 

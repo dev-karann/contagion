@@ -239,7 +239,34 @@ export default async function HumanCreativityInAiProductionPage() {
         ariaLabel="Make your business contagious"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'human-creativity-ai-faq-1',
+            question: 'Will AI replace creative teams?',
+            answer:
+              'We think the better question is which creative decisions deserve more time once repetitive production is handled well. Ideas, cultural nuance and sensitive messages stay under human oversight.',
+          },
+          {
+            id: 'human-creativity-ai-faq-2',
+            question: 'Where does AI help most in production?',
+            answer:
+              'Exploration, scene prototyping, adaptation, localization, caption formatting and controlled aspect ratios are good candidates. Some projects still need filming, illustration or photography.',
+          },
+          {
+            id: 'human-creativity-ai-faq-3',
+            question: 'What are the risks of synthetic visuals?',
+            answer:
+              'Likeness, protected marks, copyrighted material, product accuracy and disclosure. Generated product visuals must not imply features the real product does not have.',
+          },
+          {
+            id: 'human-creativity-ai-faq-4',
+            question: 'How do you keep AI production governed?',
+            answer:
+              'We define source materials, rights, approved tools, review owners, versioning and release gates, and we record where generated content was used.',
+          },
+        ]}
+      />
     </>
   )
 }

@@ -53,34 +53,40 @@ const CAMPAIGNS_DELIVERABLES: string[][] = [
 
 const CAMPAIGNS_FAQS: FaqItem[] = [
   {
-    id: 'camp-faq-1',
-    question: 'Do you offer ongoing creative support?',
+    id: 'naming-faq-1',
+    question: 'Do you register or clear trademarks?',
     answer:
-      'Yes. We can partner on a single launch campaign or provide ongoing creative direction, seasonal refreshes, and asset adaptation.',
+      'We can organize preliminary checks and support handoff to qualified legal counsel. Final clearance and registration are legal services.',
   },
   {
-    id: 'camp-faq-2',
-    question: 'Do you buy media?',
+    id: 'naming-faq-2',
+    question: 'Can you develop a voice without renaming us?',
     answer:
-      'Media planning and buying can be included where agreed or coordinated with an appointed partner.',
+      'Yes. Verbal identity work such as tone, narrative and messaging can be scoped without changing your name.',
   },
   {
-    id: 'camp-faq-3',
-    question: 'Do you handle campaign strategy and production?',
+    id: 'naming-faq-3',
+    question: 'Do you guarantee trademark availability?',
     answer:
-      'Yes. We develop the central creative platform, copy, art direction, and production-ready assets across digital, print, outdoor, and motion.',
+      'No. We run preliminary checks only. Trademark availability and registration must be confirmed by qualified legal counsel.',
   },
   {
-    id: 'camp-faq-4',
-    question: 'Can you adapt campaigns for different countries?',
+    id: 'naming-faq-4',
+    question: 'Can you work with a name we already have?',
     answer:
-      'Yes. We build localization rules and modular asset matrices so campaigns can adapt across markets while preserving the core idea.',
+      'Yes. We can build the narrative, tagline territories and voice around your existing name, or advise on naming architecture for new products.',
   },
   {
-    id: 'camp-faq-5',
-    question: 'Will you guarantee reach or virality?',
+    id: 'naming-faq-5',
+    question: 'Will you write website copy too?',
     answer:
-      'No agency can guarantee virality or media reach. We focus on crafting a distinctive, memorable idea and testing creative variations responsibly.',
+      'Yes, where it is scoped. We can write key pages or provide copy principles and examples your team can follow.',
+  },
+  {
+    id: 'naming-faq-6',
+    question: 'How do you keep different writers consistent?',
+    answer:
+      'We define voice dimensions, headline patterns and real examples for each channel, so every writer can sound recognizably like the same company.',
   },
 ]
 

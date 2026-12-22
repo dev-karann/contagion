@@ -53,34 +53,40 @@ const CAMPAIGNS_DELIVERABLES: string[][] = [
 
 const CAMPAIGNS_FAQS: FaqItem[] = [
   {
-    id: 'camp-faq-1',
-    question: 'Do you offer ongoing creative support?',
+    id: 'logos-faq-1',
+    question: 'How many concepts will we receive?',
     answer:
-      'Yes. We can partner on a single launch campaign or provide ongoing creative direction, seasonal refreshes, and asset adaptation.',
+      'The number of creative routes, rounds and applications is agreed in the proposal, based on complexity.',
   },
   {
-    id: 'camp-faq-2',
-    question: 'Do you buy media?',
+    id: 'logos-faq-2',
+    question: 'Will the logo work in print and digital?',
     answer:
-      'Media planning and buying can be included where agreed or coordinated with an appointed partner.',
+      'Yes. We test the mark at small sizes, in one color, reversed and in motion, and supply versions for print and digital use.',
   },
   {
-    id: 'camp-faq-3',
-    question: 'Do you handle campaign strategy and production?',
+    id: 'logos-faq-3',
+    question: 'Can we request only a logo?',
     answer:
-      'Yes. We develop the central creative platform, copy, art direction, and production-ready assets across digital, print, outdoor, and motion.',
+      'Yes. A logo can be scoped on its own, though we still start from the brand idea and real use cases so the mark fits the wider identity.',
   },
   {
-    id: 'camp-faq-4',
-    question: 'Can you adapt campaigns for different countries?',
+    id: 'logos-faq-4',
+    question: 'Do you provide editable vector files?',
     answer:
-      'Yes. We build localization rules and modular asset matrices so campaigns can adapt across markets while preserving the core idea.',
+      'Yes. Handover includes master artwork in vector formats plus raster exports for the agreed channels.',
   },
   {
-    id: 'camp-faq-5',
-    question: 'Will you guarantee reach or virality?',
+    id: 'logos-faq-5',
+    question: 'Is golden-ratio construction part of the process?',
     answer:
-      'No agency can guarantee virality or media reach. We focus on crafting a distinctive, memorable idea and testing creative variations responsibly.',
+      'Only when it helps. We study proportion, geometry and optical balance, but legibility and recognition matter more than any single construction rule.',
+  },
+  {
+    id: 'logos-faq-6',
+    question: 'Do you check that a logo is legally unique?',
+    answer:
+      'We review competitor marks for visual differentiation. Legal clearance and trademark registration require qualified legal counsel.',
   },
 ]
 

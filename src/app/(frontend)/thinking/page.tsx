@@ -117,7 +117,34 @@ export default async function ThinkingPage() {
         ariaLabel="How to choose a starting point"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'thinking-faq-1',
+            question: 'Who is the Thinking section written for?',
+            answer:
+              'Brand owners, founders, marketing leaders, product teams and creative leaders who want practical frameworks and carefully argued perspectives to help them make better decisions.',
+          },
+          {
+            id: 'thinking-faq-2',
+            question: 'Are the articles based on CONTAGION research studies?',
+            answer:
+              'No. The articles are editorial viewpoints and working frameworks. Any external research or statistics we cite include a source and context.',
+          },
+          {
+            id: 'thinking-faq-3',
+            question: 'Which topics do you write about?',
+            answer:
+              'People and tribes, brand strategy and identity, packaging and commerce, and AI-native creativity.',
+          },
+          {
+            id: 'thinking-faq-4',
+            question: 'Who writes and reviews the articles?',
+            answer:
+              'Every final article carries a named author, a review date and sources for external factual claims.',
+          },
+        ]}
+      />
     </>
   )
 }

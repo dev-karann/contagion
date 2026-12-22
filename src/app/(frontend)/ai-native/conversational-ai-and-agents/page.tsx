@@ -237,7 +237,46 @@ export default async function ConversationalAiAndAgentsPage() {
         ariaLabel="A useful place to start"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'conversational-ai-agents-faq-1',
+            question: 'Can an agent answer everything?',
+            answer:
+              'No. We define clear boundaries and require appropriate handoff when confidence or permissions are insufficient.',
+          },
+          {
+            id: 'conversational-ai-agents-faq-2',
+            question: 'Can it integrate with our systems?',
+            answer:
+              'Where your systems allow and it is scoped, yes. Integrations are designed around a bounded set of tasks with clear access rules.',
+          },
+          {
+            id: 'conversational-ai-agents-faq-3',
+            question: 'Will the agent replace customer support?',
+            answer:
+              'No. A good agent handles routine questions and hands off to your team when a case needs a person.',
+          },
+          {
+            id: 'conversational-ai-agents-faq-4',
+            question: 'Can it access our systems?',
+            answer:
+              'Only what is authorized. We define exactly what the agent may access, with consent, privacy and logging rules agreed first.',
+          },
+          {
+            id: 'conversational-ai-agents-faq-5',
+            question: 'What keeps answers accurate?',
+            answer:
+              'A defined source of truth, testing against realistic questions before launch, and ongoing monitoring. The agent should admit uncertainty rather than invent answers.',
+          },
+          {
+            id: 'conversational-ai-agents-faq-6',
+            question: 'How are personal details protected?',
+            answer:
+              'We map personal-data flows, consent and privacy requirements before building, and keep data access to what the task needs.',
+          },
+        ]}
+      />
     </>
   )
 }

@@ -155,7 +155,34 @@ export default async function ResearchLedBrandingPage() {
         ariaLabel="Make your business contagious"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'research-led-branding-faq-1',
+            question: 'Does research make creative work safer or blander?',
+            answer:
+              'It should not. Good research helps a team understand the problem well enough to take a purposeful creative risk, not average out what competitors already do.',
+          },
+          {
+            id: 'research-led-branding-faq-2',
+            question: 'Should we ask customers which logo they prefer?',
+            answer:
+              'Preference alone can reduce strategy to taste. We test recognition, comprehension, difference, navigation and trust against clear criteria.',
+          },
+          {
+            id: 'research-led-branding-faq-3',
+            question: 'Which research methods do you use?',
+            answer:
+              'Desk research, interviews, observation and structured concept reviews, chosen to fit the decision. Not every project needs every method.',
+          },
+          {
+            id: 'research-led-branding-faq-4',
+            question: 'How are research findings recorded?',
+            answer:
+              'For each major recommendation we note the question, evidence, interpretation, proposed action and remaining risk, so decisions can be revisited later.',
+          },
+        ]}
+      />
     </>
   )
 }

@@ -211,7 +211,34 @@ export default async function ABrandVoiceThatHoldsTogetherPage() {
         ariaLabel="Make your business contagious"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'brand-voice-faq-1',
+            question: 'What is the difference between voice and tone?',
+            answer:
+              'Voice is what stays recognizable. Tone adapts to the situation, so a brand can be bold in a campaign and calm in a security notice without becoming two organizations.',
+          },
+          {
+            id: 'brand-voice-faq-2',
+            question: 'Why are three adjectives not enough?',
+            answer:
+              'Words like bold or playful do not tell a writer how to explain a delay or describe a limitation. A voice system needs real examples and clear guardrails.',
+          },
+          {
+            id: 'brand-voice-faq-3',
+            question: 'How do we test whether our voice works?',
+            answer:
+              'Write a headline, an invoice reminder, a complaint response, a launch email and an accessibility statement. If the voice only works in advertising, the rules are incomplete.',
+          },
+          {
+            id: 'brand-voice-faq-4',
+            question: 'Can AI tools write in our brand voice?',
+            answer:
+              'Approved examples and guardrails can support AI-assisted drafts, but accountable editors still check every statement for truth and tone.',
+          },
+        ]}
+      />
     </>
   )
 }

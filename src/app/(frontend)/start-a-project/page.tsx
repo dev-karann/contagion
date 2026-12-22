@@ -97,7 +97,21 @@ export default async function ContactPage() {
         ariaLabel="Privacy and production note"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'start-a-project-faq-1',
+            question: 'Do I need a complete brief?',
+            answer: 'No. A clear explanation of your challenge is a useful start.',
+          },
+          {
+            id: 'start-a-project-faq-2',
+            question: 'Can we discuss a confidential project?',
+            answer:
+              'Yes. You may leave out confidential information until a suitable agreement is in place, and share the details once it is signed.',
+          },
+        ]}
+      />
     </>
   )
 }

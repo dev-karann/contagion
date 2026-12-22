@@ -236,7 +236,46 @@ export default async function BrandIdentityPage() {
         ariaLabel="A useful place to start"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'brand-identity-faq-1',
+            question: 'Can you refresh only part of our identity?',
+            answer:
+              'Yes, when there is a clear diagnosis of what must stay and what must change.',
+          },
+          {
+            id: 'brand-identity-faq-2',
+            question: 'Do you build guidelines too?',
+            answer:
+              'Yes. We prepare usage principles and rollout guidelines that a marketing team, production vendor or developer can interpret. A full living playbook can be scoped as Brand Playbooks.',
+          },
+          {
+            id: 'brand-identity-faq-3',
+            question: 'Do you create every application in the first phase?',
+            answer:
+              'Not necessarily. We agree on application priorities and build representative applications first. Further touchpoints can follow in later, separately scoped phases.',
+          },
+          {
+            id: 'brand-identity-faq-4',
+            question: 'Will the result be accessible?',
+            answer:
+              'We include accessible digital considerations such as contrast, legibility and readable typography, and test the system across representative applications. Formal accessibility audits are scoped separately where required.',
+          },
+          {
+            id: 'brand-identity-faq-5',
+            question: 'Can we keep part of our existing identity?',
+            answer:
+              'Yes. We audit existing assets and separate what should stay from what must change, so a refresh can protect the recognition you have already built.',
+          },
+          {
+            id: 'brand-identity-faq-6',
+            question: 'Can you train our internal team?',
+            answer:
+              'Yes, where it is scoped. Handover can include rollout training and guidance so your team can apply the identity with confidence.',
+          },
+        ]}
+      />
     </>
   )
 }

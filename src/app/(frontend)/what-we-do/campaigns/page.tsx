@@ -54,33 +54,39 @@ const CAMPAIGNS_DELIVERABLES: string[][] = [
 const CAMPAIGNS_FAQS: FaqItem[] = [
   {
     id: 'camp-faq-1',
-    question: 'Do you offer ongoing creative support?',
-    answer:
-      'Yes. We can partner on a single launch campaign or provide ongoing creative direction, seasonal refreshes, and asset adaptation.',
-  },
-  {
-    id: 'camp-faq-2',
     question: 'Do you buy media?',
     answer:
       'Media planning and buying can be included where agreed or coordinated with an appointed partner.',
   },
   {
+    id: 'camp-faq-2',
+    question: 'Do you offer ongoing creative support?',
+    answer:
+      'Yes. We can support a campaign after launch with adaptations and new assets as a separately scoped ongoing engagement.',
+  },
+  {
     id: 'camp-faq-3',
     question: 'Do you handle campaign strategy and production?',
     answer:
-      'Yes. We develop the central creative platform, copy, art direction, and production-ready assets across digital, print, outdoor, and motion.',
+      'Yes. We develop the central idea, copy platform, art direction and key visuals, and can produce launch assets and adaptations within the agreed scope.',
   },
   {
     id: 'camp-faq-4',
     question: 'Can you adapt campaigns for different countries?',
     answer:
-      'Yes. We build localization rules and modular asset matrices so campaigns can adapt across markets while preserving the core idea.',
+      'Yes. We prepare localization rules and adaptation guidance, and work with local language reviewers so the idea stays recognizable in each market.',
   },
   {
     id: 'camp-faq-5',
     question: 'Will you guarantee reach or virality?',
     answer:
-      'No agency can guarantee virality or media reach. We focus on crafting a distinctive, memorable idea and testing creative variations responsibly.',
+      'No. Reach depends on media, targeting, offer and timing as well as the creative. We focus on an idea that is recognizable and worth engaging with.',
+  },
+  {
+    id: 'camp-faq-6',
+    question: 'Can AI help with adaptations?',
+    answer:
+      'Yes, where it is safe. Controlled systems can support size, format and language variations, with editorial and visual checks before release.',
   },
 ]
 

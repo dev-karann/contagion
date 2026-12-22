@@ -54,33 +54,39 @@ const BRAND_PLAYBOOKS_DELIVERABLES: string[][] = [
 const BRAND_PLAYBOOKS_FAQS: FaqItem[] = [
   {
     id: 'pb-faq-1',
-    question: 'Can AI tools use the playbook?',
-    answer:
-      'Yes. We can structure voice, visual rules, and approved examples so AI-assisted workflows and internal tools can reference them reliably.',
-  },
-  {
-    id: 'pb-faq-2',
     question: 'Is a brand book a PDF or an online system?',
     answer:
       'Either. We choose the format based on who uses it, how often it changes and the agreed implementation scope.',
   },
   {
+    id: 'pb-faq-2',
+    question: 'Can AI tools use the playbook?',
+    answer:
+      'Yes, where appropriate. Playbooks can be structured so approved templates, tone rules and asset libraries can support AI-assisted workflows, with human review kept in place.',
+  },
+  {
     id: 'pb-faq-3',
     question: 'Do you provide only a brand book?',
     answer:
-      'No. Alongside the playbook, we organize source assets, templates, and governance workflows so teams can apply the system immediately.',
+      'We can, but most teams need more than a document. A playbook can also include editable templates, component examples, governance checklists and rollout training.',
   },
   {
     id: 'pb-faq-4',
     question: 'Can our team update the guidance?',
     answer:
-      'Yes. We set up clear ownership, versioning, and editable formats so your team can evolve the playbook over time.',
+      'Yes. We establish versioning, ownership and change controls so your team can grow the system while preserving its core.',
   },
   {
     id: 'pb-faq-5',
     question: 'Can AI help enforce the rules?',
     answer:
-      'AI can assist with pre-flight checks, copy alignment, and template adaptation, while human reviewers retain final approval.',
+      'In some cases. Automated checks are proposed only after technical discovery and proof of feasibility, and human approval stays in place for meaningful releases.',
+  },
+  {
+    id: 'pb-faq-6',
+    question: 'Can you maintain it for us?',
+    answer:
+      'Yes, if ongoing support is contracted. Maintenance, updates and governance support are scoped separately from the initial playbook.',
   },
 ]
 

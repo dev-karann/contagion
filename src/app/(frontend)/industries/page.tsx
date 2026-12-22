@@ -63,7 +63,34 @@ export default async function IndustriesPage() {
         ariaLabel="How to choose a starting point"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'industries-faq-1',
+            question: 'Do you only work in these industries?',
+            answer:
+              'No. These categories are starting points for research. We also take on other sectors where our human-centered method fits the challenge.',
+          },
+          {
+            id: 'industries-faq-2',
+            question: 'Do you have experience in our category?',
+            answer:
+              'We share approved relevant work and experience where available, and we never imply a client relationship based only on sector familiarity.',
+          },
+          {
+            id: 'industries-faq-3',
+            question: 'How does the industry change your approach?',
+            answer:
+              'Each category has its own purchase moments, language, production realities and compliance needs, so research and creative priorities change with it.',
+          },
+          {
+            id: 'industries-faq-4',
+            question: 'Where should we start?',
+            answer:
+              'If you know the deliverable, start with that service. If the challenge is more complex, begin with a solution pathway or an exploratory conversation.',
+          },
+        ]}
+      />
     </>
   )
 }

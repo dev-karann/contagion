@@ -226,7 +226,28 @@ export default async function AiCreativeProductionAndFilmsPage() {
         ariaLabel="What success means"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'ai-ready-digital-experiences-faq-1',
+            question: 'Can you guarantee speed or cost savings?',
+            answer:
+              'No. Any efficiency estimate must be based on the actual workflow, quality requirements and observed pilot results. We do not publish unsupported percentages.',
+          },
+          {
+            id: 'ai-ready-digital-experiences-faq-2',
+            question: 'Will human specialists still review the work?',
+            answer:
+              'Yes. Every release has a named owner for creative direction, factual accuracy, rights and approval. We never use automation to bypass necessary review.',
+          },
+          {
+            id: 'ai-ready-digital-experiences-faq-3',
+            question: 'Can this be delivered in phases?',
+            answer:
+              'Yes. We usually define a focused first release or pilot with agreed test criteria, then extend it based on real evidence.',
+          },
+        ]}
+      />
     </>
   )
 }

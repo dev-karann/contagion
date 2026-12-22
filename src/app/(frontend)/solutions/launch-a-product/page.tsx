@@ -209,7 +209,46 @@ export default async function LaunchAProductPage() {
         ariaLabel="Next step"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'launch-a-product-faq-1',
+            question: 'Can this be delivered in phases?',
+            answer:
+              'Yes. We usually define a critical first release and subsequent phases around launch dependencies.',
+          },
+          {
+            id: 'launch-a-product-faq-2',
+            question: 'What should I prepare before our first call?',
+            answer:
+              'A short description of what you want to achieve, who you need to reach, your timing, an approximate budget range and any existing research or assets.',
+          },
+          {
+            id: 'launch-a-product-faq-3',
+            question: 'Do we need all the services listed?',
+            answer:
+              'No. We recommend only what the brief needs, and can start with a focused first stage.',
+          },
+          {
+            id: 'launch-a-product-faq-4',
+            question: 'Can we use existing research and assets?',
+            answer:
+              'Yes. We review what you already have first and build on it where it is still useful.',
+          },
+          {
+            id: 'launch-a-product-faq-5',
+            question: 'Can we launch in stages?',
+            answer:
+              'Yes. We define a critical first release and plan later applications around evidence and feedback.',
+          },
+          {
+            id: 'launch-a-product-faq-6',
+            question: 'What should our team provide?',
+            answer:
+              'Access to decision-makers, existing research and brand assets, product or service information, and timely feedback at agreed review points.',
+          },
+        ]}
+      />
     </>
   )
 }

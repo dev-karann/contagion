@@ -53,34 +53,40 @@ const CAMPAIGNS_DELIVERABLES: string[][] = [
 
 const CAMPAIGNS_FAQS: FaqItem[] = [
   {
-    id: 'camp-faq-1',
-    question: 'Do you offer ongoing creative support?',
+    id: 'growth-faq-1',
+    question: 'Do you guarantee conversions?',
     answer:
-      'Yes. We can partner on a single launch campaign or provide ongoing creative direction, seasonal refreshes, and asset adaptation.',
+      'No credible creative partner can guarantee outcomes controlled by product, media spend, market conditions and other factors.',
   },
   {
-    id: 'camp-faq-2',
-    question: 'Do you buy media?',
+    id: 'growth-faq-2',
+    question: 'Can you work with our existing marketing team?',
     answer:
-      'Media planning and buying can be included where agreed or coordinated with an appointed partner.',
+      "Yes. We align with your team's roles and capacity and build creative systems they can use and extend.",
   },
   {
-    id: 'camp-faq-3',
-    question: 'Do you handle campaign strategy and production?',
+    id: 'growth-faq-3',
+    question: 'Do you manage advertising accounts?',
     answer:
-      'Yes. We develop the central creative platform, copy, art direction, and production-ready assets across digital, print, outdoor, and motion.',
+      'Media buying and account management are included only when specifically scoped, or coordinated with an appointed partner.',
   },
   {
-    id: 'camp-faq-4',
-    question: 'Can you adapt campaigns for different countries?',
+    id: 'growth-faq-4',
+    question: 'What do you measure?',
     answer:
-      'Yes. We build localization rules and modular asset matrices so campaigns can adapt across markets while preserving the core idea.',
+      'We agree brand indicators, conversion definitions and useful reporting intervals at the start, based on your available data, and avoid overstating attribution.',
   },
   {
-    id: 'camp-faq-5',
-    question: 'Will you guarantee reach or virality?',
+    id: 'growth-faq-5',
+    question: 'Do you guarantee conversion improvements?',
     answer:
-      'No agency can guarantee virality or media reach. We focus on crafting a distinctive, memorable idea and testing creative variations responsibly.',
+      'No. Conversion depends on product, pricing, media and market conditions. We aim for a repeatable cycle of better-informed creative decisions.',
+  },
+  {
+    id: 'growth-faq-6',
+    question: 'Can this be a retainer?',
+    answer:
+      'Yes. Growth and activation work often suits an ongoing arrangement with an agreed rhythm of reviews, content and reporting.',
   },
 ]
 

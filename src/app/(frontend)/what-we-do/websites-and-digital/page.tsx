@@ -53,34 +53,40 @@ const CAMPAIGNS_DELIVERABLES: string[][] = [
 
 const CAMPAIGNS_FAQS: FaqItem[] = [
   {
-    id: 'camp-faq-1',
-    question: 'Do you offer ongoing creative support?',
+    id: 'web-digital-faq-1',
+    question: 'Do you develop as well as design?',
     answer:
-      'Yes. We can partner on a single launch campaign or provide ongoing creative direction, seasonal refreshes, and asset adaptation.',
+      'We can scope development separately or together with design, depending on the selected technology and support model.',
   },
   {
-    id: 'camp-faq-2',
-    question: 'Do you buy media?',
+    id: 'web-digital-faq-2',
+    question: 'Will the site meet accessibility guidelines?',
     answer:
-      'Media planning and buying can be included where agreed or coordinated with an appointed partner.',
+      'We design for readable typography, clear contrast, keyboard support and predictable interaction. The target standard and testing are agreed in the scope.',
   },
   {
-    id: 'camp-faq-3',
-    question: 'Do you handle campaign strategy and production?',
+    id: 'web-digital-faq-3',
+    question: 'Do you design and build the website?',
     answer:
-      'Yes. We develop the central creative platform, copy, art direction, and production-ready assets across digital, print, outdoor, and motion.',
+      'We can. Design and development can be scoped together or separately, depending on the selected technology and support model.',
   },
   {
-    id: 'camp-faq-4',
-    question: 'Can you adapt campaigns for different countries?',
+    id: 'web-digital-faq-4',
+    question: 'Can you work with our developers?',
     answer:
-      'Yes. We build localization rules and modular asset matrices so campaigns can adapt across markets while preserving the core idea.',
+      'Yes. We provide components, responsive specifications, accessible interaction notes and implementation support for your development team.',
   },
   {
-    id: 'camp-faq-5',
-    question: 'Will you guarantee reach or virality?',
+    id: 'web-digital-faq-5',
+    question: 'Is accessibility included?',
     answer:
-      'No agency can guarantee virality or media reach. We focus on crafting a distinctive, memorable idea and testing creative variations responsibly.',
+      'Yes. Accessibility is part of the design process from the start, not an afterthought. Formal audits can be added where required.',
+  },
+  {
+    id: 'web-digital-faq-6',
+    question: 'How will the website be found?',
+    answer:
+      'We consider search behavior from the start and can define SEO-ready templates, content structure and analytics events within the agreed scope.',
   },
 ]
 

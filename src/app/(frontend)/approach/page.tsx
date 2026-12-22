@@ -81,7 +81,22 @@ export default async function ApproachPage() {
 
       <ProcessClarificationSection />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'approach-faq-1',
+            question: 'Can you start with a discovery workshop?',
+            answer:
+              'Yes. A focused strategy engagement can clarify the challenge before a larger creative project.',
+          },
+          {
+            id: 'approach-faq-2',
+            question: 'How will decisions be made?',
+            answer:
+              'We agree on objectives, review criteria and named approvers at the start. At each milestone we present alternatives with their rationale and trade-offs, so feedback addresses the agreed criteria rather than individual taste alone.',
+          },
+        ]}
+      />
     </>
   )
 }

@@ -55,33 +55,39 @@ const FILM_MOTION_DELIVERABLES: string[][] = [
 const FILM_MOTION_FAQS: FaqItem[] = [
   {
     id: 'fm-faq-1',
-    question: 'Can one production yield multiple formats?',
-    answer:
-      'Yes. We plan a modular family of master films, cutdowns, and aspect ratios from the outset so one production serves multiple channels efficiently.',
-  },
-  {
-    id: 'fm-faq-2',
     question: 'Can we use AI-generated imagery or footage?',
     answer:
       'Yes, when a tool is appropriate and rights, consent, brand fit and review requirements are addressed.',
   },
   {
+    id: 'fm-faq-2',
+    question: 'Can one production yield multiple formats?',
+    answer:
+      'Yes. We plan aspect ratios, cutdowns and frame-safe areas from the start, so a single production can deliver a family of short and long edits.',
+  },
+  {
     id: 'fm-faq-3',
     question: 'Do you create both live-action and AI-assisted films?',
     answer:
-      'Yes. We choose between live action, 2D/3D animation, AI-assisted generation, or hybrid production based on creative quality, feasibility, and budget.',
+      'Yes. Live action, animation, motion graphics, AI-assisted generation or a hybrid are chosen based on creative quality, rights, feasibility and budget, with human direction throughout.',
   },
   {
     id: 'fm-faq-4',
     question: 'Can we repurpose one film across formats?',
     answer:
-      'Yes. We design framing, pacing, and typography so edits adapt cleanly across widescreen, square, and vertical placements.',
+      'Yes, when it is planned for. Captions, readable title durations and alternate aspect ratios are built into the plan so the film adapts across channels.',
   },
   {
     id: 'fm-faq-5',
     question: 'Who owns the footage and music?',
     answer:
-      'Ownership, licensing terms, and usage rights for footage, music, and final deliverables are agreed in writing before production begins.',
+      'Ownership and usage rights for footage, music, talent and assets are agreed in writing before production. Third-party licenses follow their own terms.',
+  },
+  {
+    id: 'fm-faq-6',
+    question: 'Can we use synthetic people or voices?',
+    answer:
+      'Only where consent, rights, disclosure and brand fit are addressed, and after human review. We do not use them as a shortcut around permissions.',
   },
 ]
 

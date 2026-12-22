@@ -157,7 +157,22 @@ export default async function WhatWeDoPage() {
         ctaHref="#contact"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'what-we-do-faq-1',
+            question: 'Can we commission only one service?',
+            answer:
+              'Yes. We support focused assignments as well as connected, multi-discipline engagements. Scope and dependencies are discussed before quoting.',
+          },
+          {
+            id: 'what-we-do-faq-2',
+            question: 'Do you work with new brands and established businesses?',
+            answer:
+              'Yes. We work with ambitious founders and new ventures as well as established companies ready for a distinctive new chapter. The engagement begins with the business decision, not a predetermined package.',
+          },
+        ]}
+      />
     </>
   )
 }

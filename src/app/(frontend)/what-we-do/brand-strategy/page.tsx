@@ -54,33 +54,39 @@ const BRAND_STRATEGY_DELIVERABLES: string[][] = [
 const BRAND_STRATEGY_FAQS: FaqItem[] = [
   {
     id: 'bs-faq-1',
-    question: 'Will you guarantee market fit?',
-    answer:
-      'No agency can guarantee market outcomes, which depend on product, pricing, distribution, and execution. We reduce guesswork by grounding positioning in evidence and clear trade-offs.',
-  },
-  {
-    id: 'bs-faq-2',
     question: 'Do you conduct primary customer research?',
     answer:
       'We can scope interviews, surveys or moderated research when access, sample requirements and budget permit. Desk research alone is labeled accordingly.',
   },
   {
+    id: 'bs-faq-2',
+    question: 'Will you guarantee market fit?',
+    answer:
+      'No. Strategy makes choices clearer and better informed, but market results depend on product, distribution, execution and conditions outside a strategy engagement.',
+  },
+  {
     id: 'bs-faq-3',
     question: 'Is this a workshop or a full research project?',
     answer:
-      'It depends on what you already know. We can run a focused alignment sprint or a broader research and positioning engagement.',
+      'Either. A focused workshop can clarify direction quickly, while a larger engagement can add interviews, audits and primary research. We recommend a scope based on the decision you need to make.',
   },
   {
     id: 'bs-faq-4',
     question: 'Will you tell us which audience to target?',
     answer:
-      'We recommend primary and secondary audience priorities with explicit rationale and trade-offs, so leadership can make an informed decision.',
+      'We recommend a primary audience and secondary tribes based on the evidence, and show the trade-offs. The final decision remains yours.',
   },
   {
     id: 'bs-faq-5',
     question: 'Do we get a document that others can use?',
     answer:
-      'Yes. You receive an operational positioning platform, messaging hierarchy, and creative brief that design, content, and sales teams can apply directly.',
+      'Yes. You receive a positioning platform, audience priorities, messaging hierarchy and a creative brief that sales, design and leadership teams can apply.',
+  },
+  {
+    id: 'bs-faq-6',
+    question: 'Can you work with research we already own?',
+    answer:
+      'Yes. We review existing customer evidence, sales data and past research first, and only recommend new research where gaps remain.',
   },
 ]
 

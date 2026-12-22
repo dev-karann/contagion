@@ -53,34 +53,40 @@ const CAMPAIGNS_DELIVERABLES: string[][] = [
 
 const CAMPAIGNS_FAQS: FaqItem[] = [
   {
-    id: 'camp-faq-1',
-    question: 'Do you offer ongoing creative support?',
+    id: 'sentiment-faq-1',
+    question: 'Can you analyze private customer data?',
     answer:
-      'Yes. We can partner on a single launch campaign or provide ongoing creative direction, seasonal refreshes, and asset adaptation.',
+      'Only where authorized, legally appropriate and securely scoped. We agree on handling, retention and access requirements first.',
   },
   {
-    id: 'camp-faq-2',
-    question: 'Do you buy media?',
+    id: 'sentiment-faq-2',
+    question: 'Is sentiment analysis accurate?',
     answer:
-      'Media planning and buying can be included where agreed or coordinated with an appointed partner.',
+      'It is useful but not perfect. We state sources, sampling limits and confidence levels, and use human review for sarcasm, cultural nuance and context.',
   },
   {
-    id: 'camp-faq-3',
-    question: 'Do you handle campaign strategy and production?',
+    id: 'sentiment-faq-3',
+    question: 'Do you scrape private customer data?',
     answer:
-      'Yes. We develop the central creative platform, copy, art direction, and production-ready assets across digital, print, outdoor, and motion.',
+      'No. We work only with authorized, legally appropriate sources and agree on privacy limits, handling and retention first.',
   },
   {
-    id: 'camp-faq-4',
-    question: 'Can you adapt campaigns for different countries?',
+    id: 'sentiment-faq-4',
+    question: 'Does AI understand sentiment reliably?',
     answer:
-      'Yes. We build localization rules and modular asset matrices so campaigns can adapt across markets while preserving the core idea.',
+      'Not on its own. AI can group themes at scale, but human review is essential for sarcasm, multilingual nuance and context.',
   },
   {
-    id: 'camp-faq-5',
-    question: 'Will you guarantee reach or virality?',
+    id: 'sentiment-faq-5',
+    question: 'Can we use our existing CRM feedback?',
     answer:
-      'No agency can guarantee virality or media reach. We focus on crafting a distinctive, memorable idea and testing creative variations responsibly.',
+      'Yes, where it is authorized and securely scoped. We agree handling, retention and access requirements before any analysis.',
+  },
+  {
+    id: 'sentiment-faq-6',
+    question: 'Can you predict our brand reputation?',
+    answer:
+      'No. We show what people are discussing and where perceptions may be shifting, and we keep evidence, inference and recommendation separate.',
   },
 ]
 

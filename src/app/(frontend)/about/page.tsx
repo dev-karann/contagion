@@ -75,7 +75,22 @@ export default async function AboutPage() {
 
       <AboutPrinciplesSection />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'about-faq-1',
+            question: 'Where is CONTAGION based?',
+            answer:
+              'CONTAGION operates internationally and is part of Qquench Media Pvt. Ltd., based in Pune, India.',
+          },
+          {
+            id: 'about-faq-2',
+            question: 'Are CONTAGION and Qquench the same brand?',
+            answer:
+              "No. CONTAGION is a distinct creative venture under Qquench Media Pvt. Ltd. It draws on the parent team's experience, but it has its own identity, focus and work.",
+          },
+        ]}
+      />
     </>
   )
 }

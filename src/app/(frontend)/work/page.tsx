@@ -181,7 +181,16 @@ export default async function WorkPage() {
         ariaLabel="Commissioned work and concepts"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'work-faq-1',
+            question: 'Are all projects commissioned client work?',
+            answer:
+              'No. Any self-initiated concept must be clearly labeled and separated from approved commissioned projects.',
+          },
+        ]}
+      />
     </>
   )
 }

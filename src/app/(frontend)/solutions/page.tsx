@@ -85,7 +85,34 @@ export default async function SolutionsPage() {
         ariaLabel="How to choose a starting point"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'solutions-faq-1',
+            question: 'What is the difference between a solution and a service?',
+            answer:
+              'A solution starts from a business outcome, such as launching a brand or entering a market, and brings together the specialist services it needs.',
+          },
+          {
+            id: 'solutions-faq-2',
+            question: 'What if our need is not listed?',
+            answer:
+              'Choose the ambition closest to yours or start with a conversation. We will help map the decisions and expertise needed.',
+          },
+          {
+            id: 'solutions-faq-3',
+            question: 'Do we need to commission a full rebrand?',
+            answer:
+              'No. We will not recommend a full rebrand where a narrower, evidence-led intervention is more useful.',
+          },
+          {
+            id: 'solutions-faq-4',
+            question: 'Can a solution be delivered in stages?',
+            answer:
+              'Yes. We usually define a focused first release and plan later work around evidence and feedback.',
+          },
+        ]}
+      />
     </>
   )
 }

@@ -53,34 +53,40 @@ const CAMPAIGNS_DELIVERABLES: string[][] = [
 
 const CAMPAIGNS_FAQS: FaqItem[] = [
   {
-    id: 'camp-faq-1',
-    question: 'Do you offer ongoing creative support?',
+    id: 'packaging-faq-1',
+    question: 'Do you also design packaging structure?',
     answer:
-      'Yes. We can partner on a single launch campaign or provide ongoing creative direction, seasonal refreshes, and asset adaptation.',
+      'We can develop structural concepts and coordinate with specialist packaging engineers or vendors; detailed engineering is scoped separately.',
   },
   {
-    id: 'camp-faq-2',
-    question: 'Do you buy media?',
+    id: 'packaging-faq-2',
+    question: 'Do you check regulatory copy?',
     answer:
-      'Media planning and buying can be included where agreed or coordinated with an appointed partner.',
+      'We organize mandatory information in the artwork, but regulatory claims and legal labeling must be approved by the client or a qualified specialist.',
   },
   {
-    id: 'camp-faq-3',
-    question: 'Do you handle campaign strategy and production?',
+    id: 'packaging-faq-3',
+    question: 'Can you handle a large SKU range?',
     answer:
-      'Yes. We develop the central creative platform, copy, art direction, and production-ready assets across digital, print, outdoor, and motion.',
+      'Yes. We create range logic for masterbrand, sub-brand and variant names, so new SKUs can be added without damaging recognition.',
   },
   {
-    id: 'camp-faq-4',
-    question: 'Can you adapt campaigns for different countries?',
+    id: 'packaging-faq-4',
+    question: 'Can you create packaging structures and dielines?',
     answer:
-      'Yes. We build localization rules and modular asset matrices so campaigns can adapt across markets while preserving the core idea.',
+      'We develop structural concepts and adapt artwork to supplied dielines. Detailed structural engineering is scoped separately with specialist partners.',
   },
   {
-    id: 'camp-faq-5',
-    question: 'Will you guarantee reach or virality?',
+    id: 'packaging-faq-5',
+    question: 'Who is responsible for legal labeling?',
     answer:
-      'No agency can guarantee virality or media reach. We focus on crafting a distinctive, memorable idea and testing creative variations responsibly.',
+      'The client, or a qualified specialist appointed by the client, approves legal labeling and regulatory claims. We place approved information in the artwork.',
+  },
+  {
+    id: 'packaging-faq-6',
+    question: 'Will the artwork be ready for printing?',
+    answer:
+      'Yes. We prepare print-ready files against supplied dielines and manufacturing specifications, including print processes and finishes.',
   },
 ]
 

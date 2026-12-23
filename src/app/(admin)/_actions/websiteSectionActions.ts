@@ -51,9 +51,9 @@ function getDefaultSectionData(id: WebsiteSectionType): WebsiteSectionData {
     ]
     return {
       id: 'hired_by',
-      label: 'Where our students work',
-      title: 'Our students have been hired by teams like these.',
-      subtitle: 'Studio Incubator UI/UX alumni, since 2015. Past record is no guarantee of future prospects.',
+      label: 'Trusted by',
+      title: 'Brands and teams we have worked with.',
+      subtitle: 'Selected client and partner brands across industries.',
       items,
       config: {},
       updatedAt: new Date().toISOString(),

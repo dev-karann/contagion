@@ -78,6 +78,7 @@ export function SitemapsDirectoryTable({ pages, onRefresh }: SitemapsDirectoryTa
     all: localPages.length,
     frontend_core: localPages.filter((p) => p.category === 'frontend_core').length,
     blog: localPages.filter((p) => p.category === 'blog').length,
+    case_study: localPages.filter((p) => p.category === 'case_study').length,
     legal: localPages.filter((p) => p.category === 'legal').length,
     account: localPages.filter((p) => p.category === 'account').length,
     xmlIncluded: localPages.filter((p) => p.sitemapIncluded).length,
@@ -90,8 +91,9 @@ export function SitemapsDirectoryTable({ pages, onRefresh }: SitemapsDirectoryTa
     { id: 'all', label: 'All Pages', count: counts.all },
     { id: 'frontend_core', label: 'Core Pages', count: counts.frontend_core },
     { id: 'blog', label: 'Blog Posts', count: counts.blog },
+    { id: 'case_study', label: 'Case Studies', count: counts.case_study },
     { id: 'legal', label: 'Policies', count: counts.legal },
-    { id: 'account', label: 'Student Portal', count: counts.account },
+    { id: 'account', label: 'Login & Register', count: counts.account },
   ]
 
   const sitemapStatusFilters = [

@@ -1,5 +1,5 @@
 import { db } from '@/db'
-import { pageMetadata, seoGlobalSettings, blogPosts, blogCategories, caseStudies } from '@/db/schema'
+import { pageMetadata, seoGlobalSettings, blogPosts, blogCategories } from '@/db/schema'
 import { scanFilesystemRoutes } from '@/lib/seo/routeScanner'
 import { eq, desc } from 'drizzle-orm'
 import { getSiteBaseUrl, getBaseUrlFromRequest } from '@/lib/seo/siteUrl'
@@ -111,6 +111,10 @@ export async function getSitemapIndexData(
       loc: `${baseUrl}/category-sitemap.xml`,
       lastmod: formatDate(latestCategory?.[0]?.updatedAt),
     },
+    {
+      loc: `${baseUrl}/case-study-sitemap.xml`,
+      lastmod: formatDate(latestPage?.[0]?.updatedAt),
+    },
   ]
 
   return { baseUrl, sitemaps }
@@ -165,6 +169,7 @@ export async function getPageSitemapData(
   for (const route of discovered) {
     if (route.routePath.includes('[') || route.routePath.includes('/preview')) continue
     if (route.routePath.startsWith('/blog')) continue // Blog handled in post-sitemap
+    if (route.category === 'case_study' || route.routePath.startsWith('/case-study/')) continue // Case studies handled in case-study-sitemap
 
     const existing = dbPageMap.get(route.routePath)
 
@@ -257,7 +262,7 @@ export async function getPostSitemapData(
 ): Promise<{ baseUrl: string; entries: SitemapUrlEntry[] }> {
   const baseUrl = customBaseUrl || (await resolveSitemapBaseUrl(request))
 
-  const [posts, publishedCaseStudies, dbPages] = await Promise.all([
+  const [posts, dbPages] = await Promise.all([
     db
       .select({
         slug: blogPosts.slug,
@@ -269,18 +274,6 @@ export async function getPostSitemapData(
       .from(blogPosts)
       .where(eq(blogPosts.status, 'published'))
       .orderBy(desc(blogPosts.updatedAt))
-      .catch(() => []),
-    db
-      .select({
-        slug: caseStudies.slug,
-        title: caseStudies.title,
-        coverImage: caseStudies.coverImage,
-        coverImageAlt: caseStudies.coverImageAlt,
-        updatedAt: caseStudies.updatedAt,
-      })
-      .from(caseStudies)
-      .where(eq(caseStudies.status, 'published'))
-      .orderBy(desc(caseStudies.updatedAt))
       .catch(() => []),
     db.select().from(pageMetadata).catch(() => []),
   ])
@@ -324,37 +317,6 @@ export async function getPostSitemapData(
     })
   }
 
-  for (const cs of publishedCaseStudies) {
-    if (!cs.slug) continue
-    const routePath = `/case-study/${cs.slug}`
-    const existing = dbPageMap.get(routePath)
-
-    if (existing && (!existing.sitemapIncluded || !existing.robotsIndex)) {
-      continue
-    }
-
-    const images: SitemapImageItem[] = []
-    if (cs.coverImage && typeof cs.coverImage === 'string' && cs.coverImage.trim()) {
-      const rawImg = cs.coverImage.trim()
-      const fullImg = rawImg.startsWith('http')
-        ? rawImg
-        : `${baseUrl}${rawImg.startsWith('/') ? '' : '/'}${rawImg}`
-      images.push({
-        loc: fullImg,
-        title: cs.title,
-        caption: cs.coverImageAlt || cs.title,
-      })
-    }
-
-    entries.push({
-      loc: `${baseUrl}${routePath}`,
-      lastmod: formatDate(cs.updatedAt),
-      changefreq: existing?.sitemapChangefreq || 'monthly',
-      priority: existing?.sitemapPriority || '0.8',
-      images: images.length > 0 ? images : undefined,
-    })
-  }
-
   return { baseUrl, entries }
 }
 
@@ -366,6 +328,56 @@ export async function generatePostSitemapXml(
   request?: Request | null
 ): Promise<string> {
   const { entries } = await getPostSitemapData(customBaseUrl, request)
+  return formatUrlsetXml(entries)
+}
+
+/**
+ * Retrieves raw data for Case Studies (/case-study-sitemap.xml)
+ */
+export async function getCaseStudySitemapData(
+  customBaseUrl?: string,
+  request?: Request | null
+): Promise<{ baseUrl: string; entries: SitemapUrlEntry[] }> {
+  const baseUrl = customBaseUrl || (await resolveSitemapBaseUrl(request))
+
+  const [dbPages, discovered] = await Promise.all([
+    db.select().from(pageMetadata).catch(() => []),
+    Promise.resolve(scanFilesystemRoutes()),
+  ])
+
+  const dbPageMap = new Map<string, typeof dbPages[0]>()
+  for (const p of dbPages) {
+    dbPageMap.set(p.routePath, p)
+  }
+
+  const entries: SitemapUrlEntry[] = []
+
+  for (const route of discovered) {
+    if (route.category !== 'case_study') continue
+    const existing = dbPageMap.get(route.routePath)
+
+    const isIncluded = existing ? existing.sitemapIncluded && existing.robotsIndex : true
+    if (!isIncluded) continue
+
+    entries.push({
+      loc: `${baseUrl}${route.routePath}`,
+      lastmod: formatDate(existing?.updatedAt),
+      changefreq: existing?.sitemapChangefreq || route.defaultChangefreq || 'monthly',
+      priority: existing?.sitemapPriority || route.defaultPriority || '0.8',
+    })
+  }
+
+  return { baseUrl, entries }
+}
+
+/**
+ * Generates XML for Case Studies (/case-study-sitemap.xml)
+ */
+export async function generateCaseStudySitemapXml(
+  customBaseUrl?: string,
+  request?: Request | null
+): Promise<string> {
+  const { entries } = await getCaseStudySitemapData(customBaseUrl, request)
   return formatUrlsetXml(entries)
 }
 

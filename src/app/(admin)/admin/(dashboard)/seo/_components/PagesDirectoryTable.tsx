@@ -49,6 +49,7 @@ export function PagesDirectoryTable({ pages, onEditPage }: PagesDirectoryTablePr
     all: pages.length,
     frontend_core: pages.filter((p) => p.category === 'frontend_core').length,
     blog: pages.filter((p) => p.category === 'blog').length,
+    case_study: pages.filter((p) => p.category === 'case_study').length,
     legal: pages.filter((p) => p.category === 'legal').length,
     account: pages.filter((p) => p.category === 'account').length,
   }
@@ -57,8 +58,9 @@ export function PagesDirectoryTable({ pages, onEditPage }: PagesDirectoryTablePr
     { id: 'all', label: 'All Pages', count: counts.all },
     { id: 'frontend_core', label: 'Core Frontend', count: counts.frontend_core },
     { id: 'blog', label: 'Blog & Articles', count: counts.blog },
+    { id: 'case_study', label: 'Case Studies', count: counts.case_study },
     { id: 'legal', label: 'Policies', count: counts.legal },
-    { id: 'account', label: 'Student Portal', count: counts.account },
+    { id: 'account', label: 'Login & Register', count: counts.account },
   ]
 
   const hasSearch = searchQuery.trim().length > 0

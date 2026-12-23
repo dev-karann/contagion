@@ -189,7 +189,7 @@ export const KNOWN_ROUTES: DiscoveredRoute[] = [
   // 4. Student Account (Default No-Index)
   {
     routePath: '/create-account',
-    pageName: 'Create Student Account',
+    pageName: 'Register (Disabled)',
     category: 'account',
     sitemapCategory: 'Admissions & Tuition',
     defaultPriority: '0.5',
@@ -197,7 +197,7 @@ export const KNOWN_ROUTES: DiscoveredRoute[] = [
   },
   {
     routePath: '/log-in',
-    pageName: 'Student Portal Login',
+    pageName: 'Login (Disabled)',
     category: 'account',
     sitemapCategory: 'Admissions & Tuition',
     defaultPriority: '0.3',
@@ -260,6 +260,46 @@ export function scanFilesystemRoutes(): DiscoveredRoute[] {
             defaultPriority: isAccount ? '0.3' : '0.7',
             defaultChangefreq: 'monthly',
           })
+        }
+      }
+    }
+
+    // Scan hardcoded Case Studies under src/app/(frontend)/case-study/<slug>/page.tsx
+    const caseStudyDir = path.join(frontendDir, 'case-study')
+    if (fs.existsSync(caseStudyDir)) {
+      const csEntries = fs.readdirSync(caseStudyDir, { withFileTypes: true })
+      for (const csEntry of csEntries) {
+        if (
+          csEntry.isDirectory() &&
+          !csEntry.name.startsWith('_') &&
+          !csEntry.name.startsWith('[') &&
+          !csEntry.name.startsWith('(')
+        ) {
+          const csPath = path.join(caseStudyDir, csEntry.name)
+          const hasPage =
+            fs.existsSync(path.join(csPath, 'page.tsx')) ||
+            fs.existsSync(path.join(csPath, 'page.jsx')) ||
+            fs.existsSync(path.join(csPath, 'page.js')) ||
+            fs.existsSync(path.join(csPath, 'page.ts'))
+
+          if (!hasPage) continue
+
+          const routePath = `/case-study/${csEntry.name}`
+          if (!discovered.some((r) => r.routePath === routePath)) {
+            const pageName = csEntry.name
+              .split('-')
+              .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+              .join(' ')
+
+            discovered.push({
+              routePath,
+              pageName,
+              category: 'case_study',
+              sitemapCategory: 'Case Studies',
+              defaultPriority: '0.8',
+              defaultChangefreq: 'monthly',
+            })
+          }
         }
       }
     }
@@ -349,7 +389,7 @@ export function calculateSeoHealthAudit(page: PageMetadataData): {
 
   // Check AEO (Answer Engine Optimization)
   if (!page.aeoDirectAnswer || page.aeoDirectAnswer.trim().length === 0) {
-    if (page.category === 'frontend_core' || page.category === 'blog') {
+    if (page.category === 'frontend_core' || page.category === 'blog' || page.category === 'case_study') {
       score -= 12
       issues.push({ type: 'warning', text: 'Missing AEO Direct Answer summary (reduces visibility in AI Overviews)' })
     }

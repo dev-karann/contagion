@@ -11,7 +11,6 @@ import { ensureCookieSchema } from './cookieMigration'
 import { ensureGlobalVariablesSchema } from './variablesMigration'
 import { ensureWebsiteSectionsSchema } from './websiteSectionsMigration'
 import { ensureDocumentsSchema } from './documentsMigration'
-import { ensureCaseStudySchema } from './caseStudyMigration'
 
 dotenv.config()
 
@@ -1033,7 +1032,6 @@ async function runSchemaSync(): Promise<void> {
     await ensureGlobalVariablesSchema(sql)
     await ensureWebsiteSectionsSchema(sql)
     await ensureDocumentsSchema(sql)
-    await ensureCaseStudySchema(sql)
 
     isMigrated = true
     await sql.end()

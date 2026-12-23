@@ -1302,46 +1302,6 @@ export const documentAccessLinks = pgTable('custom_document_access_links', {
 export type DocumentAccessLink = typeof documentAccessLinks.$inferSelect
 export type NewDocumentAccessLink = typeof documentAccessLinks.$inferInsert
 
-// 34. Case Studies (Hybrid CMS: Blocks or Custom Component per page)
-export interface CaseStudyMetric {
-  label: string
-  value: string
-  subtext?: string
-}
-
-export interface CaseStudyBlock {
-  id: string
-  type: 'hero' | 'rich_text' | 'metrics' | 'image' | 'quote' | 'cta' | 'component_ref' | 'custom_html'
-  data: Record<string, unknown>
-}
-
-export const caseStudies = pgTable('custom_case_studies', {
-  id: serial('id').primaryKey(),
-  uuid: text('uuid').unique(),
-  slug: text('slug').notNull().unique(),
-  title: text('title').notNull(),
-  status: text('status').notNull().default('draft'), // 'draft' | 'published' | 'archived'
-  featured: boolean('featured').notNull().default(false),
-  clientName: text('client_name'),
-  industry: text('industry'),
-  summary: text('summary'),
-  coverImage: text('cover_image'),
-  coverImageAlt: text('cover_image_alt'),
-  metrics: jsonb('metrics').$type<CaseStudyMetric[]>().default([]).notNull(),
-  renderMode: text('render_mode').notNull().default('blocks'), // 'blocks' | 'custom_component'
-  componentKey: text('component_key'),
-  blocks: jsonb('blocks').$type<CaseStudyBlock[]>().default([]).notNull(),
-  seoTitle: text('seo_title'),
-  seoDescription: text('seo_description'),
-  ogImage: text('og_image'),
-  publishedAt: timestamp('published_at'),
-  createdAt: timestamp('created_at').defaultNow().notNull(),
-  updatedAt: timestamp('updated_at').defaultNow().notNull(),
-})
-
-export type CaseStudy = typeof caseStudies.$inferSelect
-export type NewCaseStudy = typeof caseStudies.$inferInsert
-
 
 
 

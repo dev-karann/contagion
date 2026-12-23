@@ -1,4 +1,4 @@
-export type RouteCategory = 'frontend_core' | 'blog' | 'legal' | 'account' | 'admin'
+export type RouteCategory = 'frontend_core' | 'blog' | 'case_study' | 'legal' | 'account' | 'admin'
 
 export type ScriptPlacement = 'head' | 'body_start' | 'body_end'
 export type ScriptScope = 'global' | 'page' | 'collection_blog' | string

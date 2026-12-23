@@ -46,27 +46,24 @@ const CACHE_TTL_MS = 15000 // Refresh active rules every 15s
 
 async function getActiveRedirects(requestOrigin: string): Promise<ActiveRedirectRule[]> {
   const now = Date.now()
-  if (cachedRedirects.length > 0 && now - lastFetchedAt < CACHE_TTL_MS) {
+  if (lastFetchedAt > 0 && now - lastFetchedAt < CACHE_TTL_MS) {
     return cachedRedirects
   }
 
-  // Build candidate origins: try internal loopback first to bypass Cloudflare loops, NAT hairpinning & SSL issues
-  const port = process.env.PORT || '3021'
-  const candidateOrigins: string[] = [
-    `http://127.0.0.1:${port}`,
-    `http://localhost:${port}`,
-    'http://127.0.0.1:3000',
-    'http://localhost:3000',
-  ]
-
-  if (requestOrigin && !candidateOrigins.includes(requestOrigin)) {
+  const port = process.env.PORT || '3022'
+  const candidateOrigins: string[] = []
+  if (requestOrigin) {
     candidateOrigins.push(requestOrigin)
+  }
+  const loopback = `http://127.0.0.1:${port}`
+  if (!candidateOrigins.includes(loopback)) {
+    candidateOrigins.push(loopback)
   }
 
   for (const origin of candidateOrigins) {
     try {
       const controller = new AbortController()
-      const timeoutId = setTimeout(() => controller.abort(), 2000)
+      const timeoutId = setTimeout(() => controller.abort(), 1500)
 
       const res = await fetch(`${origin}/api/seo/redirects`, {
         headers: { 'x-proxy-internal': '1' },
@@ -87,6 +84,7 @@ async function getActiveRedirects(requestOrigin: string): Promise<ActiveRedirect
     }
   }
 
+  lastFetchedAt = now
   return cachedRedirects
 }
 
@@ -246,6 +244,6 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico, robots.txt, sitemaps (*.xml)
      */
-    '/((?!api|_next/static|_next/image|favicon.ico|robots\\.txt|.*\\.xml).*)',
+    '/((?!api|_next/static|_next/image|favicon\\.ico|robots\\.txt|.*\\.(?:xml|png|jpg|jpeg|webp|gif|svg|ico|woff2?|ttf|mp4|webm|avif|css|js|map)$).*)',
   ],
 }

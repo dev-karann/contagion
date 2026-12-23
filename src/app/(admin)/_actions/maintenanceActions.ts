@@ -9,9 +9,12 @@ import { MaintenanceSettingsData, MaintenancePosition } from '@/lib/maintenance/
 import { MAINTENANCE_PRESETS } from '@/lib/maintenance/presets'
 import { getAdminSession } from '@/lib/adminAuth'
 
+const globalForMaintenance = globalThis as unknown as { __maintenanceColumnsEnsured?: boolean }
+
 // Self-healing direct migration helper for production resilience
 async function ensureMaintenanceColumns(): Promise<void> {
   if (process.env.NEXT_PHASE === 'phase-production-build') return
+  if (globalForMaintenance.__maintenanceColumnsEnsured) return
   try {
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS custom_site_maintenance (
@@ -37,6 +40,7 @@ async function ensureMaintenanceColumns(): Promise<void> {
       ALTER TABLE custom_site_maintenance ADD COLUMN IF NOT EXISTS hide_chrome_on_page BOOLEAN NOT NULL DEFAULT true;
       ALTER TABLE custom_site_maintenance ADD COLUMN IF NOT EXISTS status_code INTEGER NOT NULL DEFAULT 503;
     `)
+    globalForMaintenance.__maintenanceColumnsEnsured = true
   } catch (e) {
     console.warn('[Maintenance] Auto-column check warning:', e)
   }

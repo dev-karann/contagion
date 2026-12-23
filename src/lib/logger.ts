@@ -174,27 +174,10 @@ function emit(
 
     const line = JSON.stringify(payload)
 
-    if (level === 'warn' || level === 'error') {
-      if (
-        typeof process !== 'undefined' &&
-        process.stderr &&
-        typeof process.stderr.write === 'function'
-      ) {
-        process.stderr.write(`${line}\n`)
-      } else if (level === 'error') {
-        console.error(line)
-      } else {
-        console.warn(line)
-      }
-      return
-    }
-
-    if (
-      typeof process !== 'undefined' &&
-      process.stdout &&
-      typeof process.stdout.write === 'function'
-    ) {
-      process.stdout.write(`${line}\n`)
+    if (level === 'error') {
+      console.error(line)
+    } else if (level === 'warn') {
+      console.warn(line)
     } else {
       console.log(line)
     }

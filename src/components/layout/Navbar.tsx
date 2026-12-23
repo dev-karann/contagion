@@ -43,33 +43,54 @@ export const Navbar: React.FC = () => {
       if (!navEl) return
       const rect = navEl.getBoundingClientRect()
       const sampleX = Math.floor(window.innerWidth / 2)
-      const sampleY = Math.min(window.innerHeight - 1, Math.max(1, Math.floor(rect.bottom + 4)))
+      const sampleY = Math.max(0, Math.floor(rect.top + rect.height / 2))
 
-      const prevPointer = navEl.style.pointerEvents
-      navEl.style.pointerEvents = 'none'
-      const elements = document.elementsFromPoint(sampleX, sampleY)
-      navEl.style.pointerEvents = prevPointer
-
-      let light = false
-      for (const el of elements) {
+      const stack = document.elementsFromPoint(sampleX, sampleY)
+      for (const el of stack) {
         if (navEl.contains(el)) continue
+
+        // Respect explicit section theme hint if provided
+        const themed = (el as HTMLElement).closest?.('[data-nav-theme]') as HTMLElement | null
+        if (themed) {
+          const theme = themed.getAttribute('data-nav-theme')
+          if (theme === 'light') {
+            setIsLightBg(true)
+            return
+          }
+          if (theme === 'dark') {
+            setIsLightBg(false)
+            return
+          }
+        }
+
         const style = window.getComputedStyle(el)
+        if (style.backgroundImage && style.backgroundImage !== 'none') {
+          setIsLightBg(false)
+          return
+        }
         const rgba = parseRgb(style.backgroundColor)
         if (rgba && rgba[3] > 0.15) {
           const luminance = (0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]) / 255
-          light = luminance > 0.65
-          break
+          setIsLightBg(luminance > 0.72)
+          return
         }
       }
-      setIsLightBg(light)
+      setIsLightBg(false)
+    }
+
+    let rafId = 0
+    const onScrollOrResize = () => {
+      cancelAnimationFrame(rafId)
+      rafId = requestAnimationFrame(updateNavContrast)
     }
 
     updateNavContrast()
-    window.addEventListener('scroll', updateNavContrast, { passive: true })
-    window.addEventListener('resize', updateNavContrast, { passive: true })
+    window.addEventListener('scroll', onScrollOrResize, { passive: true })
+    window.addEventListener('resize', onScrollOrResize, { passive: true })
     return () => {
-      window.removeEventListener('scroll', updateNavContrast)
-      window.removeEventListener('resize', updateNavContrast)
+      cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScrollOrResize)
+      window.removeEventListener('resize', onScrollOrResize)
     }
   }, [pathname])
 

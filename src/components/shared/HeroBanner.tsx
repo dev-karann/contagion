@@ -1,6 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import PrimaryButton from '@/components/ui/PrimaryButton'
 
 export interface HeroBannerProps {
   imageSrc: string
@@ -84,26 +84,9 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                 ctaPosition === 'below-title' ? '' : 'pb-3 lg:self-end'
               }`}
             >
-              <Link href={ctaHref} className="banner-button">
-                <span>{ctaLabel}</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="shrink-0"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3.5 16.5L16.5 3.5M16.5 3.5H6M16.5 3.5V14"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
+              <PrimaryButton href={ctaHref} size="lg" surface="glass-dark">
+                {ctaLabel}
+              </PrimaryButton>
             </div>
           )}
         </div>

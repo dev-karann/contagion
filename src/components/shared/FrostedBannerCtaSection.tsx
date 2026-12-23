@@ -1,6 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import PrimaryButton from '@/components/ui/PrimaryButton'
 import { cdnAsset } from '@/lib/cdn'
 
 export interface FrostedBannerCtaSectionProps {
@@ -55,26 +55,9 @@ export const FrostedBannerCtaSection: React.FC<FrostedBannerCtaSectionProps> = (
           <p className="text-[16px] text-black/80 leading-relaxed max-w-2xl">{description}</p>
 
           <div className="shrink-0 self-start lg:self-end">
-            <Link href={ctaHref} className="banner-button !text-black !bg-transparent">
-              <span>{ctaLabel}</span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="shrink-0"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3.5 16.5L16.5 3.5M16.5 3.5H6M16.5 3.5V14"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
+            <PrimaryButton href={ctaHref} size="lg">
+              {ctaLabel}
+            </PrimaryButton>
           </div>
         </div>
       </div>

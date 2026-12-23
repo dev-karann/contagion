@@ -28,6 +28,7 @@
 
   /* Contagion Gradient */
   --grad: linear-gradient(90deg, #F0CB00, #32B1B4);
+  --in-oklch: ;
 
   /* Semantic & UI Component Aliases */
   --bg: var(--surface);
@@ -52,6 +53,12 @@
   --r-xl: 44px;
   --shadow: 0 12px 40px -12px rgba(26, 42, 85, 0.18);
   color-scheme: light;
+}
+
+@supports (background: linear-gradient(in oklch, white, black)) {
+  :root {
+    --in-oklch: in oklch;
+  }
 }
 
 html {
@@ -629,112 +636,10 @@ button[type='button'][data-sia-open]:not(.btn):not([class*='btn']):hover {
   padding-block: 16px;
 }
 
-.btn-grad-outline {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 44px;
-  border-radius: 999px;
-  padding: 0 20px;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.btn-grad-outline::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  padding: 1.5px;
-  background: var(--grad);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.btn-grad-outline:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.navw.navw-light .btn-grad-outline {
-  color: #000000;
-  background: rgba(255, 255, 255, 0.45);
-}
-
-.navw.navw-light .btn-grad-outline:hover {
-  background: rgba(255, 255, 255, 0.75);
-}
-
-@property --banner-grad-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 90deg;
-}
-
-.banner-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  height: 50px;
-  border-radius: 999px;
-  padding: 0 28px;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1;
-  color: #ffffff;
-  background: rgba(0, 0, 0, 0.28);
-  transition: transform 0.25s ease;
-}
-
-.banner-button::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  padding: 1.5px;
-  background: linear-gradient(var(--banner-grad-angle), #F0CB00, #32B1B4);
-  transition: --banner-grad-angle 0.45s ease;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.banner-button svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.25s ease;
-}
-
-.banner-button:hover::before {
-  --banner-grad-angle: 270deg;
-}
-
-.banner-button:hover svg {
-  transform: rotate(45deg);
-}
-
-@media (max-width: 767px) {
-  .banner-button {
-    font-size: 16px;
-  }
-}
-
 /* ========================================================
-   Contagion Primary Button (with sequential side chevrons)
+   Contagion Primary Button (unified gradient-outline pill)
    ======================================================== */
-@property --primary-grad-angle {
+@property --grad-outline-angle {
   syntax: '<angle>';
   inherits: false;
   initial-value: 90deg;
@@ -782,6 +687,7 @@ button[type='button'][data-sia-open]:not(.btn):not([class*='btn']):hover {
 
 .primary-button {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -795,18 +701,25 @@ button[type='button'][data-sia-open]:not(.btn):not([class*='btn']):hover {
   color: #000000;
   background: transparent;
   cursor: pointer;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 .primary-button::before {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 999px;
-  padding: 1.5px;
-  background: linear-gradient(var(--primary-grad-angle), #F0CB00, #32B1B4);
-  transition: --primary-grad-angle 0.45s ease;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  box-sizing: border-box;
+  border-radius: inherit;
+  padding: var(--grad-outline-width, 1px);
+  background: linear-gradient(
+    var(--grad-outline-angle) var(--in-oklch),
+    var(--gold) 0%,
+    var(--teal) 100%
+  );
+  transition: --grad-outline-angle 0.45s ease;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) border-box;
   -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) border-box;
   mask-composite: exclude;
   pointer-events: none;
 }
@@ -818,7 +731,7 @@ button[type='button'][data-sia-open]:not(.btn):not([class*='btn']):hover {
 }
 
 .primary-button:hover::before {
-  --primary-grad-angle: 270deg;
+  --grad-outline-angle: 270deg;
 }
 
 .primary-button:hover svg {
@@ -826,8 +739,96 @@ button[type='button'][data-sia-open]:not(.btn):not([class*='btn']):hover {
   transform: rotate(45deg);
 }
 
+.primary-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Size modifiers */
+.primary-button--sm {
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.primary-button--lg {
+  gap: 12px;
+  height: 50px;
+  padding: 0 28px;
+  font-size: 20px;
+}
+
+.primary-button--lg svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 767px) {
+  .primary-button--lg {
+    font-size: 16px;
+  }
+}
+
+/* Color & surface modifiers */
 .primary-button--dark {
   color: #ffffff;
+}
+
+.primary-button--glass-dark {
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.34);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+}
+
+.primary-button--glass-dark:hover {
+  background: rgba(0, 0, 0, 0.46);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.24);
+}
+
+.primary-button--glass-dark:hover svg {
+  color: #ffffff;
+}
+
+.primary-button--glass-light {
+  color: #000000;
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.primary-button--glass-light:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.primary-button--nav {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.primary-button--nav:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.primary-button--nav:hover svg {
+  color: #ffffff;
+}
+
+.navw.navw-light .primary-button--nav {
+  color: #000000;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.navw.navw-light .primary-button--nav:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.navw.navw-light .primary-button--nav:hover svg {
+  color: var(--teal);
 }
 
 .primary-button--outline {

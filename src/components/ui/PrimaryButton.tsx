@@ -1,6 +1,9 @@
 import React from 'react'
 import Link from 'next/link'
 
+export type PrimaryButtonSize = 'sm' | 'md' | 'lg'
+export type PrimaryButtonSurface = 'transparent' | 'glass-dark' | 'glass-light' | 'nav'
+
 export interface PrimaryButtonProps {
   children: React.ReactNode
   href?: string
@@ -8,6 +11,8 @@ export interface PrimaryButtonProps {
   type?: 'button' | 'submit' | 'reset'
   className?: string
   ariaLabel?: string
+  size?: PrimaryButtonSize
+  surface?: PrimaryButtonSurface
   showChevrons?: boolean
   showLeftChevrons?: boolean
   showRightChevrons?: boolean
@@ -67,19 +72,28 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
   type = 'button',
   className = '',
   ariaLabel,
-  showChevrons = true,
+  size = 'md',
+  surface = 'transparent',
+  showChevrons,
   showLeftChevrons,
   showRightChevrons,
   hideChevronsOnMobile = false,
   dark = false,
   variant = 'gradient',
 }) => {
-  const renderLeft = showLeftChevrons ?? showChevrons
-  const renderRight = showRightChevrons ?? showChevrons
+  const defaultChevrons = showChevrons ?? size === 'md'
+  const renderLeft = showLeftChevrons ?? defaultChevrons
+  const renderRight = showRightChevrons ?? defaultChevrons
+  const hasChevrons = renderLeft || renderRight
+
   const btnClass = [
     'primary-button',
+    size === 'sm' ? 'primary-button--sm' : '',
+    size === 'lg' ? 'primary-button--lg' : '',
+    surface !== 'transparent' ? `primary-button--${surface}` : '',
     dark ? 'primary-button--dark' : '',
     variant === 'outline' ? 'primary-button--outline' : '',
+    !hasChevrons ? className : '',
   ]
     .filter(Boolean)
     .join(' ')
@@ -100,6 +114,10 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
       <DiagonalArrow />
     </button>
   )
+
+  if (!hasChevrons) {
+    return buttonEl
+  }
 
   return (
     <div className={`primary-button-group ${className}`.trim()}>

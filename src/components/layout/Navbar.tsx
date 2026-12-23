@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import NewBadge from '@/components/ui/NewBadge'
-import { ArrowUpRight } from 'lucide-react'
+import PrimaryButton from '@/components/ui/PrimaryButton'
 
 const PUBLIC_NAV_LINKS: { href: string; label: string; badge?: boolean }[] = [
   { href: '/work', label: 'Work' },
@@ -160,14 +160,15 @@ export const Navbar: React.FC = () => {
             </ul>
           )}
 
-          <Link
+          <PrimaryButton
             href="/start-a-project"
-            className="btn-grad-outline shrink-0"
-            aria-label="Start a project"
+            size="sm"
+            surface="nav"
+            className="shrink-0"
+            ariaLabel="Start a project"
           >
-            <span>Start a project</span>
-            <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </Link>
+            Start a project
+          </PrimaryButton>
 
           <div ref={mobileMenuRef} className="relative xl:hidden">
             <button

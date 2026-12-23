@@ -1,5 +1,5 @@
 import { db } from '@/db'
-import { pageMetadata, seoGlobalSettings, blogPosts, blogCategories } from '@/db/schema'
+import { pageMetadata, seoGlobalSettings, blogPosts, blogCategories, caseStudies } from '@/db/schema'
 import { scanFilesystemRoutes } from '@/lib/seo/routeScanner'
 import { eq, desc } from 'drizzle-orm'
 import { getSiteBaseUrl, getBaseUrlFromRequest } from '@/lib/seo/siteUrl'
@@ -257,7 +257,7 @@ export async function getPostSitemapData(
 ): Promise<{ baseUrl: string; entries: SitemapUrlEntry[] }> {
   const baseUrl = customBaseUrl || (await resolveSitemapBaseUrl(request))
 
-  const [posts, dbPages] = await Promise.all([
+  const [posts, publishedCaseStudies, dbPages] = await Promise.all([
     db
       .select({
         slug: blogPosts.slug,
@@ -269,6 +269,18 @@ export async function getPostSitemapData(
       .from(blogPosts)
       .where(eq(blogPosts.status, 'published'))
       .orderBy(desc(blogPosts.updatedAt))
+      .catch(() => []),
+    db
+      .select({
+        slug: caseStudies.slug,
+        title: caseStudies.title,
+        coverImage: caseStudies.coverImage,
+        coverImageAlt: caseStudies.coverImageAlt,
+        updatedAt: caseStudies.updatedAt,
+      })
+      .from(caseStudies)
+      .where(eq(caseStudies.status, 'published'))
+      .orderBy(desc(caseStudies.updatedAt))
       .catch(() => []),
     db.select().from(pageMetadata).catch(() => []),
   ])
@@ -306,6 +318,37 @@ export async function getPostSitemapData(
     entries.push({
       loc: `${baseUrl}${routePath}`,
       lastmod: formatDate(post.updatedAt),
+      changefreq: existing?.sitemapChangefreq || 'monthly',
+      priority: existing?.sitemapPriority || '0.8',
+      images: images.length > 0 ? images : undefined,
+    })
+  }
+
+  for (const cs of publishedCaseStudies) {
+    if (!cs.slug) continue
+    const routePath = `/case-study/${cs.slug}`
+    const existing = dbPageMap.get(routePath)
+
+    if (existing && (!existing.sitemapIncluded || !existing.robotsIndex)) {
+      continue
+    }
+
+    const images: SitemapImageItem[] = []
+    if (cs.coverImage && typeof cs.coverImage === 'string' && cs.coverImage.trim()) {
+      const rawImg = cs.coverImage.trim()
+      const fullImg = rawImg.startsWith('http')
+        ? rawImg
+        : `${baseUrl}${rawImg.startsWith('/') ? '' : '/'}${rawImg}`
+      images.push({
+        loc: fullImg,
+        title: cs.title,
+        caption: cs.coverImageAlt || cs.title,
+      })
+    }
+
+    entries.push({
+      loc: `${baseUrl}${routePath}`,
+      lastmod: formatDate(cs.updatedAt),
       changefreq: existing?.sitemapChangefreq || 'monthly',
       priority: existing?.sitemapPriority || '0.8',
       images: images.length > 0 ? images : undefined,

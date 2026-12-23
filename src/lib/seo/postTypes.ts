@@ -47,6 +47,17 @@ export const POST_TYPES: PostTypeDefinition[] = [
     defaultSchemaType: 'Article',
     badgeVariant: 'yellow',
   },
+  {
+    id: 'case_study',
+    label: 'Case Studies',
+    singularLabel: 'Case Study',
+    prefix: '/case-study',
+    hasCollectionScope: true,
+    collectionScopeId: 'collection_case_study',
+    collectionRoutePattern: '/case-study/*',
+    defaultSchemaType: 'Article',
+    badgeVariant: 'blue',
+  },
 ]
 
 export interface ScopeOption {
@@ -114,6 +125,12 @@ export function matchesRouteScope(
     if (
       basePrefix === '/blog' &&
       (normalizedCurrent === '/post' || normalizedCurrent.startsWith('/post/'))
+    ) {
+      return true
+    }
+    if (
+      basePrefix === '/case-study' &&
+      (normalizedCurrent === '/case-studies' || normalizedCurrent.startsWith('/case-studies/'))
     ) {
       return true
     }

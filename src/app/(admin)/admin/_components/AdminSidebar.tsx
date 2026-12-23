@@ -92,6 +92,12 @@ export default function AdminSidebar({ session }: AdminSidebarProps) {
           badge: 'CMS',
         },
         {
+          name: 'Case Studies',
+          href: '/admin/case-studies',
+          icon: Boxes,
+          badge: 'Hybrid',
+        },
+        {
           name: 'Categories',
           href: '/admin/blogs/categories',
           icon: FolderTree,

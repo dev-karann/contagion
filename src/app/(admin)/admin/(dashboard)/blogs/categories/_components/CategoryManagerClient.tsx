@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import {
   FolderTree,
+  Tag,
   Plus,
   Edit2,
   Trash2,
@@ -143,10 +144,16 @@ export const CategoryManagerClient: React.FC<CategoryManagerClientProps> = ({
 
   // Delete handler
   const handleDeleteCategory = async (id: number) => {
+    const targetCategory = categories.find((c) => c.id === id)
+    const hasAssignedPosts = (targetCategory?.postCount || 0) > 0
+
     setIsDeleting(true)
     setErrorMessage(null)
 
-    const res = await deleteBlogCategoryAction(id, reassignCategorySlug || undefined)
+    const res = await deleteBlogCategoryAction(
+      id,
+      hasAssignedPosts ? reassignCategorySlug || undefined : undefined
+    )
     setIsDeleting(false)
 
     if (res.success) {
@@ -211,6 +218,13 @@ export const CategoryManagerClient: React.FC<CategoryManagerClientProps> = ({
             <FolderTree className="w-3.5 h-3.5 text-blue-link" />
             <span>Categories</span>
           </div>
+          <Link
+            href="/admin/blogs/tags"
+            className="flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-[var(--fg-3)] hover:text-[var(--ink)] transition-colors"
+          >
+            <Tag className="w-3.5 h-3.5" />
+            <span>Tags</span>
+          </Link>
           <Link
             href="/admin/blogs/components"
             className="flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-[var(--fg-3)] hover:text-[var(--ink)] transition-colors"
@@ -580,69 +594,79 @@ export const CategoryManagerClient: React.FC<CategoryManagerClientProps> = ({
         </div>
       </div>
 
-      {/* Delete Confirmation Modal with Category Reassignment */}
-      {deletingId && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-          <div className="w-full max-w-md rounded-2xl border border-[var(--line-2)] bg-white p-5 shadow-2xl space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-full bg-rose-100 text-rose-600 shrink-0">
-                <AlertCircle className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-[var(--ink)]">
-                  Delete &quot;{categories.find((c) => c.id === deletingId)?.name}&quot;?
-                </h4>
-                <p className="text-xs text-[var(--fg-3)]">
-                  {categories.find((c) => c.id === deletingId)?.postCount
-                    ? `There are ${categories.find((c) => c.id === deletingId)?.postCount} article(s) assigned to this category.`
-                    : 'This category has no assigned articles.'}
-                </p>
-              </div>
-            </div>
+      {/* Delete Confirmation Modal (Reassign only when articles exist) */}
+      {deletingId && (() => {
+        const deletingCategory = categories.find((c) => c.id === deletingId)
+        const hasPosts = (deletingCategory?.postCount || 0) > 0
 
-            {/* Reassignment Option */}
-            <div className="rounded-xl border border-[var(--line-2)] p-3.5 bg-slate-50/70 space-y-2">
-              <label className="block text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
-                Reassign Existing Articles To
-              </label>
-              <CustomSelect
-                value={reassignCategorySlug}
-                onChange={(val) => setReassignCategorySlug(val)}
-                searchable
-                searchPlaceholder="Search category to reassign..."
-                options={categories
-                  .filter((c) => c.id !== deletingId)
-                  .map((c) => ({
-                    value: c.slug,
-                    label: `${c.name} (${c.slug})`,
-                  }))}
-              />
-              <p className="text-[11px] text-[var(--fg-3)]">
-                All articles under this category will automatically be moved to your selected category.
-              </p>
-            </div>
+        return (
+          <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+            <div className="w-full max-w-md rounded-2xl border border-[var(--line-2)] bg-white p-5 shadow-2xl space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="grid h-10 w-10 place-items-center rounded-full bg-rose-100 text-rose-600 shrink-0">
+                  <AlertCircle className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-[var(--ink)]">
+                    Delete &quot;{deletingCategory?.name}&quot;?
+                  </h4>
+                  <p className="text-xs text-[var(--fg-3)]">
+                    {hasPosts
+                      ? `There are ${deletingCategory?.postCount} article(s) assigned to this category.`
+                      : 'This category has no assigned articles.'}
+                  </p>
+                </div>
+              </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--line-2)]">
-              <button
-                type="button"
-                onClick={() => setDeletingId(null)}
-                disabled={isDeleting}
-                className="rounded-xl border border-[var(--line-2)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-slate-50 cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDeleteCategory(deletingId)}
-                disabled={isDeleting}
-                className="rounded-xl bg-rose-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-rose-700 cursor-pointer shadow-xs"
-              >
-                {isDeleting ? 'Deleting...' : 'Reassign & Delete'}
-              </button>
+              {hasPosts && (
+                <div className="rounded-xl border border-[var(--line-2)] p-3.5 bg-slate-50/70 space-y-2">
+                  <label className="block text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
+                    Reassign Existing Articles To
+                  </label>
+                  <CustomSelect
+                    value={reassignCategorySlug}
+                    onChange={(val) => setReassignCategorySlug(val)}
+                    searchable
+                    searchPlaceholder="Search category to reassign..."
+                    options={categories
+                      .filter((c) => c.id !== deletingId)
+                      .map((c) => ({
+                        value: c.slug,
+                        label: `${c.name} (${c.slug})`,
+                      }))}
+                  />
+                  <p className="text-[11px] text-[var(--fg-3)]">
+                    All articles under this category will automatically be moved to your selected category.
+                  </p>
+                </div>
+              )}
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--line-2)]">
+                <button
+                  type="button"
+                  onClick={() => setDeletingId(null)}
+                  disabled={isDeleting}
+                  className="rounded-xl border border-[var(--line-2)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-slate-50 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteCategory(deletingId)}
+                  disabled={isDeleting}
+                  className="rounded-xl bg-rose-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-rose-700 cursor-pointer shadow-xs"
+                >
+                  {isDeleting
+                    ? 'Deleting...'
+                    : hasPosts
+                    ? 'Reassign & Delete'
+                    : 'Delete Category'}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )
+      })()}
     </div>
   )
 }

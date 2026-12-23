@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   FileText,
@@ -9,19 +8,17 @@ import {
   ImageIcon,
   HelpCircle,
   Sparkles,
-  Check,
-  AlertCircle,
 } from 'lucide-react'
 import { type ContentBlock } from '@/db/schema'
 import { saveBlogPostAction, saveBlogCategoryAction } from '@/app/(admin)/_actions/blogActions'
 import { detectBlogImages, replaceBlogImageInContent } from '@/lib/blog/imageDetector'
-import { extractTocFromMarkdown } from '@/lib/blog/tocExtractor'
 import { type TocItem } from '@/components/blog'
 import {
   BlogEditorTab, FaqItem, BlogEditorClientProps, calculateReadingTime,
-  parseToIsoDate, formatIsoToDisplay, isoDateToDbDate,
+  parseToIsoDate, parseToIstTime, formatIsoToDisplay, isoDateAndTimeToDbDate, isBlogScheduled,
 } from './types'
 import { BlogEditorHeader } from './BlogEditorHeader'
+import { BlogEditorBanners } from './BlogEditorBanners'
 import { ContentTab } from './tabs/ContentTab'
 import { MetaTab } from './tabs/MetaTab'
 import { ImagesTab } from './tabs/ImagesTab'
@@ -36,12 +33,14 @@ import { getSnippetForBlock } from './modals/ComponentPickerModal'
 import { saveBlogRevisionAction } from '@/app/(admin)/_actions/blogRevisionActions'
 import { type BlogRevisionItem } from '@/lib/blog/blogRevisionTypes'
 import { computeEditorSnapshot } from '../_utils/blogEditorSnapshot'
+import { resolveImportedBlogForEditor, type ImportedBlogPostData } from '@/lib/blog/importParser'
+import { type BlogImportSubmitMeta } from './BlogImportModal'
 import { useSplitResizer } from '../_hooks/useSplitResizer'
 import { useBlogFaqs } from '../_hooks/useBlogFaqs'
 import { useBlogSnippetInserter } from '../_hooks/useBlogSnippetInserter'
 import { useBlogLockHeartbeat } from '../_hooks/useBlogLockHeartbeat'
 import { releaseBlogLockAction } from '@/app/(admin)/_actions/blogLockActions'
-import { formatActiveCohortToWidget, resolveSidebarCohort, type SidebarCohortOverride } from '@/lib/blog/cohortResolver'
+import { extractTocFromMarkdown } from '@/lib/blog/tocExtractor'
 
 export function BlogEditorClient({
   initialPost,
@@ -76,10 +75,29 @@ export function BlogEditorClient({
   }
 
   const [isImportOpen, setIsImportOpen] = useState(false)
+  const [importNotices, setImportNotices] = useState<string[]>([])
   const [showCancelModal, setShowCancelModal] = useState(false)
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false)
   const [isDesignDrawerOpen, setIsDesignDrawerOpen] = useState(false)
   const [blogDesignConfig, setBlogDesignConfig] = useState<BlogDesignSystemConfig>(DEFAULT_BLOG_DESIGN_CONFIG)
+
+  useEffect(() => {
+    const keySuffix = initialPost?.uuid || initialPost?.id
+    if (!keySuffix || typeof window === 'undefined') return
+    try {
+      const storageKey = `si_blog_import_warnings_${keySuffix}`
+      const raw = window.sessionStorage.getItem(storageKey)
+      if (raw) {
+        const parsed = JSON.parse(raw)
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setImportNotices(parsed.map(String))
+        }
+        window.sessionStorage.removeItem(storageKey)
+      }
+    } catch {
+      // Ignore storage read issues
+    }
+  }, [initialPost?.uuid, initialPost?.id])
 
   // Load sitewide blog design system settings
   useEffect(() => {
@@ -133,6 +151,9 @@ export function BlogEditorClient({
   const [publishedDateIso, setPublishedDateIso] = useState(
     parseToIsoDate(initialPost?.publishedAt)
   )
+  const [publishedTimeIst, setPublishedTimeIst] = useState(
+    parseToIstTime(initialPost?.publishedAt)
+  )
 
   const [authorName, setAuthorName] = useState(initialPost?.authorName || 'Juily Gite')
   const [authorRole, setAuthorRole] = useState(initialPost?.authorRole || 'Faculty & Design Lead')
@@ -165,18 +186,11 @@ export function BlogEditorClient({
   )
   const [preText, setPreText] = useState<string>((initialPost as any)?.preText || '')
   const [faqTitle, setFaqTitle] = useState<string>((initialPost as any)?.faqTitle || '')
-  const [sidebarCohortOverride, setSidebarCohortOverride] = useState<SidebarCohortOverride>(
+  const [sidebarCohortOverride, setSidebarCohortOverride] = useState<Record<string, unknown> | null>(
     (initialPost as any)?.sidebarCohortOverride || {}
   )
 
-  const upcomingCohortWidget = useMemo(
-    () => formatActiveCohortToWidget(activeCohort),
-    [activeCohort]
-  )
-  const resolvedCohortWidget = useMemo(
-    () => resolveSidebarCohort(upcomingCohortWidget, sidebarCohortOverride),
-    [upcomingCohortWidget, sidebarCohortOverride]
-  )
+  const resolvedCohortWidget = null
 
   const [contentMarkdown, setContentMarkdown] = useState(
     initialPost?.contentMarkdown ||
@@ -208,6 +222,9 @@ export function BlogEditorClient({
       authorUserId: initialPost?.authorUserId ?? null,
       featuredImage: initialPost?.featuredImage || '',
       featuredImageAlt: initialPost?.featuredImageAlt || '',
+      showFeaturedImageOnPage: initialPost?.showFeaturedImageOnPage ?? true,
+      showPreTextOnPage: initialPost?.showPreTextOnPage ?? true,
+      showInShortOnPage: initialPost?.showInShortOnPage ?? true,
       faqs: Array.isArray(initialPost?.faqs) ? (initialPost?.faqs as any) : [],
       faqTitle: (initialPost as any)?.faqTitle || '',
       metaTitle: initialPost?.metaTitle || '',
@@ -217,6 +234,7 @@ export function BlogEditorClient({
       sidebarCohortOverride: (initialPost as any)?.sidebarCohortOverride || {},
       updatedDateText: initialDateText,
       publishedDateIso: parseToIsoDate(initialPost?.publishedAt),
+      publishedTimeIst: parseToIstTime(initialPost?.publishedAt),
     })
   )
   const [lastSavedText, setLastSavedText] = useState<string>('')
@@ -229,7 +247,7 @@ export function BlogEditorClient({
     authorName, authorRole, authorBio, authorUserId,
     featuredImage, featuredImageAlt, showFeaturedImageOnPage,
     faqs, faqTitle, metaTitle, metaDescription, keywords,
-    status, sidebarCohortOverride, updatedDateText, publishedDateIso,
+    status, sidebarCohortOverride, updatedDateText, publishedDateIso, publishedTimeIst,
   })
 
   const isDirty = currentSnapshot !== savedSnapshot
@@ -271,6 +289,9 @@ export function BlogEditorClient({
       if (rev.metadataSnapshot.publishedDateIso) {
         setPublishedDateIso(rev.metadataSnapshot.publishedDateIso)
       }
+      if (rev.metadataSnapshot.publishedTimeIst) {
+        setPublishedTimeIst(rev.metadataSnapshot.publishedTimeIst)
+      }
     }
   }
 
@@ -289,7 +310,7 @@ export function BlogEditorClient({
       categorySlug, tags, featuredImage, showFeaturedImageOnPage,
       inShortLabel, inShortText, showInShortOnPage,
       preText, showPreTextOnPage, keywords, faqTitle,
-      status, sidebarCohortOverride, updatedDateText, publishedDateIso,
+      status, sidebarCohortOverride, updatedDateText, publishedDateIso, publishedTimeIst,
     },
     authorName: authorName || 'Juily Gite',
     isDirty,
@@ -382,13 +403,24 @@ export function BlogEditorClient({
     return found
   }, [contentMarkdown])
 
-  // Save Post to DB
-  const handleSave = async (publishStatus?: 'published' | 'draft') => {
+  // Save Post to DB (guarded against rapid double clicks)
+  const handleSave = async (publishStatus?: 'published' | 'draft' | 'scheduled') => {
+    if (isSaving) return
     setIsSaving(true)
     setSaveError(null)
     setSaveSuccess(false)
 
-    const finalStatus = publishStatus || status
+    const computedPublishedAt = isoDateAndTimeToDbDate(publishedDateIso, publishedTimeIst)
+    const finalStatus: 'draft' | 'published' | 'scheduled' =
+      publishStatus === 'draft'
+        ? 'draft'
+        : publishStatus === 'scheduled'
+        ? 'scheduled'
+        : publishStatus === 'published'
+        ? computedPublishedAt.getTime() > Date.now()
+          ? 'scheduled'
+          : 'published'
+        : status
 
     const payload = {
       id: currentPostId,
@@ -399,7 +431,7 @@ export function BlogEditorClient({
       status: finalStatus,
       readingTime,
       updatedDateText: updatedDateText || formatIsoToDisplay(updatedDateIso),
-      publishedAt: isoDateToDbDate(publishedDateIso),
+      publishedAt: computedPublishedAt,
       authorUserId: authorUserId || null,
       authorName,
       authorRole,
@@ -439,6 +471,7 @@ export function BlogEditorClient({
         status: finalStatus, sidebarCohortOverride,
         updatedDateText: updatedDateText || formatIsoToDisplay(updatedDateIso),
         publishedDateIso,
+        publishedTimeIst,
       })
       setSavedSnapshot(newSnapshot)
       const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -463,6 +496,7 @@ export function BlogEditorClient({
             status: finalStatus, sidebarCohortOverride,
             updatedDateText: updatedDateText || formatIsoToDisplay(updatedDateIso),
             publishedDateIso,
+            publishedTimeIst,
           },
           authorName: authorName || 'Juily Gite',
         }).catch((err) => console.error('Failed to record save revision:', err))
@@ -534,6 +568,29 @@ export function BlogEditorClient({
       : cat.name,
   }))
 
+  const handleApplyImport = (imported: ImportedBlogPostData, meta?: BlogImportSubmitMeta) => {
+    const r = resolveImportedBlogForEditor(imported, categoriesList, authors)
+    setTitle(r.title); setSlug(meta?.slugOverride || r.slug); setCategorySlug(r.categorySlug); setTags(r.tags)
+    setStatus(r.status); setUpdatedDateText(r.updatedDateText)
+    setUpdatedDateIso(parseToIsoDate(r.updatedDateText))
+    if (r.publishedAt) {
+      setPublishedDateIso(parseToIsoDate(r.publishedAt))
+      setPublishedTimeIst(parseToIstTime(r.publishedAt))
+    }
+    setReadingTime(r.readingTime); setAutoCalcReadingTime(false)
+    setAuthorUserId(r.authorUserId); setAuthorName(r.authorName); setAuthorRole(r.authorRole)
+    setAuthorBio(r.authorBio); setAuthorAvatarText(r.authorAvatarText); setAuthorAvatarImage(r.authorAvatarImage)
+    setFeaturedImage(r.featuredImage); setFeaturedImageAlt(r.featuredImageAlt)
+    setShowFeaturedImageOnPage(r.showFeaturedImageOnPage)
+    setPreText(r.preText); setShowPreTextOnPage(r.showPreTextOnPage)
+    setInShortLabel(r.inShortLabel); setInShortText(r.inShortText); setShowInShortOnPage(r.showInShortOnPage)
+    setContentMarkdown(r.contentMarkdown); setFaqTitle(r.faqTitle); setFaqs(r.faqs)
+    setMetaTitle(r.metaTitle); setMetaDescription(r.metaDescription); setKeywords(r.keywords)
+    setSidebarCohortOverride(r.sidebarCohortOverride); setIsImportOpen(false)
+    setImportNotices(meta?.parseWarnings || [])
+    showToast('success', 'Full article imported & replaced! Review and save changes.')
+  }
+
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-white overflow-hidden w-screen h-screen">
       {/* Header Bar */}
@@ -543,6 +600,7 @@ export function BlogEditorClient({
         slug={slug}
         status={status}
         publishedDateIso={publishedDateIso}
+        publishedTimeIst={publishedTimeIst}
         isDirty={isDirty}
         isSaving={isSaving}
         viewMode={viewMode}
@@ -560,67 +618,28 @@ export function BlogEditorClient({
         initialPost={initialPost}
       />
 
-      {/* Save Feedback Alerts */}
-      {saveSuccess && (
-        <div className="bg-emerald-50 border-b border-emerald-200 px-4 py-2 text-xs font-medium text-emerald-800 flex items-center justify-between animate-in fade-in duration-150">
-          <div className="flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-600" />
-            <span>Article saved successfully to database!</span>
-          </div>
-          {slug && (
-            <Link
-              href={`/post/${slug}`}
-              target="_blank"
-              className="underline font-semibold hover:text-emerald-900"
-            >
-              View on live site →
-            </Link>
-          )}
-        </div>
-      )}
-
-      {saveError && (
-        <div className="bg-rose-50 border-b border-rose-200 px-4 py-2 text-xs font-medium text-rose-800 flex items-center gap-2 animate-in fade-in duration-150">
-          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
-          <span>{saveError}</span>
-        </div>
-      )}
-
-      {toastFeedback && (
-        <div
-          className={`px-4 py-2 text-xs font-semibold flex items-center justify-between border-b animate-in fade-in duration-150 ${
-            toastFeedback.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-rose-50 border-rose-200 text-rose-800'
-          }`}
-        >
-          <div className="flex items-center gap-2">
-            {toastFeedback.type === 'success' ? (
-              <Check className="w-4 h-4 text-emerald-600" />
-            ) : (
-              <AlertCircle className="w-4 h-4 text-rose-600" />
-            )}
-            <span>{toastFeedback.message}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setToastFeedback(null)}
-            className="text-xs opacity-70 hover:opacity-100 cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
-      )}
+      <BlogEditorBanners
+        saveSuccess={saveSuccess}
+        saveError={saveError}
+        slug={slug}
+        status={status}
+        isScheduled={isBlogScheduled(status, publishedDateIso, publishedTimeIst)}
+        previewUuid={initialPost?.uuid}
+        importNotices={importNotices}
+        onDismissImportNotices={() => setImportNotices([])}
+        toastFeedback={toastFeedback}
+        onDismissToast={() => setToastFeedback(null)}
+      />
 
       {/* Split Workspace Body with Dynamic Drag Resizer */}
-      <div ref={containerRef} className="flex-1 flex overflow-hidden relative select-none">
+      <div ref={containerRef} className="flex-1 min-h-0 flex overflow-hidden relative select-none">
         {/* Left Pane: Form Editor */}
         <div
           style={{
             width: viewMode === 'editor' ? '100%' : viewMode === 'preview' ? '0%' : `${splitPercent}%`,
             display: viewMode === 'preview' ? 'none' : 'flex',
           }}
-          className="flex flex-col border-r border-[var(--line-2)] bg-white overflow-hidden select-text"
+          className="flex flex-col min-h-0 border-r border-[var(--line-2)] bg-white overflow-hidden select-text"
         >
           {/* Editor Tabs Navigation */}
           <div className="flex items-center gap-1 border-b border-[var(--line-2)] bg-slate-50/50 px-4 shrink-0 overflow-x-auto [scrollbar-width:none]">
@@ -695,7 +714,7 @@ export function BlogEditorClient({
 
           {/* Tab Body Content */}
           <div
-            className={`flex-1 ${
+            className={`flex-1 min-h-0 ${
               activeTab === 'content'
                 ? 'flex flex-col p-4 sm:p-5 overflow-hidden'
                 : 'overflow-y-auto p-4 sm:p-5'
@@ -736,6 +755,7 @@ export function BlogEditorClient({
 
             {activeTab === 'meta' && (
               <MetaTab
+                postId={currentPostId}
                 title={title} handleTitleChange={handleTitleChange}
                 slug={slug} setSlug={setSlug}
                 categorySlug={categorySlug} setCategorySlug={setCategorySlug}
@@ -747,6 +767,7 @@ export function BlogEditorClient({
                 updatedDateIso={updatedDateIso} setUpdatedDateIso={setUpdatedDateIso}
                 updatedDateText={updatedDateText} setUpdatedDateText={setUpdatedDateText}
                 publishedDateIso={publishedDateIso} setPublishedDateIso={setPublishedDateIso}
+                publishedTimeIst={publishedTimeIst} setPublishedTimeIst={setPublishedTimeIst}
                 status={status} setStatus={setStatus}
                 authors={authors} authorUserId={authorUserId} setAuthorUserId={setAuthorUserId}
                 authorName={authorName} setAuthorName={setAuthorName}
@@ -771,7 +792,7 @@ export function BlogEditorClient({
                 preText={preText} setPreText={setPreText}
                 sidebarCohortOverride={sidebarCohortOverride}
                 setSidebarCohortOverride={setSidebarCohortOverride}
-                upcomingCohortWidget={upcomingCohortWidget}
+                upcomingCohortWidget={undefined}
               />
             )}
 
@@ -897,26 +918,8 @@ export function BlogEditorClient({
         setBlogDesignConfig={setBlogDesignConfig}
         isImportOpen={isImportOpen}
         setIsImportOpen={setIsImportOpen}
-        onImport={(imported) => {
-          if (imported.title) handleTitleChange(imported.title)
-          if (imported.slug) setSlug(imported.slug)
-          if (imported.inShortText) setInShortText(imported.inShortText)
-          if (imported.contentMarkdown) setContentMarkdown(imported.contentMarkdown)
-          if (imported.faqs && imported.faqs.length > 0) {
-            setFaqs(imported.faqs.map((f: any, i: number) => ({ id: `faq-${i}`, ...f })))
-          }
-          if (imported.category) {
-            const match = categories.find(
-              (c) =>
-                c.name.toLowerCase() === imported.category?.toLowerCase() ||
-                c.slug === imported.category
-            )
-            if (match) setCategorySlug(match.slug)
-          }
-          if (imported.tags && imported.tags.length > 0) setTags(imported.tags)
-          if (imported.readingTime) setReadingTime(imported.readingTime)
-          setIsImportOpen(false)
-        }}
+        onImport={handleApplyImport}
+        articleTitle={title}
         mediaPickerOpen={mediaPickerOpen}
         setMediaPickerOpen={setMediaPickerOpen}
         onSelectMedia={handleMediaSelect}

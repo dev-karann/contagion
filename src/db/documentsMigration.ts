@@ -67,29 +67,12 @@ export async function ensureDocumentsSchema(sql: postgres.Sql): Promise<void> {
   await sql`CREATE INDEX IF NOT EXISTS idx_doc_access_lead_id ON custom_document_access_links (lead_id);`
   await sql`CREATE INDEX IF NOT EXISTS idx_doc_access_dispatched ON custom_document_access_links (is_dispatched);`
 
-  // 3. Seed initial "AI Programme Guide" document if table is empty
-  const countRes = await sql`SELECT count(*)::int as count FROM custom_downloadable_documents;`
-  const docCount = Number(countRes[0]?.count || 0)
-
-  if (docCount === 0) {
-    await sql`
-      INSERT INTO custom_downloadable_documents (
-        title, slug, file_url, file_name, description, category, expiry_hours, variable_key, variable_tag, allow_download, is_enabled
-      ) VALUES (
-        'AI Programme Guide (PDF)',
-        'programme_guide',
-        'https://www.studioincubator.com/downloads/Studio-Incubator-AI-Programme-Guide.pdf',
-        'Studio-Incubator-AI-Programme-Guide.pdf',
-        'Official 12-week AI Product Design and Agentic AI programme curriculum & admissions brochure.',
-        'brochure',
-        168,
-        'programme_guide_url',
-        '{{programme_guide_url}}',
-        false,
-        true
-      ) ON CONFLICT (slug) DO NOTHING;
-    `
-  }
+  // Auto-clean Studio Incubator Programme Guide seed if present
+  await sql`
+    DELETE FROM custom_downloadable_documents
+    WHERE slug = 'programme_guide'
+      AND file_url ILIKE '%studioincubator.com%';
+  `
 
   // Update default expiry to 168h (7 days) for existing documents where default was 48h
   await sql`

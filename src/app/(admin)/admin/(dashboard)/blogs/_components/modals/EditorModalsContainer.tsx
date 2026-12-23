@@ -4,7 +4,7 @@ import React from 'react'
 import { type ContentBlock } from '@/db/schema'
 import { type BlogDesignSystemConfig } from '@/lib/blog/blogDesignConfig'
 import { BlogDesignDrawer } from '../BlogDesignDrawer'
-import BlogImportModal from '../BlogImportModal'
+import BlogImportModal, { type BlogImportSubmitMeta } from '../BlogImportModal'
 import { MediaPickerModal } from '@/components/admin/MediaPickerModal'
 import { CancelConfirmModal } from './CancelConfirmModal'
 import { ComponentPickerModal } from './ComponentPickerModal'
@@ -24,7 +24,8 @@ export interface EditorModalsContainerProps {
   setBlogDesignConfig: React.Dispatch<React.SetStateAction<BlogDesignSystemConfig>>
   isImportOpen: boolean
   setIsImportOpen: (val: boolean) => void
-  onImport: (imported: any) => void
+  onImport: (imported: any, meta?: BlogImportSubmitMeta) => void
+  articleTitle?: string
   mediaPickerOpen: boolean
   setMediaPickerOpen: (val: boolean) => void
   onSelectMedia: (selected: { url: string; altText: string; filename: string }) => void
@@ -56,6 +57,7 @@ export const EditorModalsContainer: React.FC<EditorModalsContainerProps> = ({
   isImportOpen,
   setIsImportOpen,
   onImport,
+  articleTitle,
   mediaPickerOpen,
   setMediaPickerOpen,
   onSelectMedia,
@@ -105,6 +107,9 @@ export const EditorModalsContainer: React.FC<EditorModalsContainerProps> = ({
         isOpen={isImportOpen}
         onClose={() => setIsImportOpen(false)}
         onImport={onImport}
+        warnOnReplace={true}
+        currentArticleTitle={articleTitle}
+        currentPostId={postId}
       />
 
       {/* Media Library Picker Modal */}

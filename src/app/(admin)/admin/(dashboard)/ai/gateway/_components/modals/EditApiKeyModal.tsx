@@ -86,7 +86,7 @@ export function EditApiKeyModal({
 
   const handleSelectForms = () => {
     setSelectedScopes((prev) => {
-      const formScopes: AiGatewayScope[] = ['forms:read', 'students:read']
+      const formScopes: AiGatewayScope[] = ['forms:read']
       const merged = new Set([...prev, ...formScopes])
       return Array.from(merged)
     })

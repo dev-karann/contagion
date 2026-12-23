@@ -5,11 +5,13 @@ import { aiGatewaySettings, type AiGatewaySetting } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { DEFAULT_AI_EDITORIAL_PROMPT } from '@/db/aiGatewayMigration'
+import { ensureDatabaseSchema } from '@/db/autoMigrate'
 import { requireAdminSession } from '@/lib/adminAuth'
 
 export async function getAiGatewaySettings(): Promise<{ success: boolean; data: AiGatewaySetting; error?: string }> {
   try {
     await requireAdminSession()
+    await ensureDatabaseSchema()
     const [existing] = await db.select().from(aiGatewaySettings).limit(1)
     if (existing) {
       return { success: true, data: existing }
@@ -50,6 +52,7 @@ export async function getAiGatewaySettings(): Promise<{ success: boolean; data: 
         systemEditorialPrompt: DEFAULT_AI_EDITORIAL_PROMPT,
         createdAt: new Date(),
         updatedAt: new Date(),
+        deletedAt: null,
       },
     }
   }

@@ -413,5 +413,54 @@ export async function deleteCustomGlobalVariableAction(
  */
 export async function getLiveGlobalVariablesMap(): Promise<Record<string, string>> {
   const res = await getGlobalVariablesAction()
-  return res.valuesMap
+  const baseMap: Record<string, string> = { ...res.valuesMap }
+
+  try {
+    const { getCampusSettingsAction } = await import('./settingsActions')
+    const settings = await getCampusSettingsAction().catch(() => null)
+
+    const overrides: Record<string, string> = {}
+
+    if (settings) {
+      if (settings.instituteLegalName) {
+        overrides.studio_name = settings.instituteLegalName
+        overrides.institute_name = settings.instituteLegalName
+      }
+      if (settings.tagline) overrides.tagline = settings.tagline
+      if (settings.deskPhone) {
+        overrides.studio_phone = settings.deskPhone
+        overrides.studio_mobile = settings.deskPhone
+        overrides.desk_phone = settings.deskPhone
+      }
+      if (settings.whatsappPhone) {
+        overrides.studio_whatsapp = settings.whatsappPhone
+        overrides.whatsapp_phone = settings.whatsappPhone
+        overrides.whatsapp_link = `https://wa.me/${settings.whatsappPhone.replace(/\D/g, '')}`
+      }
+      if (settings.supportEmail) {
+        overrides.studio_email = settings.supportEmail
+        overrides.support_email = settings.supportEmail
+      }
+      if (settings.campusLocation) {
+        overrides.studio_address = settings.campusLocation
+        overrides.campus_location = settings.campusLocation
+      }
+      if (settings.landmarkNotice) overrides.landmark_notice = settings.landmarkNotice
+      if (settings.googleMapsUrl) {
+        overrides.maps_url = settings.googleMapsUrl
+        overrides.google_maps_url = settings.googleMapsUrl
+      }
+      if (settings.studioHours) overrides.studio_hours = settings.studioHours
+      if (settings.enquiriesHours) overrides.enquiries_hours = settings.enquiriesHours
+    }
+
+    for (const [k, v] of Object.entries(overrides)) {
+      baseMap[k] = v
+      baseMap[k.toLowerCase()] = v
+    }
+  } catch (err) {
+    console.warn('[getLiveGlobalVariablesMap] Could not merge live cohort/settings:', err)
+  }
+
+  return baseMap
 }

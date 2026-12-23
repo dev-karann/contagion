@@ -6,7 +6,7 @@ import {
 import { getCampusSettingsAction } from '@/app/(admin)/_actions/settingsActions'
 import { getAdminUsersAction } from '@/app/(admin)/admin/_actions/userActions'
 import { db } from '@/db'
-import { cohorts, readinessSessions } from '@/db/schema'
+import { readinessSessions } from '@/db/schema'
 import { asc, eq, or } from 'drizzle-orm'
 import { INITIAL_FORM_CONFIGS, FormConfigItem } from '../_components/types'
 import { FormDetailClient } from './_components/FormDetailClient'
@@ -22,56 +22,15 @@ interface PageProps {
 export default async function FormDetailPage({ params }: PageProps) {
   const { id } = await params
   const isBuildPhase = process.env.NEXT_PHASE === 'phase-production-build'
-  const [allSubmissions, campusSettings, adminUsers, nextOpenSessions, activeCohorts] = await Promise.all([
+  const [allSubmissions, campusSettings, adminUsers] = await Promise.all([
     getFormSubmissionsAction(),
     getCampusSettingsAction().catch(() => null),
     getAdminUsersAction().catch(() => []),
-    isBuildPhase
-      ? Promise.resolve([])
-      : db.select().from(readinessSessions).where(eq(readinessSessions.status, 'open')).orderBy(asc(readinessSessions.date)).limit(1).catch(() => []),
-    isBuildPhase
-      ? Promise.resolve([])
-      : db.select().from(cohorts).where(or(eq(cohorts.status, 'open'), eq(cohorts.slug, 'cohort-1'))).limit(1).catch(() => []),
   ])
 
-  const nextSession = nextOpenSessions[0]
-  const activeCohort = activeCohorts[0]
-  const formatD = (d: Date | string | null | undefined) => {
-    if (!d) return ''
-    const dt = typeof d === 'string' ? new Date(d) : d
-    return isNaN(dt.getTime())
-      ? ''
-      : dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-  }
+  const livePreviewOverrides: Record<string, string> = {}
 
-  const livePreviewOverrides: Record<string, string> = {
-    ...(nextSession
-      ? {
-          session_label: nextSession.label,
-          session_time: nextSession.timeSlot || '09:00 AM – 12:00 PM',
-          session_date: new Date(nextSession.date).toLocaleDateString('en-IN', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          }),
-          pass_code: 'STUDIO-PASS-SAMPLE',
-        }
-      : { session_label: 'Upcoming Saturday' }),
-    ...(activeCohort
-      ? {
-          cohort_name: activeCohort.name || 'Cohort 1',
-          cohort_start_date: formatD(activeCohort.startDate) || 'TBA',
-          programme_start: formatD(activeCohort.startDate) || 'TBA',
-          deadline_date: formatD(activeCohort.applicationDeadline) || 'TBA',
-          cohort_deadline: formatD(activeCohort.applicationDeadline) || 'TBA',
-          launch_offer_fee: `₹${(activeCohort.launchOfferFee ?? 130000).toLocaleString('en-IN')}`,
-          standard_fee: `₹${(activeCohort.standardFee ?? 150000).toLocaleString('en-IN')}`,
-        }
-      : {}),
-  }
-
-  const defaultSupportEmail = campusSettings?.supportEmail || 'hello@studioincubator.com'
+  const defaultSupportEmail = campusSettings?.supportEmail || 'hello@contagion.com'
 
   if (id === 'new') {
     const newForm: FormConfigItem = {

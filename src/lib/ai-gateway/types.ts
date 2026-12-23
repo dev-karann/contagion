@@ -1,5 +1,5 @@
 /**
- * Studio Incubator — AI Gateway & MCP Architecture Types
+ * Contagion — AI Gateway & MCP Architecture Types
  * Aligns with modular blog architecture, granular permission scopes, and future modules.
  */
 
@@ -29,11 +29,7 @@ export type AiDocumentScope =
   | 'documents:create_link'
   | 'documents:dispatch'
 
-export type AiStudentScope = 'students:read'
-
 export type AiFormScope = 'forms:read'
-
-export type AiSessionScope = 'sessions:read'
 
 // Future Extension Scopes (Full AI SEO Suite, AI Comments & Moderation, SIA Assistant)
 export type AiFutureScope =
@@ -48,9 +44,7 @@ export type AiGatewayScope =
   | AiComponentScope
   | AiTaxonomyScope
   | AiDocumentScope
-  | AiStudentScope
   | AiFormScope
-  | AiSessionScope
   | AiFutureScope
 
 export const ALL_AI_SCOPES: { id: AiGatewayScope; label: string; group: string; description: string }[] = [
@@ -72,23 +66,17 @@ export const ALL_AI_SCOPES: { id: AiGatewayScope; label: string; group: string; 
   { id: 'media:upload', label: 'Upload Media via URL', group: 'Media', description: 'Ingest and WebP-optimize images from external URLs' },
 
   // Categories & Taxonomy
-  { id: 'categories:read', label: 'Read Categories & Tags', group: 'Taxonomy', description: 'List blog categories and existing tags' },
-  { id: 'categories:write', label: 'Create/Edit Categories', group: 'Taxonomy', description: 'Create and edit blog categories' },
-  { id: 'categories:delete', label: 'Delete Categories', group: 'Taxonomy', description: 'Delete blog categories' },
+  { id: 'categories:read', label: 'Read Categories & Tags', group: 'Taxonomy', description: 'List blog categories and managed tags' },
+  { id: 'categories:write', label: 'Create/Edit Categories & Tags', group: 'Taxonomy', description: 'Create and edit blog categories and tags' },
+  { id: 'categories:delete', label: 'Delete Categories & Tags', group: 'Taxonomy', description: 'Delete blog categories and tags' },
 
   // Downloadable Documents & Candidate Links
   { id: 'documents:read', label: 'Read Documents & Links', group: 'Documents', description: 'Query downloadable documents, tokens, and candidate request status' },
   { id: 'documents:create_link', label: 'Issue Expiring Links', group: 'Documents', description: 'Generate unique cryptographic 7-day download & view links' },
   { id: 'documents:dispatch', label: 'Dispatch PDF Links', group: 'Documents', description: 'Trigger document email/WhatsApp dispatches and external automations' },
 
-  // Admissions & Student Dossiers
-  { id: 'students:read', label: 'Read Student Dossiers', group: 'Students', description: 'Query full student profiles, assessments, credits, fees, gates, and journey status' },
-
   // Website Forms & Leads
   { id: 'forms:read', label: 'Read Forms & Submissions', group: 'Forms', description: 'Query website form submissions, leads, and nested forms data' },
-
-  // Saturday Readiness Sessions
-  { id: 'sessions:read', label: 'Read Sessions & Bookings', group: 'Sessions', description: 'Query Saturday readiness sessions, seat capacities, and attendee bookings' },
 
   // AI SEO Suite
   { id: 'seo:read', label: 'Read SEO Audits & Schemas', group: 'AI SEO Suite', description: 'Inspect SEO health scores, JSON-LD schemas, and SERP rankings' },
@@ -123,23 +111,36 @@ export interface CreateBlogAiInput {
   title: string
   slug?: string
   categorySlug?: string
-  status?: 'draft' | 'published' | 'scheduled'
+  category?: string
+  status?: 'draft' | 'published' | 'scheduled' | 'archived'
+  publishedAt?: string // ISO-8601 string
   scheduledAt?: string // ISO-8601 string
-  inShortText: string
+  updatedDateText?: string // e.g. '3 Nov 2026'
+  readingTime?: string // e.g. '4 min read' (auto-calculated if omitted)
+  preText?: string
+  showPreTextOnPage?: boolean
+  inShortLabel?: string
+  inShortText?: string
+  showInShortOnPage?: boolean
   contentMarkdown: string
   featuredImage?: string
   featuredImageAlt?: string
   showFeaturedImageOnPage?: boolean
-  showPreTextOnPage?: boolean
-  showInShortOnPage?: boolean
+  faqTitle?: string
   faqs?: Array<{ question: string; answer: string }>
   tags?: string[]
   metaTitle?: string
   metaDescription?: string
+  keywords?: string | string[]
+  ogImage?: string
+  canonicalUrl?: string
+  sidebarCohortOverride?: Record<string, unknown> | null
+  nextInSeriesTitle?: string
+  nextInSeriesHref?: string
   authorName?: string
   authorRole?: string
   authorBio?: string
-  authorUserId?: number
+  authorUserId?: number | null
   authorAvatarText?: string
   authorAvatarImage?: string
 }

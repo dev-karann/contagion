@@ -244,7 +244,7 @@ export const AssetGrid: React.FC<AssetGridProps> = ({
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={finalUrl}
+                  src={asset.fileHash ? `${finalUrl}?v=${asset.fileHash.slice(0, 8)}` : finalUrl}
                   alt={asset.altText || asset.filename}
                   loading="lazy"
                   className="w-full h-full object-contain p-2.5 transition-transform duration-300 group-hover:scale-105"

@@ -8,7 +8,6 @@ import { ensureBlogSchema } from './blogMigration'
 import { ensureMaintenanceSchema } from './maintenanceMigration'
 import { ensureAiGatewaySchema } from './aiGatewayMigration'
 import { ensureCookieSchema } from './cookieMigration'
-import { ensureQuizSchema } from './quizMigration'
 import { ensureGlobalVariablesSchema } from './variablesMigration'
 import { ensureWebsiteSectionsSchema } from './websiteSectionsMigration'
 import { ensureDocumentsSchema } from './documentsMigration'
@@ -608,13 +607,15 @@ async function runSchemaSync(): Promise<void> {
         campus_location TEXT NOT NULL DEFAULT '101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005',
         support_email TEXT NOT NULL DEFAULT 'hello@studioincubator.com',
         desk_phone TEXT NOT NULL DEFAULT '+91 70305 08811',
-        storage_driver TEXT NOT NULL DEFAULT 'r2',
-        storage_bucket TEXT NOT NULL DEFAULT 'studio-incubator-media',
+        storage_driver TEXT NOT NULL DEFAULT 'local',
+        storage_bucket TEXT NOT NULL DEFAULT 'contagion-media',
         r2_account_id TEXT,
         r2_access_key_id TEXT,
         r2_secret_access_key TEXT,
-        r2_custom_domain TEXT DEFAULT 'media.studioincubator.com',
-        public_edge_url TEXT NOT NULL DEFAULT 'https://media.studioincubator.com',
+        r2_custom_domain TEXT DEFAULT '',
+        public_edge_url TEXT NOT NULL DEFAULT '',
+        cf_zone_id TEXT,
+        cf_api_token TEXT,
         standard_fee INTEGER NOT NULL DEFAULT 150000,
         launch_offer_fee INTEGER NOT NULL DEFAULT 120000,
         deposit_amount INTEGER NOT NULL DEFAULT 10000,
@@ -627,7 +628,9 @@ async function runSchemaSync(): Promise<void> {
     `
 
     // Migrate any missing columns if table already existed
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS storage_driver TEXT NOT NULL DEFAULT 'r2'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS storage_driver TEXT NOT NULL DEFAULT 'local'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS cf_zone_id TEXT`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS cf_api_token TEXT`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS r2_account_id TEXT`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS r2_access_key_id TEXT`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS r2_secret_access_key TEXT`
@@ -671,9 +674,6 @@ async function runSchemaSync(): Promise<void> {
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_secure BOOLEAN NOT NULL DEFAULT false`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_enabled BOOLEAN NOT NULL DEFAULT false`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS saved_smtp_relays JSONB NOT NULL DEFAULT '[]'`
-    await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_featured_image_on_page BOOLEAN NOT NULL DEFAULT true`
-    await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_pre_text_on_page BOOLEAN NOT NULL DEFAULT true`
-    await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_in_short_on_page BOOLEAN NOT NULL DEFAULT true`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS journey_steps_config JSONB`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS whatsapp_phone TEXT NOT NULL DEFAULT '+91 70305 08822'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS google_maps_url TEXT NOT NULL DEFAULT 'https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune'`
@@ -884,27 +884,6 @@ async function runSchemaSync(): Promise<void> {
     await sql`DELETE FROM custom_admin_users WHERE email = 'admin@studioincubator.com';`
     await sql`DELETE FROM custom_students WHERE email IN ('sameer.joshi@example.com', 'aarav.sharma@example.com');`
 
-    // 14. Seed Cohort 1 if none exists
-    const existingCohorts = await sql`SELECT id FROM custom_cohorts WHERE slug = 'cohort-1'`
-    if (existingCohorts.length === 0) {
-      await sql`
-        INSERT INTO custom_cohorts (slug, name, status, start_date, end_date, application_deadline, seat_capacity, standard_fee, launch_offer_fee, deposit_amount, max_credits)
-        VALUES ('cohort-1', 'Cohort 1 (Winter 2027)', 'open', '2027-01-18', '2027-04-16', '2027-01-11', 12, 150000, 130000, 10000, 10000);
-      `
-    }
-
-    // 15. Seed Saturday Sessions if empty
-    const existingSessions = await sql`SELECT id FROM custom_readiness_sessions LIMIT 1`
-    if (existingSessions.length === 0) {
-      await sql`
-        INSERT INTO custom_readiness_sessions (date, label, max_capacity, status)
-        VALUES 
-          ('2026-11-21 10:30:00', 'Sat 21 Nov 2026', 16, 'open'),
-          ('2026-11-28 10:30:00', 'Sat 28 Nov 2026', 16, 'open'),
-          ('2026-12-05 10:30:00', 'Sat 5 Dec 2026', 16, 'open'),
-          ('2026-12-12 10:30:00', 'Sat 12 Dec 2026', 16, 'open');
-      `
-    }
 
     // 16. Seed Media Folders if empty
     const existingFolders = await sql`SELECT id FROM custom_media_folders LIMIT 1`
@@ -912,24 +891,18 @@ async function runSchemaSync(): Promise<void> {
       await sql`
         INSERT INTO custom_media_folders (name, slug, path)
         VALUES 
-          ('Campus & Studio', 'campus-studio', '/campus-studio'),
-          ('Student Work', 'student-work', '/student-work'),
-          ('Applicant Videos', 'applicant-videos', '/applicant-videos'),
-          ('Faculty & Mentors', 'faculty', '/faculty'),
+          ('Site Assets', 'site-assets', '/site-assets'),
           ('Blog & Editorial', 'blog-assets', '/blog-assets'),
-          ('Documents & Syllabi', 'documents', '/documents');
+          ('Case Studies & Work', 'case-studies', '/case-studies'),
+          ('Team & Authors', 'team', '/team'),
+          ('Documents', 'documents', '/documents'),
+          ('SEO & Social', 'seo-social', '/seo-social');
       `
-    } else {
-      // Ensure Applicant Videos folder exists even if other folders were already seeded
-      const appVideoFolder = await sql`SELECT id FROM custom_media_folders WHERE slug = 'applicant-videos' LIMIT 1`
-      if (appVideoFolder.length === 0) {
-        await sql`
-          INSERT INTO custom_media_folders (name, slug, path)
-          VALUES ('Applicant Videos', 'applicant-videos', '/applicant-videos')
-          ON CONFLICT (path) DO NOTHING;
-        `
-      }
     }
+
+    // Clean up leftover Studio-specific form configs and system journey triggers
+    await sql`DELETE FROM custom_form_configs WHERE slug IN ('session_booking', 'create_account', 'programme_guide', 'login');`
+    await sql`DELETE FROM custom_journey_triggers WHERE is_system = true;`
 
     // 17. Seed Form Configurations if missing
     for (const form of INITIAL_FORM_CONFIGS) {
@@ -976,12 +949,86 @@ async function runSchemaSync(): Promise<void> {
       }
     }
 
+    // Auto-drop Studio-specific tables & enums
+    await sql`DROP TABLE IF EXISTS custom_readiness_bookings CASCADE;`
+    await sql`DROP TABLE IF EXISTS custom_readiness_sessions CASCADE;`
+    await sql`DROP TABLE IF EXISTS custom_student_assessments CASCADE;`
+    await sql`DROP TABLE IF EXISTS custom_student_activities CASCADE;`
+    await sql`DROP TABLE IF EXISTS custom_assessment_mobile_sessions CASCADE;`
+    await sql`DROP TABLE IF EXISTS custom_password_reset_tokens CASCADE;`
+    await sql`DROP TABLE IF EXISTS custom_students CASCADE;`
+    await sql`DROP TABLE IF EXISTS custom_cohorts CASCADE;`
+    await sql`DROP TABLE IF EXISTS custom_assessment_questions CASCADE;`
+    await sql`DROP TABLE IF EXISTS custom_video_topics CASCADE;`
+    await sql`DROP TABLE IF EXISTS custom_quiz_presets CASCADE;`
+    await sql`DROP TYPE IF EXISTS custom_cohort_status CASCADE;`
+    await sql`DROP TYPE IF EXISTS custom_session_status CASCADE;`
+
+    // Auto-clean Studio Incubator defaults in custom_campus_settings
+    await sql`
+      UPDATE custom_campus_settings
+      SET
+        institute_legal_name = 'Contagion',
+        tagline = 'Brand, Digital & AI-Native Creative Consultancy',
+        campus_location = '',
+        support_email = 'hello@contagion.com',
+        desk_phone = '',
+        whatsapp_phone = '',
+        google_maps_url = '',
+        landmark_notice = '',
+        linkedin_url = '',
+        instagram_url = '',
+        facebook_url = '',
+        storage_driver = 'local',
+        storage_bucket = 'contagion-media',
+        r2_custom_domain = '',
+        public_edge_url = '',
+        chat_assistant_name = 'Contagion AI',
+        chat_subtitle = 'Brand & AI-Native Assistant',
+        chat_greeting = 'Hi! Ask us anything about Contagion''s brand strategy, identity, packaging, digital experiences, or AI-native capabilities — or how to start a project.',
+        chat_quick_pills = 'What we do,AI-Native capabilities,Industries,Start a project',
+        chat_predictive_actions = 'What services do you offer?,Tell me about AI-Native work,Which industries do you work with?,How do we start a project?',
+        chat_enabled = false,
+        smtp_from_name = 'Contagion',
+        smtp_from_email = 'hello@contagion.com',
+        webhook_events = '["submission.created"]'
+      WHERE institute_legal_name ILIKE '%Studio Incubator%'
+         OR support_email ILIKE '%studioincubator.com%';
+    `
+
+    // Auto-clean Studio admin users & seed Contagion admin
+    await sql`DELETE FROM custom_admin_users WHERE email IN ('hello@studioincubator.com', 'admin@studioincubator.com', 'jgite@qquench.ai', 'jbhavsar@qquench.ai');`
+    await sql`
+      INSERT INTO custom_admin_users (email, password_hash, name, role, job_title, status)
+      VALUES ('admin@contagion.com', ${adminHash}, 'Contagion Admin', 'superadmin', 'Administrator', 'active')
+      ON CONFLICT (email) DO NOTHING;
+    `
+
+    // Auto-clean Studio media folders & notifications
+    await sql`
+      DELETE FROM custom_media_folders
+      WHERE slug IN ('campus-studio', 'student-work', 'applicant-videos', 'faculty')
+        AND NOT EXISTS (SELECT 1 FROM custom_media_assets WHERE folder_id = custom_media_folders.id);
+    `
+    await sql`
+      DELETE FROM custom_admin_notifications
+      WHERE type IN ('student_application', 'gate_progression', 'session_booking', 'employer_inquiry')
+         OR message ILIKE '%Cohort 1%'
+         OR message ILIKE '%Studio Incubator%';
+    `
+    await sql`
+      UPDATE custom_form_configs
+      SET notifications = REPLACE(notifications::text, 'hello@studioincubator.com', 'hello@contagion.com')::jsonb
+      WHERE notifications::text LIKE '%hello@studioincubator.com%';
+    `
     await ensureSeoSchema(sql)
     await ensureBlogSchema(sql)
+    await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_featured_image_on_page BOOLEAN NOT NULL DEFAULT true`
+    await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_pre_text_on_page BOOLEAN NOT NULL DEFAULT true`
+    await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_in_short_on_page BOOLEAN NOT NULL DEFAULT true`
     await ensureMaintenanceSchema(sql)
     await ensureAiGatewaySchema(sql)
     await ensureCookieSchema(sql)
-    await ensureQuizSchema(sql)
     await ensureGlobalVariablesSchema(sql)
     await ensureWebsiteSectionsSchema(sql)
     await ensureDocumentsSchema(sql)
@@ -1013,3 +1060,4 @@ export async function ensureDatabaseSchema(): Promise<void> {
   }
   return migrationPromise
 }
+

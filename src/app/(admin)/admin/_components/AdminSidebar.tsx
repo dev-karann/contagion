@@ -77,40 +77,6 @@ export default function AdminSidebar({ session }: AdminSidebarProps) {
       ],
     },
     {
-      title: 'Admissions & Academics',
-      items: [
-        {
-          name: 'Applicants & Gates',
-          href: '/admin/students',
-          icon: Users,
-          badge: 'Gates 1–8',
-        },
-        {
-          name: 'Cohorts & Pricing',
-          href: '/admin/cohorts',
-          icon: Layers,
-        },
-        {
-          name: 'Saturday Sessions',
-          href: '/admin/readiness-sessions',
-          icon: CalendarDays,
-          badge: 'Free',
-        },
-        {
-          name: 'Academic Controls',
-          href: '/admin/academic-controls',
-          icon: SlidersHorizontal,
-          badge: 'Process',
-        },
-        {
-          name: 'Quiz & Question Bank',
-          href: '/admin/quizzes',
-          icon: FileQuestion,
-          badge: 'Studio',
-        },
-      ],
-    },
-    {
       title: 'Content & Editorial',
       items: [
         {
@@ -128,6 +94,11 @@ export default function AdminSidebar({ session }: AdminSidebarProps) {
         {
           name: 'Categories',
           href: '/admin/blogs/categories',
+          icon: FolderTree,
+        },
+        {
+          name: 'Tags',
+          href: '/admin/blogs/tags',
           icon: FolderTree,
         },
         {
@@ -164,10 +135,10 @@ export default function AdminSidebar({ session }: AdminSidebarProps) {
           badge: 'Future',
         },
         {
-          name: 'SIA Assistant Engine',
+          name: 'AI Chat Assistant',
           href: '/admin/ai/assistant',
           icon: Cpu,
-          badge: 'Future',
+          badge: 'Widget',
         },
       ],
     },

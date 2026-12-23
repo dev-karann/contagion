@@ -7,6 +7,28 @@
  */
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { logger } from '@/lib/logger'
+
+const STATIC_ASSET_EXT_RE =
+  /\.(?:css|js|map|png|jpg|jpeg|webp|gif|svg|ico|woff2?|ttf|mp4|webm|avif)$/i
+
+function buildRequestId(request: NextRequest): string {
+  const existing = request.headers.get('x-request-id')?.trim()
+  if (existing) return existing.slice(0, 64)
+  if (typeof globalThis.crypto?.randomUUID === 'function') {
+    return globalThis.crypto.randomUUID()
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+}
+
+function getClientIp(request: NextRequest): string | undefined {
+  const xff = request.headers.get('x-forwarded-for')
+  if (xff) {
+    const first = xff.split(',')[0]?.trim()
+    if (first) return first
+  }
+  return request.headers.get('cf-connecting-ip')?.trim() || undefined
+}
 
 interface ActiveRedirectRule {
   id: number
@@ -70,10 +92,26 @@ async function getActiveRedirects(requestOrigin: string): Promise<ActiveRedirect
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
+  const requestId = buildRequestId(request)
+  const shouldLogRequest =
+    process.env.LOG_HTTP_REQUESTS !== 'false' && !STATIC_ASSET_EXT_RE.test(pathname)
+  const clientIp = shouldLogRequest ? getClientIp(request) : undefined
 
   // Shield direct static /downloads/ requests: redirect to programme page so users use secure /d/[token] links
   if (pathname.startsWith('/downloads/')) {
-    return NextResponse.redirect(new URL('/ai-programme', request.url), 307)
+    if (shouldLogRequest) {
+      logger.info('http.request', 'HTTP request redirected', {
+        method: request.method,
+        path: pathname,
+        requestId,
+        ip: clientIp,
+        status: 307,
+        redirectTo: '/',
+      })
+    }
+    const res = NextResponse.redirect(new URL('/', request.url), 307)
+    res.headers.set('x-request-id', requestId)
+    return res
   }
 
   // 1. Check Dynamic SEO Redirect Rules
@@ -124,10 +162,32 @@ export async function proxy(request: NextRequest) {
       if (isMatch && dest !== pathname) {
         // Return Special HTTP status codes (410 Gone, 451 Legal)
         if (rule.statusCode === 410) {
-          return new NextResponse(null, { status: 410, statusText: 'Gone' })
+          if (shouldLogRequest) {
+            logger.info('http.request', 'HTTP request matched 410 rule', {
+              method: request.method,
+              path: pathname,
+              requestId,
+              ip: clientIp,
+              status: 410,
+            })
+          }
+          const res = new NextResponse(null, { status: 410, statusText: 'Gone' })
+          res.headers.set('x-request-id', requestId)
+          return res
         }
         if (rule.statusCode === 451) {
-          return new NextResponse(null, { status: 451, statusText: 'Unavailable For Legal Reasons' })
+          if (shouldLogRequest) {
+            logger.info('http.request', 'HTTP request matched 451 rule', {
+              method: request.method,
+              path: pathname,
+              requestId,
+              ip: clientIp,
+              status: 451,
+            })
+          }
+          const res = new NextResponse(null, { status: 451, statusText: 'Unavailable For Legal Reasons' })
+          res.headers.set('x-request-id', requestId)
+          return res
         }
 
         // Target URL calculation
@@ -136,20 +196,45 @@ export async function proxy(request: NextRequest) {
             ? dest
             : new URL(dest, request.url)
 
-        return NextResponse.redirect(targetUrl, rule.statusCode || 301)
+        const status = rule.statusCode || 301
+        if (shouldLogRequest) {
+          logger.info('http.request', 'HTTP request redirected by SEO rule', {
+            method: request.method,
+            path: pathname,
+            requestId,
+            ip: clientIp,
+            status,
+            redirectTo: dest,
+          })
+        }
+        const res = NextResponse.redirect(targetUrl, status)
+        res.headers.set('x-request-id', requestId)
+        return res
       }
     }
+  }
+
+  if (shouldLogRequest) {
+    logger.info('http.request', 'HTTP request', {
+      method: request.method,
+      path: pathname,
+      requestId,
+      ip: clientIp,
+    })
   }
 
   // 2. Pass request with header enrichment for Server Components
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set('x-current-path', pathname)
+  requestHeaders.set('x-request-id', requestId)
 
-  return NextResponse.next({
+  const response = NextResponse.next({
     request: {
       headers: requestHeaders,
     },
   })
+  response.headers.set('x-request-id', requestId)
+  return response
 }
 
 export const config = {

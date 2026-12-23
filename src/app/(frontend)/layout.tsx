@@ -5,10 +5,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import SiaAssistant from '@/components/layout/SiaAssistant'
 import ScrollReveal from '@/components/layout/ScrollReveal'
-import { getAuthenticatedStudent } from '@/app/(frontend)/_actions/studentAuth'
-import { getCampusSettingsAction, getPublicAdmissionDetailsAction } from '@/app/(admin)/_actions/settingsActions'
-import { StudentProvider, StudentData } from '@/components/account/StudentContext'
-import { getStudentUnreadNotifications } from '@/lib/events/journeyDispatcher'
+import { getCampusSettingsAction } from '@/app/(admin)/_actions/settingsActions'
 import {
   SeoHeadInjector,
   SeoBodyStartInjector,
@@ -89,80 +86,26 @@ export const metadata = {
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
-  const [authStudent, settings, maintenanceRes, adminSession, admissionDetails, cookieSettings] = await Promise.all([
-    getAuthenticatedStudent(),
+  const [settings, maintenanceRes, adminSession, cookieSettings] = await Promise.all([
     getCampusSettingsAction().catch(() => null),
     getMaintenanceSettingsAction().catch(() => null),
     getAdminSession().catch(() => null),
-    getPublicAdmissionDetailsAction().catch(() => null),
     getCookieSettingsAction().catch(() => null),
   ])
   const maintenance = maintenanceRes?.success ? maintenanceRes.data : null
   const isAdmin = Boolean(adminSession)
-  let studentData: StudentData | null = null
 
-  if (authStudent) {
-    const avatarUrl =
-      typeof authStudent.avatar === 'object' && authStudent.avatar && 'url' in authStudent.avatar
-        ? (authStudent.avatar as { url?: string }).url
-        : typeof authStudent.avatar === 'string'
-          ? authStudent.avatar
-          : undefined
-
-    const unreadInfo = await getStudentUnreadNotifications(authStudent.id).catch(() => ({
-      unreadCount: 0,
-      notifications: [],
-    }))
-
-    studentData = {
-      id: String(authStudent.id),
-      name: authStudent.name,
-      email: authStudent.email,
-      avatar: avatarUrl,
-      phone: authStudent.phone || undefined,
-      linkedin: authStudent.linkedin || undefined,
-      background: authStudent.background || undefined,
-      cohort: authStudent.cohort || undefined,
-      assignedPod: authStudent.assignedPod || undefined,
-      status: authStudent.status as StudentData['status'],
-      creditsEarned: authStudent.creditsEarned || 0,
-      scholarshipBand: authStudent.scholarshipBand as StudentData['scholarshipBand'],
-      scholarshipAmount: authStudent.scholarshipAmount || 0,
-      finalFee: authStudent.finalFee || settings?.standardFee || 150000,
-      paymentOption: authStudent.paymentOption as StudentData['paymentOption'],
-      depositPaid: authStudent.depositPaid || false,
-      seatConfirmed: authStudent.seatConfirmed || false,
-      seatConfirmedAt: authStudent.seatConfirmedAt
-        ? new Date(authStudent.seatConfirmedAt).toISOString()
-        : undefined,
-      checklistHardware: authStudent.checklistHardware || false,
-      checklistTools: authStudent.checklistTools || false,
-      checklistAttendance: authStudent.checklistAttendance || false,
-      checklistIntegrity: authStudent.checklistIntegrity || false,
-      checklistDiscoveryBooked: authStudent.checklistDiscoveryBooked || false,
-      checklistSubmittedAt: authStudent.checklistSubmittedAt
-        ? new Date(authStudent.checklistSubmittedAt).toISOString()
-        : undefined,
-      canAccessSyllabus: authStudent.canAccessSyllabus || false,
-      canSubmitTasks: authStudent.canSubmitTasks ?? true,
-      canViewPodRoster: authStudent.canViewPodRoster || false,
-      customNotice: authStudent.customNotice || undefined,
-      feedbackToCandidate: authStudent.feedbackToCandidate || undefined,
-      hasUnreadNotification: unreadInfo.unreadCount > 0,
-      unreadNotificationsCount: unreadInfo.unreadCount,
-      latestNotification: unreadInfo.notifications[0]
-        ? {
-            title: unreadInfo.notifications[0].title,
-            message: unreadInfo.notifications[0].message,
-          }
-        : null,
-    }
-  }
-
-  const storageDriver = (settings?.storageDriver as 'r2' | 'local') || 'r2'
   const cdnBase = settings?.r2CustomDomain?.trim()
     ? `https://${settings.r2CustomDomain.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`
-    : settings?.publicEdgeUrl?.trim() || 'https://media.studioincubator.com'
+    : settings?.publicEdgeUrl?.trim() || ''
+  const hasR2Config = Boolean(
+    settings?.r2AccountId?.trim() &&
+      settings?.r2AccessKeyId?.trim() &&
+      settings?.r2SecretAccessKey?.trim() &&
+      cdnBase,
+  )
+  const storageDriver: 'r2' | 'local' =
+    settings?.storageDriver === 'r2' && hasR2Config ? 'r2' : 'local'
 
   setCdnConfig({ driver: storageDriver, cdnBase })
 
@@ -181,32 +124,26 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         <SeoHeadInjector />
         <SeoSchemaInjector />
         <SeoBodyStartInjector />
-        <StudentProvider initialStudent={studentData}>
-          <MaintenanceNoticeRenderer maintenance={maintenance} isAdmin={isAdmin}>
-            <ScrollReveal />
-            <AttributionTracker />
-            <Navbar
-              initialStudent={studentData}
-              deadlineText={admissionDetails?.activeCohort?.deadlineShortLabel && admissionDetails.activeCohort.deadlineShortLabel !== 'TBA' ? `Applications close ${admissionDetails.activeCohort.deadlineShortLabel}` : 'Applications open'}
-              credits={studentData ? `₹${(studentData.creditsEarned || 2000).toLocaleString('en-IN')}` : '₹2,000'}
-            />
-            <main id="main" className="flex-1">
-              {children}
-            </main>
-            <Footer settings={settings} cookieConsentEnabled={Boolean(cookieSettings?.isEnabled)} />
-            <SiaAssistant
-              assistantName={settings?.chatAssistantName}
-              subtitle={settings?.chatSubtitle}
-              greeting={settings?.chatGreeting}
-              quickPills={settings?.chatQuickPills}
-              webhookUrl={settings?.chatWebhookUrl}
-              enabled={settings?.chatEnabled}
-              supportEmail={settings?.supportEmail}
-              deskPhone={settings?.deskPhone}
-            />
-            {cookieSettings && <CookieConsentBanner settings={cookieSettings} />}
-          </MaintenanceNoticeRenderer>
-        </StudentProvider>
+        <MaintenanceNoticeRenderer maintenance={maintenance} isAdmin={isAdmin}>
+          <ScrollReveal />
+          <AttributionTracker />
+          <Navbar />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer settings={settings} cookieConsentEnabled={Boolean(cookieSettings?.isEnabled)} />
+          <SiaAssistant
+            assistantName={settings?.chatAssistantName}
+            subtitle={settings?.chatSubtitle}
+            greeting={settings?.chatGreeting}
+            quickPills={settings?.chatQuickPills}
+            webhookUrl={settings?.chatWebhookUrl}
+            enabled={settings?.chatEnabled ?? false}
+            supportEmail={settings?.supportEmail}
+            deskPhone={settings?.deskPhone}
+          />
+          {cookieSettings && <CookieConsentBanner settings={cookieSettings} />}
+        </MaintenanceNoticeRenderer>
         <SeoBodyEndInjector />
       </body>
     </html>

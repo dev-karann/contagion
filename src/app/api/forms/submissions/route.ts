@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
+const toTitleCase = (s: string) => s.replace(/\w\S*/g, (t) => t.charAt(0).toUpperCase() + t.slice(1).toLowerCase())
 import { db } from '@/db'
 import { formSubmissions } from '@/db/schema'
 import { and, asc, desc, eq, gte, ilike, inArray, lte, or, sql } from 'drizzle-orm'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
 import { verifyFormSubmissionsApiAuth } from '@/lib/apiKeyAuth'
 import { getFormConfigsAction } from '@/app/(admin)/admin/_actions/leadActions'
-import { toTitleCase } from '@/lib/cohortFinance'
 
 export const dynamic = 'force-dynamic'
 

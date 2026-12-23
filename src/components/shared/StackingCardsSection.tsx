@@ -11,8 +11,12 @@ export interface StackingCardDetail {
 
 export interface StackingCardItem {
   id: string
+  step?: string
+  heading?: string
+  peopleDesc?: string
+  aiDesc?: string
   eyebrow?: string
-  title: string
+  title?: string
   description?: string
   details?: StackingCardDetail[]
   /** @deprecated Prefer `details` for custom label/text pairs */
@@ -24,7 +28,7 @@ export interface StackingCardItem {
     href: string
   }
   image: string
-  imageAlt: string
+  imageAlt?: string
 }
 
 export const DEFAULT_STACKING_CARDS: StackingCardItem[] = [

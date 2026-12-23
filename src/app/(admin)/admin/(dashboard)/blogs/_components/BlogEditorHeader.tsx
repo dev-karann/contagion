@@ -24,6 +24,7 @@ export interface BlogEditorHeaderProps {
   slug: string
   status: 'draft' | 'published' | 'scheduled'
   publishedDateIso?: string
+  publishedTimeIst?: string
   isDirty: boolean
   isSaving: boolean
   viewMode: 'split' | 'editor' | 'preview'
@@ -38,7 +39,7 @@ export interface BlogEditorHeaderProps {
   autoSaveStatus?: 'saved' | 'saving' | 'unsaved' | 'idle'
   lastAutoSavedText?: string
   lastSavedText?: string
-  onSave: (targetStatus: 'draft' | 'published') => void
+  onSave: (targetStatus: 'draft' | 'published' | 'scheduled') => void
   initialPost?: BlogPost | null
 }
 
@@ -48,6 +49,7 @@ export const BlogEditorHeader: React.FC<BlogEditorHeaderProps> = ({
   slug,
   status,
   publishedDateIso,
+  publishedTimeIst,
   isDirty,
   isSaving,
   viewMode,
@@ -65,6 +67,8 @@ export const BlogEditorHeader: React.FC<BlogEditorHeaderProps> = ({
   onSave,
   initialPost,
 }) => {
+  const isScheduled = isBlogScheduled(status, publishedDateIso, publishedTimeIst)
+
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line-2)] bg-slate-50/90 px-4 py-2.5 shrink-0">
       {/* Left: Cancel Button + Article Title + Status Badge */}
@@ -90,29 +94,19 @@ export const BlogEditorHeader: React.FC<BlogEditorHeaderProps> = ({
             className="text-xs font-bold text-ink truncate max-w-[180px] sm:max-w-[320px] bg-transparent hover:bg-white focus:bg-white px-2 py-1 rounded-lg border border-transparent hover:border-[var(--line-2)] focus:border-yellow focus:outline-none transition-colors"
             title="Click to edit article title"
           />
-          {(() => {
-            const isScheduled = isBlogScheduled(status, publishedDateIso)
-
-            if (isScheduled) {
-              return (
-                <span className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0 bg-purple-100 text-purple-800 border border-purple-300">
-                  Scheduled
-                </span>
-              )
-            }
-            if (status === 'published') {
-              return (
-                <span className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0 bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  Published
-                </span>
-              )
-            }
-            return (
-              <span className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0 bg-amber-100 text-amber-800 border border-amber-300">
-                Draft
-              </span>
-            )
-          })()}
+          {isScheduled ? (
+            <span className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0 bg-purple-100 text-purple-800 border border-purple-300">
+              Scheduled
+            </span>
+          ) : status === 'published' ? (
+            <span className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0 bg-emerald-100 text-emerald-800 border border-emerald-300">
+              Published
+            </span>
+          ) : (
+            <span className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0 bg-amber-100 text-amber-800 border border-amber-300">
+              Draft
+            </span>
+          )}
           {autoSaveStatus === 'saving' || isSaving ? (
             <span className="flex items-center gap-1 text-[11px] font-medium text-blue-700 bg-blue-50 border border-blue-200/80 px-2 py-0.5 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-spin" />
@@ -225,11 +219,11 @@ export const BlogEditorHeader: React.FC<BlogEditorHeaderProps> = ({
         <button
           type="button"
           onClick={onOpenImport}
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[var(--line-2)] bg-white px-2.5 py-1.5 text-xs font-semibold text-ink shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer"
-          title="Import article from Markdown, JSON or HTML"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line-2)] bg-white px-2.5 py-1.5 text-xs font-semibold text-ink shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer"
+          title="1-Click AI Import (replaces current article with pasted JSON or Markdown)"
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-          <span>1-Click Import</span>
+          <span>1-Click AI Import</span>
         </button>
 
         {initialPost?.uuid && (
@@ -245,7 +239,7 @@ export const BlogEditorHeader: React.FC<BlogEditorHeaderProps> = ({
           </Link>
         )}
 
-        {slug && status === 'published' && (
+        {slug && status === 'published' && !isScheduled && (
           <Link
             href={`/post/${slug}`}
             target="_blank"
@@ -270,12 +264,20 @@ export const BlogEditorHeader: React.FC<BlogEditorHeaderProps> = ({
 
         <button
           type="button"
-          onClick={() => onSave('published')}
+          onClick={() => onSave(isScheduled ? 'scheduled' : 'published')}
           disabled={isSaving}
           className="inline-flex items-center gap-1.5 rounded-xl bg-yellow border border-yellow px-4 py-1.5 text-xs font-bold text-ink shadow-2xs hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer"
         >
           <Check className="w-3.5 h-3.5" />
-          <span>{isSaving && status === 'published' ? 'Publishing...' : 'Publish'}</span>
+          <span>
+            {isSaving
+              ? isScheduled
+                ? 'Scheduling...'
+                : 'Publishing...'
+              : isScheduled
+              ? 'Schedule'
+              : 'Publish'}
+          </span>
         </button>
       </div>
     </div>

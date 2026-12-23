@@ -9,27 +9,16 @@ import { resolveBlogDescription } from '@/lib/blog/blogExcerpt'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Blog: Agentic AI, AI Product Design and Careers | Studio Incubator',
+  title: 'Blog | Contagion',
   description:
-    'Plain-language guides on agentic AI, RAG, evaluating AI features, AI tools for UI design, AI governance and AI careers, from the Studio Incubator studio in Pune.',
-  alternates: {
-    canonical: 'https://www.studioincubator.com/blog',
-  },
+    'Perspectives, guides, and practical frameworks on brand strategy, digital experiences, packaging, and AI-native creative systems.',
   openGraph: {
-    title: 'Blog: Agentic AI, AI Product Design and Careers | Studio Incubator',
+    title: 'Blog | Contagion',
     description:
-      'Plain-language guides on agentic AI, RAG, evaluating AI features, AI tools for UI design, AI governance and AI careers, from the Studio Incubator studio in Pune.',
-    url: 'https://www.studioincubator.com/blog',
-    siteName: 'Studio Incubator',
+      'Perspectives, guides, and practical frameworks on brand strategy, digital experiences, packaging, and AI-native creative systems.',
+    siteName: 'Contagion',
     locale: 'en_IN',
     type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@Studioincubator',
-    title: 'Blog: Agentic AI, AI Product Design and Careers | Studio Incubator',
-    description:
-      'Plain-language guides on agentic AI, RAG, evaluating AI features, AI tools for UI design, AI governance and AI careers, from the Studio Incubator studio in Pune.',
   },
 }
 
@@ -56,10 +45,7 @@ export default async function BlogPage() {
     ctaText: 'Read the guide →',
   }))
 
-  // Merge: Use dynamic articles first, keeping coming soon items that aren't yet in DB
-  const dynamicSlugs = new Set(dynamicArticles.map((a) => a.slug))
-  const remainingStatic = BLOG_ARTICLES.filter((a) => !dynamicSlugs.has(a.slug))
-  const mergedArticles = [...dynamicArticles, ...remainingStatic]
+  const mergedArticles = dynamicArticles
 
   // Only categories that have at least 1 published blog in PostgreSQL
   const categoriesWithBlogs = categories

@@ -39,6 +39,38 @@ export async function ensureBlogSchema(sql: postgres.Sql): Promise<void> {
     `
   }
 
+  // 1b. Blog Tags Table & Automatic Seed
+  await sql`
+    CREATE TABLE IF NOT EXISTS custom_blog_tags (
+      id SERIAL PRIMARY KEY,
+      slug TEXT NOT NULL UNIQUE,
+      name TEXT NOT NULL UNIQUE,
+      description TEXT,
+      display_order INTEGER NOT NULL DEFAULT 0,
+      created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+    );
+  `
+
+  const defaultTags = [
+    { slug: 'ai-agents', name: 'AI agents', order: 1 },
+    { slug: 'ai-product-design', name: 'AI product design', order: 2 },
+    { slug: 'for-designers', name: 'For designers', order: 3 },
+    { slug: 'agentic-ai', name: 'Agentic AI', order: 4 },
+    { slug: 'building-ai', name: 'Building AI', order: 5 },
+    { slug: 'career-guide', name: 'Career Guide', order: 6 },
+    { slug: 'tutorial', name: 'Tutorial', order: 7 },
+    { slug: 'case-study', name: 'Case Study', order: 8 },
+  ]
+
+  for (const tag of defaultTags) {
+    await sql`
+      INSERT INTO custom_blog_tags (slug, name, display_order)
+      VALUES (${tag.slug}, ${tag.name}, ${tag.order})
+      ON CONFLICT DO NOTHING;
+    `
+  }
+
   // 2. Blog Posts Table
   await sql`
     CREATE TABLE IF NOT EXISTS custom_blog_posts (
@@ -129,6 +161,10 @@ export async function ensureBlogSchema(sql: postgres.Sql): Promise<void> {
   await sql`
     ALTER TABLE custom_blog_posts 
     ADD COLUMN IF NOT EXISTS show_in_short_on_page BOOLEAN NOT NULL DEFAULT true;
+  `
+  await sql`
+    ALTER TABLE custom_blog_posts 
+    ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP DEFAULT NULL;
   `
   await sql`
     UPDATE custom_blog_posts 
@@ -466,4 +502,37 @@ Not sure it's for you yet? Try the [five-minute self-check](/self-check), or com
     SET in_short_text = ''
     WHERE in_short_text ILIKE 'Summary of %' OR in_short_text ILIKE 'In short · %';
   `
+
+  // Backfill any distinct tags already assigned on non-trashed posts into custom_blog_tags
+  try {
+    const postTagRows = await sql<{ tags: unknown }[]>`
+      SELECT tags FROM custom_blog_posts WHERE status != 'trash';
+    `
+    const discoveredTags = new Set<string>()
+    for (const row of postTagRows) {
+      if (Array.isArray(row.tags)) {
+        for (const t of row.tags) {
+          if (typeof t === 'string' && t.trim()) {
+            discoveredTags.add(t.trim())
+          }
+        }
+      }
+    }
+    let nextOrder = 10
+    for (const tagName of discoveredTags) {
+      const slug = tagName
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-')
+      if (!slug) continue
+      await sql`
+        INSERT INTO custom_blog_tags (slug, name, display_order)
+        VALUES (${slug}, ${tagName}, ${nextOrder++})
+        ON CONFLICT DO NOTHING;
+      `
+    }
+  } catch (err) {
+    console.warn('[ensureBlogSchema] Tag registry backfill skipped:', err)
+  }
 }

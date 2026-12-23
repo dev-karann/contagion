@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import {
   HardDrive,
   Cloud,
@@ -12,9 +12,11 @@ import {
   Eye,
   EyeOff,
   Globe,
+  Zap,
 } from 'lucide-react'
 import { CampusSettingsFormData } from '../types'
 import { MediaMigrationHub } from '../MediaMigrationHub'
+import { testCloudflarePurgeAction } from '@/app/(admin)/_actions/settingsActions'
 
 interface StorageSettingsTabProps {
   formData: CampusSettingsFormData
@@ -37,6 +39,24 @@ export function StorageSettingsTab({
   r2TestResult,
   handleTestR2,
 }: StorageSettingsTabProps) {
+  const [showCfToken, setShowCfToken] = useState(false)
+  const [isTestingCf, setIsTestingCf] = useState(false)
+  const [cfTestResult, setCfTestResult] = useState<{ success: boolean; message: string } | null>(null)
+
+  const handleTestCloudflarePurge = async () => {
+    setIsTestingCf(true)
+    setCfTestResult(null)
+    try {
+      const res = await testCloudflarePurgeAction({
+        zoneId: formData.cfZoneId,
+        apiToken: formData.cfApiToken,
+      })
+      setCfTestResult(res)
+    } finally {
+      setIsTestingCf(false)
+    }
+  }
+
   return (
     <div className="space-y-6 animate-in fade-in duration-150">
       {/* Driver Selection */}
@@ -246,6 +266,97 @@ export function StorageSettingsTab({
             <span className="text-2xs text-[var(--dim)] mt-1 block">
               Direct r2.dev dev public URL when no custom domain is configured.
             </span>
+          </div>
+        </div>
+
+        {/* Auto-Purge CDN Cache (Cloudflare Zone API) */}
+        <div className="pt-4 mt-2 border-t border-[var(--line-2)] space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-2">
+              <Zap className="w-4 h-4 text-[var(--ink)] mt-0.5 shrink-0" />
+              <div>
+                <h3 className="text-xs font-bold text-[var(--ink)]">
+                  Cloudflare CDN Auto-Purge (Instant In-Place Replacement)
+                </h3>
+                <p className="text-2xs text-[var(--fg-3)] mt-0.5 leading-relaxed">
+                  Automatically purges Cloudflare edge cache when an R2 file is replaced or deleted so live URLs update immediately instead of waiting 4 hours.
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleTestCloudflarePurge}
+              disabled={isTestingCf}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--ink)] bg-white border border-[var(--line-2)] hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer disabled:opacity-50 shrink-0 self-start sm:self-center"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 text-[var(--ink)] ${isTestingCf ? 'animate-spin' : ''}`} />
+              <span>{isTestingCf ? 'Verifying...' : 'Verify Purge Token'}</span>
+            </button>
+          </div>
+
+          {cfTestResult && (
+            <div
+              className={`p-3 rounded-xl border text-xs font-medium flex items-center gap-2 ${
+                cfTestResult.success
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                  : 'bg-red-50 border-red-200 text-red-800'
+              }`}
+            >
+              {cfTestResult.success ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+              ) : (
+                <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
+              )}
+              <span>{cfTestResult.message}</span>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="cf-zone-id"
+                className="block text-2xs font-mono uppercase tracking-wider text-[var(--fg-3)] mb-1.5 font-semibold"
+              >
+                Cloudflare Zone ID
+              </label>
+              <input
+                id="cf-zone-id"
+                type="text"
+                disabled={!isEditMode}
+                value={formData.cfZoneId}
+                onChange={(e) => setFormData({ ...formData, cfZoneId: e.target.value })}
+                placeholder="32-char Zone ID from domain Overview sidebar"
+                className="w-full px-3.5 py-2 rounded-lg border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] font-mono placeholder:text-[var(--dim)] focus:outline-none focus:border-[var(--yellow)] disabled:bg-[var(--canvas-subtle)]"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="cf-api-token"
+                className="block text-2xs font-mono uppercase tracking-wider text-[var(--fg-3)] mb-1.5 font-semibold"
+              >
+                Cloudflare Cache Purge API Token
+              </label>
+              <div className="relative">
+                <input
+                  id="cf-api-token"
+                  type={showCfToken ? 'text' : 'password'}
+                  disabled={!isEditMode}
+                  value={formData.cfApiToken}
+                  onChange={(e) => setFormData({ ...formData, cfApiToken: e.target.value })}
+                  placeholder="API Token with Zone → Cache Purge → Purge"
+                  className="w-full px-3.5 py-2 pr-10 rounded-lg border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] font-mono placeholder:text-[var(--dim)] focus:outline-none focus:border-[var(--yellow)] disabled:bg-[var(--canvas-subtle)]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowCfToken(!showCfToken)}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--dim)] hover:text-[var(--ink)] p-1 rounded"
+                >
+                  {showCfToken ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>

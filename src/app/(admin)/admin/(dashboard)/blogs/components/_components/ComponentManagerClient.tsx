@@ -5,6 +5,7 @@ import Link from 'next/link'
 import {
   BookOpen,
   FolderTree,
+  Tag,
   Boxes,
   Plus,
   Search,
@@ -535,6 +536,13 @@ export default function ComponentManagerClient({ initialBlocks, variables }: Com
             >
               <FolderTree className="w-3.5 h-3.5" />
               <span>Categories</span>
+            </Link>
+            <Link
+              href="/admin/blogs/tags"
+              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-fg-3 hover:text-ink transition-colors"
+            >
+              <Tag className="w-3.5 h-3.5" />
+              <span>Tags</span>
             </Link>
             <div className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-ink shadow-2xs">
               <Boxes className="w-3.5 h-3.5 text-amber-500" />

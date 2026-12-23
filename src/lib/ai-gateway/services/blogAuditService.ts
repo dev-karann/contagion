@@ -114,14 +114,17 @@ export function auditBlogPost(post: Partial<BlogPost>): BlogAuditReport {
   })
 
   // 7. In-Short AnswerCard Summary
+  const showInShort = post.showInShortOnPage ?? true
   const inShort = post.inShortText?.trim() || ''
-  const inShortValid = inShort.length >= 40 && inShort !== title
+  const inShortValid = !showInShort || (inShort.length >= 40 && inShort !== title)
   checks.push({
     id: 'in_short_summary',
     name: 'In-Short AnswerCard Summary',
     passed: inShortValid,
     importance: 'critical',
-    message: inShortValid
+    message: !showInShort
+      ? 'In-Short summary card intentionally hidden on this article (showInShortOnPage = false).'
+      : inShortValid
       ? `Punchy executive summary provided (${inShort.length} chars).`
       : 'In-short summary is missing or simply mirrors the title. Must provide a 2-3 sentence overview.',
     fixSuggestion: 'Craft a 2-3 sentence punchy summary highlighting why this article matters.',
@@ -129,22 +132,28 @@ export function auditBlogPost(post: Partial<BlogPost>): BlogAuditReport {
 
   // Markdown Body Analysis
   const markdown = post.contentMarkdown || ''
+  const explicitPreText = post.preText?.trim() || ''
   const firstHeadingMatch = markdown.match(/\n(?=##\s+)/)
-  const introProse = firstHeadingMatch && firstHeadingMatch.index !== undefined
-    ? markdown.substring(0, firstHeadingMatch.index).trim()
-    : ''
+  const introProse =
+    explicitPreText ||
+    (firstHeadingMatch && firstHeadingMatch.index !== undefined
+      ? markdown.substring(0, firstHeadingMatch.index).trim()
+      : '')
 
   // 8. Opening Narrative Prose Hook
-  const introValid = introProse.length >= 80 && !introProse.startsWith('#')
+  const showPreText = post.showPreTextOnPage ?? true
+  const introValid = !showPreText || (introProse.length >= 60 && !introProse.startsWith('#'))
   checks.push({
     id: 'intro_narrative_story',
-    name: 'Opening Narrative Prose Hook',
+    name: 'Opening Narrative Prose Hook (Pre-Text)',
     passed: introValid,
     importance: 'recommended',
-    message: introValid
-      ? `Opening story narrative hook present (${introProse.length} chars before first ##).`
-      : 'Article lacks an opening narrative story hook before the first ## heading (like the Biryani delivery story).',
-    fixSuggestion: 'Add 1-2 opening narrative paragraphs hooking the reader before ## section 1.',
+    message: !showPreText
+      ? 'Pre-Text opening hook intentionally hidden on this article (showPreTextOnPage = false).'
+      : introValid
+      ? `Opening story narrative hook present (${introProse.length} chars).`
+      : 'Article lacks a Pre-Text opening narrative hook before the In-Short card.',
+    fixSuggestion: 'Provide 1-2 opening narrative paragraphs in preText hooking the reader.',
   })
 
   // 9. Heading Hierarchy & Depth

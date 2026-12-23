@@ -7,7 +7,6 @@ import { ensureDatabaseSchema } from '@/db/autoMigrate'
 import { revalidatePath } from 'next/cache'
 import { getAdminSession } from '@/lib/adminAuth'
 import { S3Client, ListObjectsV2Command } from '@aws-sdk/client-s3'
-import { COHORT_FINANCE_DEFAULTS } from '@/lib/cohortFinance'
 import { generateUpiQrSvg } from '@/lib/utils/upiPayment'
 import { isAllowedExternalUrl } from '@/lib/security/urlGuard'
 import {
@@ -89,6 +88,8 @@ export async function updateCampusSettingsAction(
       ...(data.r2SecretAccessKey !== undefined && { r2SecretAccessKey: data.r2SecretAccessKey.trim() }),
       ...(data.r2CustomDomain !== undefined && { r2CustomDomain: data.r2CustomDomain.trim().replace(/\/$/, '') }),
       ...(data.publicEdgeUrl !== undefined && { publicEdgeUrl: data.publicEdgeUrl.trim().replace(/\/$/, '') }),
+      ...(data.cfZoneId !== undefined && { cfZoneId: data.cfZoneId.trim() }),
+      ...(data.cfApiToken !== undefined && { cfApiToken: data.cfApiToken.trim() }),
       ...(data.standardFee !== undefined && { standardFee: Number(data.standardFee) }),
       ...(data.launchOfferFee !== undefined && { launchOfferFee: Number(data.launchOfferFee) }),
       ...(data.depositAmount !== undefined && { depositAmount: Number(data.depositAmount) }),
@@ -355,6 +356,26 @@ export async function testR2ConnectionAction(creds: {
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Connection failed'
     return { success: false, message: `Cloudflare R2 connection test failed: ${msg}` }
+  }
+}
+
+export async function testCloudflarePurgeAction(creds: {
+  zoneId: string
+  apiToken: string
+}): Promise<{ success: boolean; message: string; zoneName?: string }> {
+  try {
+    const session = await getAdminSession()
+    if (!session) {
+      return { success: false, message: 'Unauthorized: Admin authentication required.' }
+    }
+    const { testCloudflareZoneToken } = await import('@/lib/cloudflareCache')
+    return await testCloudflareZoneToken({
+      zoneId: creds.zoneId,
+      apiToken: creds.apiToken,
+    })
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : 'Verification failed'
+    return { success: false, message: `Cloudflare verification failed: ${msg}` }
   }
 }
 
@@ -813,208 +834,3 @@ export async function sendTestEmailAction(input: {
   }
 }
 
-export interface PublicSessionDate {
-  id: string
-  day: string
-  month: string
-  weekday: string
-  fullLabel: string
-}
-
-export interface PublicAdmissionDetails {
-  sessions: PublicSessionDate[]
-  activeCohort: {
-    name: string
-    termLabel: string
-    deadlineLabel: string
-    deadlineShortLabel: string
-    startDateLabel: string
-    endDateLabel?: string
-    balanceDueDate?: string
-    seatCapacity: number
-    seatsRemaining: number
-    daysLeft: number
-    launchOfferFee: number
-    standardFee: number
-    depositAmount: number
-    uiuxAddonFee: number
-    maxMilestoneCredits: number
-    signupCredit: number
-    assessmentCredit: number
-    socialShareCredit: number
-    scholarshipHigher?: number
-    scholarshipModerate?: number
-    journeyStepsConfig?: Record<string, any>
-  }
-}
-
-export async function getPublicAdmissionDetailsAction(): Promise<PublicAdmissionDetails> {
-  const buildDefaultActiveCohort = (settings: CampusSettingsData | null) => ({
-    name: COHORT_FINANCE_DEFAULTS.name,
-    termLabel: COHORT_FINANCE_DEFAULTS.termLabel,
-    deadlineLabel: COHORT_FINANCE_DEFAULTS.deadlineLabel,
-    deadlineShortLabel: COHORT_FINANCE_DEFAULTS.deadlineLabel.replace(/ \d{4}$/, ''),
-    startDateLabel: COHORT_FINANCE_DEFAULTS.startDateLabel,
-    endDateLabel: '16 Apr 2027',
-    balanceDueDate: COHORT_FINANCE_DEFAULTS.balanceDueDate,
-    seatCapacity: COHORT_FINANCE_DEFAULTS.seatCapacity,
-    seatsRemaining: COHORT_FINANCE_DEFAULTS.seatCapacity,
-    daysLeft: 0,
-    launchOfferFee: settings?.launchOfferFee ?? COHORT_FINANCE_DEFAULTS.launchOfferFee,
-    standardFee: settings?.standardFee ?? COHORT_FINANCE_DEFAULTS.standardFee,
-    depositAmount: settings?.depositAmount ?? COHORT_FINANCE_DEFAULTS.depositAmount,
-    uiuxAddonFee: settings?.uiuxAddonFee ?? COHORT_FINANCE_DEFAULTS.uiuxAddonFee,
-    maxMilestoneCredits: settings?.maxMilestoneCredits ?? COHORT_FINANCE_DEFAULTS.maxMilestoneCredits,
-    signupCredit: COHORT_FINANCE_DEFAULTS.signupCredit,
-    assessmentCredit: COHORT_FINANCE_DEFAULTS.assessmentCredit,
-    socialShareCredit: COHORT_FINANCE_DEFAULTS.maxSocialShareCredit,
-    scholarshipHigher: COHORT_FINANCE_DEFAULTS.scholarshipHigher,
-    scholarshipModerate: COHORT_FINANCE_DEFAULTS.scholarshipModerate,
-    journeyStepsConfig: settings?.journeyStepsConfig,
-  })
-
-  if (process.env.NEXT_PHASE === 'phase-production-build') {
-    const settings = await getCampusSettingsAction().catch(() => null)
-    return {
-      sessions: [],
-      activeCohort: buildDefaultActiveCohort(settings),
-    }
-  }
-
-  await ensureDatabaseSchema()
-  const { readinessSessions, cohorts } = await import('@/db/schema')
-  const { and, asc, gte } = await import('drizzle-orm')
-  const { getTodayStartIst } = await import('@/lib/sessions/bookingRules')
-
-  const monthNames = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-  ]
-
-  // 1. Fetch upcoming open sessions
-  let sessions: PublicSessionDate[] = []
-  try {
-    const rawSessions = await db
-      .select({
-        id: readinessSessions.id,
-        label: readinessSessions.label,
-        date: readinessSessions.date,
-        timeSlot: readinessSessions.timeSlot,
-      })
-      .from(readinessSessions)
-      .where(and(eq(readinessSessions.status, 'open'), gte(readinessSessions.date, getTodayStartIst())))
-      .orderBy(asc(readinessSessions.date))
-      .limit(4)
-
-    if (rawSessions && rawSessions.length > 0) {
-      sessions = rawSessions.map((s) => {
-        const d = new Date(s.date)
-        const day = String(d.getUTCDate())
-        const month = monthNames[d.getUTCMonth()]
-        const cleanLabel = s.label.replace(/ \d{4}$/, '')
-        const id = d.toISOString().split('T')[0]
-        return {
-          id,
-          day,
-          month,
-          weekday: 'SAT',
-          fullLabel: cleanLabel,
-        }
-      })
-    }
-  } catch (err) {
-    console.error('Failed to query readiness sessions:', err)
-  }
-
-  // 2. Fetch active cohort
-  const settings = await getCampusSettingsAction().catch(() => null)
-  const now = new Date()
-
-  let activeCohort = buildDefaultActiveCohort(settings)
-
-  try {
-    const [c] = await db
-      .select()
-      .from(cohorts)
-      .where(eq(cohorts.status, 'open'))
-      .orderBy(asc(cohorts.startDate))
-      .limit(1)
-
-    if (c) {
-      const startD = c.startDate ? new Date(c.startDate) : null
-      const endD = c.endDate ? new Date(c.endDate) : null
-      const deadD = c.applicationDeadline ? new Date(c.applicationDeadline) : null
-      const balanceD = c.balanceDueDate
-        ? new Date(c.balanceDueDate)
-        : (deadD
-            ? new Date(deadD.getTime() + 3 * 24 * 60 * 60 * 1000)
-            : (startD ? new Date(startD.getTime() - 4 * 24 * 60 * 60 * 1000) : null))
-
-      const termLabel = startD && endD
-        ? `${startD.getUTCDate()} ${monthNames[startD.getUTCMonth()]} – ${endD.getUTCDate()} ${monthNames[endD.getUTCMonth()]} ${endD.getFullYear()}`
-        : 'TBA'
-      const deadlineLabel = deadD
-        ? `${deadD.getUTCDate()} ${monthNames[deadD.getUTCMonth()]} ${deadD.getFullYear()}`
-        : 'TBA'
-      const deadlineShortLabel = deadD
-        ? `${deadD.getUTCDate()} ${monthNames[deadD.getUTCMonth()]}`
-        : 'TBA'
-      const startDateLabel = startD
-        ? `${startD.getUTCDate()} ${monthNames[startD.getUTCMonth()]} ${startD.getFullYear()}`
-        : 'TBA'
-      const endDateLabel = endD
-        ? `${endD.getUTCDate()} ${monthNames[endD.getUTCMonth()]} ${endD.getFullYear()}`
-        : 'TBA'
-      const balanceDueDate = balanceD
-        ? `${balanceD.getUTCDate()} ${monthNames[balanceD.getUTCMonth()]} ${balanceD.getFullYear()}`
-        : 'TBA'
-      const daysLeft = deadD ? Math.max(0, Math.ceil((deadD.getTime() - Date.now()) / (1000 * 60 * 60 * 24))) : 0
-
-      let seatsRemaining = c.seatCapacity ?? 12
-      try {
-        const { students } = await import('@/db/schema')
-        const { count } = await import('drizzle-orm')
-        const [enrolled] = await db
-          .select({ count: count() })
-          .from(students)
-          .where(eq(students.cohortSlug, c.slug))
-        if (enrolled && typeof enrolled.count === 'number') {
-          seatsRemaining = Math.max(0, (c.seatCapacity ?? 12) - enrolled.count)
-        }
-      } catch {
-        // use fallback capacity
-      }
-
-      activeCohort = {
-        name: c.name || COHORT_FINANCE_DEFAULTS.name,
-        termLabel,
-        deadlineLabel,
-        deadlineShortLabel,
-        startDateLabel,
-        endDateLabel,
-        balanceDueDate,
-        seatCapacity: c.seatCapacity ?? COHORT_FINANCE_DEFAULTS.seatCapacity,
-        seatsRemaining,
-        daysLeft,
-        launchOfferFee: c.launchOfferFee ?? settings?.launchOfferFee ?? COHORT_FINANCE_DEFAULTS.launchOfferFee,
-        standardFee: c.standardFee ?? settings?.standardFee ?? COHORT_FINANCE_DEFAULTS.standardFee,
-        depositAmount: c.depositAmount ?? settings?.depositAmount ?? COHORT_FINANCE_DEFAULTS.depositAmount,
-        uiuxAddonFee: c.uiuxAddonFee ?? settings?.uiuxAddonFee ?? COHORT_FINANCE_DEFAULTS.uiuxAddonFee,
-        maxMilestoneCredits: c.maxCredits ?? settings?.maxMilestoneCredits ?? COHORT_FINANCE_DEFAULTS.maxMilestoneCredits,
-        signupCredit: c.accountCreatedCredit ?? COHORT_FINANCE_DEFAULTS.signupCredit,
-        assessmentCredit: c.applicationSubmittedCredit ?? COHORT_FINANCE_DEFAULTS.assessmentCredit,
-        socialShareCredit: c.maxSocialShareCredit ?? COHORT_FINANCE_DEFAULTS.maxSocialShareCredit,
-        scholarshipHigher: c.scholarshipHigher ?? COHORT_FINANCE_DEFAULTS.scholarshipHigher,
-        scholarshipModerate: c.scholarshipModerate ?? COHORT_FINANCE_DEFAULTS.scholarshipModerate,
-        journeyStepsConfig: settings?.journeyStepsConfig,
-      }
-    }
-  } catch (err) {
-    console.error('Failed to query active cohort:', err)
-  }
-
-  return {
-    sessions,
-    activeCohort,
-  }
-}

@@ -4,6 +4,7 @@ import {
   listCategoriesForAi,
   createCategoryForAi,
   listTagsForAi,
+  createTagForAi,
 } from '@/lib/ai-gateway/services/taxonomyService'
 import { logAiAudit } from '@/lib/ai-gateway/auditService'
 
@@ -42,14 +43,15 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json().catch(() => ({}))
-  const result = await createCategoryForAi(body)
+  const isTag = body.entity === 'tag' || body.type === 'tag'
+  const result = isTag ? await createTagForAi(body) : await createCategoryForAi(body)
 
   await logAiAudit({
     apiKeyId: auth.apiKey.id,
-    action: 'rest:categories:create',
+    action: isTag ? 'rest:tags:create' : 'rest:categories:create',
     status: result.success ? 'success' : 'error',
     endpoint: '/api/gateway/v1/taxonomy',
-    details: { name: body.name },
+    details: { name: body.name, entity: isTag ? 'tag' : 'category' },
   })
 
   return NextResponse.json(result, { headers: CORS_HEADERS })

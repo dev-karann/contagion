@@ -16,6 +16,8 @@ export function BlogEngineClient({
   settings,
   categories,
   contentBlocks,
+  authors = [],
+  editorialVariables = [],
 }: BlogEngineClientProps) {
   const [activeTab, setActiveTab] = useState<ActiveEngineTab>('prompt')
   const [isPromptModalOpen, setIsPromptModalOpen] = useState(false)
@@ -111,6 +113,13 @@ export function BlogEngineClient({
         isOpen={isPromptModalOpen}
         onClose={() => setIsPromptModalOpen(false)}
         customPrompt={settings.systemEditorialPrompt}
+        categories={categories}
+        allowedCategorySlugs={settings.allowedCategorySlugs || []}
+        contentBlocks={contentBlocks}
+        authors={authors}
+        editorialVariables={editorialVariables}
+        defaultAuthorName={settings.defaultAuthorName}
+        defaultAuthorRole={settings.defaultAuthorRole}
       />
     </div>
   )

@@ -4,25 +4,32 @@ import { db } from '@/db'
 import {
   blogPosts,
   blogCategories,
-  pageMetadata,
   adminUsers,
   type BlogPost,
   type NewBlogPost,
   type BlogCategory,
 } from '@/db/schema'
-import { eq, desc, and, like, or, inArray, sql, ilike } from 'drizzle-orm'
+import { eq, desc, and, like, or, inArray, sql, ilike, ne } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { extractTocFromMarkdown } from '@/lib/blog/tocExtractor'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
-import { resolveBlogDescription, extractExcerptFromMarkdown } from '@/lib/blog/blogExcerpt'
+import { extractExcerptFromMarkdown } from '@/lib/blog/blogExcerpt'
 import { getAdminSession } from '@/lib/adminAuth'
 import { createAutoSlugRedirectAction } from './redirectActions'
 import { ensureExactBlogsSeeded, CANONICAL_BLOGS } from '@/db/seedBlogs'
+import { softDeleteBlogPostsByIds } from '@/lib/blog/blogDeletion'
+import { syncBlogTagsToRegistry } from '@/lib/blog/blogTags'
+import {
+  isLivePublishedBlogCondition,
+  publishDueScheduledBlogPostsIfNeeded,
+  syncBlogPageMetadata,
+} from '@/lib/blog/scheduledPublisher'
 
 export interface BlogFilterOptions {
-  status?: string // 'all' | 'published' | 'draft' | 'archived'
+  status?: string // 'all' | 'published' | 'draft' | 'archived' | 'trash'
   categorySlug?: string
   search?: string
+  includeTrash?: boolean
 }
 
 export interface BlogCategoryWithCount extends BlogCategory {
@@ -34,6 +41,9 @@ export interface BlogCategoryWithCount extends BlogCategory {
 export async function getBlogCategoriesAction(options?: { publishedOnly?: boolean }) {
   try {
     await ensureDatabaseSchema()
+    if (options?.publishedOnly) {
+      await publishDueScheduledBlogPostsIfNeeded({ skipRevalidate: true })
+    }
     const categories = await db
       .select()
       .from(blogCategories)
@@ -45,8 +55,8 @@ export async function getBlogCategoriesAction(options?: { publishedOnly?: boolea
       .from(blogPosts)
 
     const allPosts = await (options?.publishedOnly
-      ? postsQuery.where(eq(blogPosts.status, 'published'))
-      : postsQuery)
+      ? postsQuery.where(isLivePublishedBlogCondition())
+      : postsQuery.where(ne(blogPosts.status, 'trash')))
 
     const countsMap = new Map<string, number>()
     allPosts.forEach((p) => {
@@ -179,11 +189,11 @@ export async function deleteBlogCategoryAction(id: number, reassignToSlug?: stri
         .set({ categorySlug: reassignToSlug, updatedAt: new Date() })
         .where(eq(blogPosts.categorySlug, cat.slug))
     } else {
-      // Check if articles are assigned
+      // Check if active (non-trashed) articles are assigned
       const postsWithCat = await db
         .select({ id: blogPosts.id })
         .from(blogPosts)
-        .where(eq(blogPosts.categorySlug, cat.slug))
+        .where(and(eq(blogPosts.categorySlug, cat.slug), ne(blogPosts.status, 'trash')))
         .limit(1)
 
       if (postsWithCat.length > 0) {
@@ -192,6 +202,13 @@ export async function deleteBlogCategoryAction(id: number, reassignToSlug?: stri
           error: `Articles are currently assigned to "${cat.name}". Please select another category to reassign them to.`,
         }
       }
+
+      // Move any trashed posts referencing the deleted category to the default fallback category
+      const fallbackSlug = cat.slug === 'agentic-ai' ? 'building-ai' : 'agentic-ai'
+      await db
+        .update(blogPosts)
+        .set({ categorySlug: fallbackSlug, updatedAt: new Date() })
+        .where(and(eq(blogPosts.categorySlug, cat.slug), eq(blogPosts.status, 'trash')))
     }
 
     // 2. Set parentId to null for child categories
@@ -258,16 +275,10 @@ export async function bulkDeleteBlogPostsAction(ids: number[]) {
     await ensureDatabaseSchema()
     if (!ids || ids.length === 0) return { success: false, error: 'No posts selected' }
 
-    await db
-      .delete(blogPosts)
-      .where(inArray(blogPosts.id, ids))
-
-    revalidatePath('/admin/blogs')
-    revalidatePath('/blog')
-
-    return { success: true }
+    const moved = await softDeleteBlogPostsByIds(ids)
+    return { success: true, data: moved }
   } catch (error: any) {
-    console.error('Failed to bulk delete posts:', error)
+    console.error('Failed to move posts to Trash:', error)
     return { success: false, error: error.message || 'Database error' }
   }
 }
@@ -275,10 +286,17 @@ export async function bulkDeleteBlogPostsAction(ids: number[]) {
 export async function getBlogPostsAction(filters: BlogFilterOptions = {}) {
   try {
     await ensureDatabaseSchema()
+    await publishDueScheduledBlogPostsIfNeeded({ skipRevalidate: true })
     const conditions = []
 
     if (filters.status && filters.status !== 'all') {
-      conditions.push(eq(blogPosts.status, filters.status))
+      if (filters.status === 'published') {
+        conditions.push(isLivePublishedBlogCondition())
+      } else {
+        conditions.push(eq(blogPosts.status, filters.status))
+      }
+    } else if (!filters.includeTrash) {
+      conditions.push(ne(blogPosts.status, 'trash'))
     }
 
     if (filters.categorySlug && filters.categorySlug !== 'all') {
@@ -304,12 +322,15 @@ export async function getBlogPostsAction(filters: BlogFilterOptions = {}) {
       (!filters.categorySlug || filters.categorySlug === 'all') &&
       (!filters.status || filters.status === 'all' || filters.status === 'published')
     ) {
-      await ensureExactBlogsSeeded(true)
-      posts = await db
-        .select()
-        .from(blogPosts)
-        .where(whereClause)
-        .orderBy(desc(blogPosts.publishedAt), desc(blogPosts.id))
+      const [totalRow] = await db.select({ count: sql<number>`count(*)::int` }).from(blogPosts)
+      if (!totalRow?.count) {
+        await ensureExactBlogsSeeded(true)
+        posts = await db
+          .select()
+          .from(blogPosts)
+          .where(whereClause)
+          .orderBy(desc(blogPosts.publishedAt), desc(blogPosts.id))
+      }
     }
 
     // Enrich posts with live team author avatars if linked
@@ -360,6 +381,7 @@ export async function getBlogPostsAction(filters: BlogFilterOptions = {}) {
 export async function getBlogPostBySlugAction(slug: string) {
   try {
     await ensureDatabaseSchema()
+    await publishDueScheduledBlogPostsIfNeeded({ skipRevalidate: true })
     let [post] = await db
       .select()
       .from(blogPosts)
@@ -568,9 +590,8 @@ export async function saveBlogPostAction(data: Partial<NewBlogPost> & { id?: num
     const authorId =
       data.authorUserId !== undefined ? data.authorUserId : (session.id || null)
 
-    const { preText, keywords, faqTitle, sidebarCohortOverride, ...restData } = data as any
     const payload = {
-      ...restData,
+      ...data,
       authorUserId: authorId,
       authorName: authorDisplayName,
       authorRole: authorRoleTitle,
@@ -584,11 +605,23 @@ export async function saveBlogPostAction(data: Partial<NewBlogPost> & { id?: num
     let savedPost: BlogPost
     let previousSlug: string | undefined
 
-    if (data.id) {
+    let targetId = data.id
+    if (!targetId && data.uuid) {
+      const [existingByUuid] = await db
+        .select({ id: blogPosts.id })
+        .from(blogPosts)
+        .where(eq(blogPosts.uuid, data.uuid))
+        .limit(1)
+      if (existingByUuid) {
+        targetId = existingByUuid.id
+      }
+    }
+
+    if (targetId) {
       const [existingRecord] = await db
         .select({ slug: blogPosts.slug })
         .from(blogPosts)
-        .where(eq(blogPosts.id, data.id))
+        .where(eq(blogPosts.id, targetId))
         .limit(1)
       if (existingRecord) {
         previousSlug = existingRecord.slug
@@ -598,7 +631,7 @@ export async function saveBlogPostAction(data: Partial<NewBlogPost> & { id?: num
       const [updated] = await db
         .update(blogPosts)
         .set(payload)
-        .where(eq(blogPosts.id, data.id))
+        .where(eq(blogPosts.id, targetId))
         .returning()
       savedPost = updated
 
@@ -616,6 +649,19 @@ export async function saveBlogPostAction(data: Partial<NewBlogPost> & { id?: num
         ).catch(() => {})
       }
     } else {
+      // Prevent raw SQL unique constraint crash on duplicate slug
+      const [existingBySlug] = await db
+        .select({ id: blogPosts.id })
+        .from(blogPosts)
+        .where(eq(blogPosts.slug, data.slug!))
+        .limit(1)
+      if (existingBySlug) {
+        return {
+          success: false,
+          error: `An article with URL slug "/post/${data.slug}" already exists. Use a different slug or open the existing article to edit.`,
+        }
+      }
+
       // Create
       const postUuid = data.uuid || crypto.randomUUID()
       const [created] = await db
@@ -625,147 +671,24 @@ export async function saveBlogPostAction(data: Partial<NewBlogPost> & { id?: num
           uuid: postUuid,
           title: data.title!,
           slug: data.slug!,
-          inShortText: data.inShortText?.trim() || extractExcerptFromMarkdown(data.contentMarkdown || '', 160) || '',
+          inShortText:
+            data.inShortText?.trim() ||
+            (data.showInShortOnPage === false ? '' : extractExcerptFromMarkdown(data.contentMarkdown || '', 160)) ||
+            '',
           contentMarkdown: data.contentMarkdown || '',
         } as NewBlogPost)
         .returning()
       savedPost = created
     }
 
-    if (
-      (preText !== undefined ||
-        keywords !== undefined ||
-        faqTitle !== undefined ||
-        sidebarCohortOverride !== undefined) &&
-      savedPost?.id
-    ) {
-      try {
-        if (preText !== undefined) {
-          await db.execute(
-            sql`UPDATE custom_blog_posts SET pre_text = ${preText} WHERE id = ${savedPost.id};`
-          )
-          savedPost = { ...savedPost, preText } as any
-        }
-        if (keywords !== undefined) {
-          await db.execute(
-            sql`UPDATE custom_blog_posts SET keywords = ${keywords} WHERE id = ${savedPost.id};`
-          )
-          savedPost = { ...savedPost, keywords } as any
-        }
-        if (faqTitle !== undefined) {
-          await db.execute(
-            sql`UPDATE custom_blog_posts SET faq_title = ${faqTitle} WHERE id = ${savedPost.id};`
-          )
-          savedPost = { ...savedPost, faqTitle } as any
-        }
-        if (sidebarCohortOverride !== undefined) {
-          const overrideVal = sidebarCohortOverride ? JSON.stringify(sidebarCohortOverride) : null
-          await db.execute(
-            sql`UPDATE custom_blog_posts SET sidebar_cohort_override = ${overrideVal}::jsonb WHERE id = ${savedPost.id};`
-          )
-          savedPost = { ...savedPost, sidebarCohortOverride } as any
-        }
-      } catch (err: any) {
-        if (err?.code === '42703') {
-          try {
-            await db.execute(sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS pre_text TEXT;`)
-            await db.execute(sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS keywords TEXT;`)
-            await db.execute(sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS faq_title TEXT;`)
-            await db.execute(
-              sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS sidebar_cohort_override JSONB DEFAULT NULL;`
-            )
-            if (preText !== undefined) {
-              await db.execute(
-                sql`UPDATE custom_blog_posts SET pre_text = ${preText} WHERE id = ${savedPost.id};`
-              )
-              savedPost = { ...savedPost, preText } as any
-            }
-            if (keywords !== undefined) {
-              await db.execute(
-                sql`UPDATE custom_blog_posts SET keywords = ${keywords} WHERE id = ${savedPost.id};`
-              )
-              savedPost = { ...savedPost, keywords } as any
-            }
-            if (faqTitle !== undefined) {
-              await db.execute(
-                sql`UPDATE custom_blog_posts SET faq_title = ${faqTitle} WHERE id = ${savedPost.id};`
-              )
-              savedPost = { ...savedPost, faqTitle } as any
-            }
-            if (sidebarCohortOverride !== undefined) {
-              const overrideVal = sidebarCohortOverride ? JSON.stringify(sidebarCohortOverride) : null
-              await db.execute(
-                sql`UPDATE custom_blog_posts SET sidebar_cohort_override = ${overrideVal}::jsonb WHERE id = ${savedPost.id};`
-              )
-              savedPost = { ...savedPost, sidebarCohortOverride } as any
-            }
-          } catch (retryErr) {
-            console.error('Failed to update extra blog columns after alter:', retryErr)
-          }
-        } else {
-          console.error('Failed to update extra blog columns:', err)
-        }
-      }
+    if (Array.isArray(savedPost.tags) && savedPost.tags.length > 0) {
+      await syncBlogTagsToRegistry(savedPost.tags as string[]).catch(() => {})
     }
 
     // Bidirectional sync: sync SEO metadata with pageMetadata table
     try {
       const blogRoute = `/post/${savedPost.slug}`
-      const isPublished = savedPost.status === 'published'
-
-      const existingMeta = await db
-        .select({ id: pageMetadata.id })
-        .from(pageMetadata)
-        .where(
-          or(
-            eq(pageMetadata.routePath, blogRoute),
-            eq(pageMetadata.routePath, `/blog/${savedPost.slug}`)
-          )
-        )
-        .limit(1)
-
-      const pageMetaPayload = {
-        routePath: blogRoute,
-        pageName: savedPost.title,
-        category: 'blog',
-        metaTitle: savedPost.metaTitle || `${savedPost.title} | Studio Incubator Pune`,
-        metaDescription: savedPost.metaDescription || resolveBlogDescription(savedPost),
-        keywords: keywords || (Array.isArray(savedPost.tags) ? savedPost.tags.join(', ') : undefined),
-        ogTitle: savedPost.metaTitle || savedPost.title,
-        ogDescription: savedPost.metaDescription || resolveBlogDescription(savedPost),
-        ogImage: savedPost.ogImage || savedPost.featuredImage || '/studio-incubator-og.png',
-        canonicalUrl: savedPost.canonicalUrl || `https://www.studioincubator.com${blogRoute}`,
-        robotsIndex: isPublished,
-        robotsFollow: isPublished,
-        sitemapIncluded: isPublished,
-        htmlSitemapIncluded: isPublished,
-        sitemapCategory: 'Editorial & Blog',
-        sitemapChangefreq: 'monthly',
-        sitemapPriority: '0.8',
-        updatedAt: new Date(),
-      }
-
-      if (existingMeta && existingMeta.length > 0) {
-        await db
-          .update(pageMetadata)
-          .set(pageMetaPayload)
-          .where(eq(pageMetadata.id, existingMeta[0].id))
-      } else {
-        await db.insert(pageMetadata).values(pageMetaPayload)
-      }
-
-      // If the slug was changed, purge the old routes from pageMetadata
-      if (previousSlug && previousSlug !== savedPost.slug) {
-        await db
-          .delete(pageMetadata)
-          .where(
-            or(
-              eq(pageMetadata.routePath, `/post/${previousSlug}`),
-              eq(pageMetadata.routePath, `/blog/${previousSlug}`)
-            )
-          )
-          .catch(() => {})
-      }
+      await syncBlogPageMetadata(savedPost, previousSlug)
 
       revalidatePath(blogRoute)
       revalidatePath(`/blog/${savedPost.slug}`)
@@ -776,7 +699,12 @@ export async function saveBlogPostAction(data: Partial<NewBlogPost> & { id?: num
       console.warn('[Blog] Could not sync to pageMetadata:', seoSyncErr)
     }
 
+    if (Array.isArray(savedPost.tags) && savedPost.tags.length > 0) {
+      await syncBlogTagsToRegistry(savedPost.tags as string[]).catch(() => {})
+    }
+
     revalidatePath('/blog')
+    revalidatePath('/admin/blogs/tags')
     revalidatePath(`/post/${savedPost.slug}`)
     revalidatePath(`/blog/${savedPost.slug}`)
     revalidatePath('/admin/blogs')
@@ -784,7 +712,15 @@ export async function saveBlogPostAction(data: Partial<NewBlogPost> & { id?: num
     return { success: true, data: savedPost }
   } catch (error: any) {
     console.error('Failed to save blog post:', error)
-    return { success: false, error: error.message || 'Database error' }
+    const pgCode = error?.code || error?.cause?.code
+    if (pgCode === '23505') {
+      return {
+        success: false,
+        error: 'An article with this URL slug already exists. Change the slug or refresh before saving again.',
+      }
+    }
+    const cleanMsg = error?.cause?.message || error?.message || 'Database error'
+    return { success: false, error: cleanMsg }
   }
 }
 
@@ -894,33 +830,14 @@ export async function deleteBlogPostAction(id: number) {
     }
 
     await ensureDatabaseSchema()
-    const [deleted] = await db
-      .delete(blogPosts)
-      .where(eq(blogPosts.id, id))
-      .returning()
-
-    // Clean up corresponding pageMetadata
-    if (deleted && deleted.slug) {
-      await db
-        .delete(pageMetadata)
-        .where(
-          or(
-            eq(pageMetadata.routePath, `/post/${deleted.slug}`),
-            eq(pageMetadata.routePath, `/blog/${deleted.slug}`)
-          )
-        )
-        .catch(() => {})
+    const [moved] = await softDeleteBlogPostsByIds([id])
+    if (!moved) {
+      return { success: false, error: 'Article not found.' }
     }
 
-    revalidatePath('/blog')
-    revalidatePath('/admin/blogs')
-    revalidatePath('/admin/seo/pages')
-    revalidatePath('/sitemap.xml')
-    revalidatePath('/sitemap')
-
-    return { success: true, data: deleted }
+    return { success: true, data: moved }
   } catch (error: any) {
-    console.error('Failed to delete blog post:', error)
+    console.error('Failed to move blog post to Trash:', error)
     return { success: false, error: error.message || 'Database error' }
   }
 }

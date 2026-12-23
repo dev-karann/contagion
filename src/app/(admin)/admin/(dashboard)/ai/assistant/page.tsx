@@ -31,7 +31,7 @@ export default function AiAssistantPage() {
             </div>
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-xl font-bold text-ink">SIA (Studio Intelligent Assistant) Engine</h1>
+                <h1 className="text-xl font-bold text-ink">Contagion AI Chat Assistant</h1>
                 <span className="px-2 py-0.5 rounded-full text-2xs font-mono font-bold bg-purple-100 text-purple-800">
                   Coming Soon (Q2 2027)
                 </span>

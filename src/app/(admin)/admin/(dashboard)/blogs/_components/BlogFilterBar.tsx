@@ -5,6 +5,7 @@ import {
   Search,
   X,
   RotateCcw,
+  Trash2,
 } from 'lucide-react'
 import { CustomSelect } from '@/components/ui/form/CustomSelect'
 import { CategoryMultiSelect } from './CategoryMultiSelect'
@@ -16,6 +17,7 @@ export interface BlogFilterCounts {
   scheduled: number
   draft: number
   archived: number
+  trash: number
 }
 
 export interface BlogFilterBarProps {
@@ -36,6 +38,7 @@ export interface BlogFilterBarProps {
   totalArticles: number
   hasActiveFilters: boolean
   onResetFilters: () => void
+  onEmptyTrash?: () => void
 }
 
 export const BlogFilterBar: React.FC<BlogFilterBarProps> = ({
@@ -56,6 +59,7 @@ export const BlogFilterBar: React.FC<BlogFilterBarProps> = ({
   totalArticles,
   hasActiveFilters,
   onResetFilters,
+  onEmptyTrash,
 }) => {
   // Author options
   const authorOptions = [
@@ -75,6 +79,7 @@ export const BlogFilterBar: React.FC<BlogFilterBarProps> = ({
     ...(counts.archived > 0
       ? [{ id: 'archived', label: 'Archived', count: counts.archived, dotColor: 'bg-slate-400' }]
       : []),
+    { id: 'trash', label: 'Trash', count: counts.trash, dotColor: 'bg-rose-500' },
   ]
 
   return (
@@ -115,18 +120,31 @@ export const BlogFilterBar: React.FC<BlogFilterBarProps> = ({
           })}
         </div>
 
-        {/* Reset Filters button if any filter is active */}
-        {hasActiveFilters && (
-          <button
-            type="button"
-            onClick={onResetFilters}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--fg-3)] hover:text-rose-700 bg-white border border-[var(--line-2)] hover:border-rose-300 transition-colors cursor-pointer shadow-3xs"
-            title="Clear all filters and search"
-          >
-            <RotateCcw className="w-3 h-3" />
-            <span>Reset Filters</span>
-          </button>
-        )}
+        {/* Empty Trash & Reset Filters buttons */}
+        <div className="flex items-center gap-2">
+          {statusFilter === 'trash' && counts.trash > 0 && onEmptyTrash && (
+            <button
+              type="button"
+              onClick={onEmptyTrash}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition-colors cursor-pointer shadow-3xs"
+              title="Permanently delete all articles in Trash and all related data"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Empty Trash ({counts.trash})</span>
+            </button>
+          )}
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--fg-3)] hover:text-rose-700 bg-white border border-[var(--line-2)] hover:border-rose-300 transition-colors cursor-pointer shadow-3xs"
+              title="Clear all filters and search"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>Reset Filters</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* 2. Main Filter & Search Control Bar */}
@@ -166,6 +184,7 @@ export const BlogFilterBar: React.FC<BlogFilterBarProps> = ({
                 { value: 'scheduled', label: 'Scheduled', dotColor: '#a855f7' },
                 { value: 'draft', label: 'Drafts', dotColor: '#f59e0b' },
                 { value: 'archived', label: 'Archived', dotColor: '#94a3b8' },
+                { value: 'trash', label: 'Trash', dotColor: '#ef4444' },
               ]}
               sizeVariant="sm"
             />

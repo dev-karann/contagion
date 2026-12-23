@@ -84,13 +84,13 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
     const isSaving = savingKey === key
 
     return (
-      <div className="flex items-start justify-between gap-4 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors">
+      <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors">
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-semibold text-ink">{label}</span>
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="text-xs font-semibold text-ink">{label}</span>
             {badge && (
               <span
-                className={`px-2 py-0.5 rounded-full text-2xs font-mono font-medium border ${
+                className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-medium border ${
                   badgeColor || 'bg-slate-200 text-slate-700 border-slate-300'
                 }`}
               >
@@ -98,12 +98,12 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
               </span>
             )}
             {danger && (
-              <span className="px-1.5 py-0.5 rounded text-2xs font-mono uppercase bg-rose-100 text-rose-700 border border-rose-200 font-bold">
+              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono uppercase bg-rose-100 text-rose-700 border border-rose-200 font-bold">
                 Live Danger
               </span>
             )}
           </div>
-          <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{desc}</p>
+          <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">{desc}</p>
         </div>
 
         <button
@@ -112,13 +112,13 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
           aria-checked={isChecked}
           disabled={isSaving}
           onClick={() => handleToggle(key, !isChecked)}
-          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+          className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
             isChecked ? (danger ? 'bg-rose-500' : 'bg-ink') : 'bg-slate-300'
           }`}
         >
           <span
-            className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
-              isChecked ? 'translate-x-5' : 'translate-x-0'
+            className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
+              isChecked ? 'translate-x-4' : 'translate-x-0'
             }`}
           />
         </button>
@@ -204,10 +204,10 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
       </div>
 
       {/* Categorized Sections Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
         {/* Category 1: Blog & Articles Lifecycle */}
         {shouldShow('blog') && (
-          <div className="p-5 rounded-2xl border border-slate-200/80 bg-slate-50/30 space-y-3.5">
+          <div className="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/30 space-y-3.5">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200/60">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-amber-100/70 flex items-center justify-center text-amber-800">
@@ -229,7 +229,7 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
               </Link>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-1.5">
               {renderToggleRow('allowBlogCreation', 'Allow Blog Creation (Drafts)', 'AI can generate and save new draft articles')}
               {renderToggleRow('allowBlogUpdates', 'Allow Blog Updates', 'AI can edit content, FAQs, and SEO on existing posts')}
               {renderToggleRow('allowBlogScheduling', 'Allow Scheduling', 'AI can set future publication dates')}
@@ -241,7 +241,7 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
 
         {/* Category 2: AI SEO & Schema Suite */}
         {shouldShow('seo') && (
-          <div className="p-5 rounded-2xl border border-purple-200/80 bg-purple-50/20 space-y-3.5">
+          <div className="p-3.5 rounded-xl border border-purple-200/80 bg-purple-50/20 space-y-3.5">
             <div className="flex items-center justify-between pb-2 border-b border-purple-200/60">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-purple-100 flex items-center justify-center text-purple-700">
@@ -308,7 +308,7 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
 
         {/* Category 3: Media & Components */}
         {shouldShow('media') && (
-          <div className="p-5 rounded-2xl border border-slate-200/80 bg-slate-50/30 space-y-3.5">
+          <div className="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/30 space-y-3.5">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200/60">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-blue-100/70 flex items-center justify-center text-blue-700">
@@ -330,7 +330,7 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
               </Link>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-1.5">
               {renderToggleRow('allowMediaUploads', 'Allow Media Uploads via URL', 'AI can download & WebP-optimize images into /blog-assets')}
               {renderToggleRow('allowComponentCreation', 'Allow Component Creation', 'AI can create new [[block:...]] shortcodes')}
               {renderToggleRow('allowComponentUpdates', 'Allow Component Updates', 'AI can modify component default props and copy')}
@@ -341,7 +341,7 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
 
         {/* Category 4: Taxonomy & Organization */}
         {shouldShow('taxonomy') && (
-          <div className="p-5 rounded-2xl border border-slate-200/80 bg-slate-50/30 space-y-3.5">
+          <div className="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/30 space-y-3.5">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200/60">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-emerald-100/70 flex items-center justify-center text-emerald-800">
@@ -363,7 +363,7 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
               </Link>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-1.5">
               {renderToggleRow('allowCategoryManagement', 'Allow Category Management', 'AI can create and rename blog categories')}
               {renderToggleRow('allowCategoryDeletion', 'Allow Category Deletion', 'AI can delete blog categories (if empty)')}
             </div>
@@ -372,7 +372,7 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
 
         {/* Category 5: Upcoming Extensions */}
         {shouldShow('upcoming') && (
-          <div className="p-5 rounded-2xl border border-slate-200/80 bg-slate-50/30 space-y-3.5">
+          <div className="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/30 space-y-3.5">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200/60">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-slate-200/80 flex items-center justify-center text-slate-700">
@@ -392,7 +392,7 @@ export function MasterTogglesCard({ settings: initialSettings, onSettingsChange 
               </div>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-1.5">
               {renderToggleRow(
                 'allowCommentModeration',
                 'AI Comment Moderation',

@@ -1,6 +1,6 @@
 import { db } from '@/db'
-import { cohorts, formSubmissions } from '@/db/schema'
-import { eq, or } from 'drizzle-orm'
+import { formSubmissions } from '@/db/schema'
+import { eq } from 'drizzle-orm'
 import { sendOutboundEmail } from '@/lib/email/emailDispatcher'
 import { sendOutboundWhatsApp } from '@/lib/whatsapp/whatsappDispatcher'
 import { fetchInternalCampusSettings } from '@/lib/settings/campusSettingsService'
@@ -90,54 +90,7 @@ export async function dispatchAllFormNotificationsInternal(params: {
       'https://www.studioincubator.com'
     const cleanBaseUrl = rawSiteUrl.replace(/\/$/, '')
 
-    // Load active cohort dynamically for accurate fee/date placeholders
-    let cohortVars: Record<string, string> = {}
-    try {
-      const [cohortRecord] = await db
-        .select()
-        .from(cohorts)
-        .where(or(eq(cohorts.status, 'open'), eq(cohorts.slug, 'cohort-1')))
-        .limit(1)
-
-      if (cohortRecord) {
-        const formatD = (d: Date | string | null | undefined) => {
-          if (!d) return ''
-          const dt = typeof d === 'string' ? new Date(d) : d
-          return isNaN(dt.getTime())
-            ? ''
-            : dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-        }
-        const balanceDate = cohortRecord.balanceDueDate
-          ? formatD(cohortRecord.balanceDueDate)
-          : cohortRecord.startDate
-            ? formatD(new Date(new Date(cohortRecord.startDate).getTime() - 8 * 24 * 60 * 60 * 1000))
-            : ''
-
-        cohortVars = {
-          cohort_name: cohortRecord.name || 'Cohort 1',
-          standard_fee: `₹${(cohortRecord.standardFee ?? 150000).toLocaleString('en-IN')}`,
-          launch_offer_fee: `₹${(cohortRecord.launchOfferFee ?? 130000).toLocaleString('en-IN')}`,
-          signup_credit: `${(cohortRecord.accountCreatedCredit ?? 2000).toLocaleString('en-IN')}`,
-          application_credit: `${(cohortRecord.applicationSubmittedCredit ?? 4000).toLocaleString('en-IN')}`,
-          readiness_session_credit: `${(cohortRecord.readinessSessionCredit ?? 2000).toLocaleString('en-IN')}`,
-          session_credit: `${(cohortRecord.readinessSessionCredit ?? 2000).toLocaleString('en-IN')}`,
-          credits_max: `${(cohortRecord.maxCredits ?? 10000).toLocaleString('en-IN')}`,
-          cohort_seats: `${cohortRecord.seatCapacity ?? 12}, in pods of four`,
-          deadline_date: formatD(cohortRecord.applicationDeadline) || 'TBA',
-          cohort_deadline: formatD(cohortRecord.applicationDeadline) || 'TBA',
-          programme_start: formatD(cohortRecord.startDate) || 'TBA',
-          cohort_start_date: formatD(cohortRecord.startDate) || 'TBA',
-          balance_due_date: balanceDate || 'TBA',
-          cohort_balance_due_date: balanceDate || 'TBA',
-          programme_dates:
-            cohortRecord.startDate && cohortRecord.endDate
-              ? `${formatD(cohortRecord.startDate)} to ${formatD(cohortRecord.endDate)}`
-              : 'TBA',
-        }
-      }
-    } catch (cohortErr) {
-      console.warn('[formNotificationDispatcher] Could not fetch cohort:', cohortErr)
-    }
+    const cohortVars: Record<string, string> = {}
 
     const resolveAbsUrl = (pathOrUrl: string | undefined, fallback: string) => {
       if (!pathOrUrl) return fallback

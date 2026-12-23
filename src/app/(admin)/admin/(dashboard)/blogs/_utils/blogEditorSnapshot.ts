@@ -27,6 +27,7 @@ export interface BlogEditorStateSnapshot {
   sidebarCohortOverride?: any
   updatedDateText?: string
   publishedDateIso?: string
+  publishedTimeIst?: string
 }
 
 /**
@@ -61,5 +62,6 @@ export function computeEditorSnapshot(state: Partial<BlogEditorStateSnapshot>): 
     sidebarCohortOverride: state.sidebarCohortOverride || {},
     updatedDateText: state.updatedDateText || '',
     publishedDateIso: state.publishedDateIso || '',
+    publishedTimeIst: state.publishedTimeIst || '',
   })
 }

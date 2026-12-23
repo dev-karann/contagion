@@ -28,20 +28,20 @@ const MAX_CHAT_HISTORY = 30
 const STORAGE_KEY = 'sia_chat_messages_v1'
 
 export const SiaAssistant: React.FC<SiaAssistantProps> = ({
-  assistantName = 'SIA',
-  subtitle = 'AI assistant',
-  greeting = "Hi, I'm SIA — Studio Incubator's AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!",
-  quickPills = 'The programme,Fees,Book a session,Pune Studio',
+  assistantName = 'Contagion AI',
+  subtitle = 'Brand & AI-Native Assistant',
+  greeting = "Hi! Ask us anything about Contagion's brand strategy, identity, packaging, digital experiences, or AI-native capabilities — or how to start a project.",
+  quickPills = 'What we do,AI-Native capabilities,Industries,Start a project',
   webhookUrl = '',
-  enabled = true,
-  supportEmail = 'hello@studioincubator.com',
-  deskPhone = '+91 70305 08811',
+  enabled = false,
+  supportEmail = 'hello@contagion.com',
+  deskPhone = '',
 }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [inputMessage, setInputMessage] = useState('')
   const pathname = usePathname()
 
-  if (pathname.startsWith('/account/assessment/studio') || pathname.startsWith('/record')) {
+  if (!enabled) {
     return null
   }
   const [isSending, setIsSending] = useState(false)

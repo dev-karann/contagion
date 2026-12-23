@@ -1,5 +1,6 @@
 import { checkAndDispatchJourneyReminders } from '@/lib/events/journeyDispatcher'
 import { processDueScheduledBlasts } from '@/lib/events/blastProcessor'
+import { processDueScheduledBlogPosts } from '@/lib/blog/scheduledPublisher'
 
 const globalForCron = globalThis as unknown as {
   __studioCronStarted?: boolean
@@ -33,14 +34,21 @@ async function runScheduledTick() {
   globalForCron.__studioCronRunning = true
 
   try {
-    const [blastRes, reminderRes] = await Promise.all([
+    const [blastRes, reminderRes, blogRes] = await Promise.all([
       processDueScheduledBlasts(),
       checkAndDispatchJourneyReminders({ forceAllCronTimes: false }),
+      processDueScheduledBlogPosts(),
     ])
 
-    if (blastRes.processedCount > 0 || reminderRes.dispatchedEvents.length > 0) {
+    if (
+      blastRes.processedCount > 0 ||
+      reminderRes.dispatchedEvents.length > 0 ||
+      blogRes.publishedCount > 0
+    ) {
       console.log(
-        `[InternalCron ${minuteKey}] Dispatched ${reminderRes.dispatchedEvents.length} journey trigger(s), ${blastRes.processedCount} scheduled blast(s).`
+        `[InternalCron ${minuteKey}] Dispatched ${reminderRes.dispatchedEvents.length} journey trigger(s), ${blastRes.processedCount} scheduled blast(s), published ${blogRes.publishedCount} scheduled blog post(s)${
+          blogRes.publishedSlugs.length > 0 ? ` (${blogRes.publishedSlugs.join(', ')})` : ''
+        }.`
       )
     }
   } catch (err) {

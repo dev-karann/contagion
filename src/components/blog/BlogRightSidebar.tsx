@@ -53,13 +53,7 @@ const DEFAULT_IN_THIS_GUIDE: string[] = [
   'For designers',
 ]
 
-const DEFAULT_COHORT: StudioCohortWidget = {
-  studio: 'SHIVAJINAGAR STUDIO',
-  title: 'Cohort 1 · 18 Jan 2027',
-  details: '12 seats · apply by 11 Jan 2027',
-  ctaText: 'See the programme',
-  ctaHref: '/ai-programme',
-}
+const DEFAULT_COHORT: StudioCohortWidget | null = null
 
 export const BlogRightSidebar: React.FC<BlogRightSidebarProps> = ({
   className = '',

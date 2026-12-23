@@ -1,4 +1,6 @@
-import { verifyAiGatewayRequest } from './authMiddleware'
+import { verifyAiGatewayRequest, checkMasterKillswitch } from './authMiddleware'
+import { MCP_TOOLS_MANIFEST } from './mcpToolsManifest'
+import type { AiApiKey, AiGatewaySetting } from '@/db/schema'
 import { formatAiError } from './responseFormatter'
 import { logAiAudit } from '@/lib/ai-gateway/auditService'
 import {
@@ -24,9 +26,13 @@ import {
   updateCategoryForAi,
   deleteCategoryForAi,
   listTagsForAi,
+  createTagForAi,
+  updateTagForAi,
+  deleteTagForAi,
 } from './services/taxonomyService'
 import { searchMediaForAi, uploadMediaFromUrl } from '@/lib/ai-gateway/services/mediaService'
-import { getAiSeoSuiteOverviewAction, batchSyncBlogSchemasAction } from '@/app/(admin)/_actions/aiSeoActions'
+import { computeAiSeoOverview, runBatchSyncBlogSchemas } from './services/seoService'
+import { getEditorialBlogVariablesAction } from '@/app/(admin)/_actions/blogVariableActions'
 import type { AiGatewayScope, AiResponse } from './types'
 
 export function getRequiredScopeForTool(name: string, args: Record<string, any>): AiGatewayScope {
@@ -65,10 +71,15 @@ export function getRequiredScopeForTool(name: string, args: Record<string, any>)
     case 'list_categories':
     case 'list_tags':
       return 'categories:read'
+    case 'list_variables':
+      return 'blogs:read'
     case 'create_category':
     case 'update_category':
+    case 'create_tag':
+    case 'update_tag':
       return 'categories:write'
     case 'delete_category':
+    case 'delete_tag':
       return 'categories:delete'
     case 'audit_seo_health':
     case 'recommend_internal_links':
@@ -78,6 +89,18 @@ export function getRequiredScopeForTool(name: string, args: Record<string, any>)
     default:
       return 'blogs:read'
   }
+}
+
+export function filterPermittedMcpTools(
+  apiKey: AiApiKey,
+  settings: AiGatewaySetting
+) {
+  const grantedScopes = new Set(apiKey.scopes || [])
+  return MCP_TOOLS_MANIFEST.filter((tool) => {
+    const scope = getRequiredScopeForTool(tool.name, {})
+    if (!grantedScopes.has(scope)) return false
+    return checkMasterKillswitch(scope, settings) === null
+  })
 }
 
 export async function executeMcpTool(
@@ -127,7 +150,15 @@ export async function executeMcpTool(
         break
 
       case 'schedule_blog':
-        result = await updateBlogForAi(args, { status: 'scheduled' }, settings)
+        result = await updateBlogForAi(
+          args,
+          {
+            status: 'scheduled',
+            scheduledAt: args.scheduledAt,
+            publishedAt: args.publishedAt,
+          },
+          settings
+        )
         break
 
       case 'delete_blog':
@@ -205,9 +236,34 @@ export async function executeMcpTool(
         result = await listTagsForAi()
         break
 
+      case 'create_tag':
+        result = await createTagForAi(args as any)
+        break
+
+      case 'update_tag':
+        result = await updateTagForAi(args.slug, args)
+        break
+
+      case 'delete_tag':
+        result = await deleteTagForAi(args.slug, args.reassignToSlug)
+        break
+
+      case 'list_variables': {
+        const varRes = await getEditorialBlogVariablesAction()
+        result = {
+          success: true,
+          code: 'VARIABLES_LISTED',
+          message: `Retrieved ${varRes.variables.length} curated editorial global variables.`,
+          data: {
+            variables: varRes.variables,
+          },
+        }
+        break
+      }
+
       // --- SEO & SCHEMAS ---
       case 'audit_seo_health': {
-        const seoRes = await getAiSeoSuiteOverviewAction()
+        const seoRes = await computeAiSeoOverview()
         result = seoRes.success
           ? { success: true, code: 'SEO_AUDITED', message: 'SEO health and AEO readiness audit completed.', data: seoRes.data }
           : formatAiError({ code: 'SEO_AUDIT_FAILED', issue: seoRes.error || 'Failed to audit SEO.', resolution: 'Retry request.' })
@@ -215,7 +271,7 @@ export async function executeMcpTool(
       }
 
       case 'batch_sync_blog_schemas': {
-        const batchRes = await batchSyncBlogSchemasAction()
+        const batchRes = await runBatchSyncBlogSchemas()
         result = batchRes.success
           ? { success: true, code: 'SCHEMAS_SYNCED', message: `Article & FAQ schemas synced. Created: ${batchRes.createdCount}, Updated: ${batchRes.updatedCount}`, data: batchRes }
           : formatAiError({ code: 'SCHEMA_SYNC_FAILED', issue: batchRes.error || 'Schema sync failed.', resolution: 'Verify database connection.' })
@@ -223,7 +279,7 @@ export async function executeMcpTool(
       }
 
       case 'recommend_internal_links': {
-        const linksRes = await getAiSeoSuiteOverviewAction()
+        const linksRes = await computeAiSeoOverview()
         result = linksRes.success
           ? { success: true, code: 'LINKS_RECOMMENDED', message: `Found ${linksRes.data?.internalLinks?.length || 0} contextual link opportunities.`, data: linksRes.data?.internalLinks }
           : formatAiError({ code: 'LINK_AUDIT_FAILED', issue: linksRes.error || 'Failed to scan links.', resolution: 'Retry request.' })

@@ -4,12 +4,18 @@ import { eq, desc, ilike, or, sql, inArray, isNull } from 'drizzle-orm'
 import { db } from '@/db'
 import { mediaFolders, mediaAssets } from '@/db/schema'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
-import { uploadToR2, deleteFromR2, listR2Objects, R2_PUBLIC_URL } from '@/lib/r2'
+import { uploadToR2, deleteFromR2, listR2Objects } from '@/lib/r2'
+import { buildR2DeliveryUrls, purgeCloudflareCacheUrls } from '@/lib/cloudflareCache'
 import { fetchInternalCampusSettings } from '@/lib/settings/campusSettingsService'
 import { getAdminSession, requireAdminSession } from '@/lib/adminAuth'
 import { revalidatePath } from 'next/cache'
 import sharp from 'sharp'
-import { cleanTitleFromFilename } from '@/lib/mediaUtils'
+import {
+  buildSafeStorageFilename,
+  cleanTitleFromFilename,
+  encodeStorageKeyForUrl,
+} from '@/lib/mediaUtils'
+import { logger, serializeError } from '@/lib/logger'
 
 export interface MediaFolderItem {
   id: number
@@ -506,21 +512,11 @@ export async function uploadMediaAssetAction(
     const crypto = await import('crypto')
     const fileHash = crypto.createHash('sha256').update(buffer).digest('hex')
 
-    // Clean folder prefix and key with datetime suffix (Option A)
+    // Clean folder prefix and key with datetime + random suffix
     const isOthers = folderSlug === 'others' || folderSlug === 'unassigned' || folderId === 0
     const cleanFolder = isOthers ? '' : (folderSlug.replace(/^\/+|\/+$/g, '') || 'campus-studio')
 
-    // Extract base name and extension for clean suffix formatting
-    const dotIdx = finalFilename.lastIndexOf('.')
-    const rawBase = dotIdx !== -1 ? finalFilename.slice(0, dotIdx) : finalFilename
-    const rawExt = dotIdx !== -1 ? finalFilename.slice(dotIdx) : ''
-    const sanitizedBase = rawBase.replace(/[^a-zA-Z0-9._-]/g, '_')
-
-    // Generate datetime stamp suffix: YYYYMMDD_HHmmss
-    const now = new Date()
-    const dtSuffix = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}`
-    const filenameWithSuffix = `${sanitizedBase}_${dtSuffix}${rawExt}`
-
+    const { filenameWithSuffix } = buildSafeStorageFilename(finalFilename)
     const key = cleanFolder ? `${cleanFolder}/${filenameWithSuffix}` : filenameWithSuffix
     const finalFolderId = isOthers ? null : folderId
 
@@ -539,6 +535,13 @@ export async function uploadMediaAssetAction(
       await fs.writeFile(filePath, buffer)
       const pubUrl = `/uploads/${key}`
       uploadRes = { key, publicUrl: pubUrl }
+      logger.info('media.upload', 'Saved media asset locally', {
+        key,
+        filename: finalFilename,
+        filesize: file.size,
+        mimeType: resolvedMime,
+        publicUrl: pubUrl,
+      })
     } else {
       // Upload to Cloudflare R2
       try {
@@ -563,15 +566,30 @@ export async function uploadMediaAssetAction(
         if (settings.r2CustomDomain && settings.r2CustomDomain.trim()) {
           const rawDomain = settings.r2CustomDomain.trim().replace(/\/$/, '')
           const domain = rawDomain.startsWith('http') ? rawDomain : `https://${rawDomain}`
-          uploadRes.publicUrl = `${domain}/${key}`
+          uploadRes.publicUrl = `${domain}/${encodeStorageKeyForUrl(key)}`
         }
+        logger.info('media.upload', 'Uploaded media asset to Cloudflare R2', {
+          key: uploadRes.key,
+          filename: finalFilename,
+          filesize: file.size,
+          mimeType: resolvedMime,
+          bucket: settings.storageBucket,
+          publicUrl: uploadRes.publicUrl,
+        })
       } catch (r2Err: unknown) {
         const msg = r2Err instanceof Error ? r2Err.message : 'Cloudflare R2 upload error'
-        console.warn('[uploadToR2] R2 call failed, falling back to public URL pattern:', msg)
-        let baseUrl = settings.r2CustomDomain?.trim() || settings.publicEdgeUrl || R2_PUBLIC_URL || ''
-        if (baseUrl && !baseUrl.startsWith('http')) baseUrl = `https://${baseUrl}`
-        const pubUrl = baseUrl ? `${baseUrl.replace(/\/$/, '')}/${key}` : `/${key}`
-        uploadRes = { key, publicUrl: pubUrl }
+        logger.error('media.upload', 'Cloudflare R2 upload failed; aborting DB insert', {
+          key,
+          filename: finalFilename,
+          filesize: file.size,
+          mimeType: resolvedMime,
+          bucket: settings.storageBucket,
+          error: serializeError(r2Err),
+        })
+        return {
+          success: false,
+          error: `Cloudflare R2 upload failed: ${msg}`,
+        }
       }
     }
 
@@ -696,6 +714,7 @@ export async function deleteMediaAssetAction(
     await requireAdminSession()
     // 1. Get asset key
     let assetKey: string | null = null
+    let assetPublicUrl: string | null = null
     try {
       const [existing] = await db
         .select()
@@ -705,10 +724,14 @@ export async function deleteMediaAssetAction(
 
       if (existing) {
         assetKey = existing.key
+        assetPublicUrl = existing.publicUrl
       }
     } catch {
       const mem = memoryAssets.find((a) => a.id === assetId)
-      if (mem) assetKey = mem.key
+      if (mem) {
+        assetKey = mem.key
+        assetPublicUrl = mem.publicUrl
+      }
     }
 
     // 2. Delete from Cloudflare R2 & Local Disk
@@ -720,6 +743,16 @@ export async function deleteMediaAssetAction(
           accountId: settings.r2AccountId,
           accessKeyId: settings.r2AccessKeyId,
           secretAccessKey: settings.r2SecretAccessKey,
+        })
+        const purgeUrls = buildR2DeliveryUrls(
+          assetPublicUrl,
+          assetKey,
+          settings.r2CustomDomain,
+          settings.publicEdgeUrl
+        )
+        await purgeCloudflareCacheUrls(purgeUrls, {
+          zoneId: settings.cfZoneId,
+          apiToken: settings.cfApiToken,
         })
       } catch (r2Err) {
         console.warn('[deleteFromR2] R2 delete error:', r2Err)
@@ -786,6 +819,7 @@ export async function bulkDeleteMediaAssetsAction(
     const fs = await import('fs/promises')
     const path = await import('path')
     const settings = await fetchInternalCampusSettings()
+    const purgeUrls: string[] = []
 
     for (const item of targetAssets) {
       if (item.key) {
@@ -796,6 +830,14 @@ export async function bulkDeleteMediaAssetsAction(
             accessKeyId: settings.r2AccessKeyId,
             secretAccessKey: settings.r2SecretAccessKey,
           })
+          purgeUrls.push(
+            ...buildR2DeliveryUrls(
+              item.publicUrl,
+              item.key,
+              settings.r2CustomDomain,
+              settings.publicEdgeUrl
+            )
+          )
         } catch (r2Err) {
           console.warn('[bulkDeleteMediaAssetsAction] R2 delete error for', item.key, r2Err)
         }
@@ -806,6 +848,13 @@ export async function bulkDeleteMediaAssetsAction(
           // ignore if not local
         }
       }
+    }
+
+    if (purgeUrls.length > 0) {
+      await purgeCloudflareCacheUrls(purgeUrls, {
+        zoneId: settings.cfZoneId,
+        apiToken: settings.cfApiToken,
+      })
     }
 
     try {
@@ -1123,7 +1172,15 @@ export async function syncMediaWithR2Action(): Promise<{
 }> {
   try {
     await requireAdminSession()
-    const listRes = await listR2Objects('', '')
+    const settings = await fetchInternalCampusSettings()
+    const listRes = await listR2Objects('', '', {
+      bucket: settings.storageBucket,
+      accountId: settings.r2AccountId,
+      accessKeyId: settings.r2AccessKeyId,
+      secretAccessKey: settings.r2SecretAccessKey,
+      customDomain: settings.r2CustomDomain,
+      publicUrl: settings.publicEdgeUrl,
+    })
     const r2Files = listRes.files || []
 
     let existingAssets: { key: string }[] = []
@@ -1135,8 +1192,6 @@ export async function syncMediaWithR2Action(): Promise<{
     const existingKeySet = new Set(existingAssets.map((a) => a.key))
 
     const folders = await getMediaFolders()
-    const defaultFolderId = folders[0]?.id || null
-    const settings = await fetchInternalCampusSettings()
 
     let newCount = 0
 
@@ -1214,6 +1269,11 @@ export async function syncMediaWithR2Action(): Promise<{
     } catch {
       // ignore when invoked from script or outside request
     }
+    logger.info('media.sync', 'Completed Cloudflare R2 media sync', {
+      bucket: settings.storageBucket,
+      syncedCount: newCount,
+      totalInR2: r2Files.length,
+    })
     return {
       success: true,
       syncedCount: newCount,
@@ -1221,6 +1281,9 @@ export async function syncMediaWithR2Action(): Promise<{
     }
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Failed to sync with Cloudflare R2'
+    logger.error('media.sync', 'Cloudflare R2 media sync failed', {
+      error: serializeError(err),
+    })
     return { success: false, syncedCount: 0, totalInR2: 0, error: msg }
   }
 }

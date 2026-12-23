@@ -504,13 +504,9 @@ export function BroadcastComposer({
                 value={audienceFilter}
                 onChange={(val) => setAudienceFilter(val as string)}
                 options={[
-                  { value: 'all', label: `All Active Candidates (${audienceCounts.all || 0} students)` },
-                  { value: 'cohort_1', label: `Cohort 1 (${audienceCounts.cohort_1 || 0} students)` },
-                  { value: 'pending_verification', label: `Pending Verification (${audienceCounts.pending_verification || 0} students)` },
-                  { value: 'submitted', label: `Assessment Submitted (${audienceCounts.submitted || 0} students)` },
-                  { value: 'selected', label: `Selected / Offer Open (${audienceCounts.selected || 0} students)` },
-                  { value: 'enrolled', label: `Enrolled / Confirmed (${audienceCounts.enrolled || 0} students)` },
-                  { value: 'on_hold', label: `On Hold (${audienceCounts.on_hold || 0} students)` },
+                  { value: 'all', label: `All Form Contacts (${audienceCounts.all || 0})` },
+                  { value: 'contact', label: `Contact Form Inquiries (${audienceCounts.contact || 0})` },
+                  { value: 'project_brief', label: `Project Brief Inquiries (${audienceCounts.project_brief || 0})` },
                   { value: 'custom_emails', label: `Custom Email List (${parsedCustomEmails.length} recipient${parsedCustomEmails.length !== 1 ? 's' : ''})` },
                 ]}
                 sizeVariant="sm"

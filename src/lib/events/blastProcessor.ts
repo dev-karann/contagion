@@ -1,5 +1,5 @@
 import { db } from '@/db'
-import { emailBlasts, students, studentActivities, campusSettings } from '@/db/schema'
+import { emailBlasts, formSubmissions, campusSettings } from '@/db/schema'
 import { eq, and, lte } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
@@ -8,9 +8,7 @@ import { GLOBAL_VARIABLE_DEFAULTS, interpolateVariables } from '@/lib/globalVari
 import { getLiveGlobalVariablesMap } from '@/app/(admin)/_actions/variableActions'
 import { parseCustomRecipients } from '@/lib/customRecipients'
 
-export async function getInternalSecondarySmtpOverride(): Promise<
-  SmtpConfigOverride | undefined
-> {
+export async function getInternalSecondarySmtpOverride(): Promise<SmtpConfigOverride | undefined> {
   try {
     const [row] = await db.select().from(campusSettings).limit(1)
     if (row && row.secondarySmtpHost) {
@@ -19,8 +17,8 @@ export async function getInternalSecondarySmtpOverride(): Promise<
         port: row.secondarySmtpPort ?? 587,
         user: row.secondarySmtpUser || '',
         password: row.secondarySmtpPassword || '',
-        fromName: row.secondarySmtpFromName || 'Studio Incubator Announcements',
-        fromEmail: row.secondarySmtpFromEmail || 'announcements@studioincubator.com',
+        fromName: row.secondarySmtpFromName || 'Contagion Announcements',
+        fromEmail: row.secondarySmtpFromEmail || 'hello@contagion.com',
         secure: row.secondarySmtpSecure ?? false,
       }
     }
@@ -38,7 +36,6 @@ export async function executeEmailBlastDispatch(blast: {
   sentBy?: string
   smtpChannel?: 'primary' | 'secondary'
 }): Promise<number> {
-  const allActive = await db.select().from(students).where(eq(students.isSuspended, false))
   const isCustomEmailAudience = blast.audienceFilter === 'custom_emails'
   const customRecipients = isCustomEmailAudience
     ? parseCustomRecipients(blast.customEmails)
@@ -47,49 +44,13 @@ export async function executeEmailBlastDispatch(blast: {
   const secondaryOverride =
     blast.smtpChannel === 'secondary' ? await getInternalSecondarySmtpOverride() : undefined
 
-  let targetStudents: typeof allActive = []
-  if (!isCustomEmailAudience) {
-    if (blast.audienceFilter === 'all') {
-      targetStudents = allActive
-    } else if (blast.audienceFilter === 'cohort_1') {
-      targetStudents = allActive.filter(
-        (s) => s.cohort === 'cohort-1' || s.cohortSlug === 'cohort-1' || s.cohort === 'Cohort 1'
-      )
-    } else if (blast.audienceFilter === 'pending_verification') {
-      targetStudents = allActive.filter((s) => s.status === 'pending_verification')
-    } else if (blast.audienceFilter === 'submitted') {
-      targetStudents = allActive.filter(
-        (s) => s.status === 'submitted' || s.status === 'under_review'
-      )
-    } else if (blast.audienceFilter === 'selected') {
-      targetStudents = allActive.filter((s) => s.status === 'selected')
-    } else if (blast.audienceFilter === 'enrolled') {
-      targetStudents = allActive.filter((s) => s.status === 'enrolled')
-    } else if (blast.audienceFilter === 'on_hold') {
-      targetStudents = allActive.filter((s) => s.status === 'on_hold')
-    } else {
-      targetStudents = allActive
-    }
-  }
-
+  const liveGlobalVars: Record<string, string> = await getLiveGlobalVariablesMap().catch(() => ({}))
   let sentCount = 0
-  const liveGlobalVars: Record<string, string> = await getLiveGlobalVariablesMap().catch(
-    () => ({})
-  )
 
   if (isCustomEmailAudience) {
     for (const r of customRecipients) {
-      const matchingStudent = allActive.find(
-        (s) => s.email && s.email.toLowerCase() === r.email.toLowerCase()
-      )
-
-      const firstName =
-        matchingStudent?.name?.split(' ')[0] ||
-        r.firstName ||
-        r.name?.split(' ')[0] ||
-        'Member'
-      const fullName = matchingStudent?.name || r.name || 'Member'
-
+      const firstName = r.firstName || r.name?.split(' ')[0] || 'there'
+      const fullName = r.name || firstName
       const vars: Record<string, string> = {
         ...GLOBAL_VARIABLE_DEFAULTS,
         ...liveGlobalVars,
@@ -97,114 +58,49 @@ export async function executeEmailBlastDispatch(blast: {
         name: fullName,
         full_name: fullName,
         email: r.email,
-        phone: matchingStudent?.phone || '',
-        credits: matchingStudent?.creditsEarned
-          ? matchingStudent.creditsEarned.toLocaleString('en-IN')
-          : '2,000',
-        final_fee: matchingStudent?.finalFee
-          ? matchingStudent.finalFee.toLocaleString('en-IN')
-          : '1,48,000',
-        net_fee: matchingStudent?.netPayableFee
-          ? matchingStudent.netPayableFee.toLocaleString('en-IN')
-          : '1,48,000',
-        cohort_name: matchingStudent?.cohort || liveGlobalVars.cohort_name || 'Cohort 1',
-        status: matchingStudent?.status || 'Active',
-        deadline_date: 'TBA',
-        portal_url: matchingStudent
-          ? liveGlobalVars.portal_url || 'https://www.studioincubator.com/account'
-          : liveGlobalVars.site_url || 'https://www.studioincubator.com',
-        assessment_url: matchingStudent
-          ? liveGlobalVars.assessment_url || 'https://www.studioincubator.com/account/assessment'
-          : liveGlobalVars.site_url
-          ? `${liveGlobalVars.site_url}/apply`
-          : 'https://www.studioincubator.com/apply',
-        total_score: matchingStudent
-          ? String((matchingStudent as Record<string, unknown>).assessmentScore || 80)
-          : '80',
-        ...(r.variables || {}),
       }
-
-      const subj = interpolateVariables(blast.subject, vars)
-      const html = interpolateVariables(blast.htmlContent, vars)
-
       const res = await sendOutboundEmail({
         to: r.email,
-        subject: subj,
-        html,
-        text: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+        subject: interpolateVariables(blast.subject, vars),
+        html: interpolateVariables(blast.htmlContent, vars),
         smtpOverride: secondaryOverride,
-        metadata: {
-          blastTitle: blast.title,
-          customRecipient: r.email,
-          matchedStudentId: matchingStudent?.id,
-        },
-      })
-
-      if (res.success) {
-        sentCount++
-        if (matchingStudent) {
-          await db.insert(studentActivities).values({
-            studentId: matchingStudent.id,
-            eventType: 'email_blast',
-            title: `Broadcast: ${blast.title}`,
-            message: `Subject: ${subj}`,
-            isRead: false,
-            dispatchedToWebhook: false,
-            dispatchedToEmail: true,
-          })
-        }
-      }
+      }).catch(() => ({ success: false }))
+      if (res.success) sentCount++
     }
-  } else {
-    for (const s of targetStudents) {
-      if (!s.email) continue
+    return sentCount
+  }
 
-      const firstName = s.name?.split(' ')[0] || 'Candidate'
-      const vars: Record<string, string> = {
-        ...GLOBAL_VARIABLE_DEFAULTS,
-        ...liveGlobalVars,
-        first_name: firstName,
-        name: s.name || 'Candidate',
-        full_name: s.name || 'Candidate',
-        email: s.email,
-        phone: s.phone || '',
-        credits: (s.creditsEarned || 2000).toLocaleString('en-IN'),
-        final_fee: (s.finalFee || 148000).toLocaleString('en-IN'),
-        net_fee: (s.netPayableFee || 148000).toLocaleString('en-IN'),
-        cohort_name: s.cohort || liveGlobalVars.cohort_name || 'Cohort 1',
-        status: s.status || 'Active',
-        deadline_date: 'TBA',
-        portal_url: liveGlobalVars.portal_url || 'https://www.studioincubator.com/account',
-        assessment_url:
-          liveGlobalVars.assessment_url || 'https://www.studioincubator.com/account/assessment',
-        total_score: String((s as Record<string, unknown>).assessmentScore || 80),
-      }
+  const allSubmissions = await db.select().from(formSubmissions)
+  const filtered =
+    blast.audienceFilter === 'all'
+      ? allSubmissions
+      : allSubmissions.filter((s) => s.formName === blast.audienceFilter)
 
-      const subj = interpolateVariables(blast.subject, vars)
-      const html = interpolateVariables(blast.htmlContent, vars)
+  const seenEmails = new Set<string>()
+  for (const sub of filtered) {
+    const data = (sub.data as Record<string, unknown>) || {}
+    const email = String(data.email || '').trim().toLowerCase()
+    if (!email || seenEmails.has(email)) continue
+    seenEmails.add(email)
 
-      const res = await sendOutboundEmail({
-        to: s.email,
-        subject: subj,
-        html,
-        text: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
-        smtpOverride: secondaryOverride,
-        metadata: { blastTitle: blast.title, studentId: s.id },
-      })
-
-      if (res.success) {
-        sentCount++
-        await db.insert(studentActivities).values({
-          studentId: s.id,
-          eventType: 'email_blast',
-          title: `Broadcast: ${blast.title}`,
-          message: `Subject: ${subj}`,
-          isRead: false,
-          dispatchedToWebhook: false,
-          dispatchedToEmail: true,
-        })
-      }
+    const firstName = String(data.firstName || data.first_name || data.name || 'there').trim().split(' ')[0]
+    const fullName = String(data.name || [data.firstName || data.first_name, data.lastName || data.last_name].filter(Boolean).join(' ') || firstName).trim()
+    const vars: Record<string, string> = {
+      ...GLOBAL_VARIABLE_DEFAULTS,
+      ...liveGlobalVars,
+      first_name: firstName,
+      name: fullName,
+      full_name: fullName,
+      email,
+      phone: String(data.phone || ''),
     }
+    const res = await sendOutboundEmail({
+      to: email,
+      subject: interpolateVariables(blast.subject, vars),
+      html: interpolateVariables(blast.htmlContent, vars),
+      smtpOverride: secondaryOverride,
+    }).catch(() => ({ success: false }))
+    if (res.success) sentCount++
   }
 
   return sentCount
@@ -217,45 +113,35 @@ export async function processDueScheduledBlasts(): Promise<{
   try {
     await ensureDatabaseSchema()
     const now = new Date()
-
     const dueBlasts = await db
       .select()
       .from(emailBlasts)
       .where(and(eq(emailBlasts.status, 'scheduled'), lte(emailBlasts.scheduledAt, now)))
 
-    if (dueBlasts.length === 0) {
-      return { processedCount: 0, dispatchedEmails: 0 }
-    }
+    if (dueBlasts.length === 0) return { processedCount: 0, dispatchedEmails: 0 }
 
     let totalEmails = 0
-
-    for (const b of dueBlasts) {
-      const sentCount = await executeEmailBlastDispatch({
-        id: b.id,
-        title: b.title,
-        subject: b.subject,
-        htmlContent: b.htmlContent,
-        audienceFilter: b.audienceFilter,
-        customEmails: b.customEmails,
-        sentBy: b.sentBy || 'Scheduled Cron Dispatcher',
+    for (const blast of dueBlasts) {
+      const sent = await executeEmailBlastDispatch({
+        id: blast.id,
+        title: blast.title,
+        subject: blast.subject,
+        htmlContent: blast.htmlContent,
+        audienceFilter: blast.audienceFilter,
+        customEmails: blast.customEmails,
+        sentBy: blast.sentBy || 'System Cron',
+        smtpChannel: (blast.smtpChannel as 'primary' | 'secondary') || 'primary',
       })
-
-      totalEmails += sentCount
-
+      totalEmails += sent
       await db
         .update(emailBlasts)
-        .set({
-          status: 'sent',
-          sentAt: new Date(),
-          recipientCount: sentCount,
-          updatedAt: new Date(),
-        })
-        .where(eq(emailBlasts.id, b.id))
+        .set({ status: 'sent', sentAt: new Date(), recipientCount: sent, updatedAt: new Date() })
+        .where(eq(emailBlasts.id, blast.id))
     }
 
     try {
-      revalidatePath('/admin/inbox')
       revalidatePath('/admin/email-templates')
+      revalidatePath('/admin/inbox')
     } catch {}
 
     return { processedCount: dueBlasts.length, dispatchedEmails: totalEmails }

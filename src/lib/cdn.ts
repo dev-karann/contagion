@@ -21,13 +21,10 @@ export interface CdnResolverOptions {
   cdnBase?: string
 }
 
-const DEFAULT_CDN_BASE = (
-  process.env.NEXT_PUBLIC_CDN_URL ||
-  'https://media.studioincubator.com'
-).replace(/\/+$/, '')
+const DEFAULT_CDN_BASE = (process.env.NEXT_PUBLIC_CDN_URL || '').replace(/\/+$/, '')
 
 const DEFAULT_DRIVER: 'r2' | 'local' =
-  (process.env.NEXT_PUBLIC_STORAGE_DRIVER as 'r2' | 'local') || 'r2'
+  (process.env.NEXT_PUBLIC_STORAGE_DRIVER as 'r2' | 'local') || 'local'
 
 let activeServerConfig: { driver?: 'r2' | 'local'; cdnBase?: string } | null = null
 
@@ -80,11 +77,11 @@ export function cdnAsset(path?: string | null, options?: CdnResolverOptions): st
   }
 
   driver = driver || DEFAULT_DRIVER
-  if (driver === 'local') {
+  cdnBase = (cdnBase || DEFAULT_CDN_BASE).replace(/\/+$/, '')
+  if (driver === 'local' || !cdnBase) {
     return path.startsWith('/') ? path : `/${path}`
   }
 
-  cdnBase = (cdnBase || DEFAULT_CDN_BASE).replace(/\/+$/, '')
   const clean = path.replace(/^\/+/, '')
 
   // 1. Direct R2 folder keys: site-assets/*, blog-assets/*, campus-studio/*, etc.

@@ -361,16 +361,16 @@ export const CodeEditor = React.forwardRef<HTMLTextAreaElement, CodeEditorProps>
 
   // Keyboard shortcut handlers in textarea
   const handleTextareaKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    // Ctrl+F or Cmd+F -> Open Find
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+    // Ctrl+F or Cmd+F -> Open Find (only when built-in find & replace is enabled)
+    if (showFindReplace && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
       e.preventDefault()
       setIsFindOpen(true)
       setShowReplaceMode(false)
       return
     }
 
-    // Ctrl+H or Cmd+H -> Open Replace
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'h') {
+    // Ctrl+H or Cmd+H -> Open Replace (only when built-in find & replace is enabled)
+    if (showFindReplace && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'h') {
       e.preventDefault()
       setIsFindOpen(true)
       setShowReplaceMode(true)
@@ -713,25 +713,27 @@ export const CodeEditor = React.forwardRef<HTMLTextAreaElement, CodeEditorProps>
       {/* Editor Body: Gutter + Textarea */}
       <div className="relative flex-1 min-h-0 flex overflow-hidden">
         {/* Floating Find & Replace Panel */}
-        <CodeEditorFindReplace
-          isOpen={isFindOpen}
-          onClose={() => setIsFindOpen(false)}
-          findQuery={findQuery}
-          setFindQuery={setFindQuery}
-          replaceQuery={replaceQuery}
-          setReplaceQuery={setReplaceQuery}
-          matchCount={matches.length}
-          activeMatchIndex={activeMatchIndex}
-          onNextMatch={handleNextMatch}
-          onPrevMatch={handlePrevMatch}
-          onReplace={handleReplace}
-          onReplaceAll={handleReplaceAll}
-          caseSensitive={caseSensitive}
-          setCaseSensitive={setCaseSensitive}
-          showReplaceMode={showReplaceMode}
-          setShowReplaceMode={setShowReplaceMode}
-          theme={effectiveTheme}
-        />
+        {showFindReplace && (
+          <CodeEditorFindReplace
+            isOpen={isFindOpen}
+            onClose={() => setIsFindOpen(false)}
+            findQuery={findQuery}
+            setFindQuery={setFindQuery}
+            replaceQuery={replaceQuery}
+            setReplaceQuery={setReplaceQuery}
+            matchCount={matches.length}
+            activeMatchIndex={activeMatchIndex}
+            onNextMatch={handleNextMatch}
+            onPrevMatch={handlePrevMatch}
+            onReplace={handleReplace}
+            onReplaceAll={handleReplaceAll}
+            caseSensitive={caseSensitive}
+            setCaseSensitive={setCaseSensitive}
+            showReplaceMode={showReplaceMode}
+            setShowReplaceMode={setShowReplaceMode}
+            theme={effectiveTheme}
+          />
+        )}
 
         {/* Left Gutter: Line Numbers & Fold Chevrons with hardware-accelerated scroll sync */}
         {showLineNumbers && (

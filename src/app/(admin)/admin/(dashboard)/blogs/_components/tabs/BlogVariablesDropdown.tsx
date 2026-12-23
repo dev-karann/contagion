@@ -7,6 +7,7 @@ import {
   DEFAULT_BLOG_VARIABLES,
   type BlogVariableDefinition,
 } from '@/lib/blog/blogVariables'
+import { getEditorialBlogVariablesAction } from '@/app/(admin)/_actions/blogVariableActions'
 
 export interface BlogVariablesDropdownProps {
   onInsertVariable: (token: string) => void
@@ -20,7 +21,26 @@ export const BlogVariablesDropdown: React.FC<BlogVariablesDropdownProps> = ({
   const [isOpen, setIsOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
+  const [liveDefinitions, setLiveDefinitions] = useState<BlogVariableDefinition[]>(
+    BLOG_VARIABLE_DEFINITIONS
+  )
+  const [liveValuesMap, setLiveValuesMap] = useState<Record<string, string>>(DEFAULT_BLOG_VARIABLES)
   const dropdownRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!isOpen) return
+    let active = true
+    getEditorialBlogVariablesAction()
+      .then((res) => {
+        if (!active) return
+        if (res.variables?.length) setLiveDefinitions(res.variables)
+        if (res.valuesMap) setLiveValuesMap(res.valuesMap)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [isOpen])
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -39,16 +59,16 @@ export const BlogVariablesDropdown: React.FC<BlogVariablesDropdownProps> = ({
 
   // Filter variables by search query
   const filteredVariables = useMemo(() => {
-    if (!searchQuery.trim()) return BLOG_VARIABLE_DEFINITIONS
+    if (!searchQuery.trim()) return liveDefinitions
     const q = searchQuery.toLowerCase().trim()
-    return BLOG_VARIABLE_DEFINITIONS.filter(
+    return liveDefinitions.filter(
       (v) =>
         v.key.toLowerCase().includes(q) ||
         v.label.toLowerCase().includes(q) ||
-        v.defaultValue.toLowerCase().includes(q) ||
+        (liveValuesMap[v.key] || v.defaultValue).toLowerCase().includes(q) ||
         v.category.toLowerCase().includes(q)
     )
-  }, [searchQuery])
+  }, [searchQuery, liveDefinitions, liveValuesMap])
 
   // Group variables by category
   const groupedVariables = useMemo(() => {
@@ -106,7 +126,7 @@ export const BlogVariablesDropdown: React.FC<BlogVariablesDropdownProps> = ({
                 <span>Dynamic Global Variables</span>
               </div>
               <span className="text-3xs font-mono font-medium text-fg-3">
-                {BLOG_VARIABLE_DEFINITIONS.length} tokens
+                {liveDefinitions.length} tokens
               </span>
             </div>
 
@@ -138,7 +158,7 @@ export const BlogVariablesDropdown: React.FC<BlogVariablesDropdownProps> = ({
                   </div>
                   <div className="space-y-1">
                     {items.map((item) => {
-                      const liveVal = DEFAULT_BLOG_VARIABLES[item.key] || item.defaultValue
+                      const liveVal = liveValuesMap[item.key] ?? item.defaultValue
                       const isCopied = copiedKey === item.key
 
                       return (

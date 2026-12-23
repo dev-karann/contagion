@@ -9,15 +9,23 @@ import {
   BookOpen,
   Sparkles,
   FolderTree,
+  Tag,
   Boxes,
   X,
+  RotateCcw,
 } from 'lucide-react'
 import { type BlogPost, type BlogCategory } from '@/db/schema'
+import { bulkUpdateBlogPostsAction } from '@/app/(admin)/_actions/blogActions'
 import {
-  deleteBlogPostAction,
-  bulkUpdateBlogPostsAction,
-  bulkDeleteBlogPostsAction,
-} from '@/app/(admin)/_actions/blogActions'
+  softDeleteBlogPostAction,
+  bulkSoftDeleteBlogPostsAction,
+  restoreBlogPostFromTrashAction,
+  bulkRestoreBlogPostsFromTrashAction,
+  permanentlyDeleteBlogPostAction,
+  bulkPermanentlyDeleteBlogPostsAction,
+  emptyBlogTrashAction,
+} from '@/app/(admin)/_actions/blogDeletionActions'
+import { createBlogDraftFromImportAction } from '@/app/(admin)/_actions/blogImportActions'
 import {
   type ActiveBlogLockInfo,
   checkOrAcquireBlogLockAction,
@@ -26,7 +34,7 @@ import {
 import { CustomSelect } from '@/components/ui/form/CustomSelect'
 import { BlogEditorModal } from './BlogEditorModal'
 import { QuickEditBlogDrawer } from './QuickEditBlogDrawer'
-import BlogImportModal from './BlogImportModal'
+import BlogImportModal, { type BlogImportSubmitMeta } from './BlogImportModal'
 import { AiArticleGeneratorModal } from './modals/AiArticleGeneratorModal'
 import { CreateArticleModal } from './modals/CreateArticleModal'
 import { BlogFilterBar } from './BlogFilterBar'
@@ -142,14 +150,16 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
     return Array.from(names).sort((a, b) => a.localeCompare(b))
   }, [authors, posts])
 
-  // Status counts
+  // Active vs Trashed partitioning
   const counts = React.useMemo(() => {
+    const active = posts.filter((p) => p.status !== 'trash')
     return {
-      all: posts.length,
-      published: posts.filter((p) => p.status === 'published' && !isBlogScheduled(p.status, p.publishedAt)).length,
-      scheduled: posts.filter((p) => isBlogScheduled(p.status, p.publishedAt)).length,
-      draft: posts.filter((p) => p.status === 'draft').length,
-      archived: posts.filter((p) => p.status === 'archived').length,
+      all: active.length,
+      published: active.filter((p) => p.status === 'published' && !isBlogScheduled(p.status, p.publishedAt)).length,
+      scheduled: active.filter((p) => isBlogScheduled(p.status, p.publishedAt)).length,
+      draft: active.filter((p) => p.status === 'draft').length,
+      archived: active.filter((p) => p.status === 'archived').length,
+      trash: posts.filter((p) => p.status === 'trash').length,
     }
   }, [posts])
 
@@ -165,9 +175,14 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
         (post.authorName && post.authorName.toLowerCase().includes(q))
 
       const isPostScheduled = isBlogScheduled(post.status, post.publishedAt)
+      const isTrash = post.status === 'trash'
 
       const matchesStatus =
-        statusFilter === 'all'
+        statusFilter === 'trash'
+          ? isTrash
+          : isTrash
+          ? false
+          : statusFilter === 'all'
           ? true
           : statusFilter === 'scheduled'
           ? isPostScheduled
@@ -239,6 +254,7 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
   }
   const handleStatusFilterChange = (val: string) => {
     setStatusFilter(val)
+    setSelectedIds(new Set())
     setCurrentPage(1)
   }
   const handleSelectedCategoriesChange = (cats: string[]) => {
@@ -353,27 +369,61 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
     const ids = Array.from(selectedIds)
     if (ids.length === 0) return
 
+    if (statusFilter === 'trash') {
+      setConfirmDialog({
+        isOpen: true,
+        title: 'Permanently Delete Selected Articles',
+        description: `Are you sure you want to permanently delete ${ids.length} trashed article(s) along with ALL revision history, SEO metadata, JSON-LD schemas, and redirects? This cannot be undone.`,
+        confirmLabel: `Delete Forever (${ids.length})`,
+        cancelLabel: 'Cancel',
+        variant: 'danger',
+        requireConfirmationText: 'CONFIRM',
+        onConfirm: async () => {
+          setIsBatchOperating(true)
+          const res = await bulkPermanentlyDeleteBlogPostsAction(ids)
+          setIsBatchOperating(false)
+
+          if (res.success) {
+            setPosts((prev) => prev.filter((p) => !selectedIds.has(p.id)))
+            setSelectedIds(new Set())
+          } else {
+            setConfirmDialog({
+              isOpen: true,
+              title: 'Delete Failed',
+              description: res.error || 'Failed to permanently delete selected articles.',
+              confirmLabel: 'Dismiss',
+              cancelLabel: '',
+              variant: 'danger',
+              onConfirm: () => {},
+            })
+          }
+        },
+      })
+      return
+    }
+
     setConfirmDialog({
       isOpen: true,
-      title: 'Delete Selected Articles',
-      description: `Are you sure you want to permanently delete ${ids.length} selected article(s)? This action cannot be undone.`,
-      confirmLabel: `Delete ${ids.length} Article${ids.length > 1 ? 's' : ''}`,
+      title: 'Move Selected Articles to Trash',
+      description: `Move ${ids.length} selected article(s) to Trash? They will be hidden from the website and can be restored anytime from the Trash tab.`,
+      confirmLabel: `Move ${ids.length} to Trash`,
       cancelLabel: 'Cancel',
-      variant: 'danger',
-      requireConfirmationText: 'CONFIRM',
+      variant: 'yellow',
       onConfirm: async () => {
         setIsBatchOperating(true)
-        const res = await bulkDeleteBlogPostsAction(ids)
+        const res = await bulkSoftDeleteBlogPostsAction(ids)
         setIsBatchOperating(false)
 
         if (res.success) {
-          setPosts((prev) => prev.filter((p) => !selectedIds.has(p.id)))
+          setPosts((prev) =>
+            prev.map((p) => (selectedIds.has(p.id) ? { ...p, status: 'trash', deletedAt: new Date() } : p))
+          )
           setSelectedIds(new Set())
         } else {
           setConfirmDialog({
             isOpen: true,
-            title: 'Delete Failed',
-            description: res.error || 'Failed to delete selected articles.',
+            title: 'Move to Trash Failed',
+            description: res.error || 'Failed to move selected articles to Trash.',
             confirmLabel: 'Dismiss',
             cancelLabel: '',
             variant: 'danger',
@@ -384,23 +434,88 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
     })
   }
 
+  const handleBulkRestoreFromTrash = async () => {
+    const ids = Array.from(selectedIds)
+    if (ids.length === 0) return
+    setIsBatchOperating(true)
+    const res = await bulkRestoreBlogPostsFromTrashAction(ids)
+    setIsBatchOperating(false)
+
+    if (res.success) {
+      setPosts((prev) =>
+        prev.map((p) => (selectedIds.has(p.id) ? { ...p, status: 'draft', deletedAt: null } : p))
+      )
+      setSelectedIds(new Set())
+    }
+  }
+
   const handleDelete = (id: number, title: string) => {
     setConfirmDialog({
       isOpen: true,
-      title: 'Delete Article',
+      title: 'Move Article to Trash',
       description: (
         <span>
-          Are you sure you want to permanently delete article{' '}
-          <strong className="text-[var(--ink)] font-semibold">"{title}"</strong>? This action cannot be undone.
+          Move <strong className="text-[var(--ink)] font-semibold">&quot;{title}&quot;</strong> to Trash? It will be unpublished and hidden from the site. You can restore it or delete it forever from the Trash tab.
         </span>
       ),
-      confirmLabel: 'Delete Article',
+      confirmLabel: 'Move to Trash',
+      cancelLabel: 'Cancel',
+      variant: 'yellow',
+      onConfirm: async () => {
+        startTransition(async () => {
+          const res = await softDeleteBlogPostAction(id)
+          if (res.success) {
+            setPosts((prev) =>
+              prev.map((p) => (p.id === id ? { ...p, status: 'trash', deletedAt: new Date() } : p))
+            )
+            setSelectedIds((prev) => {
+              const next = new Set(prev)
+              next.delete(id)
+              return next
+            })
+          } else {
+            setConfirmDialog({
+              isOpen: true,
+              title: 'Move to Trash Failed',
+              description: res.error || 'Failed to move article to Trash.',
+              confirmLabel: 'Dismiss',
+              cancelLabel: '',
+              variant: 'danger',
+              onConfirm: () => {},
+            })
+          }
+        })
+      },
+    })
+  }
+
+  const handleRestoreFromTrash = (id: number) => {
+    startTransition(async () => {
+      const res = await restoreBlogPostFromTrashAction(id)
+      if (res.success) {
+        setPosts((prev) =>
+          prev.map((p) => (p.id === id ? { ...p, status: 'draft', deletedAt: null } : p))
+        )
+      }
+    })
+  }
+
+  const handlePermanentDelete = (id: number, title: string) => {
+    setConfirmDialog({
+      isOpen: true,
+      title: 'Delete Article Forever',
+      description: (
+        <span>
+          Permanently erase <strong className="text-[var(--ink)] font-semibold">&quot;{title}&quot;</strong> along with ALL revision snapshots, SEO metadata, JSON-LD schemas, and redirects? This frees the URL slug and cannot be undone.
+        </span>
+      ),
+      confirmLabel: 'Delete Forever',
       cancelLabel: 'Cancel',
       variant: 'danger',
       requireConfirmationText: 'CONFIRM',
       onConfirm: async () => {
         startTransition(async () => {
-          const res = await deleteBlogPostAction(id)
+          const res = await permanentlyDeleteBlogPostAction(id)
           if (res.success) {
             setPosts((prev) => prev.filter((p) => p.id !== id))
             setSelectedIds((prev) => {
@@ -411,13 +526,37 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
           } else {
             setConfirmDialog({
               isOpen: true,
-              title: 'Delete Failed',
+              title: 'Permanent Delete Failed',
               description: res.error || 'Failed to delete article.',
               confirmLabel: 'Dismiss',
               cancelLabel: '',
               variant: 'danger',
               onConfirm: () => {},
             })
+          }
+        })
+      },
+    })
+  }
+
+  const handleEmptyTrash = () => {
+    const trashCount = counts.trash
+    if (trashCount === 0) return
+
+    setConfirmDialog({
+      isOpen: true,
+      title: `Empty Trash (${trashCount} Article${trashCount > 1 ? 's' : ''})`,
+      description: `Permanently delete all ${trashCount} article(s) in Trash along with ALL revision history, SEO metadata, JSON-LD schemas, and redirects? This cannot be undone.`,
+      confirmLabel: 'Empty Trash Forever',
+      cancelLabel: 'Cancel',
+      variant: 'danger',
+      requireConfirmationText: 'CONFIRM',
+      onConfirm: async () => {
+        startTransition(async () => {
+          const res = await emptyBlogTrashAction()
+          if (res.success) {
+            setPosts((prev) => prev.filter((p) => p.status !== 'trash'))
+            setSelectedIds(new Set())
           }
         })
       },
@@ -467,33 +606,29 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
     })
   }
 
-  const handleImportSuccess = (imported: ImportedBlogPostData) => {
-    const categoryMatch = categories.find(
-      (c) => c.name.toLowerCase() === imported.category?.toLowerCase()
-    )
-
-    const partialPost: Partial<BlogPost> = {
-      title: imported.title || 'Imported Article',
-      slug: imported.slug || '',
-      categorySlug: categoryMatch ? categoryMatch.slug : 'agentic-ai',
-      status: 'draft',
-      readingTime: imported.readingTime || '4 min read',
-      updatedDateText: imported.updatedDateText || '3 Nov 2026',
-      authorName: imported.authorName || 'Juily Gite',
-      authorRole: 'Faculty & Design Lead',
-      authorAvatarText: imported.authorAvatarText || 'J',
-      featuredImage: imported.featuredImage || '/images/ux-ui-designer-ai-product-design-course-pune.jpg',
-      featuredImageAlt: imported.featuredImageAlt || '',
-      inShortLabel: imported.inShortLabel || 'In short · ' + (imported.title || 'Article'),
-      inShortText: imported.inShortText || '',
-      contentMarkdown: imported.contentMarkdown || '',
-      faqs: imported.faqs ? (imported.faqs.map((f, i) => ({ id: `faq-${i}`, ...f })) as any) : [],
-      metaTitle: imported.title || '',
-      metaDescription: imported.inShortText || '',
+  const handleImportSuccess = async (
+    imported: ImportedBlogPostData,
+    meta?: BlogImportSubmitMeta
+  ) => {
+    const res = await createBlogDraftFromImportAction(imported, {
+      slugOverride: meta?.slugOverride,
+      parseWarnings: meta?.parseWarnings,
+    })
+    if (!res.success || !res.data) {
+      throw new Error(res.error || 'Failed to save imported draft to database.')
     }
 
-    setSelectedPost(partialPost)
-    setEditorOpen(true)
+    if (typeof window !== 'undefined' && Array.isArray(res.warnings) && res.warnings.length > 0) {
+      const storageKey = `si_blog_import_warnings_${res.data.uuid || res.data.id}`
+      try {
+        window.sessionStorage.setItem(storageKey, JSON.stringify(res.warnings))
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    setPosts((prev) => [res.data!, ...prev])
+    router.push(`/admin/blogs/${res.data.uuid || res.data.id}`)
   }
 
   const handlePostSaved = (saved: BlogPost) => {
@@ -518,7 +653,7 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
               Blog &amp; Editorial CMS
             </h1>
             <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-[var(--fg-2)] font-mono font-medium">
-              {posts.length} Articles
+              {counts.all} Articles
             </span>
           </div>
           <p className="text-xs sm:text-sm text-[var(--fg-2)] max-w-xl">
@@ -539,6 +674,13 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
             >
               <FolderTree className="w-3.5 h-3.5" />
               <span>Categories</span>
+            </Link>
+            <Link
+              href="/admin/blogs/tags"
+              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--fg-3)] hover:text-[var(--ink)] transition-colors"
+            >
+              <Tag className="w-3.5 h-3.5" />
+              <span>Tags</span>
             </Link>
             <Link
               href="/admin/blogs/components"
@@ -594,9 +736,10 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
         availableAuthorNames={availableAuthorNames}
         counts={counts}
         totalFiltered={totalItems}
-        totalArticles={posts.length}
+        totalArticles={statusFilter === 'trash' ? counts.trash : counts.all}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={handleResetFilters}
+        onEmptyTrash={handleEmptyTrash}
       />
 
       {/* Posts Table */}
@@ -642,6 +785,8 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
                     onToggleSelect={toggleSelectPost}
                     onQuickEdit={handleQuickEdit}
                     onDelete={handleDelete}
+                    onRestore={(id) => handleRestoreFromTrash(id)}
+                    onPermanentDelete={handlePermanentDelete}
                     onLockedClick={handleLockedClick}
                   />
                 ))
@@ -676,49 +821,74 @@ export const BlogListClient: React.FC<BlogListClientProps> = ({
             </span>
           </div>
 
-          {/* Bulk Status */}
-          <button
-            type="button"
-            disabled={isBatchOperating}
-            onClick={() => handleBulkStatusChange('published')}
-            className="rounded-lg bg-emerald-600 px-3 py-1 text-xs font-bold text-white hover:bg-emerald-500 transition-colors cursor-pointer"
-          >
-            Publish
-          </button>
-          <button
-            type="button"
-            disabled={isBatchOperating}
-            onClick={() => handleBulkStatusChange('draft')}
-            className="rounded-lg bg-amber-600 px-3 py-1 text-xs font-bold text-white hover:bg-amber-500 transition-colors cursor-pointer"
-          >
-            Move to Draft
-          </button>
+          {statusFilter === 'trash' ? (
+            <>
+              <button
+                type="button"
+                disabled={isBatchOperating}
+                onClick={handleBulkRestoreFromTrash}
+                className="rounded-lg bg-emerald-600 px-3 py-1 text-xs font-bold text-white hover:bg-emerald-500 transition-colors cursor-pointer inline-flex items-center gap-1"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Restore to Draft
+              </button>
+              <button
+                type="button"
+                disabled={isBatchOperating}
+                onClick={handleBulkDelete}
+                className="rounded-lg bg-rose-600 px-3 py-1 text-xs font-bold text-white hover:bg-rose-500 transition-colors cursor-pointer flex items-center gap-1"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                Delete Forever
+              </button>
+            </>
+          ) : (
+            <>
+              {/* Bulk Status */}
+              <button
+                type="button"
+                disabled={isBatchOperating}
+                onClick={() => handleBulkStatusChange('published')}
+                className="rounded-lg bg-emerald-600 px-3 py-1 text-xs font-bold text-white hover:bg-emerald-500 transition-colors cursor-pointer"
+              >
+                Publish
+              </button>
+              <button
+                type="button"
+                disabled={isBatchOperating}
+                onClick={() => handleBulkStatusChange('draft')}
+                className="rounded-lg bg-amber-600 px-3 py-1 text-xs font-bold text-white hover:bg-amber-500 transition-colors cursor-pointer"
+              >
+                Move to Draft
+              </button>
 
-          {/* Bulk Category Assign */}
-          <div className="w-44 text-ink">
-            <CustomSelect
-              value={batchCategory}
-              onChange={(val) => {
-                setBatchCategory(val)
-                handleBulkCategoryChange(val)
-              }}
-              searchable
-              searchPlaceholder="Search category to assign..."
-              placeholder="Assign Category..."
-              options={categoryOptions}
-            />
-          </div>
+              {/* Bulk Category Assign */}
+              <div className="w-44 text-ink">
+                <CustomSelect
+                  value={batchCategory}
+                  onChange={(val) => {
+                    setBatchCategory(val)
+                    handleBulkCategoryChange(val)
+                  }}
+                  searchable
+                  searchPlaceholder="Search category to assign..."
+                  placeholder="Assign Category..."
+                  options={categoryOptions}
+                />
+              </div>
 
-          {/* Bulk Delete */}
-          <button
-            type="button"
-            disabled={isBatchOperating}
-            onClick={handleBulkDelete}
-            className="rounded-lg border border-rose-500/50 bg-rose-950/60 text-rose-300 px-2.5 py-1 text-xs font-semibold hover:bg-rose-900 transition-colors cursor-pointer flex items-center gap-1"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            Delete
-          </button>
+              {/* Bulk Move to Trash */}
+              <button
+                type="button"
+                disabled={isBatchOperating}
+                onClick={handleBulkDelete}
+                className="rounded-lg border border-rose-500/50 bg-rose-950/60 text-rose-300 px-2.5 py-1 text-xs font-semibold hover:bg-rose-900 transition-colors cursor-pointer flex items-center gap-1"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                Move to Trash
+              </button>
+            </>
+          )}
 
           {/* Deselect All */}
           <button

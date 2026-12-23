@@ -9,12 +9,15 @@ import {
   type BlogPostFaqItem,
   type AiGatewaySetting,
 } from '@/db/schema'
-import { eq, or, ilike, desc, sql } from 'drizzle-orm'
+import { eq, or, ilike, desc, sql, and, ne } from 'drizzle-orm'
+import { ensureDatabaseSchema } from '@/db/autoMigrate'
 import { calculateReadingTime } from '@/app/(admin)/admin/(dashboard)/blogs/_components/types'
 import { formatAiSuccess, formatAiError } from '../responseFormatter'
 import type { CreateBlogAiInput, UpdateBlogAiInput, AiResponse } from '../types'
 import { resolveAuthorCredentials } from './authorResolver'
 import { auditBlogPost } from './blogAuditService'
+import { softDeleteBlogPostsByIds, permanentlyPurgeBlogPostsByIds } from '@/lib/blog/blogDeletion'
+import { revalidateBlogPublicPaths, syncBlogPageMetadata } from '@/lib/blog/scheduledPublisher'
 
 export function extractTocItems(markdown: string): BlogPostTocItem[] {
   const headings: BlogPostTocItem[] = []
@@ -48,8 +51,22 @@ export async function validateEmbeddedShortcodes(
   }
 
   const embeddedSlugs = Array.from(new Set(matches.map((m) => m[1])))
-  // Native/builtin archetypes that don't need database block records
-  const builtins = new Set(['html', 'custom_html', 'callout', 'quote', 'stat', 'metric', 'notice', 'alert', 'takeaways', 'video'])
+  // Native/builtin archetypes and presets that don't need database block records
+  const builtins = new Set([
+    'html',
+    'custom_html',
+    'callout',
+    'quote',
+    'stat',
+    'metric',
+    'notice',
+    'alert',
+    'takeaways',
+    'video',
+    'spacer',
+    'cohort-1-launch',
+    'fee-credit-banner',
+  ])
 
   const allBlocks = await db.select({ slug: contentBlocks.slug }).from(contentBlocks)
   const dbSlugs = new Set(allBlocks.map((b) => b.slug))
@@ -73,6 +90,22 @@ export function sanitizeMediaUrl(url?: string | null): string {
   return url.replace(/^https?:\/\/localhost(:\d+)?/i, '')
 }
 
+async function resolveCategorySlug(categorySlug?: string, categoryName?: string): Promise<string> {
+  const raw = categorySlug?.trim() || categoryName?.trim()
+  if (!raw) return 'agentic-ai'
+  const allCats = await db.select({ slug: blogCategories.slug, name: blogCategories.name }).from(blogCategories)
+  const matched = allCats.find(
+    (c) => c.slug.toLowerCase() === raw.toLowerCase() || c.name.toLowerCase() === raw.toLowerCase()
+  )
+  return matched ? matched.slug : categorySlug?.trim() || 'agentic-ai'
+}
+
+function normalizeKeywords(keywords?: string | string[] | null): string | undefined {
+  if (keywords === undefined || keywords === null) return undefined
+  if (Array.isArray(keywords)) return keywords.map((k) => String(k).trim()).filter(Boolean).join(', ')
+  return keywords.trim()
+}
+
 export async function listBlogsForAi(params: {
   search?: string
   categorySlug?: string
@@ -81,6 +114,7 @@ export async function listBlogsForAi(params: {
   offset?: number
 }): Promise<AiResponse> {
   try {
+    await ensureDatabaseSchema()
     const limit = Math.min(params.limit || 20, 50)
     const offset = params.offset || 0
 
@@ -90,13 +124,15 @@ export async function listBlogsForAi(params: {
     }
     if (params.status && params.status !== 'all') {
       conditions.push(eq(blogPosts.status, params.status))
+    } else {
+      conditions.push(ne(blogPosts.status, 'trash'))
     }
     if (params.search && params.search.trim()) {
       const q = `%${params.search.trim()}%`
       conditions.push(or(ilike(blogPosts.title, q), ilike(blogPosts.inShortText, q)))
     }
 
-    let query = db
+    const query = db
       .select({
         id: blogPosts.id,
         uuid: blogPosts.uuid,
@@ -105,12 +141,16 @@ export async function listBlogsForAi(params: {
         categorySlug: blogPosts.categorySlug,
         status: blogPosts.status,
         readingTime: blogPosts.readingTime,
+        updatedDateText: blogPosts.updatedDateText,
         publishedAt: blogPosts.publishedAt,
         authorName: blogPosts.authorName,
         featuredImage: blogPosts.featuredImage,
         showFeaturedImageOnPage: blogPosts.showFeaturedImageOnPage,
         showPreTextOnPage: blogPosts.showPreTextOnPage,
         showInShortOnPage: blogPosts.showInShortOnPage,
+        faqTitle: blogPosts.faqTitle,
+        keywords: blogPosts.keywords,
+        sidebarCohortOverride: blogPosts.sidebarCohortOverride,
         generatedByAi: blogPosts.generatedByAi,
         tags: blogPosts.tags,
         createdAt: blogPosts.createdAt,
@@ -118,7 +158,7 @@ export async function listBlogsForAi(params: {
       .from(blogPosts)
 
     const posts = conditions.length > 0
-      ? await query.where(conditions.length === 1 ? conditions[0] : sql`${conditions[0]} AND ${conditions[1]}`).orderBy(desc(blogPosts.createdAt)).limit(limit).offset(offset)
+      ? await query.where(and(...conditions)).orderBy(desc(blogPosts.createdAt)).limit(limit).offset(offset)
       : await query.orderBy(desc(blogPosts.createdAt)).limit(limit).offset(offset)
 
     return formatAiSuccess('BLOGS_LISTED', `Retrieved ${posts.length} articles.`, {
@@ -169,6 +209,7 @@ export function resolveBlogCondition(identifier: BlogIdentifier) {
 
 export async function getBlogForAi(identifier: BlogIdentifier): Promise<AiResponse> {
   try {
+    await ensureDatabaseSchema()
     const condition = resolveBlogCondition(identifier)
     if (!condition) {
       return formatAiError({
@@ -204,6 +245,7 @@ export async function createBlogForAi(
   settings?: AiGatewaySetting
 ): Promise<AiResponse> {
   try {
+    await ensureDatabaseSchema()
     if (!input.title || !input.title.trim()) {
       return formatAiError({
         code: 'VALIDATION_FAILED',
@@ -221,7 +263,7 @@ export async function createBlogForAi(
     }
 
     // Category validation & allowed categories whitelist check
-    const categorySlug = input.categorySlug?.trim() || 'agentic-ai'
+    const categorySlug = await resolveCategorySlug(input.categorySlug, input.category)
     if (settings?.allowedCategorySlugs && settings.allowedCategorySlugs.length > 0) {
       if (!settings.allowedCategorySlugs.includes(categorySlug)) {
         return formatAiError({
@@ -265,7 +307,7 @@ export async function createBlogForAi(
     const finalSlug = existingWithSlug ? `${baseSlug}-${Math.floor(1000 + Math.random() * 9000)}` : baseSlug
 
     const uuid = crypto.randomUUID()
-    const readingTime = calculateReadingTime(cleanedMarkdown)
+    const readingTime = input.readingTime?.trim() || calculateReadingTime(cleanedMarkdown)
     const tocItems = extractTocItems(cleanedMarkdown)
 
     // Formatted FAQs
@@ -283,20 +325,26 @@ export async function createBlogForAi(
     const authorUserId = resolvedAuthor.authorUserId
     const authorName = input.authorName?.trim() || resolvedAuthor.authorName
     const authorRole = input.authorRole?.trim() || resolvedAuthor.authorRole
-    const authorAvatarText = resolvedAuthor.authorAvatarText
+    const authorAvatarText = input.authorAvatarText?.trim() || resolvedAuthor.authorAvatarText
     const authorAvatarImage = input.authorAvatarImage?.trim() || resolvedAuthor.authorAvatarImage
     const authorBio = input.authorBio?.trim() || resolvedAuthor.authorBio
 
     const status = input.status || 'draft'
     let publishedAt: Date = new Date()
-    if (status === 'scheduled' && input.scheduledAt) {
-      const scheduledDate = new Date(input.scheduledAt)
-      if (!isNaN(scheduledDate.getTime())) {
-        publishedAt = scheduledDate
+    const targetDateStr = status === 'scheduled' ? input.scheduledAt || input.publishedAt : input.publishedAt
+    if (targetDateStr) {
+      const parsedDate = new Date(targetDateStr)
+      if (!isNaN(parsedDate.getTime())) {
+        publishedAt = parsedDate
       }
     }
+    const updatedDateText =
+      input.updatedDateText?.trim() ||
+      publishedAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
     const featuredImage = sanitizeMediaUrl(input.featuredImage)
+    const showInShort = input.showInShortOnPage !== undefined ? Boolean(input.showInShortOnPage) : true
+    const inShortTextVal = input.inShortText?.trim() || (showInShort ? input.title.trim() : '')
 
     const [inserted] = await db
       .insert(blogPosts)
@@ -307,6 +355,7 @@ export async function createBlogForAi(
         categorySlug,
         status,
         publishedAt,
+        updatedDateText,
         readingTime,
         authorUserId,
         authorName,
@@ -317,20 +366,31 @@ export async function createBlogForAi(
         featuredImage,
         featuredImageAlt: input.featuredImageAlt?.trim() || input.title.trim(),
         showFeaturedImageOnPage: input.showFeaturedImageOnPage !== undefined ? Boolean(input.showFeaturedImageOnPage) : true,
+        preText: input.preText?.trim() || null,
         showPreTextOnPage: input.showPreTextOnPage !== undefined ? Boolean(input.showPreTextOnPage) : true,
-        showInShortOnPage: input.showInShortOnPage !== undefined ? Boolean(input.showInShortOnPage) : true,
-        inShortLabel: `In short · ${input.title.trim()}`,
-        inShortText: input.inShortText?.trim() || input.title.trim(),
+        showInShortOnPage: showInShort,
+        inShortLabel: input.inShortLabel?.trim() || `In short · ${input.title.trim()}`,
+        inShortText: inShortTextVal,
         contentMarkdown: cleanedMarkdown,
         tocItems,
+        faqTitle: input.faqTitle?.trim() || null,
         faqs,
+        nextInSeriesTitle: input.nextInSeriesTitle?.trim() || null,
+        nextInSeriesHref: input.nextInSeriesHref?.trim() || null,
         tags: input.tags && input.tags.length > 0 ? input.tags : ['AI agents', 'AI product design'],
+        sidebarCohortOverride: input.sidebarCohortOverride ?? null,
         metaTitle: input.metaTitle?.trim() || input.title.trim(),
-        metaDescription: input.metaDescription?.trim() || input.inShortText?.trim() || input.title.trim(),
+        metaDescription: input.metaDescription?.trim() || (showInShort ? inShortTextVal : '') || input.title.trim(),
+        keywords: normalizeKeywords(input.keywords) ?? null,
+        ogImage: input.ogImage?.trim() || null,
+        canonicalUrl: input.canonicalUrl?.trim() || null,
         generatedByAi: true,
         aiApiKeyId: apiKeyId || null,
       })
       .returning()
+
+    await syncBlogPageMetadata(inserted).catch(() => {})
+    revalidateBlogPublicPaths([inserted.slug])
 
     const audit = auditBlogPost(inserted)
 
@@ -367,6 +427,7 @@ export async function updateBlogForAi(
   settings?: AiGatewaySetting
 ): Promise<AiResponse> {
   try {
+    await ensureDatabaseSchema()
     let condition
     if (identifier.uuid) condition = eq(blogPosts.uuid, identifier.uuid)
     else if (identifier.id) condition = eq(blogPosts.id, identifier.id)
@@ -393,14 +454,36 @@ export async function updateBlogForAi(
     }
 
     if (input.title) updates.title = input.title.trim()
-    if (input.inShortText) updates.inShortText = input.inShortText.trim()
+    if (input.preText !== undefined) updates.preText = input.preText?.trim() || null
+    if (input.inShortLabel !== undefined) updates.inShortLabel = input.inShortLabel?.trim() || null
+    if (input.inShortText !== undefined) updates.inShortText = input.inShortText.trim()
+    if (input.updatedDateText !== undefined) updates.updatedDateText = input.updatedDateText.trim()
+    if (input.readingTime !== undefined) updates.readingTime = input.readingTime.trim()
+    if (input.scheduledAt || input.publishedAt) {
+      const parsedDate = new Date((input.scheduledAt || input.publishedAt)!)
+      if (!isNaN(parsedDate.getTime())) updates.publishedAt = parsedDate
+    } else if (
+      input.status === 'published' &&
+      existing.publishedAt &&
+      new Date(existing.publishedAt).getTime() > Date.now()
+    ) {
+      // Transitioning a future-scheduled post to live published sets publishedAt to now
+      updates.publishedAt = new Date()
+    }
     if (input.featuredImage !== undefined) updates.featuredImage = sanitizeMediaUrl(input.featuredImage)
     if (input.featuredImageAlt !== undefined) updates.featuredImageAlt = input.featuredImageAlt
     if (input.showFeaturedImageOnPage !== undefined) updates.showFeaturedImageOnPage = Boolean(input.showFeaturedImageOnPage)
     if (input.showPreTextOnPage !== undefined) updates.showPreTextOnPage = Boolean(input.showPreTextOnPage)
     if (input.showInShortOnPage !== undefined) updates.showInShortOnPage = Boolean(input.showInShortOnPage)
-    if (input.metaTitle) updates.metaTitle = input.metaTitle.trim()
-    if (input.metaDescription) updates.metaDescription = input.metaDescription.trim()
+    if (input.faqTitle !== undefined) updates.faqTitle = input.faqTitle?.trim() || null
+    if (input.sidebarCohortOverride !== undefined) updates.sidebarCohortOverride = input.sidebarCohortOverride
+    if (input.metaTitle !== undefined) updates.metaTitle = input.metaTitle.trim()
+    if (input.metaDescription !== undefined) updates.metaDescription = input.metaDescription.trim()
+    if (input.keywords !== undefined) updates.keywords = normalizeKeywords(input.keywords) ?? null
+    if (input.canonicalUrl !== undefined) updates.canonicalUrl = input.canonicalUrl?.trim() || null
+    if (input.ogImage !== undefined) updates.ogImage = input.ogImage?.trim() || null
+    if (input.nextInSeriesTitle !== undefined) updates.nextInSeriesTitle = input.nextInSeriesTitle?.trim() || null
+    if (input.nextInSeriesHref !== undefined) updates.nextInSeriesHref = input.nextInSeriesHref?.trim() || null
     if (input.tags) updates.tags = input.tags
     if (input.status) updates.status = input.status
     if (input.authorName !== undefined) updates.authorName = input.authorName.trim()
@@ -410,21 +493,26 @@ export async function updateBlogForAi(
     if (input.authorAvatarText !== undefined) updates.authorAvatarText = input.authorAvatarText.trim()
     if (input.authorAvatarImage !== undefined) updates.authorAvatarImage = input.authorAvatarImage.trim() || null
 
-    if (input.categorySlug) {
+    if (input.categorySlug || input.category) {
+      const resolvedCat = await resolveCategorySlug(input.categorySlug, input.category)
       if (settings?.allowedCategorySlugs && settings.allowedCategorySlugs.length > 0) {
-        if (!settings.allowedCategorySlugs.includes(input.categorySlug)) {
+        if (!settings.allowedCategorySlugs.includes(resolvedCat)) {
           return formatAiError({
             code: 'CATEGORY_NOT_ALLOWED',
-            issue: `Category '${input.categorySlug}' is not in allowed categories whitelist.`,
+            issue: `Category '${resolvedCat}' is not in allowed categories whitelist.`,
             resolution: `Allowed: [${settings.allowedCategorySlugs.join(', ')}]`,
           })
         }
       }
-      updates.categorySlug = input.categorySlug
+      updates.categorySlug = resolvedCat
     }
 
     if (input.contentMarkdown) {
-      const shortcodeCheck = await validateEmbeddedShortcodes(input.contentMarkdown)
+      const cleanBody = input.contentMarkdown
+        .replace(/<\s*\/?\s*p\b[^>]*>/gi, '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()
+      const shortcodeCheck = await validateEmbeddedShortcodes(cleanBody)
       if (!shortcodeCheck.valid) {
         return formatAiError({
           code: 'INVALID_SHORTCODE',
@@ -433,9 +521,9 @@ export async function updateBlogForAi(
           details: { validAvailableSlugs: shortcodeCheck.availableSlugs },
         })
       }
-      updates.contentMarkdown = input.contentMarkdown
-      updates.readingTime = calculateReadingTime(input.contentMarkdown)
-      updates.tocItems = extractTocItems(input.contentMarkdown)
+      updates.contentMarkdown = cleanBody
+      if (!input.readingTime) updates.readingTime = calculateReadingTime(cleanBody)
+      updates.tocItems = extractTocItems(cleanBody)
     }
 
     if (input.faqs) {
@@ -451,6 +539,14 @@ export async function updateBlogForAi(
       .set(updates)
       .where(eq(blogPosts.id, existing.id))
       .returning()
+
+    await syncBlogPageMetadata(
+      updated,
+      existing.slug !== updated.slug ? existing.slug : undefined
+    ).catch(() => {})
+    revalidateBlogPublicPaths(
+      existing.slug !== updated.slug ? [existing.slug, updated.slug] : [updated.slug]
+    )
 
     return formatAiSuccess('BLOG_UPDATED', `Article '${updated.title}' updated successfully.`, {
       id: updated.id,
@@ -474,8 +570,10 @@ export async function deleteBlogForAi(identifier: {
   id?: number
   uuid?: string
   slug?: string
+  permanent?: boolean
 }): Promise<AiResponse> {
   try {
+    await ensureDatabaseSchema()
     let condition
     if (identifier.uuid) condition = eq(blogPosts.uuid, identifier.uuid)
     else if (identifier.id) condition = eq(blogPosts.id, identifier.id)
@@ -497,13 +595,21 @@ export async function deleteBlogForAi(identifier: {
       })
     }
 
-    await db.delete(blogPosts).where(eq(blogPosts.id, existing.id))
+    if (identifier.permanent) {
+      await permanentlyPurgeBlogPostsByIds([existing.id])
+      return formatAiSuccess(
+        'BLOG_PERMANENTLY_DELETED',
+        `Article '${existing.title}' (${existing.slug}) and all related revisions/SEO records were permanently deleted.`,
+        { id: existing.id, slug: existing.slug, title: existing.title, permanent: true }
+      )
+    }
 
-    return formatAiSuccess('BLOG_DELETED', `Article '${existing.title}' (${existing.slug}) was deleted successfully.`, {
-      id: existing.id,
-      slug: existing.slug,
-      title: existing.title,
-    })
+    await softDeleteBlogPostsByIds([existing.id])
+    return formatAiSuccess(
+      'BLOG_MOVED_TO_TRASH',
+      `Article '${existing.title}' (${existing.slug}) was moved to Trash.`,
+      { id: existing.id, slug: existing.slug, title: existing.title, status: 'trash' }
+    )
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err)
     return formatAiError({

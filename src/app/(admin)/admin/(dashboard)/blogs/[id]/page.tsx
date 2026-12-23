@@ -11,7 +11,6 @@ import {
 } from '@/app/(admin)/_actions/blogActions'
 import { getContentBlocksAction } from '@/app/(admin)/_actions/blogComponentActions'
 import { getAdminUsersAction } from '@/app/(admin)/admin/_actions/userActions'
-import { getPublicAdmissionDetailsAction } from '@/app/(admin)/_actions/settingsActions'
 import { checkOrAcquireBlogLockAction } from '@/app/(admin)/_actions/blogLockActions'
 import BlogEditorClient from '../_components/BlogEditorClient'
 import { BlogLockInterceptScreen } from '../_components/BlogLockInterceptScreen'
@@ -82,17 +81,15 @@ export default async function EditBlogArticlePage({ params }: EditBlogPageProps)
     }
   }
 
-  // 3. Fetch categories, content blocks, authors, and admissions cohort in parallel
-  const [catRes, compRes, authorsRes, admissionsRes] = await Promise.all([
+  // 3. Fetch categories, content blocks, and authors in parallel
+  const [catRes, compRes, authorsRes] = await Promise.all([
     getBlogCategoriesAction(),
     getContentBlocksAction(),
     getAdminUsersAction(),
-    getPublicAdmissionDetailsAction().catch(() => null),
   ])
   const categories = catRes.success ? catRes.data : []
   const contentBlocks = compRes.success ? compRes.data : []
   const authors = Array.isArray(authorsRes) ? authorsRes : []
-  const activeCohort = admissionsRes?.activeCohort
 
   // If article not found
   if (!post) {
@@ -146,7 +143,6 @@ export default async function EditBlogArticlePage({ params }: EditBlogPageProps)
         contentBlocks={contentBlocks}
         authors={authors}
         currentUserId={session.id}
-        activeCohort={activeCohort}
       />
     </div>
   )

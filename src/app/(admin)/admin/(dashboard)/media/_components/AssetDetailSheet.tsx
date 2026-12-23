@@ -10,6 +10,7 @@ import {
   renameMediaAssetAction,
   moveMediaAssetAction,
 } from '@/app/(admin)/_actions/mediaActions'
+import { purgeMediaAssetCacheAction } from '@/app/(admin)/_actions/mediaReplacementActions'
 import { cleanTitleFromFilename } from '@/lib/mediaUtils'
 import { downloadFileDirectly } from '@/app/(admin)/admin/_utils/downloadHelper'
 import { Drawer } from '@/components/ui/Drawer'
@@ -30,6 +31,7 @@ import {
   ExternalLink,
   Maximize2,
   RefreshCw,
+  Zap,
 } from 'lucide-react'
 
 interface AssetDetailSheetProps {
@@ -69,6 +71,8 @@ export const AssetDetailSheet: React.FC<AssetDetailSheetProps> = ({
   const [isCopied, setIsCopied] = useState(false)
   const [isDownloading, setIsDownloading] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
+  const [isPurgingCache, setIsPurgingCache] = useState(false)
+  const [previewNonce, setPreviewNonce] = useState(0)
   const [isReplaceModalOpen, setIsReplaceModalOpen] = useState(false)
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogConfig | null>(null)
 
@@ -76,6 +80,11 @@ export const AssetDetailSheet: React.FC<AssetDetailSheetProps> = ({
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  // Reset preview cache-buster only when switching to a different asset ID
+  useEffect(() => {
+    setPreviewNonce(0)
+  }, [asset?.id])
 
   // Sync state on asset change
   useEffect(() => {
@@ -200,6 +209,21 @@ export const AssetDetailSheet: React.FC<AssetDetailSheetProps> = ({
     onShowToast(`Downloading "${asset.filename}"...`)
     await downloadFileDirectly(fullDeliveryUrl, asset.filename)
     setIsDownloading(false)
+  }
+
+  const handlePurgeCdnCache = async () => {
+    if (isPurgingCache) return
+    setIsPurgingCache(true)
+    try {
+      const res = await purgeMediaAssetCacheAction(asset.id)
+      onShowToast(res.message)
+      setPreviewNonce(Date.now())
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Failed to purge CDN cache'
+      onShowToast(msg)
+    } finally {
+      setIsPurgingCache(false)
+    }
   }
 
   const handleSaveFilename = async (e?: React.FormEvent) => {
@@ -376,7 +400,13 @@ export const AssetDetailSheet: React.FC<AssetDetailSheetProps> = ({
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={resolvedDeliveryUrl}
+              src={
+                previewNonce > 0
+                  ? `${resolvedDeliveryUrl}?v=${previewNonce}`
+                  : asset.fileHash
+                    ? `${resolvedDeliveryUrl}?v=${asset.fileHash.slice(0, 8)}`
+                    : resolvedDeliveryUrl
+              }
               alt={asset.altText || asset.filename}
               onClick={() => onOpenLightbox && onOpenLightbox(asset)}
               title="Click to enlarge image"
@@ -455,11 +485,25 @@ export const AssetDetailSheet: React.FC<AssetDetailSheetProps> = ({
 
         {/* Public Delivery URL (Clean Input Row, No Card) */}
         <div className="space-y-1.5 pt-1 font-sans">
-          <div className="flex items-center justify-between text-2xs font-mono uppercase tracking-wider">
+          <div className="flex items-center justify-between gap-2 text-2xs font-mono uppercase tracking-wider">
             <span className="text-[var(--fg-3)] font-semibold">Public Delivery URL</span>
-            <span className="text-2xs font-mono text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 font-semibold">
-              {isLocal ? 'Local Storage' : customDomain ? 'Custom CDN' : 'Edge Dev URL'}
-            </span>
+            <div className="flex items-center gap-1.5">
+              {!isLocal && (
+                <button
+                  type="button"
+                  onClick={handlePurgeCdnCache}
+                  disabled={isPurgingCache}
+                  title="Purge Cloudflare CDN edge cache for this asset"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-mono font-semibold text-[var(--ink)] bg-white border border-[var(--line-2)] hover:bg-[var(--yellow)] hover:border-[var(--yellow)] transition-colors cursor-pointer disabled:opacity-50 normal-case"
+                >
+                  <Zap className={`w-3 h-3 ${isPurgingCache ? 'animate-pulse' : ''}`} />
+                  <span>{isPurgingCache ? 'Purging...' : 'Purge CDN'}</span>
+                </button>
+              )}
+              <span className="text-2xs font-mono text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 font-semibold">
+                {isLocal ? 'Local Storage' : customDomain ? 'Custom CDN' : 'Edge Dev URL'}
+              </span>
+            </div>
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -631,6 +675,7 @@ export const AssetDetailSheet: React.FC<AssetDetailSheetProps> = ({
         asset={asset}
         onClose={() => setIsReplaceModalOpen(false)}
         onSuccess={(updated) => {
+          setPreviewNonce(Date.now())
           onAssetUpdated(updated)
         }}
         onShowToast={onShowToast}

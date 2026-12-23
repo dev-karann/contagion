@@ -1,27 +1,20 @@
 'use server'
 
 import { db } from '@/db'
-import { formSubmissions, readinessBookings, students, formConfigs } from '@/db/schema'
+import { formSubmissions, formConfigs } from '@/db/schema'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
 import { eq, desc } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
-import bcrypt from 'bcryptjs'
-import crypto from 'crypto'
 import { dispatchAllFormNotificationsInternal } from '@/lib/forms/formNotificationDispatcher'
 import {
   sanitizeFormPayload,
   mapFormConfigRow,
   getFormConfigInternal,
-  resolveReadinessSessionForLead,
-  registerReadinessBookingForLead,
 } from '@/lib/forms/leadSubmissionService'
 import { sendOutboundEmail } from '@/lib/email/emailDispatcher'
 import { fetchInternalCampusSettings } from '@/lib/settings/campusSettingsService'
 import { getAdminSession } from '@/lib/adminAuth'
 import { INITIAL_FORM_CONFIGS, FormConfigItem } from '../(dashboard)/leads/_components/types'
-import { computeInitialStudentFee, toTitleCase } from '@/lib/cohortFinance'
-import { generateSecureTemporaryPassword } from '@/lib/passwordUtils'
-import { dispatchStudentJourneyEvent } from '@/lib/events/journeyDispatcher'
 import {
   validateFormFields,
   validateEmail,
@@ -389,222 +382,36 @@ export async function submitLeadAction(
       }
     }
 
-    // 1. Account Creation & Access Request Check
-    if (formName === 'create_account' || formName === 'access_request') {
-      const email = String(formData.email || '').trim().toLowerCase()
-      if (!email || !validateEmail(email)) {
-        return {
-          success: false,
-          error: 'A valid email address is required to create an account.',
-        }
-      }
-      const [existingStudent] = await db
-        .select({ id: students.id })
-        .from(students)
-        .where(eq(students.email, email))
-        .limit(1)
-
-      if (existingStudent) {
-        return {
-          success: false,
-          error: 'An account with this email already exists. Please log in instead.',
-        }
-      }
-    }
-
-    // Synthesize full name from first_name and last_name if not provided directly
-    const firstName = String(formData.firstName || formData.first_name || '').trim()
-    const lastName = String(formData.lastName || formData.last_name || '').trim()
-    const computedFullName = [firstName, lastName].filter(Boolean).join(' ')
+    const firstName = String(formData.firstName || formData.first_name || "").trim()
+    const lastName = String(formData.lastName || formData.last_name || "").trim()
+    const computedFullName = [firstName, lastName].filter(Boolean).join(" ")
     if (computedFullName && !formData.name) {
       formData.name = computedFullName
     }
 
-    // Session Resolution & Capacity Guard for Saturday Session Bookings
-    if (formName === 'session_booking' || formName === 'saturday_booking') {
-      const sessionCheck = await resolveReadinessSessionForLead(formData)
-      if (!sessionCheck.ok) {
-        return { success: false, error: sessionCheck.error }
-      }
-    }
+    const [insertedLead] = await db
+      .insert(formSubmissions)
+      .values({
+        formName,
+        data: formData,
+        status: "new",
+      })
+      .returning()
+    const newLead = insertedLead
 
-    const isStudentAccountForm = formName === 'create_account' || formName === 'access_request'
-    let newLead: typeof formSubmissions.$inferSelect | null = null
-
-    // Only record in custom_form_submissions if this is a general inquiry / booking form
-    // Student account creations belong strictly to the custom_students Admissions Pipeline
-    if (!isStudentAccountForm) {
-      const [insertedLead] = await db
-        .insert(formSubmissions)
-        .values({
-          formName,
-          data: formData,
-          status: 'new',
-        })
-        .returning()
-      newLead = insertedLead
-    }
-
-    // 2. Student Registration & Welcome Journey Trigger for create_account
-    if (isStudentAccountForm) {
-      try {
-        const settings = await fetchInternalCampusSettings().catch(() => null)
-        const firstName = String(formData.firstName || formData.first_name || '').trim()
-        const lastName = String(formData.lastName || formData.last_name || '').trim()
-        const fullName = toTitleCase(`${firstName} ${lastName}`.trim() || String(formData.name || 'Candidate'))
-        const email = String(formData.email || '').trim().toLowerCase()
-        const phone = String(formData.phone || '').trim()
-        const linkedin = String(formData.linkedin || '').trim()
-        const background = String(formData.background || 'UX and UI designers')
-        const hasUiuxAddon =
-          formData.hasUiuxAddon === true ||
-          formData.hasUiuxAddon === 'true' ||
-          formData.hasUiuxAddon === 'on' ||
-          formData.hasUiuxAddon === 1
-        const uiuxAddonFee = settings?.uiuxAddonFee ?? 20000
-        const baseInitialFee = computeInitialStudentFee({
-          launchOfferFee: settings?.launchOfferFee,
-          hasUiuxAddon,
-          uiuxAddonFee,
-        })
-        const passwordHash = await bcrypt.hash(generateSecureTemporaryPassword(), 10)
-
-        const [newStudent] = await db
-          .insert(students)
-          .values({
-            uuid: crypto.randomUUID(),
-            name: fullName,
-            email,
-            passwordHash,
-            phone,
-            linkedin,
-            background,
-            status: 'pending_verification',
-            isVerified: false,
-            cohortSlug: 'cohort-1',
-            creditsEarned: 2000,
-            creditEvents: {
-              accountCreated: true,
-              applicationSubmitted: false,
-              readinessBooked: false,
-              socialShareCompleted: false,
-              socialShares: {
-                linkedin: false,
-                twitter: false,
-                facebook: false,
-                instagram: false,
-              },
-            },
-            gatesProgress: {
-              gate1_aptitude: true,
-              gate2_creative: false,
-              gate3_speaking: false,
-              gate4_literacy: false,
-              gate5_readiness: false,
-              gate6_interview: false,
-              gate7_technical: false,
-              gate8_board: false,
-            },
-            checklist: {
-              hardware: false,
-              tools: false,
-              attendance: false,
-              integrity: false,
-            },
-            seatConfirmed: false,
-            depositPaid: false,
-            hasUiuxAddon,
-            uiuxAddonFee,
-            netPayableFee: baseInitialFee,
-            finalFee: baseInitialFee,
-            utmSource: String(formData.utm_source || '').trim() || null,
-            utmMedium: String(formData.utm_medium || '').trim() || null,
-            utmCampaign: String(formData.utm_campaign || '').trim() || null,
-            utmTerm: String(formData.utm_term || '').trim() || null,
-            utmContent: String(formData.utm_content || '').trim() || null,
-            gclid: String(formData.gclid || '').trim() || null,
-            gbraid: String(formData.gbraid || '').trim() || null,
-            wbraid: String(formData.wbraid || '').trim() || null,
-            adgroup: String(formData.adgroup || '').trim() || null,
-            keyword: String(formData.keyword || '').trim() || null,
-            firstTouchAttribution: (formData.first_touch_attribution as Record<string, unknown>) || null,
-            lastTouchAttribution: (formData.last_touch_attribution as Record<string, unknown>) || null,
-          })
-          .returning({ id: students.id })
-
-        if (newStudent?.id) {
-          // Trigger 'welcome' journey event (candidate receives Welcome & ₹2,000 Credit Bonus email via Journey Automations)
-          await dispatchStudentJourneyEvent({
-            event: 'welcome',
-            studentId: newStudent.id,
-            metadata: {
-              bonusCredits: 2000,
-              registeredAt: new Date().toISOString(),
-              source: 'dynamic_create_account_form',
-            },
-          }).catch((err) => {
-            console.error('[submitLeadAction] Welcome journey event error:', err)
-          })
-        }
-
-        try {
-          revalidatePath('/admin/students')
-        } catch {
-          // ignore outside Next request
-        }
-      } catch (studentErr) {
-        console.error('[submitLeadAction] Failed to create student on create_account:', studentErr)
-      }
-    }
-
-    // Domain Sync: If this is a Saturday session booking, atomically create a record in readinessBookings
-    // Note: Do NOT call sendCampusPassInternal here because the configured Website Form email below is the single confirmation email.
-    let createdBookingId: number | null = null
-    const isSessionForm = formName === 'session_booking' || formName === 'saturday_booking'
-    if (isSessionForm) {
-      const bookingResult = await registerReadinessBookingForLead(formData)
-      if (!bookingResult.ok) {
-        if (newLead?.id) {
-          await db.delete(formSubmissions).where(eq(formSubmissions.id, newLead.id)).catch(() => {})
-        }
-        return { success: false, error: bookingResult.error }
-      }
-      createdBookingId = bookingResult.bookingId
-      try {
-        revalidatePath('/admin/readiness-sessions')
-        revalidatePath('/book-a-session')
-      } catch {
-        // ignore outside Next request
-      }
-    }
-
-    // =========================================================================
-    // Unified Email, SSRF-Guarded Webhook, In-App Alert & WhatsApp Dispatch
-    // =========================================================================
-    const isProgrammeGuideForm = formName === 'programme_guide'
     const fullInternalFormConfig =
       (await getFormConfigInternal(formName)) ||
       INITIAL_FORM_CONFIGS.find((f) => f.slug === formName || f.id === formName)
 
-    const { clientEmailDispatched } = await dispatchAllFormNotificationsInternal({
+    await dispatchAllFormNotificationsInternal({
       formName,
       formData,
       formConfig: fullInternalFormConfig,
       notificationsConfig,
       newLeadId: newLead?.id,
-      isStudentAccountForm,
-      isProgrammeGuideForm,
+      isStudentAccountForm: false,
+      isProgrammeGuideForm: false,
     })
-
-    // Mark passSent = true once the configured Saturday Session confirmation email is sent
-    if (isSessionForm && createdBookingId && clientEmailDispatched) {
-      await db
-        .update(readinessBookings)
-        .set({ passSent: true })
-        .where(eq(readinessBookings.id, createdBookingId))
-        .catch(() => {})
-    }
-
     try {
       revalidatePath('/admin/leads')
     } catch {

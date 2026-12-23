@@ -23,7 +23,6 @@ import { WebhooksSettingsTab } from './tabs/WebhooksSettingsTab'
 import { SmtpSettingsTab } from './tabs/SmtpSettingsTab'
 import { WhatsAppSettingsTab } from './tabs/WhatsAppSettingsTab'
 import { SecuritySettingsTab } from './tabs/SecuritySettingsTab'
-import { PaymentSettingsTab } from './tabs/PaymentSettingsTab'
 
 export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
   initialSettings,
@@ -33,7 +32,7 @@ export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
   const searchParams = useSearchParams()
   const tabParam = searchParams.get('tab') as SettingsTab | null
   const [activeTab, setActiveTabState] = useState<SettingsTab>(
-    tabParam && ['general', 'storage', 'chat', 'webhooks', 'smtp', 'whatsapp', 'security', 'payment'].includes(tabParam)
+    tabParam && ['general', 'storage', 'chat', 'webhooks', 'smtp', 'whatsapp', 'security'].includes(tabParam)
       ? tabParam
       : 'general'
   )
@@ -91,6 +90,8 @@ export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
     r2SecretAccessKey: initialSettings.r2SecretAccessKey || '',
     r2CustomDomain: initialSettings.r2CustomDomain || '',
     publicEdgeUrl: initialSettings.publicEdgeUrl,
+    cfZoneId: initialSettings.cfZoneId || '',
+    cfApiToken: initialSettings.cfApiToken || '',
     standardFee: initialSettings.standardFee,
     launchOfferFee: initialSettings.launchOfferFee,
     depositAmount: initialSettings.depositAmount,
@@ -106,18 +107,18 @@ export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
     // Webhooks
     webhookUrl: initialSettings.webhookUrl || '',
     webhookSecret: initialSettings.webhookSecret || '',
-    webhookEvents: initialSettings.webhookEvents || '["submission.created","session.booked","application.received"]',
+    webhookEvents: initialSettings.webhookEvents || '["submission.created"]',
     webhookEnabled: initialSettings.webhookEnabled ?? false,
 
-    // SIA AI Chat
+    // AI Chat
     chatWebhookUrl: initialSettings.chatWebhookUrl || '',
     chatWebhookSecret: initialSettings.chatWebhookSecret || '',
-    chatAssistantName: initialSettings.chatAssistantName || 'SIA',
-    chatSubtitle: initialSettings.chatSubtitle || 'AI assistant',
-    chatGreeting: initialSettings.chatGreeting || "Hi, I'm SIA — Studio Incubator's AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!",
-    chatQuickPills: initialSettings.chatQuickPills || 'The programme,Fees,Book a session,Pune Studio',
-    chatPredictiveActions: initialSettings.chatPredictiveActions || 'What is the eligibility?,How much is tuition?,When is next Saturday session?,How to apply?',
-    chatEnabled: initialSettings.chatEnabled ?? true,
+    chatAssistantName: initialSettings.chatAssistantName || 'Contagion AI',
+    chatSubtitle: initialSettings.chatSubtitle || 'Brand & AI-Native Assistant',
+    chatGreeting: initialSettings.chatGreeting || "Hi! Ask us anything about Contagion's brand strategy, identity, packaging, digital experiences, or AI-native capabilities — or how to start a project.",
+    chatQuickPills: initialSettings.chatQuickPills || 'What we do,AI-Native capabilities,Industries,Start a project',
+    chatPredictiveActions: initialSettings.chatPredictiveActions || 'What services do you offer?,Tell me about AI-Native work,Which industries do you work with?,How do we start a project?',
+    chatEnabled: initialSettings.chatEnabled ?? false,
 
     // SMTP & Email Dispatch
     emailDriver: (initialSettings.emailDriver as 'smtp' | 'webhook') || 'smtp',
@@ -339,6 +340,8 @@ export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
       r2SecretAccessKey: savedSettings.r2SecretAccessKey,
       r2CustomDomain: savedSettings.r2CustomDomain,
       publicEdgeUrl: savedSettings.publicEdgeUrl,
+      cfZoneId: savedSettings.cfZoneId || '',
+      cfApiToken: savedSettings.cfApiToken || '',
       standardFee: savedSettings.standardFee,
       launchOfferFee: savedSettings.launchOfferFee,
       depositAmount: savedSettings.depositAmount,
@@ -521,14 +524,6 @@ export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
 
       {activeTab === 'whatsapp' && (
         <WhatsAppSettingsTab
-          formData={formData}
-          setFormData={setFormData}
-          isEditMode={isEditMode}
-        />
-      )}
-
-      {activeTab === 'payment' && (
-        <PaymentSettingsTab
           formData={formData}
           setFormData={setFormData}
           isEditMode={isEditMode}

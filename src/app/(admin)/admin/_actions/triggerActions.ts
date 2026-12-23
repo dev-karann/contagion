@@ -1,9 +1,9 @@
 'use server'
 
 import { db } from '@/db'
-import { journeyTriggers, emailTemplates, students, cohorts, campusSettings, readinessSessions, type TriggerConditionRule } from '@/db/schema'
+import { journeyTriggers, emailTemplates, campusSettings, type TriggerConditionRule } from '@/db/schema'
 import { and, asc, eq, gte, or } from 'drizzle-orm'
-import { getTodayStartIst } from '@/lib/sessions/bookingRules'
+const getTodayStartIst = () => new Date(Date.now() - 24 * 60 * 60 * 1000)
 import { revalidatePath } from 'next/cache'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
 import { sendOutboundEmail } from '@/lib/email/emailDispatcher'
@@ -401,85 +401,9 @@ export async function sendTestTriggerEmailAction({
     }
 
     // Fetch active cohort for live test email pricing & schedule
-    let cohortData: Record<string, string> = {}
-    let cohortRecord: typeof cohorts.$inferSelect | undefined
-    try {
-      const [record] = await db
-        .select()
-        .from(cohorts)
-        .where(or(eq(cohorts.status, 'open'), eq(cohorts.slug, 'cohort-1')))
-        .limit(1)
-
-      cohortRecord = record
-      if (cohortRecord) {
-        const formatD = (d: Date | string | null | undefined) => {
-          if (!d) return ''
-          const dt = typeof d === 'string' ? new Date(d) : d
-          return isNaN(dt.getTime())
-            ? ''
-            : dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-        }
-
-        const balanceDate = cohortRecord.balanceDueDate
-          ? formatD(cohortRecord.balanceDueDate)
-          : (cohortRecord.startDate ? formatD(new Date(new Date(cohortRecord.startDate).getTime() - 8 * 24 * 60 * 60 * 1000)) : '')
-
-        cohortData = {
-          cohort_name: cohortRecord.name || 'Cohort 1',
-          standard_fee: `₹${(cohortRecord.standardFee ?? 150000).toLocaleString('en-IN')}`,
-          launch_offer_fee: `₹${(cohortRecord.launchOfferFee ?? 130000).toLocaleString('en-IN')}`,
-          signup_credit: `${(cohortRecord.accountCreatedCredit ?? 2000).toLocaleString('en-IN')}`,
-          assessment_credit: `${(cohortRecord.applicationSubmittedCredit ?? 4000).toLocaleString('en-IN')}`,
-          credit_bonus: `₹${(cohortRecord.accountCreatedCredit ?? 2000).toLocaleString('en-IN')}`,
-          credits_max: `${(cohortRecord.maxCredits ?? 10000).toLocaleString('en-IN')}`,
-          cohort_seats: `${cohortRecord.seatCapacity ?? 12}, in pods of four`,
-          deadline_date: formatD(cohortRecord.applicationDeadline) || 'TBA',
-          cohort_deadline: formatD(cohortRecord.applicationDeadline) || 'TBA',
-          programme_start: formatD(cohortRecord.startDate) || 'TBA',
-          cohort_start_date: formatD(cohortRecord.startDate) || 'TBA',
-          balance_due_date: balanceDate || 'TBA',
-          cohort_balance_due_date: balanceDate || 'TBA',
-          programme_dates:
-            cohortRecord.startDate && cohortRecord.endDate
-              ? `${formatD(cohortRecord.startDate)} to ${formatD(cohortRecord.endDate)}`
-              : 'TBA',
-        }
-      }
-    } catch (cErr) {
-      console.warn('[sendTestTriggerEmailAction] Could not fetch cohort:', cErr)
-    }
-
-    const testBaseFee = cohortRecord?.launchOfferFee ?? cohortRecord?.standardFee ?? 130000
-    const testCredits = 6000
-    const testScholarship = 10000
-    const testFinalFee = Math.max(100000, testBaseFee - testCredits - testScholarship)
-
-    // Fetch upcoming open Saturday session for realistic session variables in tests
-    let sessionData: Record<string, string> = {}
-    try {
-      const [nextSession] = await db
-        .select()
-        .from(readinessSessions)
-        .where(and(eq(readinessSessions.status, 'open'), gte(readinessSessions.date, getTodayStartIst())))
-        .orderBy(asc(readinessSessions.date))
-        .limit(1)
-
-      if (nextSession) {
-        sessionData = {
-          session_label: nextSession.label,
-          session_time: nextSession.timeSlot || '09:00 AM – 12:00 PM',
-          session_date: new Date(nextSession.date).toLocaleDateString('en-IN', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          }),
-          pass_code: 'STUDIO-PASS-TEST',
-        }
-      }
-    } catch (sessErr) {
-      console.warn('[sendTestTriggerEmailAction] Could not fetch open session:', sessErr)
-    }
+    const cohortData: Record<string, string> = {}
+    const testFinalFee = 0
+    const sessionData: Record<string, string> = {}
 
     const dummyData: Record<string, string> = {
       ...GLOBAL_VARIABLE_DEFAULTS,
@@ -597,78 +521,8 @@ export async function sendTestTriggerWhatsAppAction({
       console.warn('[sendTestTriggerWhatsAppAction] Could not fetch campusSettings:', sErr)
     }
 
-    let cohortData: Record<string, string> = {}
-    let cohortRecord: typeof cohorts.$inferSelect | undefined
-    try {
-      const [record] = await db
-        .select()
-        .from(cohorts)
-        .where(or(eq(cohorts.status, 'open'), eq(cohorts.slug, 'cohort-1')))
-        .limit(1)
-
-      cohortRecord = record
-      if (cohortRecord) {
-        const formatD = (d: Date | string | null | undefined) => {
-          if (!d) return ''
-          const dt = typeof d === 'string' ? new Date(d) : d
-          return isNaN(dt.getTime())
-            ? ''
-            : dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-        }
-
-        const balanceDate = cohortRecord.balanceDueDate
-          ? formatD(cohortRecord.balanceDueDate)
-          : (cohortRecord.startDate ? formatD(new Date(new Date(cohortRecord.startDate).getTime() - 8 * 24 * 60 * 60 * 1000)) : '')
-
-        cohortData = {
-          cohort_name: cohortRecord.name || 'Cohort 1',
-          standard_fee: `₹${(cohortRecord.standardFee ?? 150000).toLocaleString('en-IN')}`,
-          launch_offer_fee: `₹${(cohortRecord.launchOfferFee ?? 130000).toLocaleString('en-IN')}`,
-          signup_credit: `${(cohortRecord.accountCreatedCredit ?? 2000).toLocaleString('en-IN')}`,
-          assessment_credit: `${(cohortRecord.applicationSubmittedCredit ?? 4000).toLocaleString('en-IN')}`,
-          credit_bonus: `₹${(cohortRecord.accountCreatedCredit ?? 2000).toLocaleString('en-IN')}`,
-          credits_max: `${(cohortRecord.maxCredits ?? 10000).toLocaleString('en-IN')}`,
-          cohort_seats: `${cohortRecord.seatCapacity ?? 12}, in pods of four`,
-          deadline_date: formatD(cohortRecord.applicationDeadline) || 'TBA',
-          cohort_deadline: formatD(cohortRecord.applicationDeadline) || 'TBA',
-          programme_start: formatD(cohortRecord.startDate) || 'TBA',
-          cohort_start_date: formatD(cohortRecord.startDate) || 'TBA',
-          balance_due_date: balanceDate || 'TBA',
-          cohort_balance_due_date: balanceDate || 'TBA',
-          programme_dates:
-            cohortRecord.startDate && cohortRecord.endDate
-              ? `${formatD(cohortRecord.startDate)} to ${formatD(cohortRecord.endDate)}`
-              : 'TBA',
-        }
-      }
-    } catch (cErr) {
-      console.warn('[sendTestTriggerWhatsAppAction] Could not fetch cohort:', cErr)
-    }
-
-    if (!cohortRecord) {
-      cohortData = {
-        cohort_name: 'Cohort 1',
-        standard_fee: '₹1,50,000',
-        launch_offer_fee: '₹1,30,000',
-        signup_credit: '2,000',
-        assessment_credit: '4,000',
-        credit_bonus: '₹2,000',
-        credits_max: '10,000',
-        cohort_seats: '12, in pods of four',
-        deadline_date: '10 Jan 2027',
-        cohort_deadline: '10 Jan 2027',
-        programme_start: '15 Jan 2027',
-        cohort_start_date: '15 Jan 2027',
-        balance_due_date: '7 Jan 2027',
-        cohort_balance_due_date: '7 Jan 2027',
-        programme_dates: '15 Jan 2027 to 15 Apr 2027',
-      }
-    }
-
-    const testBaseFee = cohortRecord?.launchOfferFee ?? cohortRecord?.standardFee ?? 130000
-    const testCredits = 6000
-    const testScholarship = 10000
-    const testFinalFee = Math.max(100000, testBaseFee - testCredits - testScholarship)
+    const cohortData: Record<string, string> = {}
+    const testFinalFee = 0
 
     const dummyData: Record<string, string> = {
       ...GLOBAL_VARIABLE_DEFAULTS,

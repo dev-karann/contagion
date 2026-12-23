@@ -14,7 +14,7 @@ export const metadata = {
 
 export default async function BlogsAdminPage() {
   const [postsRes, categoriesRes, authorsRes, activeLocks, session] = await Promise.all([
-    getBlogPostsAction(),
+    getBlogPostsAction({ includeTrash: true }),
     getBlogCategoriesAction(),
     getAdminUsersAction(),
     getActiveBlogLocksAction(),

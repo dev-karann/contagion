@@ -23,7 +23,15 @@ import { CustomSelect } from '@/components/ui/form/CustomSelect'
 import { MultiSelectCombobox } from '@/components/ui/form/MultiSelectCombobox'
 import { DatePickerInput } from '@/components/ui/form/DatePickerInput'
 import { MediaPickerModal } from '@/components/admin/MediaPickerModal'
-import { parseToIsoDate, formatIsoToDisplay, isoDateToDbDate } from './types'
+import {
+  parseToIsoDate,
+  parseToIstTime,
+  formatIsoToDisplay,
+  formatIstDateTimeDisplay,
+  isoDateAndTimeToDbDate,
+  isFutureIstDateTime,
+} from './types'
+import { SlugAvailabilityBadge } from './SlugAvailabilityBadge'
 
 interface QuickEditBlogDrawerProps {
   post: BlogPost | null
@@ -53,6 +61,7 @@ export const QuickEditBlogDrawer: React.FC<QuickEditBlogDrawerProps> = ({
   const [updatedDateIso, setUpdatedDateIso] = useState('')
   const [updatedDateText, setUpdatedDateText] = useState('')
   const [publishedDateIso, setPublishedDateIso] = useState('')
+  const [publishedTimeIst, setPublishedTimeIst] = useState('09:00')
   const [authorUserId, setAuthorUserId] = useState<number | null>(null)
   const [authorName, setAuthorName] = useState('Juily Gite')
   const [authorRole, setAuthorRole] = useState('Faculty & Design Lead')
@@ -85,6 +94,7 @@ export const QuickEditBlogDrawer: React.FC<QuickEditBlogDrawerProps> = ({
       setUpdatedDateIso(parseToIsoDate(dateText))
 
       setPublishedDateIso(parseToIsoDate(post.publishedAt))
+      setPublishedTimeIst(parseToIstTime(post.publishedAt))
 
       setAuthorUserId(post.authorUserId ?? null)
       setAuthorName(post.authorName || 'Juily Gite')
@@ -95,15 +105,16 @@ export const QuickEditBlogDrawer: React.FC<QuickEditBlogDrawerProps> = ({
       setAuthorAvatarImage(post.authorAvatarImage || '')
       setAuthorBio(post.authorBio || '')
 
-      // Match author from authors list by ID or by name to always reflect live staff credentials
+      // Match author from authors list by ID or non-empty name
+      const postAuthor = (post.authorName || '').trim().toLowerCase()
       const match = post.authorUserId
         ? authors.find((u) => u.id === post.authorUserId)
-        : authors.find(
-            (u) =>
-              post.authorName &&
-              (u.name.trim().toLowerCase() === post.authorName.trim().toLowerCase() ||
-                post.authorName.trim().toLowerCase().includes(u.name.trim().toLowerCase()))
-          )
+        : postAuthor
+        ? authors.find((u) => {
+            const uName = (u.name || '').trim().toLowerCase()
+            return uName.length >= 2 && (uName === postAuthor || postAuthor.includes(uName))
+          })
+        : undefined
 
       if (match) {
         if (!post.authorUserId) setAuthorUserId(match.id)
@@ -212,7 +223,7 @@ export const QuickEditBlogDrawer: React.FC<QuickEditBlogDrawerProps> = ({
       status: status as any,
       readingTime,
       updatedDateText: formattedUpdatedDate,
-      publishedAt: isoDateToDbDate(publishedDateIso),
+      publishedAt: isoDateAndTimeToDbDate(publishedDateIso, publishedTimeIst),
       authorUserId: authorUserId || null,
       authorName,
       authorRole,
@@ -342,6 +353,12 @@ export const QuickEditBlogDrawer: React.FC<QuickEditBlogDrawerProps> = ({
           <p className="mt-1 text-[11px] text-fg-3">
             Public link: <code>/blog/{slug}</code>
           </p>
+          <SlugAvailabilityBadge
+            slug={slug}
+            excludePostId={post?.id}
+            onSuggestedSlugClick={setSlug}
+            className="mt-1.5"
+          />
         </div>
 
         {/* Cover / Featured Image */}
@@ -540,7 +557,14 @@ export const QuickEditBlogDrawer: React.FC<QuickEditBlogDrawerProps> = ({
             </label>
             <CustomSelect
               value={status}
-              onChange={(val) => setStatus(val)}
+              onChange={(val) => {
+                if (val === 'published' && isFutureIstDateTime(publishedDateIso, publishedTimeIst)) {
+                  const now = new Date()
+                  setPublishedDateIso(parseToIsoDate(now))
+                  setPublishedTimeIst(parseToIstTime(now))
+                }
+                setStatus(val)
+              }}
               options={statusOptions}
             />
           </div>
@@ -590,18 +614,41 @@ export const QuickEditBlogDrawer: React.FC<QuickEditBlogDrawerProps> = ({
             </span>
           </div>
 
-          {/* Published Date with DatePickerInput */}
+          {/* Published Date & Time (IST) */}
           <div>
             <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1">
-              Publish Date
+              Publish Date &amp; Time (IST)
             </label>
-            <DatePickerInput
-              sizeVariant="sm"
-              value={publishedDateIso}
-              onChange={(e) => setPublishedDateIso(e.target.value)}
-            />
+            <div className="flex items-center gap-1.5">
+              <div className="flex-1 min-w-0">
+                <DatePickerInput
+                  sizeVariant="sm"
+                  value={publishedDateIso}
+                  onChange={(e) => {
+                    const nextDate = e.target.value
+                    setPublishedDateIso(nextDate)
+                    if (isFutureIstDateTime(nextDate, publishedTimeIst) && status === 'published') {
+                      setStatus('scheduled')
+                    }
+                  }}
+                />
+              </div>
+              <input
+                type="time"
+                aria-label="Publish time (IST)"
+                value={publishedTimeIst}
+                onChange={(e) => {
+                  const nextTime = e.target.value
+                  setPublishedTimeIst(nextTime)
+                  if (isFutureIstDateTime(publishedDateIso, nextTime) && status === 'published') {
+                    setStatus('scheduled')
+                  }
+                }}
+                className="w-28 shrink-0 h-9 rounded-xl border border-[var(--line-2)] bg-white px-2.5 text-xs font-mono text-ink focus:border-[var(--yellow)] focus:outline-none [color-scheme:light]"
+              />
+            </div>
             <span className="text-[10px] font-mono text-fg-3 mt-1 block">
-              {formatIsoToDisplay(publishedDateIso)}
+              {formatIstDateTimeDisplay(isoDateAndTimeToDbDate(publishedDateIso, publishedTimeIst))}
             </span>
           </div>
         </div>

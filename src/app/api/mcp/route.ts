@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAiGatewayRequest } from '@/lib/ai-gateway/authMiddleware'
 import { MCP_TOOLS_MANIFEST } from '@/lib/ai-gateway/mcpToolsManifest'
-import { executeMcpTool } from '@/lib/ai-gateway/mcpToolRouter'
+import { executeMcpTool, filterPermittedMcpTools } from '@/lib/ai-gateway/mcpToolRouter'
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -42,12 +42,12 @@ export async function GET(req: NextRequest) {
 
   return NextResponse.json(
     {
-      server: 'Studio Incubator AI Gateway & MCP Server',
+      server: 'Contagion AI Gateway & MCP Server',
       status: 'online',
       protocolVersion: '2024-11-05',
       authenticated: auth.authenticated,
       toolsAvailable: MCP_TOOLS_MANIFEST.length,
-      documentation: 'https://www.studioincubator.com/admin/ai/gateway',
+      documentation: `${req.nextUrl.origin}/admin/ai/gateway`,
     },
     { headers: CORS_HEADERS }
   )
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
               prompts: {},
             },
             serverInfo: {
-              name: 'studio-incubator-mcp',
+              name: 'contagion-mcp',
               version: '1.0.0',
             },
           },
@@ -86,14 +86,30 @@ export async function POST(req: NextRequest) {
       return new NextResponse(null, { status: 204, headers: CORS_HEADERS })
     }
 
-    // 3. Tools Discovery (tools/list)
+    // 3. Tools Discovery (tools/list) — scoped cleanly to caller's API key & Master Killswitches
     if (method === 'tools/list') {
+      const auth = await verifyAiGatewayRequest(req)
+      if (!auth.authenticated) {
+        return NextResponse.json(
+          {
+            jsonrpc: '2.0',
+            id,
+            error: {
+              code: -32001,
+              message: `${auth.error.issue} ${auth.error.resolution}`,
+            },
+          },
+          { headers: CORS_HEADERS }
+        )
+      }
+
+      const permittedTools = filterPermittedMcpTools(auth.apiKey, auth.settings)
       return NextResponse.json(
         {
           jsonrpc: '2.0',
           id,
           result: {
-            tools: MCP_TOOLS_MANIFEST,
+            tools: permittedTools,
           },
         },
         { headers: CORS_HEADERS }

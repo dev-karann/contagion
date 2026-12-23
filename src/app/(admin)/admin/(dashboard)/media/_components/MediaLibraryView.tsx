@@ -385,6 +385,8 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({
       setSelectedAsset(updated)
     }
 
+    setAllAssetsList((prev) => prev.map((a) => (a.id === updated.id ? updated : a)))
+
     // Refresh folder counts
     startTransition(async () => {
       const refreshedAssets = await getMediaAssets({ folderId: currentFolder?.id, search: searchQuery })

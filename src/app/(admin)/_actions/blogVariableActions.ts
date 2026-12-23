@@ -1,81 +1,73 @@
 'use server'
 
-import { getCampusSettingsAction, getPublicAdmissionDetailsAction } from './settingsActions'
+import { asc } from 'drizzle-orm'
+import { db } from '@/db'
+import { globalVariables } from '@/db/schema'
+import { ensureDatabaseSchema } from '@/db/autoMigrate'
+import { getCampusSettingsAction } from './settingsActions'
 import { GLOBAL_VARIABLE_DEFAULTS } from '@/lib/globalVariables'
+import {
+  BLOG_VARIABLE_DEFINITIONS,
+  type BlogVariableDefinition,
+  formatBlogVariableCategoryLabel,
+} from '@/lib/blog/blogVariables'
 
 /**
- * Resolves live studio, cohort, and article dynamic variables directly from PostgreSQL.
- * Used across blog articles, previews, and editor so no values are statically hardcoded.
+ * Resolves live studio, cohort, custom DB, and article dynamic variables from PostgreSQL.
+ * Used across blog articles, previews, and editor so values stay synced and customizable.
  */
 export async function getBlogLiveVariablesAction(
   postContext?: Record<string, string | undefined | null>
 ): Promise<Record<string, string>> {
   try {
-    const [settings, admissions] = await Promise.all([
+    await ensureDatabaseSchema().catch(() => null)
+    const [settings, dbGlobalVars] = await Promise.all([
       getCampusSettingsAction().catch(() => null),
-      getPublicAdmissionDetailsAction().catch(() => null),
+      db
+        .select()
+        .from(globalVariables)
+        .orderBy(asc(globalVariables.category), asc(globalVariables.key))
+        .catch(() => []),
     ])
 
-    const activeCohort = admissions?.activeCohort
+    // Merge stored custom_global_variables (so edited studio/alumni vars & custom vars resolve live)
+    const dbVarsMap: Record<string, string> = {}
+    for (const row of dbGlobalVars) {
+      if (row.key && row.value !== undefined && row.value !== null) {
+        dbVarsMap[row.key] = row.value
+        dbVarsMap[row.key.toLowerCase()] = row.value
+      }
+    }
 
     const liveVars: Record<string, string> = {
       ...GLOBAL_VARIABLE_DEFAULTS,
+      ...dbVarsMap,
 
-      // Live Campus Settings from DB
-      studio_name: settings?.instituteLegalName || GLOBAL_VARIABLE_DEFAULTS.studio_name,
-      institute_name: settings?.instituteLegalName || GLOBAL_VARIABLE_DEFAULTS.institute_name,
-      tagline: settings?.tagline || GLOBAL_VARIABLE_DEFAULTS.tagline,
-      studio_phone: settings?.deskPhone || GLOBAL_VARIABLE_DEFAULTS.studio_phone,
-      studio_mobile: settings?.deskPhone || GLOBAL_VARIABLE_DEFAULTS.studio_mobile,
-      desk_phone: settings?.deskPhone || GLOBAL_VARIABLE_DEFAULTS.desk_phone,
-      studio_whatsapp: settings?.whatsappPhone || GLOBAL_VARIABLE_DEFAULTS.studio_whatsapp,
-      whatsapp_phone: settings?.whatsappPhone || GLOBAL_VARIABLE_DEFAULTS.whatsapp_phone,
-      studio_email: settings?.supportEmail || GLOBAL_VARIABLE_DEFAULTS.studio_email,
-      support_email: settings?.supportEmail || GLOBAL_VARIABLE_DEFAULTS.support_email,
-      studio_address: settings?.campusLocation || GLOBAL_VARIABLE_DEFAULTS.studio_address,
-      campus_location: settings?.campusLocation || GLOBAL_VARIABLE_DEFAULTS.campus_location,
-      landmark_notice: settings?.landmarkNotice || GLOBAL_VARIABLE_DEFAULTS.landmark_notice,
-      maps_url: settings?.googleMapsUrl || GLOBAL_VARIABLE_DEFAULTS.maps_url,
-      google_maps_url: settings?.googleMapsUrl || GLOBAL_VARIABLE_DEFAULTS.google_maps_url,
-      studio_hours: settings?.studioHours || GLOBAL_VARIABLE_DEFAULTS.studio_hours,
-      enquiries_hours: settings?.enquiriesHours || GLOBAL_VARIABLE_DEFAULTS.enquiries_hours,
-      privacy_url: settings?.privacyUrl || '/privacy',
-      terms_url: settings?.termsUrl || '/terms',
-      linkedin_url: settings?.linkedinUrl || GLOBAL_VARIABLE_DEFAULTS.linkedin_url,
-      instagram_url: settings?.instagramUrl || GLOBAL_VARIABLE_DEFAULTS.instagram_url,
-      facebook_url: settings?.facebookUrl || GLOBAL_VARIABLE_DEFAULTS.facebook_url,
-
-      // Live Cohort & Admissions Settings from DB
-      cohort_name: activeCohort?.name || GLOBAL_VARIABLE_DEFAULTS.cohort_name || 'Cohort 1',
-      cohort_start_date: activeCohort?.startDateLabel || 'TBA',
-      programme_start: activeCohort?.startDateLabel || 'TBA',
-      cohort_deadline: activeCohort?.deadlineLabel || 'TBA',
-      deadline_date: activeCohort?.deadlineLabel || 'TBA',
-      balance_due_date: activeCohort?.balanceDueDate || 'TBA',
-      cohort_balance_due_date: activeCohort?.balanceDueDate || 'TBA',
-      seat_capacity: String(activeCohort?.seatCapacity ?? 12),
-      cohort_seats: String(activeCohort?.seatCapacity ?? 12),
-      seats_remaining: String(activeCohort?.seatsRemaining ?? 12),
-      launch_offer_fee: settings?.launchOfferFee
-        ? `₹${settings.launchOfferFee.toLocaleString('en-IN')}`
-        : GLOBAL_VARIABLE_DEFAULTS.launch_offer_fee || '₹1,30,000',
-      standard_fee: settings?.standardFee
-        ? `₹${settings.standardFee.toLocaleString('en-IN')}`
-        : GLOBAL_VARIABLE_DEFAULTS.standard_fee || '₹1,50,000',
-      credit_bonus: activeCohort?.signupCredit
-        ? `₹${activeCohort.signupCredit.toLocaleString('en-IN')}`
-        : GLOBAL_VARIABLE_DEFAULTS.credit_bonus || '₹2,000',
-      signup_credit: activeCohort?.signupCredit
-        ? `₹${activeCohort.signupCredit.toLocaleString('en-IN')}`
-        : '2,000',
-      duration: '12 weeks',
-      campus_city: 'Pune',
+      // Authoritative Campus Settings & Live Cohort Overrides from DB
+      studio_name: settings?.instituteLegalName || dbVarsMap.studio_name || GLOBAL_VARIABLE_DEFAULTS.studio_name,
+      institute_name: settings?.instituteLegalName || dbVarsMap.studio_name || GLOBAL_VARIABLE_DEFAULTS.institute_name,
+      tagline: settings?.tagline || dbVarsMap.tagline || GLOBAL_VARIABLE_DEFAULTS.tagline,
+      studio_phone: settings?.deskPhone || dbVarsMap.studio_phone || GLOBAL_VARIABLE_DEFAULTS.studio_phone,
+      studio_mobile: settings?.deskPhone || dbVarsMap.studio_phone || GLOBAL_VARIABLE_DEFAULTS.studio_mobile,
+      desk_phone: settings?.deskPhone || dbVarsMap.studio_phone || GLOBAL_VARIABLE_DEFAULTS.desk_phone,
+      studio_whatsapp: settings?.whatsappPhone || dbVarsMap.studio_whatsapp || GLOBAL_VARIABLE_DEFAULTS.studio_whatsapp,
+      whatsapp_phone: settings?.whatsappPhone || dbVarsMap.studio_whatsapp || GLOBAL_VARIABLE_DEFAULTS.whatsapp_phone,
+      studio_email: settings?.supportEmail || dbVarsMap.studio_email || GLOBAL_VARIABLE_DEFAULTS.studio_email,
+      support_email: settings?.supportEmail || dbVarsMap.studio_email || GLOBAL_VARIABLE_DEFAULTS.support_email,
+      studio_address: settings?.campusLocation || dbVarsMap.studio_address || GLOBAL_VARIABLE_DEFAULTS.studio_address,
+      campus_location: settings?.campusLocation || dbVarsMap.studio_address || GLOBAL_VARIABLE_DEFAULTS.campus_location,
+      landmark_notice: settings?.landmarkNotice || dbVarsMap.landmark_notice || GLOBAL_VARIABLE_DEFAULTS.landmark_notice,
+      maps_url: settings?.googleMapsUrl || dbVarsMap.maps_url || GLOBAL_VARIABLE_DEFAULTS.maps_url,
+      google_maps_url: settings?.googleMapsUrl || dbVarsMap.maps_url || GLOBAL_VARIABLE_DEFAULTS.google_maps_url,
+      studio_hours: settings?.studioHours || dbVarsMap.studio_hours || GLOBAL_VARIABLE_DEFAULTS.studio_hours,
+      enquiries_hours: settings?.enquiriesHours || dbVarsMap.enquiries_hours || GLOBAL_VARIABLE_DEFAULTS.enquiries_hours,
+      privacy_url: settings?.privacyUrl || dbVarsMap.privacy_url || '/privacy',
+      terms_url: settings?.termsUrl || dbVarsMap.terms_url || '/terms',
+      linkedin_url: settings?.linkedinUrl || dbVarsMap.linkedin_url || GLOBAL_VARIABLE_DEFAULTS.linkedin_url,
+      instagram_url: settings?.instagramUrl || dbVarsMap.instagram_url || GLOBAL_VARIABLE_DEFAULTS.instagram_url,
+      facebook_url: settings?.facebookUrl || dbVarsMap.facebook_url || GLOBAL_VARIABLE_DEFAULTS.facebook_url,
       year: String(new Date().getFullYear()),
-      whatsapp_link: `https://wa.me/${(settings?.whatsappPhone || '+91 70305 08822').replace(/\D/g, '')}`,
-      apply_url: '/apply',
-      programme_url: '/ai-programme',
-      fees_url: '/fees',
-      faqs_url: '/faqs',
+      whatsapp_link: settings?.whatsappPhone ? `https://wa.me/${settings.whatsappPhone.replace(/\D/g, '')}` : '',
     }
 
     if (postContext) {
@@ -93,6 +85,57 @@ export async function getBlogLiveVariablesAction(
       ...GLOBAL_VARIABLE_DEFAULTS,
       ...(postContext as any),
     }
+  }
+}
+
+/**
+ * Returns the curated editorial variable list (Cohort, Pricing/Credits, Studio/Campus,
+ * Site URLs, Alumni, Article Context, and any non-system custom DB variables) with live values.
+ * Excludes candidate PII, auth passwords, email UTM tracking, and private document tokens.
+ */
+export async function getEditorialBlogVariablesAction(): Promise<{
+  variables: BlogVariableDefinition[]
+  valuesMap: Record<string, string>
+}> {
+  const [liveVars, dbCustomRows] = await Promise.all([
+    getBlogLiveVariablesAction(),
+    db
+      .select()
+      .from(globalVariables)
+      .orderBy(asc(globalVariables.key))
+      .catch(() => []),
+  ])
+
+  const knownKeys = new Set(BLOG_VARIABLE_DEFINITIONS.map((d) => d.key))
+  const curatedWithLive: BlogVariableDefinition[] = BLOG_VARIABLE_DEFINITIONS.map((def) => ({
+    ...def,
+    defaultValue: liveVars[def.key] ?? def.defaultValue,
+  }))
+
+  // Include admin-created custom global variables (isSystem = false) that don't clash with excluded internal groups
+  for (const row of dbCustomRows) {
+    if (
+      !row.isSystem &&
+      !knownKeys.has(row.key) &&
+      row.category !== 'candidate' &&
+      row.category !== 'tracking' &&
+      row.category !== 'document'
+    ) {
+      curatedWithLive.push({
+        key: row.key,
+        token: `{{${row.key}}}`,
+        label: row.label,
+        category: formatBlogVariableCategoryLabel(row.category || 'custom'),
+        defaultValue: row.value || row.defaultValue || '',
+        description: row.description || 'Custom workspace variable',
+        isCustom: true,
+      })
+    }
+  }
+
+  return {
+    variables: curatedWithLive,
+    valuesMap: liveVars,
   }
 }
 

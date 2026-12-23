@@ -8,9 +8,7 @@ import {
   getBlogCategoriesAction,
   getBlogPostsAction,
 } from '@/app/(admin)/_actions/blogActions'
-import { getPublicAdmissionDetailsAction } from '@/app/(admin)/_actions/settingsActions'
 import { getContentBlocksAction } from '@/app/(admin)/_actions/blogComponentActions'
-import { formatActiveCohortToWidget, resolveSidebarCohort } from '@/lib/blog/cohortResolver'
 import { extractTocFromMarkdown } from '@/lib/blog/tocExtractor'
 import {
   BlogSidebarLayout,
@@ -25,7 +23,7 @@ import { BlogContentRenderer, BlogProseBlock } from '@/lib/blog/shortcodeParser'
 import { interpolateBlogVariables } from '@/lib/blog/blogVariables'
 import { getBlogLiveVariablesAction } from '@/app/(admin)/_actions/blogVariableActions'
 import AnswerCard from '@/components/ui/AnswerCard'
-import AccountCtaBanner from '@/components/shared/AccountCtaBanner'
+import FrostedBannerCtaSection from '@/components/shared/FrostedBannerCtaSection'
 import { Eye, ShieldAlert, ArrowLeft } from 'lucide-react'
 import { hasValidInShort } from '@/lib/blog/blogExcerpt'
 
@@ -58,12 +56,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogDraftPreviewPage({ params }: PageProps) {
   const { uuid } = await params
-  const [postRes, categoriesRes, session, blocksRes, admissionsRes, allPostsRes] = await Promise.all([
+  const [postRes, categoriesRes, session, blocksRes, allPostsRes] = await Promise.all([
     getBlogPostByUuidAction(uuid),
     getBlogCategoriesAction({ publishedOnly: true }),
     getAdminSession().catch(() => null),
     getContentBlocksAction(),
-    getPublicAdmissionDetailsAction().catch(() => null),
     getBlogPostsAction({ status: 'published' }).catch(() => ({ success: false, data: [] })),
   ])
 
@@ -76,12 +73,7 @@ export default async function BlogDraftPreviewPage({ params }: PageProps) {
   const categoryObj = categories.find((c) => c.slug === post.categorySlug)
   const categoryDisplayName = categoryObj ? categoryObj.name : post.categorySlug
 
-  // Dynamic Right Sidebar Data: Cohort, Topics, Latest Guides
-  const upcomingCohortWidget = formatActiveCohortToWidget(admissionsRes?.activeCohort)
-  const resolvedCohort = resolveSidebarCohort(
-    upcomingCohortWidget,
-    (post as any).sidebarCohortOverride
-  )
+  const resolvedCohort = null
 
   // Only categories that have at least 1 blog associated
   const categoriesWithBlogs = categories.filter(
@@ -318,21 +310,11 @@ export default async function BlogDraftPreviewPage({ params }: PageProps) {
       </article>
 
       {/* Cohort 1 Application Banner */}
-      <AccountCtaBanner
-        activeCohort={admissionsRes?.activeCohort}
-        title={
-          <>
-            Ready to build your first agent?{' '}
-            <span className="grad">
-              Start free, get ₹
-              {(
-                admissionsRes?.activeCohort?.signupCredit ?? 2000
-              ).toLocaleString('en-IN')}
-              .
-            </span>
-          </>
-        }
-        showImage={false}
+      <FrostedBannerCtaSection
+        titleLines={['START WITH', 'THE REAL', 'PROBLEM.']}
+        description="Tell us what you are building, relaunching or trying to unlock."
+        ctaLabel="Start a project"
+        ctaHref="/start-a-project"
       />
     </div>
   )

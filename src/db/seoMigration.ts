@@ -6,12 +6,12 @@ export async function ensureSeoSchema(sql: postgres.Sql): Promise<void> {
   await sql`
     CREATE TABLE IF NOT EXISTS custom_seo_global_settings (
       id SERIAL PRIMARY KEY,
-      site_name TEXT NOT NULL DEFAULT 'Studio Incubator',
-      default_title_template TEXT NOT NULL DEFAULT '%s | Studio Incubator Pune',
-      default_description TEXT NOT NULL DEFAULT '12-week AI Product Design and Agentic AI course in Shivajinagar, Pune. Agents, RAG, automation, governance. No coding. Cohort 1 starts 4 Jan 2027; launch fee from ₹1,20,000.',
+      site_name TEXT NOT NULL DEFAULT 'Contagion',
+      default_title_template TEXT NOT NULL DEFAULT '%s | Contagion',
+      default_description TEXT NOT NULL DEFAULT 'Brand, digital, and AI-native creative consultancy.',
       default_og_image TEXT DEFAULT '',
-      default_canonical_base TEXT NOT NULL DEFAULT 'https://www.studioincubator.com',
-      twitter_handle TEXT NOT NULL DEFAULT '@StudioIncubator',
+      default_canonical_base TEXT NOT NULL DEFAULT '',
+      twitter_handle TEXT NOT NULL DEFAULT '',
       twitter_card_type TEXT NOT NULL DEFAULT 'summary_large_image',
       gtm_container_id TEXT DEFAULT '',
       ga4_measurement_id TEXT DEFAULT '',
@@ -21,9 +21,24 @@ export async function ensureSeoSchema(sql: postgres.Sql): Promise<void> {
       google_verification_token TEXT DEFAULT '',
       bing_verification_token TEXT DEFAULT '',
       ai_crawler_policies JSONB DEFAULT '{"GPTBot":"allow","PerplexityBot":"allow","ClaudeBot":"allow","Google-Extended":"allow","Applebot-Extended":"allow","CCBot":"disallow","Bytespider":"disallow"}'::jsonb,
-      llms_site_summary TEXT DEFAULT 'Studio Incubator is an in-person design and AI learning studio in Shivajinagar, Pune offering a 12-week intensive programme in AI Product Design and Agentic AI. No coding is required.',
+      llms_site_summary TEXT DEFAULT 'Contagion is a brand, digital, and AI-native creative consultancy.',
       updated_at TIMESTAMP NOT NULL DEFAULT NOW()
     );
+  `
+
+  // Auto-clean Studio Incubator SEO defaults if present
+  await sql`
+    UPDATE custom_seo_global_settings
+    SET
+      site_name = 'Contagion',
+      default_title_template = '%s | Contagion',
+      default_description = 'Brand, digital, and AI-native creative consultancy.',
+      default_canonical_base = '',
+      twitter_handle = '',
+      tagline = 'Brand, Digital & AI-Native Creative Consultancy',
+      llms_site_summary = 'Contagion is a brand, digital, and AI-native creative consultancy.'
+    WHERE id = 1
+      AND (site_name ILIKE '%Studio Incubator%' OR default_description ILIKE '%Shivajinagar%');
   `
 
   // Insert default record if not present
@@ -127,24 +142,21 @@ export async function ensureSeoSchema(sql: postgres.Sql): Promise<void> {
     `
   }
 
-  // Seed default presets if table has no schemas
-  const existingCount = await sql`SELECT COUNT(*)::int as count FROM custom_page_schemas;`
-  if (existingCount[0]?.count === 0) {
-    for (const preset of SCHEMA_PRESETS) {
-      await sql`
-        INSERT INTO custom_page_schemas (scope, route_path, schema_type, label, json_content, is_enabled, display_order)
-        VALUES (
-          ${preset.defaultScope},
-          ${preset.defaultRoute},
-          ${preset.type},
-          ${preset.label},
-          ${sql.json(preset.sampleJson)},
-          true,
-          10
-        );
-      `
-    }
-  }
+  // Auto-clean Studio Incubator JSON-LD schemas and page metadata
+  await sql`
+    DELETE FROM custom_page_schemas
+    WHERE json_content::text ILIKE '%studioincubator%'
+       OR json_content::text ILIKE '%Studio Incubator%'
+       OR route_path IN ('/ai-programme', '/book-a-session', '/fees', '/apply', '/ai-course-in-pune');
+  `
+  await sql`
+    DELETE FROM custom_page_metadata
+    WHERE route_path IN (
+      '/ai-programme', '/ai-course-in-pune', '/uiux-training-pune', '/fees',
+      '/book-a-session', '/apply', '/self-check', '/student-stories',
+      '/student-work', '/create-account', '/log-in', '/forgot-password', '/reset-password'
+    ) OR route_path LIKE '/account%';
+  `
 
   // 4. Code & Script Injection (Head, Body Start, Body End)
   await sql`

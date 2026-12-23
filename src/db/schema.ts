@@ -1,20 +1,5 @@
 import { pgTable, text, serial, timestamp, boolean, integer, jsonb, pgEnum } from 'drizzle-orm/pg-core'
 
-// Enums
-export const cohortStatusEnum = pgEnum('custom_cohort_status', [
-  'draft',
-  'open',
-  'waitlist',
-  'in_session',
-  'completed',
-])
-
-export const sessionStatusEnum = pgEnum('custom_session_status', [
-  'open',
-  'full',
-  'completed',
-  'cancelled',
-])
 
 export interface PaymentGateway {
   id: string
@@ -59,7 +44,6 @@ export const cohorts = pgTable('custom_cohorts', {
   id: serial('id').primaryKey(),
   slug: text('slug').notNull().unique(),
   name: text('name').notNull(),
-  status: cohortStatusEnum('status').default('open').notNull(),
   startDate: timestamp('start_date').notNull(),
   endDate: timestamp('end_date').notNull(),
   applicationDeadline: timestamp('application_deadline').notNull(),
@@ -81,6 +65,7 @@ export const cohorts = pgTable('custom_cohorts', {
   maxSocialShareCredit: integer('max_social_share_credit').default(2000).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 // 3. Students / Applicants
@@ -277,7 +262,6 @@ export const readinessSessions = pgTable('custom_readiness_sessions', {
   timeSlot: text('time_slot').default('10:30 AM – 12:30 PM').notNull(),
   label: text('label').notNull(), // e.g. "Sat 21 Nov 2026"
   maxCapacity: integer('max_capacity').default(16).notNull(),
-  status: sessionStatusEnum('status').default('open').notNull(),
   notes: text('notes'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
 })
@@ -403,6 +387,7 @@ export const emailBlasts = pgTable('custom_email_blasts', {
   sentBy: text('sent_by').default('Admissions Desk'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 // 8. Form Submissions (Leads)
@@ -431,6 +416,7 @@ export const formConfigs = pgTable('custom_form_configs', {
   notifications: jsonb('notifications').$type<Record<string, unknown>>(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 // 9. Campus & System Settings
@@ -466,8 +452,10 @@ export const campusSettings = pgTable('custom_campus_settings', {
   r2AccountId: text('r2_account_id'),
   r2AccessKeyId: text('r2_access_key_id'),
   r2SecretAccessKey: text('r2_secret_access_key'),
-  r2CustomDomain: text('r2_custom_domain').default('media.studioincubator.com'),
-  publicEdgeUrl: text('public_edge_url').notNull().default('https://media.studioincubator.com'),
+  r2CustomDomain: text('r2_custom_domain').default(''),
+  publicEdgeUrl: text('public_edge_url').notNull().default(''),
+  cfZoneId: text('cf_zone_id'),
+  cfApiToken: text('cf_api_token'),
   standardFee: integer('standard_fee').notNull().default(150000),
   launchOfferFee: integer('launch_offer_fee').notNull().default(130000),
   depositAmount: integer('deposit_amount').notNull().default(10000),
@@ -655,6 +643,7 @@ export const assessmentMobileSessions = pgTable('custom_assessment_mobile_sessio
   expiresAt: timestamp('expires_at').notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 
@@ -763,6 +752,7 @@ export const pageSchemas = pgTable('custom_page_schemas', {
   displayOrder: integer('display_order').default(0).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 // 20. Code & Script Injection (Head, Body Start, Body End)
@@ -780,6 +770,7 @@ export const injectedScripts = pgTable('custom_injected_scripts', {
   priority: integer('priority').default(10).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 // 21. Blog Categories (for Blog Directory & Topic Browsing)
@@ -792,10 +783,25 @@ export const blogCategories = pgTable('custom_blog_categories', {
   displayOrder: integer('display_order').default(0).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 export type BlogCategory = typeof blogCategories.$inferSelect
 export type NewBlogCategory = typeof blogCategories.$inferInsert
+
+// 21b. Blog Tags (Editorial Topic Pills & Discovery Registry)
+export const blogTags = pgTable('custom_blog_tags', {
+  id: serial('id').primaryKey(),
+  slug: text('slug').notNull().unique(),
+  name: text('name').notNull().unique(),
+  description: text('description'),
+  displayOrder: integer('display_order').default(0).notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+})
+
+export type BlogTag = typeof blogTags.$inferSelect
+export type NewBlogTag = typeof blogTags.$inferInsert
 
 export interface BlogPostTocItem {
   id: string
@@ -833,6 +839,7 @@ export const blogPosts = pgTable('custom_blog_posts', {
   featuredImage: text('featured_image').default('/images/ux-ui-designer-ai-product-design-course-pune.jpg'),
   featuredImageAlt: text('featured_image_alt'),
   showFeaturedImageOnPage: boolean('show_featured_image_on_page').default(true).notNull(),
+  preText: text('pre_text'),
   showPreTextOnPage: boolean('show_pre_text_on_page').default(true).notNull(),
   showInShortOnPage: boolean('show_in_short_on_page').default(true).notNull(),
   inShortLabel: text('in_short_label').default('In short · What is agentic AI?'),
@@ -844,10 +851,12 @@ export const blogPosts = pgTable('custom_blog_posts', {
   tocItems: jsonb('toc_items').$type<BlogPostTocItem[]>().default([]).notNull(),
 
   // Bottom Fixed Editorial Blocks
+  faqTitle: text('faq_title'),
   faqs: jsonb('faqs').$type<BlogPostFaqItem[]>().default([]).notNull(),
   nextInSeriesTitle: text('next_in_series_title'),
   nextInSeriesHref: text('next_in_series_href'),
   tags: jsonb('tags').$type<string[]>().default([]).notNull(),
+  sidebarCohortOverride: jsonb('sidebar_cohort_override').$type<Record<string, unknown> | null>().default(null),
 
   // Engagement & Metrics
   viewCount: integer('view_count').default(0).notNull(),
@@ -856,6 +865,7 @@ export const blogPosts = pgTable('custom_blog_posts', {
   // SEO Overrides (Managed at end, defaults to page title/meta)
   metaTitle: text('meta_title'),
   metaDescription: text('meta_description'),
+  keywords: text('keywords'),
   ogImage: text('og_image'),
   canonicalUrl: text('canonical_url'),
 
@@ -865,6 +875,7 @@ export const blogPosts = pgTable('custom_blog_posts', {
 
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 export type BlogPost = typeof blogPosts.$inferSelect
@@ -888,6 +899,7 @@ export const contentBlocks = pgTable('custom_content_blocks', {
   displayOrder: integer('display_order').default(0).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 export type ContentBlock = typeof contentBlocks.$inferSelect
@@ -923,6 +935,7 @@ export const seoRedirects = pgTable('custom_seo_redirects', {
   lastAccessedAt: timestamp('last_accessed_at'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 export type SeoRedirect = typeof seoRedirects.$inferSelect
@@ -953,6 +966,7 @@ export const aiApiKeys = pgTable('custom_ai_api_keys', {
   name: text('name').notNull(),                 // e.g. "Claude Desktop - Juily"
   keyPrefix: text('key_prefix').notNull(),       // e.g. "studio_ai_live_8f9a..."
   keyHash: text('key_hash').notNull().unique(), // SHA-256 hash of secret
+  encryptedSecret: text('encrypted_secret'),    // AES-256-GCM encrypted copy for authenticated admin reveal/copy
   scopes: jsonb('scopes').$type<string[]>().default([
     'blogs:create',
     'blogs:update',
@@ -976,6 +990,7 @@ export const aiApiKeys = pgTable('custom_ai_api_keys', {
   createdById: integer('created_by_id').references(() => adminUsers.id),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 export type AiApiKey = typeof aiApiKeys.$inferSelect
@@ -1013,6 +1028,7 @@ export const aiGatewaySettings = pgTable('custom_ai_gateway_settings', {
 
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 export type AiGatewaySetting = typeof aiGatewaySettings.$inferSelect
@@ -1128,9 +1144,9 @@ export const assessmentQuestions = pgTable('custom_assessment_questions', {
   difficulty: text('difficulty').notNull().default('medium'),
   sortOrder: integer('sort_order').notNull().default(0),
   isActive: boolean('is_active').notNull().default(true),
-  deletedAt: timestamp('deleted_at'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 export type AssessmentQuestion = typeof assessmentQuestions.$inferSelect
@@ -1148,9 +1164,9 @@ export const videoTopics = pgTable('custom_video_topics', {
   maxDurationSeconds: integer('max_duration_seconds').notNull().default(150),
   sortOrder: integer('sort_order').notNull().default(0),
   isActive: boolean('is_active').notNull().default(true),
-  deletedAt: timestamp('deleted_at'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 export type VideoTopic = typeof videoTopics.$inferSelect
@@ -1253,6 +1269,7 @@ export const downloadableDocuments = pgTable('custom_downloadable_documents', {
   isEnabled: boolean('is_enabled').notNull().default(true),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
 })
 
 export type DownloadableDocument = typeof downloadableDocuments.$inferSelect
@@ -1284,6 +1301,7 @@ export const documentAccessLinks = pgTable('custom_document_access_links', {
 
 export type DocumentAccessLink = typeof documentAccessLinks.$inferSelect
 export type NewDocumentAccessLink = typeof documentAccessLinks.$inferInsert
+
 
 
 

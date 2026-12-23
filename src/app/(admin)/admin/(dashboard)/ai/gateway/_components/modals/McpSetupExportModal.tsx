@@ -13,11 +13,26 @@ interface McpSetupExportModalProps {
 export function McpSetupExportModal({ isOpen, onClose, selectedKey }: McpSetupExportModalProps) {
   const [activeTab, setActiveTab] = useState<'claude' | 'cursor' | 'agentPrompt' | 'curl'>('claude')
   const [copied, setCopied] = useState(false)
+  const [manualSecret, setManualSecret] = useState('')
 
   if (!isOpen) return null
 
-  const domain = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3021'
-  const tokenPlaceholder = selectedKey ? selectedKey.keyPrefix : 'YOUR_STUDIO_AI_API_KEY'
+  const handleClose = () => {
+    setManualSecret('')
+    onClose()
+  }
+
+  const rawOrigin =
+    typeof window !== 'undefined' ? window.location.origin : 'https://studioincubator.com'
+  const domain = rawOrigin.replace('://www.studioincubator.com', '://studioincubator.com')
+  const resolvedSecret =
+    selectedKey?.secretKey ||
+    (selectedKey && !selectedKey.keyPrefix.endsWith('...') && selectedKey.keyPrefix.length > 26
+      ? selectedKey.keyPrefix
+      : null)
+  const needsRotateForAutoFill = Boolean(selectedKey && !resolvedSecret)
+  const tokenPlaceholder =
+    resolvedSecret || manualSecret.trim() || 'YOUR_STUDIO_AI_API_KEY'
   const serverId = selectedKey
     ? `studioIncubator_${selectedKey.name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`
     : 'studioIncubator'
@@ -61,7 +76,14 @@ Endpoint: ${domain}/api/mcp
 Client Agent: ${selectedKey ? selectedKey.name : 'Studio Incubator Agent'}
 Authorized Scopes: ${selectedKey && selectedKey.scopes.length > 0 ? selectedKey.scopes.join(', ') : 'blogs:read, blogs:create, blogs:update, seo:read, seo:write, media:read'}
 
-Please use your MCP tools (create_blog, update_blog, generate_seo_schema, etc.) to manage editorial content, AI SEO structured data, and assets according to the design system and editorial guidelines.`
+Mandatory Workflow:
+1. Call list_categories(), list_components(), list_variables(), and search_media(folderSlug="blog-assets") before drafting.
+2. Call create_blog or update_blog with complete Studio Incubator CMS controls:
+   - Core: title, slug, categorySlug, tags, status ("draft" default), updatedDateText, authorName
+   - Hook & Summary: preText (opening hook before TOC/In-Short), showPreTextOnPage, inShortLabel, inShortText, showInShortOnPage
+   - Media: featuredImage, featuredImageAlt, showFeaturedImageOnPage (false hides in header while keeping for social/OG)
+   - Body: contentMarkdown using pure Markdown, live {{variables}} ({{cohort_start_date}}, {{launch_offer_fee}}, {{programme_url}}), and [[block:...]] shortcodes
+   - FAQs & Controls: faqTitle, faqs (3-6 Q&As), sidebarCohortOverride ({ hide } or custom CTA), metaTitle, metaDescription, keywords`
 
   const curlExample = `curl -X POST ${domain}/api/mcp \\
   -H "Authorization: Bearer ${tokenPlaceholder}" \\
@@ -112,7 +134,7 @@ Please use your MCP tools (create_blog, update_blog, generate_seo_schema, etc.) 
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-ink hover:bg-slate-100 transition-colors"
           >
             <X className="w-4 h-4" />
@@ -127,8 +149,8 @@ Please use your MCP tools (create_blog, update_blog, generate_seo_schema, etc.) 
                 <Key className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                 <span className="font-semibold text-ink">{selectedKey.name}:</span>
                 <code className="text-2xs font-mono text-slate-600 bg-white px-1.5 py-0.5 rounded border border-slate-200">
-                  {selectedKey.keyPrefix.length > 26
-                    ? `${selectedKey.keyPrefix.substring(0, 16)}••••••••${selectedKey.keyPrefix.substring(selectedKey.keyPrefix.length - 4)}`
+                  {resolvedSecret
+                    ? `${resolvedSecret.substring(0, 16)}••••••••${resolvedSecret.substring(resolvedSecret.length - 4)}`
                     : selectedKey.keyPrefix}
                 </code>
               </div>
@@ -139,11 +161,20 @@ Please use your MCP tools (create_blog, update_blog, generate_seo_schema, etc.) 
               </div>
             </div>
 
-            {selectedKey.keyPrefix.endsWith('...') && (
-              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
-                <span className="text-2xs">
-                  <strong>Legacy Masked Key:</strong> This key was created under the older masked format. In the table, click the regenerate icon on this key to upgrade it to a full copyable key.
-                </span>
+            {needsRotateForAutoFill && (
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2">
+                <p className="text-2xs leading-relaxed">
+                  <strong>Rotation needed once for auto-fill:</strong> This key was created before AES-256 vault storage was enabled, so only its hash exists. Click{' '}
+                  <strong>Rotate to Enable Copy</strong> on the key row (or paste the saved key below to fill this snippet):
+                </p>
+                <input
+                  type="password"
+                  value={manualSecret}
+                  onChange={(e) => setManualSecret(e.target.value)}
+                  placeholder="Optional: paste studio_ai_live_... to auto-fill snippet"
+                  autoComplete="off"
+                  className="w-full px-3 py-1.5 font-mono text-xs bg-white rounded-lg border border-[var(--line-2)] text-ink placeholder:text-[var(--dim)] focus:border-[var(--yellow)] focus:outline-none"
+                />
               </div>
             )}
           </div>
@@ -223,7 +254,7 @@ Please use your MCP tools (create_blog, update_blog, generate_seo_schema, etc.) 
           </span>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="px-4 py-2 font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors shrink-0 cursor-pointer"
           >
             Close

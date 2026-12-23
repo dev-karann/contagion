@@ -17,7 +17,7 @@ export const BlogCategoryFilter: React.FC<BlogCategoryFilterProps> = ({
   if (!categories || categories.length === 0) return null
 
   return (
-    <nav aria-label="Topics" className="mt-10 flex flex-wrap gap-2">
+    <nav aria-label="Topics" className="flex flex-wrap gap-2">
       {categories.map((cat) => {
         const isSelected = selectedCategory === cat
         return (

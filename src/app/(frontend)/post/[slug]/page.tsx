@@ -7,9 +7,7 @@ import {
   getBlogCategoriesAction,
   getBlogPostsAction,
 } from '@/app/(admin)/_actions/blogActions'
-import { getPublicAdmissionDetailsAction } from '@/app/(admin)/_actions/settingsActions'
 import { getContentBlocksAction } from '@/app/(admin)/_actions/blogComponentActions'
-import { formatActiveCohortToWidget, resolveSidebarCohort } from '@/lib/blog/cohortResolver'
 import { extractTocFromMarkdown } from '@/lib/blog/tocExtractor'
 import {
   BlogSidebarLayout,
@@ -26,7 +24,7 @@ import { getBlogLiveVariablesAction } from '@/app/(admin)/_actions/blogVariableA
 import { getBlogDesignSystemAction } from '@/app/(admin)/_actions/blogDesignActions'
 import { isBlogScheduled } from '@/app/(admin)/admin/(dashboard)/blogs/_components/types'
 import AnswerCard from '@/components/ui/AnswerCard'
-import AccountCtaBanner from '@/components/shared/AccountCtaBanner'
+import FrostedBannerCtaSection from '@/components/shared/FrostedBannerCtaSection'
 import { cdnAsset } from '@/lib/cdn'
 import { hasValidInShort, resolveBlogDescription } from '@/lib/blog/blogExcerpt'
 
@@ -97,12 +95,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostDynamicPage({ params }: PageProps) {
   const { slug } = await params
-  const [postRes, categoriesRes, blocksRes, designRes, admissionsRes, allPostsRes] = await Promise.all([
+  const [postRes, categoriesRes, blocksRes, designRes, allPostsRes] = await Promise.all([
     getBlogPostBySlugAction(slug),
     getBlogCategoriesAction({ publishedOnly: true }),
     getContentBlocksAction(),
     getBlogDesignSystemAction(),
-    getPublicAdmissionDetailsAction().catch(() => null),
     getBlogPostsAction({ status: 'published' }).catch(() => ({ success: false, data: [] })),
   ])
 
@@ -130,12 +127,7 @@ export default async function BlogPostDynamicPage({ params }: PageProps) {
   const categoryObj = categories.find((c) => c.slug === post.categorySlug)
   const categoryDisplayName = categoryObj ? categoryObj.name : post.categorySlug
 
-  // Dynamic Right Sidebar Data: Cohort, Topics, Latest Guides
-  const upcomingCohortWidget = formatActiveCohortToWidget(admissionsRes?.activeCohort)
-  const resolvedCohort = resolveSidebarCohort(
-    upcomingCohortWidget,
-    (post as any).sidebarCohortOverride
-  )
+  const resolvedCohort = null
 
   // Only categories that have at least 1 published blog associated
   const categoriesWithBlogs = categories.filter(
@@ -359,22 +351,11 @@ export default async function BlogPostDynamicPage({ params }: PageProps) {
         </BlogSidebarLayout>
       </div>
 
-      {/* Cohort 1 Application Banner */}
-      <AccountCtaBanner
-        activeCohort={admissionsRes?.activeCohort}
-        title={
-          <>
-            Ready to build your first agent?{' '}
-            <span className="grad">
-              Start free, get ₹
-              {(
-                admissionsRes?.activeCohort?.signupCredit ?? 2000
-              ).toLocaleString('en-IN')}
-              .
-            </span>
-          </>
-        }
-        showImage={false}
+      <FrostedBannerCtaSection
+        titleLines={['START WITH', 'THE REAL', 'PROBLEM.']}
+        description="Tell us what you are building, relaunching or trying to unlock."
+        ctaLabel="Start a project"
+        ctaHref="/start-a-project"
       />
     </>
   )

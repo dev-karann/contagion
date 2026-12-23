@@ -10,10 +10,16 @@ import {
   SlidersHorizontal,
   Lock,
   BookOpen,
+  RotateCcw,
 } from 'lucide-react'
 import { type BlogPost, type BlogCategory } from '@/db/schema'
 import { type ActiveBlogLockInfo } from '@/app/(admin)/_actions/blogLockActions'
-import { isBlogScheduled } from './types'
+import {
+  formatIsoToDisplay,
+  formatIstTimeDisplay,
+  isBlogScheduled,
+  parseToIsoDate,
+} from './types'
 
 function normalizeImageSrc(src: string): string {
   if (!src) return ''
@@ -30,6 +36,8 @@ export interface BlogTableRowProps {
   onToggleSelect: (id: number) => void
   onQuickEdit: (post: BlogPost) => void
   onDelete: (id: number, title: string) => void
+  onRestore?: (id: number, title: string) => void
+  onPermanentDelete?: (id: number, title: string) => void
   onLockedClick: (post: BlogPost, activeLock: ActiveBlogLockInfo) => void
 }
 
@@ -43,11 +51,14 @@ export const BlogTableRow: React.FC<BlogTableRowProps> = ({
   onToggleSelect,
   onQuickEdit,
   onDelete,
+  onRestore,
+  onPermanentDelete,
   onLockedClick,
 }) => {
   const isLockedByMe = Boolean(activeLock && activeLock.userId === currentUserId)
   const isLockedByOther = Boolean(activeLock && !isLockedByMe)
   const isScheduled = isBlogScheduled(post.status, post.publishedAt)
+  const isTrash = post.status === 'trash'
 
   return (
     <tr
@@ -130,7 +141,12 @@ export const BlogTableRow: React.FC<BlogTableRowProps> = ({
 
       {/* Status */}
       <td className="py-3.5 px-4">
-        {isScheduled ? (
+        {isTrash ? (
+          <span className="inline-flex items-center gap-1.5 text-2xs font-mono font-semibold px-2 py-0.5 rounded-full border bg-rose-50 text-rose-700 border-rose-200">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+            <span>Trash</span>
+          </span>
+        ) : isScheduled ? (
           <span className="inline-flex items-center gap-1.5 text-2xs font-mono font-semibold px-2 py-0.5 rounded-full border bg-purple-50 text-purple-800 border-purple-200">
             <span className="w-1.5 h-1.5 rounded-full bg-purple-500 shadow-[0_0_6px_#a855f7] animate-pulse" />
             <span>Scheduled</span>
@@ -162,90 +178,130 @@ export const BlogTableRow: React.FC<BlogTableRowProps> = ({
 
       {/* Date */}
       <td className="py-3.5 px-4 text-xs text-[var(--dim)]">
-        {post.updatedDateText ||
+        {isScheduled && post.publishedAt ? (
+          <div>
+            <span className="block text-ink font-medium">
+              {formatIsoToDisplay(parseToIsoDate(post.publishedAt))}
+            </span>
+            <span className="text-[10.5px] font-mono text-purple-700 block">
+              {formatIstTimeDisplay(post.publishedAt)}
+            </span>
+          </div>
+        ) : (
+          post.updatedDateText ||
           new Date(post.publishedAt || post.createdAt).toLocaleDateString('en-IN', {
             day: 'numeric',
             month: 'short',
             year: 'numeric',
-          })}
+          })
+        )}
       </td>
 
       {/* Actions */}
       <td className="py-3.5 px-4 text-right">
-        <div className="flex items-center justify-end gap-1.5">
-          {/* Quick Edit Drawer Trigger */}
-          <button
-            type="button"
-            onClick={() => onQuickEdit(post)}
-            className="px-2.5 py-1 rounded-lg border border-[var(--line-2)] bg-white hover:bg-slate-50 text-xs font-semibold text-[var(--ink)] transition-colors inline-flex items-center gap-1 cursor-pointer shadow-2xs"
-            title={isLockedByOther ? `Currently edited by ${activeLock?.userName}` : 'Open Quick Edit drawer'}
-          >
-            <SlidersHorizontal className="w-3 h-3 text-blue-link" />
-            <span>Quick</span>
-          </button>
-
-          {post.status === 'published' ? (
-            <Link
-              href={`/blog/${post.slug}`}
-              target="_blank"
-              className="p-1.5 rounded-lg border border-[var(--line-2)] bg-white hover:bg-slate-50 text-[var(--fg-2)] hover:text-[var(--ink)] transition-colors inline-flex items-center"
-              title="View live published article"
-            >
-              <Eye className="w-3.5 h-3.5" />
-            </Link>
-          ) : post.uuid ? (
-            <Link
-              href={`/blog/preview/${post.uuid}`}
-              target="_blank"
-              className="p-1.5 rounded-lg border border-amber-300/80 bg-amber-50/70 hover:bg-amber-100 text-amber-700 transition-colors inline-flex items-center"
-              title="View secret draft preview (not public)"
-            >
-              <Eye className="w-3.5 h-3.5 text-amber-600" />
-            </Link>
-          ) : (
-            <span
-              className="p-1.5 rounded-lg border border-[var(--line-2)] bg-slate-50 text-slate-300 inline-flex items-center cursor-not-allowed"
-              title="Draft article (unpublished)"
-            >
-              <Eye className="w-3.5 h-3.5" />
-            </span>
-          )}
-
-          <Link
-            href={`/admin/blogs/${post.uuid || post.id}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => {
-              if (isLockedByOther && activeLock) {
-                e.preventDefault()
-                onLockedClick(post, activeLock)
-              }
-            }}
-            className={`px-2.5 py-1 rounded-lg border text-xs font-semibold transition-colors inline-flex items-center gap-1 cursor-pointer ${
-              isLockedByOther
-                ? 'border-amber-300 bg-amber-50/70 hover:bg-amber-100 text-amber-800'
-                : 'border-[var(--line-2)] bg-white hover:bg-slate-50 text-[var(--ink)]'
-            }`}
-            title={isLockedByOther ? `Locked by ${activeLock?.userName}` : 'Open editor in new tab'}
-          >
-            {isLockedByOther ? (
-              <Lock className="w-3 h-3 text-amber-600" />
-            ) : (
-              <Edit2 className="w-3 h-3 text-[var(--dim)]" />
+        {isTrash ? (
+          <div className="flex items-center justify-end gap-1.5">
+            {onRestore && (
+              <button
+                type="button"
+                onClick={() => onRestore(post.id, post.title)}
+                disabled={isPending}
+                className="px-2.5 py-1 rounded-lg border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-xs font-semibold text-emerald-800 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                title="Restore article back to Drafts"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Restore</span>
+              </button>
             )}
-            <span>Edit</span>
-          </Link>
+            {onPermanentDelete && (
+              <button
+                type="button"
+                onClick={() => onPermanentDelete(post.id, post.title)}
+                disabled={isPending}
+                className="px-2.5 py-1 rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                title="Delete forever (removes all revisions, SEO metadata, schemas & redirects)"
+              >
+                <Trash2 className="w-3 h-3" />
+                <span>Delete Forever</span>
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="flex items-center justify-end gap-1.5">
+            {/* Quick Edit Drawer Trigger */}
+            <button
+              type="button"
+              onClick={() => onQuickEdit(post)}
+              className="px-2.5 py-1 rounded-lg border border-[var(--line-2)] bg-white hover:bg-slate-50 text-xs font-semibold text-[var(--ink)] transition-colors inline-flex items-center gap-1 cursor-pointer shadow-2xs"
+              title={isLockedByOther ? `Currently edited by ${activeLock?.userName}` : 'Open Quick Edit drawer'}
+            >
+              <SlidersHorizontal className="w-3 h-3 text-blue-link" />
+              <span>Quick</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => onDelete(post.id, post.title)}
-            disabled={isPending}
-            className="p-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 transition-colors cursor-pointer"
-            title="Delete article"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-          </button>
-        </div>
+            {post.status === 'published' && !isScheduled ? (
+              <Link
+                href={`/blog/${post.slug}`}
+                target="_blank"
+                className="p-1.5 rounded-lg border border-[var(--line-2)] bg-white hover:bg-slate-50 text-[var(--fg-2)] hover:text-[var(--ink)] transition-colors inline-flex items-center"
+                title="View live published article"
+              >
+                <Eye className="w-3.5 h-3.5" />
+              </Link>
+            ) : post.uuid ? (
+              <Link
+                href={`/blog/preview/${post.uuid}`}
+                target="_blank"
+                className="p-1.5 rounded-lg border border-amber-300/80 bg-amber-50/70 hover:bg-amber-100 text-amber-700 transition-colors inline-flex items-center"
+                title="View secret draft preview (not public)"
+              >
+                <Eye className="w-3.5 h-3.5 text-amber-600" />
+              </Link>
+            ) : (
+              <span
+                className="p-1.5 rounded-lg border border-[var(--line-2)] bg-slate-50 text-slate-300 inline-flex items-center cursor-not-allowed"
+                title="Draft article (unpublished)"
+              >
+                <Eye className="w-3.5 h-3.5" />
+              </span>
+            )}
+
+            <Link
+              href={`/admin/blogs/${post.uuid || post.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                if (isLockedByOther && activeLock) {
+                  e.preventDefault()
+                  onLockedClick(post, activeLock)
+                }
+              }}
+              className={`px-2.5 py-1 rounded-lg border text-xs font-semibold transition-colors inline-flex items-center gap-1 cursor-pointer ${
+                isLockedByOther
+                  ? 'border-amber-300 bg-amber-50/70 hover:bg-amber-100 text-amber-800'
+                  : 'border-[var(--line-2)] bg-white hover:bg-slate-50 text-[var(--ink)]'
+              }`}
+              title={isLockedByOther ? `Locked by ${activeLock?.userName}` : 'Open editor in new tab'}
+            >
+              {isLockedByOther ? (
+                <Lock className="w-3 h-3 text-amber-600" />
+              ) : (
+                <Edit2 className="w-3 h-3 text-[var(--dim)]" />
+              )}
+              <span>Edit</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => onDelete(post.id, post.title)}
+              disabled={isPending}
+              className="p-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 transition-colors cursor-pointer"
+              title="Move to Trash"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
       </td>
     </tr>
   )

@@ -13,10 +13,10 @@ export async function sendChatMessageAction(input: {
   sessionId?: string
 }): Promise<ChatReplyResult> {
   const settings = await fetchInternalCampusSettings().catch(() => null)
-  const contactEmail = settings?.supportEmail || 'hello@studioincubator.com'
-  const contactPhone = settings?.deskPhone || '+91 70305 08811'
+  const contactEmail = settings?.supportEmail || 'hello@contagion.com'
+  const contactPhone = settings?.deskPhone || ''
   const unavailableMessage =
-    `SIA is currently unavailable or experiencing a connection issue. Please try again in a moment, or reach our admissions team directly at ${contactEmail} or ${contactPhone}.`
+    `Our AI assistant is currently unavailable or experiencing a connection issue. Please try again in a moment, or reach us directly at ${contactEmail}${contactPhone ? ` or ${contactPhone}` : ''}.`
 
   try {
     const text = input.message.trim()
@@ -54,7 +54,7 @@ export async function sendChatMessageAction(input: {
       chatInput: text,
       message: text,
       sessionId: input.sessionId || 'sia-web-session',
-      source: 'studio-incubator-web',
+      source: 'contagion-web',
       timestamp: new Date().toISOString(),
     }
 

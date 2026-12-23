@@ -16,53 +16,7 @@ export interface AdminNotificationItem {
   createdAt: Date
 }
 
-const DEMO_NOTIFICATIONS = [
-  {
-    type: 'student_application',
-    title: '[New Application] Priya Sharma applied for Cohort 1 AI Programme',
-    message:
-      'Profile: Senior Visual Designer (6 yrs exp) applying for Agentic AI track. Portfolio & statement submitted.',
-    link: '/admin/students',
-    isRead: false,
-  },
-  {
-    type: 'gate_progression',
-    title: '[Gate Advancement] Vikram Sen passed Gate 2: Creative AI Diagnostic',
-    message:
-      'Candidate scored 92% on Generative UI & Agent workflows. Ready for Gate 3 in-person review.',
-    link: '/admin/students',
-    isRead: false,
-  },
-  {
-    type: 'session_booking',
-    title: '[Saturday Booking] Aditi Rao registered for 14 Dec Readiness Session',
-    message:
-      'Senior Product Manager booked free Pune Studio Tour & Evaluation at Shivajinagar campus.',
-    link: '/admin/readiness-sessions',
-    isRead: false,
-  },
-  {
-    type: 'lead_submission',
-    title: '[Inbound Form] Rohan Deshmukh submitted Website Contact Form',
-    message: 'Inquiring about Cohort 1 Weekend Format & Offline Studio Attendance.',
-    link: '/admin/inbox?form=contact',
-    isRead: false,
-  },
-  {
-    type: 'employer_inquiry',
-    title: '[Employer Partner] ThoughtWorks Pune inquiry from Pooja Nair',
-    message: 'Corporate hiring partner request: Capstone sponsorship and 2 Agentic AI UX Designer roles.',
-    link: '/admin/inbox?form=employer_inquiry',
-    isRead: true,
-  },
-  {
-    type: 'system',
-    title: '[System Relay] Webhook Dispatcher & SMTP Gateway Operational',
-    message: 'Outbound relay tested and confirmed active for Pune Region endpoints.',
-    link: '/admin/settings',
-    isRead: true,
-  },
-]
+const DEMO_NOTIFICATIONS: Array<{ type: string; title: string; message: string; link: string | null; isRead: boolean }> = []
 
 export async function getAdminNotificationsAction(): Promise<{
   notifications: AdminNotificationItem[]

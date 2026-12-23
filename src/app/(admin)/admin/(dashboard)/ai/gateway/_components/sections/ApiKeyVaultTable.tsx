@@ -15,6 +15,8 @@ import {
   RefreshCw,
   Clock,
   ShieldAlert,
+  AlertCircle,
+  X,
 } from 'lucide-react'
 import { type ApiKeyItem } from '../types'
 import {
@@ -47,6 +49,11 @@ export function ApiKeyVaultTable({
   const [revealedIds, setRevealedIds] = useState<number[]>([])
   const [editingKey, setEditingKey] = useState<ApiKeyItem | null>(null)
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogConfig | null>(null)
+  const [regeneratedSecret, setRegeneratedSecret] = useState<{
+    name: string
+    rawKey: string
+  } | null>(null)
+  const [copiedRegenerated, setCopiedRegenerated] = useState(false)
 
   const handleCopy = (id: number, text: string) => {
     navigator.clipboard.writeText(text)
@@ -151,6 +158,10 @@ export function ApiKeyVaultTable({
           const res = await regenerateAiApiKeySecret(key.id)
           if (res.success && res.data) {
             onKeysChange(keys.map((k) => (k.id === key.id ? { ...k, ...res.data } : k)))
+            if (res.rawKey) {
+              setCopiedRegenerated(false)
+              setRegeneratedSecret({ name: key.name, rawKey: res.rawKey })
+            }
           } else {
             setConfirmDialog({
               isOpen: true,
@@ -282,65 +293,90 @@ export function ApiKeyVaultTable({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
-              {keys.map((k) => (
+              {keys.map((k) => {
+                const fullSecret =
+                  k.secretKey ||
+                  (!k.keyPrefix.endsWith('...') && k.keyPrefix.length > 26 ? k.keyPrefix : null)
+                const isRevealed = revealedIds.includes(k.id)
+
+                return (
                 <tr key={k.id} className="hover:bg-slate-50/60 transition-colors">
                   <td className="py-3.5 pr-4">
                     <div className="font-semibold text-ink flex items-center gap-2">
                       <span>{k.name}</span>
-                      {k.keyPrefix.endsWith('...') && (
+                      {!fullSecret && (
                         <span
                           className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200"
-                          title="Key was created with legacy masked format. Click regenerate icon to make it 1-click copyable."
+                          title="Created before encrypted vault storage was enabled. Click Rotate once to store an AES-256 copyable key."
                         >
-                          Legacy
+                          Needs 1x Rotate
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-1.5 mt-1">
                       <code className="text-xs font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 select-all">
-                        {revealedIds.includes(k.id) || k.keyPrefix.length <= 26
-                          ? k.keyPrefix
-                          : `${k.keyPrefix.substring(0, 16)}••••••••${k.keyPrefix.substring(k.keyPrefix.length - 4)}`}
+                        {fullSecret
+                          ? isRevealed
+                            ? fullSecret
+                            : `${fullSecret.substring(0, 16)}••••••••${fullSecret.substring(fullSecret.length - 4)}`
+                          : k.keyPrefix}
                       </code>
-                      {k.keyPrefix.length > 26 && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setRevealedIds((prev) =>
-                              prev.includes(k.id) ? prev.filter((id) => id !== k.id) : [...prev, k.id]
-                            )
-                          }
-                          className="text-slate-400 hover:text-ink p-1 rounded transition-colors"
-                          title={revealedIds.includes(k.id) ? 'Mask Key' : 'Reveal Full Key'}
-                        >
-                          {revealedIds.includes(k.id) ? (
-                            <EyeOff className="w-3.5 h-3.5" />
-                          ) : (
-                            <Eye className="w-3.5 h-3.5" />
-                          )}
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(k.id, k.keyPrefix)}
-                        className="text-slate-400 hover:text-ink p-1 rounded transition-colors"
-                        title="Copy Secret Key"
-                      >
-                        {copiedId === k.id ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        ) : (
-                          <Copy className="w-3.5 h-3.5" />
-                        )}
-                      </button>
-                      {k.keyPrefix.endsWith('...') && (
+                      {fullSecret ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setRevealedIds((prev) =>
+                                prev.includes(k.id)
+                                  ? prev.filter((id) => id !== k.id)
+                                  : [...prev, k.id]
+                              )
+                            }
+                            className="text-slate-400 hover:text-ink p-1 rounded transition-colors cursor-pointer"
+                            title={isRevealed ? 'Mask Key' : 'Reveal Full Key'}
+                          >
+                            {isRevealed ? (
+                              <EyeOff className="w-3.5 h-3.5" />
+                            ) : (
+                              <Eye className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(k.id, fullSecret)}
+                            className="text-slate-400 hover:text-ink p-1 rounded transition-colors cursor-pointer"
+                            title="Copy Secret Key"
+                          >
+                            {copiedId === k.id ? (
+                              <Check className="w-3.5 h-3.5 text-emerald-600" />
+                            ) : (
+                              <Copy className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={regeneratingId === k.id}
+                            onClick={() => handleRegenerate(k)}
+                            className="text-slate-400 hover:text-ink p-1 rounded transition-colors cursor-pointer"
+                            title="Rotate API Key Secret"
+                          >
+                            <RefreshCw
+                              className={`w-3.5 h-3.5 ${regeneratingId === k.id ? 'animate-spin' : ''}`}
+                            />
+                          </button>
+                        </>
+                      ) : (
                         <button
                           type="button"
                           disabled={regeneratingId === k.id}
                           onClick={() => handleRegenerate(k)}
-                          className="text-amber-600 hover:text-amber-800 p-1 rounded transition-colors ml-0.5"
-                          title="Upgrade to full copyable key (Regenerate secret)"
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-md transition-colors cursor-pointer ml-0.5"
+                          title="Generate an AES-256 encrypted copyable secret for this key"
                         >
-                          <RefreshCw className={`w-3.5 h-3.5 ${regeneratingId === k.id ? 'animate-spin' : ''}`} />
+                          <RefreshCw
+                            className={`w-3 h-3 ${regeneratingId === k.id ? 'animate-spin' : ''}`}
+                          />
+                          <span>Rotate to Enable Copy</span>
                         </button>
                       )}
                     </div>
@@ -487,7 +523,8 @@ export function ApiKeyVaultTable({
                     </button>
                   </td>
                 </tr>
-              ))}
+                )
+              })}
             </tbody>
           </table>
         )}
@@ -505,6 +542,74 @@ export function ApiKeyVaultTable({
           setEditingKey(null)
         }}
       />
+
+      {/* Revealed New Secret Modal after Key Rotation */}
+      {regeneratedSecret && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-yellow/40 border border-yellow flex items-center justify-center text-ink">
+                  <Key className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-ink">New API Key Secret Generated</h3>
+                  <p className="text-2xs text-slate-500">{regeneratedSecret.name}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRegeneratedSecret(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-ink hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <div>
+                <strong>Copy your secret key now.</strong> For security, only the prefix and SHA-256 hash are stored — this full key will not be shown again once closed.
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                readOnly
+                value={regeneratedSecret.rawKey}
+                className="w-full px-3 py-2.5 font-mono text-xs bg-slate-50 border border-slate-200 rounded-xl text-ink select-all focus:outline-none focus:border-yellow"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText(regeneratedSecret.rawKey)
+                  setCopiedRegenerated(true)
+                  setTimeout(() => setCopiedRegenerated(false), 2000)
+                }}
+                className="shrink-0 px-4 py-2.5 text-xs font-bold text-ink bg-yellow hover:bg-[#fff945] rounded-xl flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+              >
+                {copiedRegenerated ? (
+                  <Check className="w-4 h-4 text-emerald-700" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+                {copiedRegenerated ? 'Copied!' : 'Copy Key'}
+              </button>
+            </div>
+
+            <div className="pt-2 text-right">
+              <button
+                type="button"
+                onClick={() => setRegeneratedSecret(null)}
+                className="px-5 py-2 text-xs font-bold text-white bg-ink rounded-xl hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

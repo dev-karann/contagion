@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Bot, Sparkles, BookOpen, Layers } from 'lucide-react'
+import { Bot, BookOpen, ShieldAlert, Key, Activity } from 'lucide-react'
 import Link from 'next/link'
 import { type AiGatewayClientProps, type ApiKeyItem } from './types'
 import { MasterTogglesCard } from './sections/MasterTogglesCard'
@@ -9,12 +9,16 @@ import { ApiKeyVaultTable } from './sections/ApiKeyVaultTable'
 import { AuditLogViewer } from './sections/AuditLogViewer'
 import { GenerateApiKeyModal } from './modals/GenerateApiKeyModal'
 import { McpSetupExportModal } from './modals/McpSetupExportModal'
+import { AdminTabs } from '@/app/(admin)/admin/_components/AdminTabs'
+
+type ActiveGatewayTab = 'killswitches' | 'keys' | 'telemetry'
 
 export function AiGatewayClient({
   initialSettings,
   initialKeys,
   initialAuditLogs,
 }: AiGatewayClientProps) {
+  const [activeTab, setActiveTab] = useState<ActiveGatewayTab>('killswitches')
   const [settings, setSettings] = useState(initialSettings)
   const [keys, setKeys] = useState<ApiKeyItem[]>(initialKeys)
   const [isGenerateModalOpen, setIsGenerateModalOpen] = useState(false)
@@ -57,29 +61,58 @@ export function AiGatewayClient({
         </div>
       </div>
 
-      {/* Section 1: Master Killswitches */}
-      <MasterTogglesCard
-        settings={settings}
-        onSettingsChange={setSettings}
+      {/* Tabs */}
+      <AdminTabs
+        tabs={[
+          {
+            id: 'killswitches',
+            label: 'Master Killswitches',
+            icon: <ShieldAlert className="w-3.5 h-3.5" />,
+          },
+          {
+            id: 'keys',
+            label: `API Key Vault (${keys.length})`,
+            icon: <Key className="w-3.5 h-3.5" />,
+          },
+          {
+            id: 'telemetry',
+            label: 'AI Telemetry & Logs',
+            icon: <Activity className="w-3.5 h-3.5" />,
+          },
+        ]}
+        activeTab={activeTab}
+        onChange={setActiveTab}
       />
+
+      {/* Section 1: Master Killswitches */}
+      {activeTab === 'killswitches' && (
+        <MasterTogglesCard
+          settings={settings}
+          onSettingsChange={setSettings}
+        />
+      )}
 
       {/* Section 2: API Keys Vault */}
-      <ApiKeyVaultTable
-        keys={keys}
-        onGenerateClick={() => setIsGenerateModalOpen(true)}
-        onMcpConfigClick={() => {
-          setSelectedMcpKey(null)
-          setIsMcpModalOpen(true)
-        }}
-        onMcpKeyClick={(key) => {
-          setSelectedMcpKey(key)
-          setIsMcpModalOpen(true)
-        }}
-        onKeysChange={setKeys}
-      />
+      {activeTab === 'keys' && (
+        <ApiKeyVaultTable
+          keys={keys}
+          onGenerateClick={() => setIsGenerateModalOpen(true)}
+          onMcpConfigClick={() => {
+            setSelectedMcpKey(null)
+            setIsMcpModalOpen(true)
+          }}
+          onMcpKeyClick={(key) => {
+            setSelectedMcpKey(key)
+            setIsMcpModalOpen(true)
+          }}
+          onKeysChange={setKeys}
+        />
+      )}
 
       {/* Section 3: Telemetry Stream */}
-      <AuditLogViewer initialLogs={initialAuditLogs} />
+      {activeTab === 'telemetry' && (
+        <AuditLogViewer initialLogs={initialAuditLogs} />
+      )}
 
       {/* Modals */}
       <GenerateApiKeyModal

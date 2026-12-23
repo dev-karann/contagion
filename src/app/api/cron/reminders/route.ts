@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { checkAndDispatchJourneyReminders } from '@/lib/events/journeyDispatcher'
 import { processDueScheduledBlasts } from '@/lib/events/blastProcessor'
+import { processDueScheduledBlogPosts } from '@/lib/blog/scheduledPublisher'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
 
 /**
@@ -51,7 +52,10 @@ async function handleCronScan(req: NextRequest) {
     // 1. Process due scheduled custom broadcasts & email blasts
     const blastResult = await processDueScheduledBlasts()
 
-    // 2. Process automated journey follow-up triggers
+    // 2. Process due scheduled blog posts
+    const blogResult = await processDueScheduledBlogPosts()
+
+    // 3. Process automated journey follow-up triggers
     const result = await checkAndDispatchJourneyReminders({ forceAllCronTimes: forceAll })
 
     return NextResponse.json(
@@ -60,6 +64,8 @@ async function handleCronScan(req: NextRequest) {
         timestamp: new Date().toISOString(),
         scheduledBlastsProcessed: blastResult.processedCount,
         scheduledBlastsEmailsSent: blastResult.dispatchedEmails,
+        scheduledBlogsPublished: blogResult.publishedCount,
+        scheduledBlogsSlugs: blogResult.publishedSlugs,
         checkedCount: result.checkedCount,
         dispatchedCount: result.dispatchedEvents.length,
         dispatchedEvents: result.dispatchedEvents,

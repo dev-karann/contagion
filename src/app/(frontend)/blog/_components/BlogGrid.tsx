@@ -4,13 +4,37 @@ import { BlogArticle } from './blogData'
 
 export interface BlogGridProps {
   articles: BlogArticle[]
+  searchQuery?: string
+  selectedCategory?: string | null
+  onResetFilters?: () => void
 }
 
-export const BlogGrid: React.FC<BlogGridProps> = ({ articles }) => {
+export const BlogGrid: React.FC<BlogGridProps> = ({
+  articles,
+  searchQuery = '',
+  selectedCategory = null,
+  onResetFilters,
+}) => {
   if (articles.length === 0) {
+    const trimmedQuery = searchQuery.trim()
     return (
       <div className="mt-12 rounded-[24px] border border-dashed border-[var(--line-2)] p-12 text-center">
-        <p className="text-fg-2">No articles found in this category yet. Check back soon!</p>
+        <p className="text-fg-2">
+          {trimmedQuery
+            ? selectedCategory
+              ? `No articles matching "${trimmedQuery}" in ${selectedCategory}.`
+              : `No articles matching "${trimmedQuery}".`
+            : 'No articles found in this category yet. Check back soon!'}
+        </p>
+        {(trimmedQuery || selectedCategory) && onResetFilters && (
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className="mt-4 inline-flex items-center rounded-full border border-[var(--line-2)] bg-white px-4 py-1.5 text-xs-plus font-medium text-ink transition-colors hover:border-ink/40 cursor-pointer"
+          >
+            Clear filters
+          </button>
+        )}
       </div>
     )
   }

@@ -9,7 +9,6 @@ import {
   Mail,
   MessageSquare,
   ShieldCheck,
-  CreditCard,
   Edit3,
   X,
   Save,
@@ -39,11 +38,10 @@ export const CampusSettingsHeader: React.FC<CampusSettingsHeaderProps> = ({
   const tabs: { id: SettingsTab; label: string; icon: React.ElementType }[] = [
     { id: 'general', label: 'General', icon: Building2 },
     { id: 'storage', label: 'Storage Engine', icon: HardDrive },
-    { id: 'chat', label: 'Chat (SIA Assistant)', icon: Sparkles },
+    { id: 'chat', label: 'AI Chat Assistant', icon: Sparkles },
     { id: 'webhooks', label: 'Webhooks', icon: Radio },
     { id: 'smtp', label: 'SMTP / Email', icon: Mail },
     { id: 'whatsapp', label: 'WhatsApp', icon: MessageSquare },
-    { id: 'payment', label: 'Payment & UPI', icon: CreditCard },
     { id: 'security', label: 'Security & Access', icon: ShieldCheck },
   ]
 

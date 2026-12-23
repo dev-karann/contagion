@@ -266,7 +266,7 @@ export function ReplaceAssetModal({
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={asset.publicUrl}
+                    src={asset.fileHash ? `${asset.publicUrl}?v=${asset.fileHash.slice(0, 8)}` : asset.publicUrl}
                     alt={asset.filename}
                     className="w-full h-full object-contain p-1"
                   />

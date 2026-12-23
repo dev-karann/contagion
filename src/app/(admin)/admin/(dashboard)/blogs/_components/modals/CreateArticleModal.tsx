@@ -14,6 +14,7 @@ import {
 import { type BlogCategory } from '@/db/schema'
 import { createDraftBlogPostAction } from '@/app/(admin)/_actions/blogActions'
 import { CustomSelect, type CustomSelectOption } from '@/components/ui/form/CustomSelect'
+import { SlugAvailabilityBadge } from '../SlugAvailabilityBadge'
 
 interface CreateArticleModalProps {
   isOpen: boolean
@@ -227,6 +228,15 @@ export const CreateArticleModal: React.FC<CreateArticleModalProps> = ({
                   }`}
                 />
               </div>
+              <SlugAvailabilityBadge
+                slug={slug}
+                isLocked={isSlugLocked}
+                onUnlockAndEdit={() => setIsSlugLocked(false)}
+                onSuggestedSlugClick={(next) => {
+                  setIsSlugLocked(false)
+                  setSlug(next)
+                }}
+              />
             </div>
 
             {/* Topic Category using CustomSelect with Search */}

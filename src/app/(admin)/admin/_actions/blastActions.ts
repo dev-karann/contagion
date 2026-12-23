@@ -1,7 +1,7 @@
 'use server'
 
 import { db } from '@/db'
-import { emailBlasts, students, studentActivities, emailTemplates } from '@/db/schema'
+import { emailBlasts, formSubmissions, emailTemplates } from '@/db/schema'
 import { eq, desc, inArray, sql, and, lte } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
@@ -36,12 +36,8 @@ export interface EmailBlastItem {
 
 export interface AudienceCounts {
   all: number
-  cohort_1: number
-  pending_verification: number
-  submitted: number
-  selected: number
-  enrolled: number
-  on_hold: number
+  contact: number
+  project_brief: number
   [key: string]: number
 }
 
@@ -74,25 +70,29 @@ export async function getEmailBlastsAction(): Promise<EmailBlastItem[]> {
 export async function getStudentAudienceCountsAction(): Promise<AudienceCounts> {
   const session = await getAdminSession()
   if (!session) {
-    return { all: 0, cohort_1: 0, pending_verification: 0, submitted: 0, selected: 0, enrolled: 0, on_hold: 0 }
+    return { all: 0, contact: 0, project_brief: 0 }
   }
 
   try {
     await ensureDatabaseSchema()
-    const allCandidates = await db.select().from(students).where(eq(students.isSuspended, false))
+    const submissions = await db.select().from(formSubmissions)
+    const countUnique = (list: typeof submissions) => {
+      const seen = new Set<string>()
+      for (const s of list) {
+        const email = String(((s.data as Record<string, unknown>) || {}).email || '').trim().toLowerCase()
+        if (email) seen.add(email)
+      }
+      return seen.size
+    }
 
     return {
-      all: allCandidates.length,
-      cohort_1: allCandidates.filter((s) => s.cohort === 'cohort-1' || s.cohortSlug === 'cohort-1').length,
-      pending_verification: allCandidates.filter((s) => s.status === 'pending_verification').length,
-      submitted: allCandidates.filter((s) => s.status === 'submitted' || s.status === 'under_review').length,
-      selected: allCandidates.filter((s) => s.status === 'selected').length,
-      enrolled: allCandidates.filter((s) => s.status === 'enrolled').length,
-      on_hold: allCandidates.filter((s) => s.status === 'on_hold').length,
+      all: countUnique(submissions),
+      contact: countUnique(submissions.filter((s) => s.formName === 'contact')),
+      project_brief: countUnique(submissions.filter((s) => s.formName === 'project_brief')),
     }
   } catch (err) {
     console.error('[getStudentAudienceCountsAction] Error:', err)
-    return { all: 0, cohort_1: 0, pending_verification: 0, submitted: 0, selected: 0, enrolled: 0, on_hold: 0 }
+    return { all: 0, contact: 0, project_brief: 0 }
   }
 }
 
@@ -118,32 +118,23 @@ export async function createEmailBlastAction(params: {
       return { success: false, error: 'Unauthorized: Admin authentication required.' }
     }
     await ensureDatabaseSchema()
-    const allActive = await db.select().from(students).where(eq(students.isSuspended, false))
-
-    // Filter recipients based on audience
-    let targetStudents = allActive
     const isCustomEmailAudience = params.audienceFilter === 'custom_emails'
     const customRecipients = isCustomEmailAudience ? parseCustomRecipients(params.customEmails) : []
+    const allSubs = isCustomEmailAudience ? [] : await db.select().from(formSubmissions)
+    const filteredSubs =
+      params.audienceFilter === 'all'
+        ? allSubs
+        : allSubs.filter((s) => s.formName === params.audienceFilter)
 
-    if (isCustomEmailAudience) {
-      targetStudents = []
-    } else if (params.audienceFilter === 'cohort_1') {
-      targetStudents = allActive.filter((s) => s.cohort === 'cohort-1' || s.cohortSlug === 'cohort-1')
-    } else if (params.audienceFilter === 'pending_verification') {
-      targetStudents = allActive.filter((s) => s.status === 'pending_verification')
-    } else if (params.audienceFilter === 'submitted') {
-      targetStudents = allActive.filter((s) => s.status === 'submitted' || s.status === 'under_review')
-    } else if (params.audienceFilter === 'selected') {
-      targetStudents = allActive.filter((s) => s.status === 'selected')
-    } else if (params.audienceFilter === 'enrolled') {
-      targetStudents = allActive.filter((s) => s.status === 'enrolled')
-    } else if (params.audienceFilter === 'on_hold') {
-      targetStudents = allActive.filter((s) => s.status === 'on_hold')
+    const seenEmails = new Set<string>()
+    for (const s of filteredSubs) {
+      const email = String(((s.data as Record<string, unknown>) || {}).email || '').trim().toLowerCase()
+      if (email) seenEmails.add(email)
     }
 
     const calculatedRecipientCount = isCustomEmailAudience
       ? customRecipients.length
-      : targetStudents.length
+      : seenEmails.size
 
     // 1. SAVE AS DRAFT
     if (params.isDraft) {

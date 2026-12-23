@@ -1,8 +1,14 @@
 import { db } from '@/db'
-import { blogCategories, blogPosts, type BlogCategory } from '@/db/schema'
-import { eq, sql } from 'drizzle-orm'
+import { blogCategories, blogPosts, blogTags, type BlogCategory } from '@/db/schema'
+import { eq, sql, and, ne } from 'drizzle-orm'
 import { formatAiSuccess, formatAiError } from '../responseFormatter'
 import type { CreateCategoryAiInput, AiResponse } from '../types'
+import {
+  deleteManagedBlogTag,
+  listTagsWithCounts,
+  normalizeTagSlug,
+  upsertBlogTag,
+} from '@/lib/blog/blogTags'
 
 export async function listCategoriesForAi(): Promise<AiResponse> {
   try {
@@ -17,7 +23,7 @@ export async function listCategoriesForAi(): Promise<AiResponse> {
         const [countRow] = await db
           .select({ count: sql<number>`count(*)::int` })
           .from(blogPosts)
-          .where(eq(blogPosts.categorySlug, cat.slug))
+          .where(and(eq(blogPosts.categorySlug, cat.slug), ne(blogPosts.status, 'trash')))
 
         return {
           id: cat.id,
@@ -162,7 +168,7 @@ export async function deleteCategoryForAi(slug: string): Promise<AiResponse> {
     const [countRow] = await db
       .select({ count: sql<number>`count(*)::int` })
       .from(blogPosts)
-      .where(eq(blogPosts.categorySlug, existing.slug))
+      .where(and(eq(blogPosts.categorySlug, existing.slug), ne(blogPosts.status, 'trash')))
 
     if (countRow?.count && countRow.count > 0) {
       return formatAiError({
@@ -190,33 +196,139 @@ export async function deleteCategoryForAi(slug: string): Promise<AiResponse> {
 
 export async function listTagsForAi(): Promise<AiResponse> {
   try {
-    const posts = await db.select({ tags: blogPosts.tags }).from(blogPosts)
-    const tagCounts: Record<string, number> = {}
+    const tags = await listTagsWithCounts()
+    const sorted = [...tags].sort((a, b) => b.postCount - a.postCount || a.displayOrder - b.displayOrder)
 
-    for (const post of posts) {
-      if (Array.isArray(post.tags)) {
-        for (const tag of post.tags) {
-          if (typeof tag === 'string' && tag.trim()) {
-            const clean = tag.trim()
-            tagCounts[clean] = (tagCounts[clean] || 0) + 1
-          }
-        }
-      }
-    }
-
-    const sortedTags = Object.entries(tagCounts)
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count)
-
-    return formatAiSuccess('TAGS_LISTED', `Retrieved ${sortedTags.length} distinct tags.`, {
-      tags: sortedTags,
-      totalDistinctTags: sortedTags.length,
+    return formatAiSuccess('TAGS_LISTED', `Retrieved ${sorted.length} managed tags.`, {
+      tags: sorted.map((t) => ({
+        id: t.id,
+        slug: t.slug,
+        name: t.name,
+        description: t.description,
+        displayOrder: t.displayOrder,
+        count: t.postCount,
+      })),
+      totalDistinctTags: sorted.length,
     })
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err)
     return formatAiError({
       code: 'DB_QUERY_FAILED',
-      issue: `Failed to aggregate tags: ${msg}`,
+      issue: `Failed to retrieve tags: ${msg}`,
+      resolution: 'Check database connectivity.',
+    })
+  }
+}
+
+export async function createTagForAi(input: {
+  name: string
+  slug?: string
+  description?: string
+  displayOrder?: number
+}): Promise<AiResponse> {
+  try {
+    if (!input.name?.trim()) {
+      return formatAiError({
+        code: 'VALIDATION_FAILED',
+        issue: 'Tag name is required.',
+        resolution: 'Provide a name (e.g. "Human-in-the-Loop").',
+      })
+    }
+
+    const cleanSlug = normalizeTagSlug(input.slug || input.name)
+    const [existing] = await db
+      .select({ id: blogTags.id, name: blogTags.name, slug: blogTags.slug })
+      .from(blogTags)
+      .where(eq(blogTags.slug, cleanSlug))
+      .limit(1)
+
+    if (existing) {
+      return formatAiError({
+        code: 'TAG_EXISTS',
+        issue: `Tag '${existing.name}' (${existing.slug}) already exists.`,
+        resolution: `Use the existing tag '${existing.name}' or choose a different name/slug.`,
+      })
+    }
+
+    const { saved } = await upsertBlogTag(input)
+    return formatAiSuccess('TAG_CREATED', `Tag '${saved.name}' created with slug '${saved.slug}'.`, saved)
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err)
+    return formatAiError({
+      code: 'CREATE_TAG_FAILED',
+      issue: `Failed to create tag: ${msg}`,
+      resolution: 'Ensure tag name and slug are unique and valid.',
+    })
+  }
+}
+
+export async function updateTagForAi(
+  slug: string,
+  input: { name?: string; newSlug?: string; description?: string; displayOrder?: number }
+): Promise<AiResponse> {
+  try {
+    const [existing] = await db
+      .select()
+      .from(blogTags)
+      .where(eq(blogTags.slug, slug.trim()))
+      .limit(1)
+
+    if (!existing) {
+      return formatAiError({
+        code: 'TAG_NOT_FOUND',
+        issue: `Tag '${slug}' was not found.`,
+        resolution: 'Call list_tags() to inspect available tag slugs.',
+      })
+    }
+
+    const { saved } = await upsertBlogTag({
+      id: existing.id,
+      name: input.name || existing.name,
+      slug: input.newSlug || existing.slug,
+      description: input.description !== undefined ? input.description : existing.description,
+      displayOrder: input.displayOrder ?? existing.displayOrder,
+    })
+
+    return formatAiSuccess('TAG_UPDATED', `Tag '${saved.name}' updated cleanly across registry and linked articles.`, saved)
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err)
+    return formatAiError({
+      code: 'UPDATE_TAG_FAILED',
+      issue: `Failed to update tag: ${msg}`,
+      resolution: 'Check tag slug uniqueness and retry.',
+    })
+  }
+}
+
+export async function deleteTagForAi(slug: string, reassignToSlug?: string): Promise<AiResponse> {
+  try {
+    const [existing] = await db
+      .select()
+      .from(blogTags)
+      .where(eq(blogTags.slug, slug.trim()))
+      .limit(1)
+
+    if (!existing) {
+      return formatAiError({
+        code: 'TAG_NOT_FOUND',
+        issue: `Tag '${slug}' was not found.`,
+        resolution: 'Call list_tags() to inspect available tag slugs.',
+      })
+    }
+
+    const { deleted, reassignedToName } = await deleteManagedBlogTag(existing.id, reassignToSlug)
+    return formatAiSuccess(
+      'TAG_DELETED',
+      reassignedToName
+        ? `Tag '${deleted.name}' deleted and articles reassigned to '${reassignedToName}'.`
+        : `Tag '${deleted.name}' deleted and removed from linked articles.`,
+      { deleted, reassignedToName }
+    )
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err)
+    return formatAiError({
+      code: 'DELETE_TAG_FAILED',
+      issue: `Failed to delete tag: ${msg}`,
       resolution: 'Check database connectivity.',
     })
   }

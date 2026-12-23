@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import Image from 'next/image'
 import {
   RefreshCw,
@@ -16,12 +16,22 @@ import { CustomSelect } from '@/components/ui/form/CustomSelect'
 import { MultiSelectCombobox } from '@/components/ui/form/MultiSelectCombobox'
 import { DatePickerInput } from '@/components/ui/form/DatePickerInput'
 import { type AdminUserData } from '@/app/(admin)/admin/_actions/userActions'
-import { calculateReadingTime, formatIsoToDisplay, isBlogScheduled } from '../types'
-import { SidebarCohortSettings } from './SidebarCohortSettings'
-import type { SidebarCohortOverride } from '@/lib/blog/cohortResolver'
+import {
+  calculateReadingTime,
+  formatIsoToDisplay,
+  formatIstDateTimeDisplay,
+  isBlogScheduled,
+  isFutureIstDateTime,
+  isoDateAndTimeToDbDate,
+  parseToIsoDate,
+  parseToIstTime,
+} from '../types'
 import type { StudioCohortWidget } from '@/components/blog/BlogRightSidebar'
+import { SlugAvailabilityBadge } from '../SlugAvailabilityBadge'
+import { getBlogTagsAction } from '@/app/(admin)/_actions/blogTagActions'
 
 export interface MetaTabProps {
+  postId?: number
   title: string
   handleTitleChange?: (val: string) => void
   slug: string
@@ -42,6 +52,8 @@ export interface MetaTabProps {
   setUpdatedDateText: (val: string) => void
   publishedDateIso: string
   setPublishedDateIso: (val: string) => void
+  publishedTimeIst: string
+  setPublishedTimeIst: (val: string) => void
   status: 'draft' | 'published' | 'scheduled'
   setStatus: (val: 'draft' | 'published' | 'scheduled') => void
   authors?: AdminUserData[]
@@ -74,12 +86,13 @@ export interface MetaTabProps {
   setInShortText: (val: string) => void
   preText: string
   setPreText: (val: string) => void
-  sidebarCohortOverride?: SidebarCohortOverride
-  setSidebarCohortOverride?: (val: SidebarCohortOverride) => void
+  sidebarCohortOverride?: Record<string, unknown> | null
+  setSidebarCohortOverride?: (val: any) => void
   upcomingCohortWidget?: StudioCohortWidget
 }
 
 export const MetaTab: React.FC<MetaTabProps> = ({
+  postId,
   title,
   handleTitleChange,
   slug,
@@ -100,6 +113,8 @@ export const MetaTab: React.FC<MetaTabProps> = ({
   setUpdatedDateText,
   publishedDateIso,
   setPublishedDateIso,
+  publishedTimeIst,
+  setPublishedTimeIst,
   status,
   setStatus,
   authors = [],
@@ -139,9 +154,32 @@ export const MetaTab: React.FC<MetaTabProps> = ({
   // Slug lock state & confirmation dialog
   const [isSlugLocked, setIsSlugLocked] = useState(true)
   const [showSlugConfirmModal, setShowSlugConfirmModal] = useState(false)
+  const [managedTagNames, setManagedTagNames] = useState<string[]>([
+    'Agentic AI',
+    'AI Agents',
+    'AI Product Design',
+    'For Designers',
+    'Career Guide',
+    'Pune Studio',
+    'Tutorial',
+    'Case Study',
+  ])
 
-  // Detect future publish date for automatic scheduled tagging
-  const isFutureScheduled = isBlogScheduled(status, publishedDateIso)
+  useEffect(() => {
+    let active = true
+    getBlogTagsAction()
+      .then((res) => {
+        if (!active || !res.success || !res.data?.length) return
+        setManagedTagNames(res.data.map((t) => t.name))
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
+
+  // Detect future publish date/time for automatic scheduled tagging
+  const isFutureScheduled = isBlogScheduled(status, publishedDateIso, publishedTimeIst)
 
   const wordCount = useMemo(() => {
     return contentMarkdown ? contentMarkdown.trim().split(/\s+/).filter(Boolean).length : 0
@@ -176,11 +214,13 @@ export const MetaTab: React.FC<MetaTabProps> = ({
 
   const matchedAuthor = authorUserId
     ? authors.find((u) => u.id === authorUserId)
-    : authors.find(
-        (u) =>
-          u.name.trim().toLowerCase() === authorName.trim().toLowerCase() ||
-          authorName.trim().toLowerCase().includes(u.name.trim().toLowerCase())
-      )
+    : authorName.trim()
+    ? authors.find((u) => {
+        const uName = (u.name || '').trim().toLowerCase()
+        const aName = authorName.trim().toLowerCase()
+        return uName.length >= 2 && (uName === aName || aName.includes(uName))
+      })
+    : undefined
 
   const selectedDropdownValue = matchedAuthor
     ? String(matchedAuthor.id)
@@ -260,6 +300,17 @@ export const MetaTab: React.FC<MetaTabProps> = ({
                 <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-1" />
               )}
             </div>
+            <SlugAvailabilityBadge
+              slug={slug}
+              excludePostId={postId}
+              isLocked={isSlugLocked}
+              onUnlockAndEdit={() => setIsSlugLocked(false)}
+              onSuggestedSlugClick={(next) => {
+                setIsSlugLocked(false)
+                setSlug(next)
+              }}
+              className="mt-1.5"
+            />
           </div>
 
           <div>
@@ -285,16 +336,7 @@ export const MetaTab: React.FC<MetaTabProps> = ({
             Topics &amp; Tags
           </label>
           <MultiSelectCombobox
-            options={[
-              'Agentic AI',
-              'AI Agents',
-              'AI Product Design',
-              'For Designers',
-              'Career Guide',
-              'Pune Studio',
-              'Tutorial',
-              'Case Study',
-            ]}
+            options={managedTagNames}
             values={tags}
             onChange={(newTags) => setTags(newTags)}
             placeholder="Assign topic pills or type to create..."
@@ -309,11 +351,11 @@ export const MetaTab: React.FC<MetaTabProps> = ({
         {/* Left (2/3): Publication Details, Author, Read Time & Timing */}
         <div className="lg:col-span-2 rounded-xl border border-[var(--line-2)] bg-slate-50/70 p-3.5 shadow-3xs flex flex-col justify-between space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* Row 1: Publish Date & Status */}
+            {/* Row 1: Publish Date & Time (IST) & Status */}
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-2xs font-bold text-ink uppercase tracking-wider font-mono flex items-center gap-1">
-                  <span>Publish Date</span>
+                  <span>Publish Date &amp; Time (IST)</span>
                 </label>
                 {isFutureScheduled && (
                   <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-purple-100 text-purple-800 border border-purple-200">
@@ -322,13 +364,36 @@ export const MetaTab: React.FC<MetaTabProps> = ({
                   </span>
                 )}
               </div>
-              <DatePickerInput
-                sizeVariant="sm"
-                value={publishedDateIso}
-                onChange={(e) => setPublishedDateIso(e.target.value)}
-              />
+              <div className="flex items-center gap-1.5">
+                <div className="flex-1 min-w-0">
+                  <DatePickerInput
+                    sizeVariant="sm"
+                    value={publishedDateIso}
+                    onChange={(e) => {
+                      const nextDate = e.target.value
+                      setPublishedDateIso(nextDate)
+                      if (isFutureIstDateTime(nextDate, publishedTimeIst) && status === 'published') {
+                        setStatus('scheduled')
+                      }
+                    }}
+                  />
+                </div>
+                <input
+                  type="time"
+                  aria-label="Publish time (IST)"
+                  value={publishedTimeIst}
+                  onChange={(e) => {
+                    const nextTime = e.target.value
+                    setPublishedTimeIst(nextTime)
+                    if (isFutureIstDateTime(publishedDateIso, nextTime) && status === 'published') {
+                      setStatus('scheduled')
+                    }
+                  }}
+                  className="w-28 shrink-0 h-9 rounded-xl border border-[var(--line-2)] bg-white px-2.5 text-xs font-mono text-ink focus:border-[var(--yellow)] focus:outline-none [color-scheme:light]"
+                />
+              </div>
               <span className="text-[10px] font-mono text-fg-3 mt-1 block">
-                {formatIsoToDisplay(publishedDateIso)}
+                {formatIstDateTimeDisplay(isoDateAndTimeToDbDate(publishedDateIso, publishedTimeIst))}
               </span>
             </div>
 
@@ -338,7 +403,14 @@ export const MetaTab: React.FC<MetaTabProps> = ({
               </label>
               <CustomSelect
                 value={isFutureScheduled && status !== 'draft' ? 'scheduled' : status}
-                onChange={(val) => setStatus(val as any)}
+                onChange={(val) => {
+                  if (val === 'published' && isFutureIstDateTime(publishedDateIso, publishedTimeIst)) {
+                    const now = new Date()
+                    setPublishedDateIso(parseToIsoDate(now))
+                    setPublishedTimeIst(parseToIstTime(now))
+                  }
+                  setStatus(val as any)
+                }}
                 options={[
                   { value: 'published', label: 'Published (Live)', dotColor: '#10b981' },
                   { value: 'draft', label: 'Draft (Internal)', dotColor: '#f59e0b' },
@@ -612,15 +684,6 @@ export const MetaTab: React.FC<MetaTabProps> = ({
           />
         </div>
       </div>
-
-      {/* Sidebar Cohort Card Settings (CTA Box Override / Auto-Sync) */}
-      {setSidebarCohortOverride && (
-        <SidebarCohortSettings
-          override={sidebarCohortOverride}
-          onChange={setSidebarCohortOverride}
-          upcomingCohortWidget={upcomingCohortWidget}
-        />
-      )}
 
       {/* Confirmation Modal for Unlocking Slug */}
       {showSlugConfirmModal && (

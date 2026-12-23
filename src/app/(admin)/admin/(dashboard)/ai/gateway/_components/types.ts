@@ -5,6 +5,7 @@ export interface ApiKeyItem {
   id: number
   name: string
   keyPrefix: string
+  secretKey?: string | null
   scopes: string[]
   isActive: boolean
   autoPauseEnabled?: boolean

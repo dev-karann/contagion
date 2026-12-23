@@ -176,7 +176,7 @@ export async function verifyAiGatewayRequest(
   }
 }
 
-function checkMasterKillswitch(
+export function checkMasterKillswitch(
   scope: AiGatewayScope,
   settings: AiGatewaySetting
 ): AiErrorEnvelope | null {

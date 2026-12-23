@@ -2,13 +2,10 @@
 
 import { db } from '@/db'
 import {
-  students,
   blogPosts,
   contentBlocks,
   mediaAssets,
   formConfigs,
-  cohorts,
-  readinessSessions,
   emailTemplates,
   adminUsers,
 } from '@/db/schema'
@@ -346,29 +343,8 @@ export async function searchAdminAction(query: string): Promise<AdminSearchRespo
     templatesRes,
     usersRes,
   ] = await Promise.allSettled([
-    // Candidates / Students
-    db
-      .select({
-        id: students.id,
-        name: students.name,
-        email: students.email,
-        phone: students.phone,
-        status: students.status,
-        cohort: students.cohort,
-        background: students.background,
-      })
-      .from(students)
-      .where(
-        or(
-          ilike(students.name, searchPattern),
-          ilike(students.email, searchPattern),
-          ilike(students.phone, searchPattern),
-          ilike(students.background, searchPattern)
-        )
-      )
-      .limit(6),
-
-    // Blog Posts
+    Promise.resolve([]),
+// Blog Posts
     db
       .select({
         id: blogPosts.id,
@@ -444,39 +420,8 @@ export async function searchAdminAction(query: string): Promise<AdminSearchRespo
       )
       .limit(5),
 
-    // Cohorts
-    db
-      .select({
-        id: cohorts.id,
-        name: cohorts.name,
-        slug: cohorts.slug,
-        status: cohorts.status,
-      })
-      .from(cohorts)
-      .where(
-        or(
-          ilike(cohorts.name, searchPattern),
-          ilike(cohorts.slug, searchPattern)
-        )
-      )
-      .limit(4),
-
-    // Saturday Sessions
-    db
-      .select({
-        id: readinessSessions.id,
-        label: readinessSessions.label,
-        timeSlot: readinessSessions.timeSlot,
-        status: readinessSessions.status,
-      })
-      .from(readinessSessions)
-      .where(
-        or(
-          ilike(readinessSessions.label, searchPattern),
-          ilike(readinessSessions.notes, searchPattern)
-        )
-      )
-      .limit(4),
+    Promise.resolve([]),
+    Promise.resolve([]),
 
     // Email Templates
     db
@@ -514,21 +459,6 @@ export async function searchAdminAction(query: string): Promise<AdminSearchRespo
       )
       .limit(4),
   ])
-
-  // Process Applicants
-  if (studentsRes.status === 'fulfilled' && studentsRes.value) {
-    for (const student of studentsRes.value) {
-      results.push({
-        id: `student-${student.id}`,
-        title: student.name,
-        subtitle: `${student.email} • ${student.cohort || 'Cohort'}`,
-        category: 'Applicants',
-        href: `/admin/students/${student.id}`,
-        badge: student.status.replace(/_/g, ' '),
-        iconType: 'user',
-      })
-    }
-  }
 
   // Process Blog Posts
   if (blogsRes.status === 'fulfilled' && blogsRes.value) {
@@ -587,36 +517,6 @@ export async function searchAdminAction(query: string): Promise<AdminSearchRespo
         href: `/admin/leads/${form.id}`,
         badge: form.status,
         iconType: 'form',
-      })
-    }
-  }
-
-  // Process Cohorts
-  if (cohortsRes.status === 'fulfilled' && cohortsRes.value) {
-    for (const cohort of cohortsRes.value) {
-      results.push({
-        id: `cohort-${cohort.id}`,
-        title: cohort.name,
-        subtitle: `Cohort Code: ${cohort.slug}`,
-        category: 'Academics',
-        href: `/admin/cohorts`,
-        badge: cohort.status,
-        iconType: 'layers',
-      })
-    }
-  }
-
-  // Process Saturday Sessions
-  if (sessionsRes.status === 'fulfilled' && sessionsRes.value) {
-    for (const sessionItem of sessionsRes.value) {
-      results.push({
-        id: `session-${sessionItem.id}`,
-        title: sessionItem.label,
-        subtitle: `Timing: ${sessionItem.timeSlot}`,
-        category: 'Academics',
-        href: `/admin/readiness-sessions`,
-        badge: sessionItem.status,
-        iconType: 'calendar',
       })
     }
   }

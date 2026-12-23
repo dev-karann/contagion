@@ -197,6 +197,7 @@ export async function saveDocumentAction(data: {
     revalidatePath('/admin/documents')
     revalidatePath('/admin/variables')
     revalidatePath('/admin/email-templates')
+    revalidatePath('/d/[token]', 'page')
 
     return {
       success: true,
@@ -328,6 +329,7 @@ export async function revokeDocumentLinkAction(token: string) {
       .where(eq(documentAccessLinks.token, token.trim()))
 
     revalidatePath('/admin/documents')
+    revalidatePath(`/d/${token.trim()}`, 'page')
     return { success: true, message: 'Download link revoked.' }
   } catch (err: unknown) {
     return { success: false, error: err instanceof Error ? err.message : String(err) }
@@ -364,6 +366,7 @@ export async function extendLinkExpiryAction(token: string, extraHours = 48) {
       .where(eq(documentAccessLinks.token, token.trim()))
 
     revalidatePath('/admin/documents')
+    revalidatePath(`/d/${token.trim()}`, 'page')
     return {
       success: true,
       message: `Link extended by ${extraHours} hours. Valid until ${newExpiresAt.toLocaleDateString('en-IN')}`,
@@ -432,6 +435,17 @@ export async function dispatchDocumentLinkAction(
         message: 'Document disabled',
         error: `Document '${doc?.title || link.documentSlug}' is currently toggled OFF in Admin. Please enable it before dispatching.`,
       }
+    }
+
+    // If the link has already expired, automatically renew its validity window before dispatching
+    if (new Date() > new Date(link.expiresAt)) {
+      const renewedExpiresAt = new Date(Date.now() + (doc.expiryHours || 168) * 60 * 60 * 1000)
+      await db
+        .update(documentAccessLinks)
+        .set({ expiresAt: renewedExpiresAt })
+        .where(eq(documentAccessLinks.id, link.id))
+      link.expiresAt = renewedExpiresAt
+      revalidatePath(`/d/${link.token}`, 'page')
     }
 
     const baseUrl = (

@@ -7,8 +7,7 @@ import {
   pageSchemas,
   seoGlobalSettings,
   blogPosts,
-  readinessSessions,
-} from '@/db/schema'
+  } from '@/db/schema'
 import { eq, or, and, gte, asc } from 'drizzle-orm'
 import { matchesRouteScope } from '@/lib/seo/postTypes'
 
@@ -247,69 +246,7 @@ function getDynamicUpcomingSession() {
  * or safely falls back to perpetual next Saturday calculation.
  */
 async function resolveUpcomingEventSchedule() {
-  const fallback = getDynamicUpcomingSession()
-  try {
-    const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000)
-    const sessions = await db
-      .select({
-        id: readinessSessions.id,
-        date: readinessSessions.date,
-        timeSlot: readinessSessions.timeSlot,
-      })
-      .from(readinessSessions)
-      .where(and(eq(readinessSessions.status, 'open'), gte(readinessSessions.date, yesterday)))
-      .orderBy(asc(readinessSessions.date))
-      .limit(1)
-
-    const session = sessions?.[0]
-    if (!session?.date) return fallback
-
-    const d = new Date(session.date)
-    if (isNaN(d.getTime())) return fallback
-
-    // Session date in IST
-    const istOffsetMs = (5 * 60 + 30) * 60 * 1000
-    const istDate = new Date(d.getTime() + istOffsetMs)
-    const year = istDate.getUTCFullYear()
-    const month = String(istDate.getUTCMonth() + 1).padStart(2, '0')
-    const day = String(istDate.getUTCDate()).padStart(2, '0')
-    const dateStr = `${year}-${month}-${day}`
-
-    let startTime = '10:30:00'
-    let endTime = '12:30:00'
-    const slot = session.timeSlot || ''
-    if (slot.includes('–') || slot.includes('-')) {
-      const parts = slot.split(/[–-]/).map((p) => p.trim())
-      const parseSlotTime = (tStr: string, defaultTime: string) => {
-        const match = tStr.match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i)
-        if (!match) return defaultTime
-        let h = parseInt(match[1], 10)
-        const m = match[2]
-        const ampm = (match[3] || '').toUpperCase()
-        if (ampm === 'PM' && h < 12) h += 12
-        if (ampm === 'AM' && h === 12) h = 0
-        return `${String(h).padStart(2, '0')}:${m}:00`
-      }
-      if (parts[0]) startTime = parseSlotTime(parts[0], '10:30:00')
-      if (parts[1]) endTime = parseSlotTime(parts[1], '12:30:00')
-    }
-
-    const validFromDate = new Date(d.getTime() - 14 * 24 * 60 * 60 * 1000)
-    const vfIst = new Date(validFromDate.getTime() + istOffsetMs)
-    const vfYear = vfIst.getUTCFullYear()
-    const vfMonth = String(vfIst.getUTCMonth() + 1).padStart(2, '0')
-    const vfDay = String(vfIst.getUTCDate()).padStart(2, '0')
-    const validFrom = `${vfYear}-${vfMonth}-${vfDay}T00:00:00+05:30`
-
-    return {
-      dateStr,
-      startDate: `${dateStr}T${startTime}+05:30`,
-      endDate: `${dateStr}T${endTime}+05:30`,
-      validFrom,
-    }
-  } catch {
-    return fallback
-  }
+  return getDynamicUpcomingSession()
 }
 
 /**

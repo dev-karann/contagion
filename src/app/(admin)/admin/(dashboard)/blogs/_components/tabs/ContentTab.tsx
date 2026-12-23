@@ -252,7 +252,7 @@ export const ContentTab: React.FC<ContentTabProps> = ({
   }
 
   return (
-    <div className="flex flex-col h-full space-y-2">
+    <div className="flex flex-col h-full min-h-0 space-y-2">
       {/* Formatting & Components Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-1.5 border border-[var(--line-2)] bg-slate-50/90 p-1.5 rounded-xl shrink-0">
         <div className="flex items-center gap-0.5 flex-wrap">
@@ -580,7 +580,7 @@ export const ContentTab: React.FC<ContentTabProps> = ({
         showFormatButtons={false}
         placeholder="Write article prose using standard Markdown and shortcodes..."
         className="flex-1 min-h-0"
-        minHeight="100%"
+        minHeight="240px"
         onSelect={(e) => {
           const t = e.currentTarget
           onRecordCursor?.(t.selectionStart, t.selectionEnd, t.scrollTop)

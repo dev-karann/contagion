@@ -1,7 +1,7 @@
 import { CampusSettingsData } from '@/app/(admin)/_actions/settingsActions'
 import type { PaymentGateway } from '@/db/schema'
 
-export type SettingsTab = 'general' | 'storage' | 'chat' | 'webhooks' | 'smtp' | 'whatsapp' | 'security' | 'payment'
+export type SettingsTab = 'general' | 'storage' | 'chat' | 'webhooks' | 'smtp' | 'whatsapp' | 'security'
 
 export interface CampusSettingsFormData {
   instituteLegalName: string
@@ -31,6 +31,8 @@ export interface CampusSettingsFormData {
   r2SecretAccessKey: string
   r2CustomDomain: string
   publicEdgeUrl: string
+  cfZoneId: string
+  cfApiToken: string
   standardFee: number
   launchOfferFee: number
   depositAmount: number

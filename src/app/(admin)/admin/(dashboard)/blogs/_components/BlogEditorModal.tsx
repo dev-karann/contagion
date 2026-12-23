@@ -39,6 +39,7 @@ import { ArticleHero, ArticleFaqSection, BlogSidebarLayout, AuthorBioCard } from
 import type { AdminUserData } from '@/app/(admin)/admin/_actions/userActions'
 import { BlogContentRenderer } from '@/lib/blog/shortcodeParser'
 import BlogImportModal from './BlogImportModal'
+import { resolveImportedBlogForEditor } from '@/lib/blog/importParser'
 import { CustomSelect } from '@/components/ui/form/CustomSelect'
 import { MultiSelectCombobox } from '@/components/ui/form/MultiSelectCombobox'
 import { DatePickerInput } from '@/components/ui/form/DatePickerInput'
@@ -104,7 +105,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
   // 1-Click Import modal state
   const [importModalOpen, setImportModalOpen] = useState(false)
 
-  // Form Fields State
+  const [currentPostId, setCurrentPostId] = useState<number | undefined>(initialPost?.id)
   const [title, setTitle] = useState('')
   const [slug, setSlug] = useState('')
   const [categorySlug, setCategorySlug] = useState('agentic-ai')
@@ -196,16 +197,17 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
       setAuthorAvatarImage(initialPost.authorAvatarImage || '')
       setAuthorBio(initialPost.authorBio || '')
 
-      // Match author from authors list by ID or by name to always reflect live staff credentials
+      setCurrentPostId(initialPost.id)
+      // Match author from authors list by ID or non-empty name
       const postAuthor = (initialPost.authorName || '').trim().toLowerCase()
       const match = initialPost.authorUserId
         ? authors.find((u) => u.id === initialPost.authorUserId)
-        : authors.find(
-            (u) =>
-              postAuthor &&
-              (u.name.trim().toLowerCase() === postAuthor ||
-                postAuthor.includes(u.name.trim().toLowerCase()))
-          )
+        : postAuthor
+        ? authors.find((u) => {
+            const uName = (u.name || '').trim().toLowerCase()
+            return uName.length >= 2 && (uName === postAuthor || postAuthor.includes(uName))
+          })
+        : undefined
 
       if (match) {
         if (!initialPost.authorUserId) setAuthorUserId(match.id)
@@ -226,6 +228,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
       setCanonicalUrl(initialPost.canonicalUrl || '')
     } else {
       // Defaults for new article
+      setCurrentPostId(undefined)
       setTitle('')
       setSlug('')
       setCategorySlug('agentic-ai')
@@ -249,7 +252,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
       setShowInShortOnPage(true)
       setInShortLabel('In short · What is agentic AI?')
       setInShortText('')
-      setContentMarkdown('## Overview\n\nStart writing your article prose here...\n\n:::callout{variant="white" title="Build your first agent" ctaText="Learn more" ctaHref="/ai-programme"}\nHands-on learning at Studio Incubator Pune.\n:::')
+      setContentMarkdown('## Overview\n\nStart writing your article prose here...\n\n[[block:cohort-1-launch]]')
       setFaqs([])
       setMetaTitle('')
       setMetaDescription('')
@@ -361,6 +364,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
 
   // Save Post to DB
   const handleSave = async (publishStatus?: 'published' | 'draft') => {
+    if (isSaving) return
     setIsSaving(true)
     setSaveError(null)
     setSaveSuccess(false)
@@ -368,7 +372,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
     const finalStatus = publishStatus || status
 
     const payload = {
-      id: initialPost?.id,
+      id: currentPostId,
       title,
       slug: slug || 'article-' + Date.now(),
       categorySlug,
@@ -397,6 +401,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
     setIsSaving(false)
 
     if (res.success && res.data) {
+      if (res.data.id) setCurrentPostId(res.data.id)
       setSaveSuccess(true)
       setStatus(finalStatus)
       onSaved(res.data)
@@ -1592,27 +1597,21 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
       <BlogImportModal
         isOpen={importModalOpen}
         onClose={() => setImportModalOpen(false)}
+        warnOnReplace={true}
+        currentArticleTitle={title}
         onImport={(imported) => {
-          if (imported.title) handleTitleChange(imported.title)
-          if (imported.slug) setSlug(imported.slug)
-          if (imported.category) {
-            const matched = categories.find((c) => c.name.toLowerCase() === imported.category?.toLowerCase())
-            if (matched) setCategorySlug(matched.slug)
-          }
-          if (imported.readingTime) setReadingTime(imported.readingTime)
-          if (imported.updatedDateText) {
-            setUpdatedDateText(imported.updatedDateText)
-            setUpdatedDateIso(parseToIsoDate(imported.updatedDateText))
-          }
-          if (imported.authorName) setAuthorName(imported.authorName)
-          if (imported.authorAvatarText) setAuthorAvatarText(imported.authorAvatarText)
-          if (imported.featuredImage) setFeaturedImage(imported.featuredImage)
-          if (imported.inShortLabel) setInShortLabel(imported.inShortLabel)
-          if (imported.inShortText) setInShortText(imported.inShortText)
-          if (imported.contentMarkdown) handleContentChange(imported.contentMarkdown)
-          if (imported.faqs && imported.faqs.length > 0) {
-            setFaqs(imported.faqs.map((f, i) => ({ id: `faq-${i}`, question: f.question, answer: f.answer })))
-          }
+          const r = resolveImportedBlogForEditor(imported, categories, authors)
+          setTitle(r.title); setSlug(r.slug); setCategorySlug(r.categorySlug); setTags(r.tags)
+          setStatus(r.status); setReadingTime(r.readingTime); setAutoCalcReadingTime(false)
+          setUpdatedDateText(r.updatedDateText); setUpdatedDateIso(parseToIsoDate(r.updatedDateText))
+          if (r.publishedAt) setPublishedDateIso(parseToIsoDate(r.publishedAt))
+          setAuthorUserId(r.authorUserId); setAuthorName(r.authorName); setAuthorRole(r.authorRole)
+          setAuthorBio(r.authorBio); setAuthorAvatarText(r.authorAvatarText); setAuthorAvatarImage(r.authorAvatarImage)
+          setFeaturedImage(r.featuredImage); setFeaturedImageAlt(r.featuredImageAlt)
+          setShowFeaturedImageOnPage(r.showFeaturedImageOnPage)
+          setInShortLabel(r.inShortLabel); setInShortText(r.inShortText); setShowInShortOnPage(r.showInShortOnPage)
+          setContentMarkdown(r.contentMarkdown); setFaqs(r.faqs)
+          setMetaTitle(r.metaTitle); setMetaDescription(r.metaDescription); setCanonicalUrl(r.canonicalUrl)
         }}
       />
     </div>

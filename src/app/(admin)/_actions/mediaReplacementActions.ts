@@ -10,10 +10,16 @@ import {
 import { eq, or, ilike, sql } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import sharp from 'sharp'
-import { uploadToR2, R2_PUBLIC_URL } from '@/lib/r2'
+import { uploadToR2 } from '@/lib/r2'
+import {
+  buildR2DeliveryUrls,
+  hasCloudflarePurgeCredentials,
+  purgeCloudflareCacheUrls,
+} from '@/lib/cloudflareCache'
 import { type MediaAssetItem } from './mediaActions'
 import { fetchInternalCampusSettings } from '@/lib/settings/campusSettingsService'
 import { getAdminSession } from '@/lib/adminAuth'
+import { logger, serializeError } from '@/lib/logger'
 
 export interface DuplicateCheckRequest {
   files: { name: string; size: number; hash?: string }[]
@@ -373,13 +379,18 @@ export async function replaceMediaAssetAction(
     const targetKey = existing.key
     const settings = await fetchInternalCampusSettings()
     const cleanPublicUrl = existing.publicUrl.split('?')[0]
+    const isRemoteHttp = cleanPublicUrl.startsWith('http://') || cleanPublicUrl.startsWith('https://')
     const isLocalAsset =
-      cleanPublicUrl.startsWith('/uploads/') ||
-      cleanPublicUrl.startsWith('/images/') ||
-      cleanPublicUrl.startsWith('/email-assets/') ||
-      cleanPublicUrl.startsWith('/videos/') ||
-      cleanPublicUrl.startsWith('/') ||
-      settings.storageDriver === 'local'
+      !isRemoteHttp &&
+      (cleanPublicUrl.startsWith('/') || settings.storageDriver === 'local')
+
+    logger.info('media.replace', 'Replacing existing media asset', {
+      assetId,
+      key: existing.key,
+      incomingFilename: file.name,
+      filesize: file.size,
+      isLocalAsset,
+    })
 
     if (isLocalAsset) {
       const fs = await import('fs/promises')
@@ -415,8 +426,26 @@ export async function replaceMediaAssetAction(
           secretAccessKey: settings.r2SecretAccessKey,
           customDomain: settings.r2CustomDomain,
           publicUrl: settings.publicEdgeUrl,
-        }
+        },
+        'no-cache, max-age=0, must-revalidate'
       )
+
+      const purgeUrls = buildR2DeliveryUrls(
+        cleanPublicUrl,
+        targetKey,
+        settings.r2CustomDomain,
+        settings.publicEdgeUrl
+      )
+      const purgeRes = await purgeCloudflareCacheUrls(purgeUrls, {
+        zoneId: settings.cfZoneId,
+        apiToken: settings.cfApiToken,
+      })
+      logger.info('media.replace', 'Completed Cloudflare purge after asset replacement', {
+        assetId,
+        purged: purgeRes.purged,
+        count: purgeRes.count,
+        error: purgeRes.error,
+      })
     }
 
     // 5. Compute new SHA-256 cryptographic content hash
@@ -459,10 +488,133 @@ export async function replaceMediaAssetAction(
       // Ignore if called outside server request
     }
 
+    logger.info('media.replace', 'Replaced media asset successfully', {
+      assetId: updated.id,
+      key: updated.key,
+      publicUrl: updated.publicUrl,
+      filesize: updated.filesize,
+    })
+
     return { success: true, asset: updatedAsset }
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Unknown error during asset replacement'
-    console.error('[replaceMediaAssetAction] Failed:', msg)
+    logger.error('media.replace', 'Media asset replacement failed', {
+      error: serializeError(err),
+    })
     return { success: false, error: msg }
+  }
+}
+
+/**
+ * On-demand Cloudflare edge cache purge for a single media asset.
+ */
+export async function purgeMediaAssetCacheAction(assetId: number): Promise<{
+  success: boolean
+  purged: boolean
+  count: number
+  message: string
+  error?: string
+}> {
+  try {
+    const session = await getAdminSession()
+    if (!session) {
+      return {
+        success: false,
+        purged: false,
+        count: 0,
+        message: 'Unauthorized: Admin authentication required.',
+        error: 'Unauthorized',
+      }
+    }
+
+    const [asset] = await db
+      .select()
+      .from(mediaAssets)
+      .where(eq(mediaAssets.id, assetId))
+      .limit(1)
+
+    if (!asset) {
+      return {
+        success: false,
+        purged: false,
+        count: 0,
+        message: 'Media asset not found.',
+        error: 'Asset not found',
+      }
+    }
+
+    const settings = await fetchInternalCampusSettings()
+    const creds = {
+      zoneId: settings.cfZoneId,
+      apiToken: settings.cfApiToken,
+    }
+
+    if (!hasCloudflarePurgeCredentials(creds)) {
+      return {
+        success: false,
+        purged: false,
+        count: 0,
+        message:
+          'Cloudflare Zone ID & Cache Purge API Token are not configured in Settings → Storage.',
+        error: 'Cloudflare credentials not configured',
+      }
+    }
+
+    const purgeUrls = buildR2DeliveryUrls(
+      asset.publicUrl,
+      asset.key,
+      settings.r2CustomDomain,
+      settings.publicEdgeUrl
+    )
+
+    if (purgeUrls.length === 0) {
+      return {
+        success: false,
+        purged: false,
+        count: 0,
+        message: 'This asset has no public HTTP/HTTPS CDN URL to purge.',
+        error: 'No public CDN URL',
+      }
+    }
+
+    const res = await purgeCloudflareCacheUrls(purgeUrls, creds)
+    if (!res.purged) {
+      return {
+        success: false,
+        purged: false,
+        count: res.count,
+        message: res.error
+          ? `Cloudflare purge failed: ${res.error}`
+          : 'Cloudflare purge did not complete.',
+        error: res.error || 'Purge failed',
+      }
+    }
+
+    logger.info('media.purge', 'Purged Cloudflare cache for media asset', {
+      assetId: asset.id,
+      adminId: session.id,
+      count: res.count,
+      urls: purgeUrls,
+    })
+
+    return {
+      success: true,
+      purged: true,
+      count: res.count,
+      message: `Purged ${res.count} CDN URL${res.count === 1 ? '' : 's'} on Cloudflare!`,
+    }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Failed to purge Cloudflare cache'
+    logger.error('media.purge', 'Error purging media asset cache', {
+      assetId,
+      error: serializeError(err),
+    })
+    return {
+      success: false,
+      purged: false,
+      count: 0,
+      message: msg,
+      error: msg,
+    }
   }
 }

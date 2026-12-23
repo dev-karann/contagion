@@ -1,5 +1,3 @@
-export { default as AccountCtaBanner } from './AccountCtaBanner'
-export type { AccountCtaBannerProps } from './AccountCtaBanner'
 
 export { default as UiUxCrashCourseBanner } from './UiUxCrashCourseBanner'
 export type { UiUxCrashCourseBannerProps } from './UiUxCrashCourseBanner'
@@ -22,6 +20,7 @@ export {
 export type {
   StackingCardsSectionProps,
   StackingCardItem,
+  StackingCardItem as StackingCardData,
   StackingCardDetail,
 } from './StackingCardsSection'
 

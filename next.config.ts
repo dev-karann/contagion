@@ -71,6 +71,16 @@ const nextConfig: NextConfig = {
         destination: '/post/:slug',
         permanent: true,
       },
+      {
+        source: '/what-we-do',
+        destination: '/services',
+        permanent: true,
+      },
+      {
+        source: '/what-we-do/:path*',
+        destination: '/services/:path*',
+        permanent: true,
+      },
     ]
   },
 }

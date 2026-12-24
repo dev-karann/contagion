@@ -7,7 +7,7 @@ const SPECIALIST_CAPABILITIES = [
   { label: 'Brand Workflow Automation', href: '/ai-native/brand-workflow-automation' },
   { label: 'Conversational AI and Agents', href: '/ai-native/conversational-ai-and-agents' },
   { label: 'Intelligent Campaign Systems', href: '/ai-native/intelligent-campaign-systems' },
-  { label: 'AI-Ready Digital Experiences', href: '/ai-native/ai-ready-digital-experiences' },
+  { label: 'AI-Ready Digital Experiences', href: '/ai-native/ai-digital-experiences' },
   { label: 'Audience and Brand Intelligence', href: '/ai-native/intelligent-campaign-systems' },
 ]
 

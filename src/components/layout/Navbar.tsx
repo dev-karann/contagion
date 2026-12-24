@@ -48,9 +48,10 @@ function getInitials(name?: string | null): string {
 
 const PUBLIC_NAV_LINKS: { href: string; label: string; badge?: boolean }[] = [
   { href: '/work', label: 'Work' },
-  { href: '/what-we-do', label: 'What We Do' },
+  { href: '/services', label: 'What We Do' },
   { href: '/ai-native', label: 'AI-Native' },
   { href: '/solutions', label: 'Solutions' },
+  { href: '/industries', label: 'Industries' },
   { href: '/thinking', label: 'Thinking' },
   { href: '/approach', label: 'Approach' },
   { href: '/about', label: 'About' },

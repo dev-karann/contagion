@@ -24,19 +24,19 @@ const PATHWAY_ITEMS = [
     title: 'Grow without becoming a visual jumble',
     description:
       'Adding variants or sub-brands creates pressure on hierarchy. Without a system, each new product becomes a fresh design exercise and the range stops feeling related.',
-    href: '/solutions/expand-a-product-range',
+    href: '/solutions/expand-product-range',
   },
   {
     title: 'Be recognizable somewhere new',
     description:
       'A brand entering a new geography must balance familiar equity with differences in language, context, purchase habits and compliance. Literal translation rarely does the whole job.',
-    href: '/solutions/enter-a-new-market',
+    href: '/solutions/enter-new-market',
   },
   {
     title: 'Make the first click count',
     description:
       'A digital presence must communicate legitimacy, useful information and an easy next action. Decorative originality does not compensate for unclear navigation or poor performance.',
-    href: '/solutions/build-a-digital-presence',
+    href: '/solutions/build-digital-presence',
   },
   {
     title: 'Make consistency do more work',
@@ -48,7 +48,7 @@ const PATHWAY_ITEMS = [
     title: 'The right conversation, when it matters',
     description:
       'Customers expect useful answers, not another confusing menu. Businesses need to respond consistently without pretending that automation can safely handle every situation.',
-    href: '/solutions/automate-customer-engagement',
+    href: '/solutions/automate-engagement',
   },
 ]
 

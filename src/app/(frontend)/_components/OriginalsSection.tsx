@@ -159,7 +159,7 @@ export const OriginalsSection: React.FC<OriginalsSectionProps> = ({
 
         {/* Bottom Centered CTA & Down Indicator */}
         <div className="pt-2 flex flex-col items-center gap-[100px]">
-          <PrimaryButton href="/what-we-do/film-and-motion">See all work</PrimaryButton>
+          <PrimaryButton href="/services/films-motion">See all work</PrimaryButton>
           <DownIndicator />
         </div>
       </div>

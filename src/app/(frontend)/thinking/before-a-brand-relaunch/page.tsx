@@ -217,7 +217,34 @@ export default async function BeforeABrandRelaunchPage() {
         ariaLabel="Make your business contagious"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'before-relaunch-faq-1',
+            question: 'How do we know if we need a full rebrand?',
+            answer:
+              'Start by defining the change the business wants to make. Refresh, evolution, repositioning and full rebrand are different interventions, and many businesses need a narrower one.',
+          },
+          {
+            id: 'before-relaunch-faq-2',
+            question: 'What should we keep from our current brand?',
+            answer:
+              'Find what loyal customers recognize and value, such as a color, tone, name or service ritual. Not every asset must be preserved, but every change should be deliberate.',
+          },
+          {
+            id: 'before-relaunch-faq-3',
+            question: 'How should a relaunch be rolled out?',
+            answer:
+              'Plan the transition across packaging stock, websites, search results, sales materials and customer communications. Changing everything overnight is often neither realistic nor desirable.',
+          },
+          {
+            id: 'before-relaunch-faq-4',
+            question: 'How do we judge whether the relaunch worked?',
+            answer:
+              'Compare the result with the original purpose: clarity, recognition, audience understanding, rollout completion and business outcomes where data is available, not launch-day attention alone.',
+          },
+        ]}
+      />
     </>
   )
 }

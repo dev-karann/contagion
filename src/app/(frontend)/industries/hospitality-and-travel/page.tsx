@@ -185,7 +185,16 @@ export default async function HospitalityAndTravelPage() {
         ariaLabel="What an effective result looks like"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'hospitality-travel-faq-1',
+            question: 'Do you have sector-specific experience?',
+            answer:
+              'We will share approved relevant work and experience where available. We will not imply a direct client relationship based only on sector familiarity.',
+          },
+        ]}
+      />
     </>
   )
 }

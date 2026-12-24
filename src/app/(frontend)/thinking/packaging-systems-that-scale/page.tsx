@@ -155,7 +155,34 @@ export default async function PackagingSystemsThatScalePage() {
         ariaLabel="Make your business contagious"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'packaging-systems-faq-1',
+            question: 'What should stay fixed across a range?',
+            answer:
+              'Usually the mark placement, pack architecture, hierarchy and typography. Color, imagery and variant naming can flex so each product stays easy to find.',
+          },
+          {
+            id: 'packaging-systems-faq-2',
+            question: 'How do we know a packaging system will scale?',
+            answer:
+              'Test a hypothetical new SKU with a long name, a different format and a special claim. If the design breaks, fix the rules before rolling out the range.',
+          },
+          {
+            id: 'packaging-systems-faq-3',
+            question: 'Does packaging need to work online as well as on shelf?',
+            answer:
+              "Yes. A carton at arm's length and a small marketplace thumbnail need different emphasis, so we check recognition and clarity in both.",
+          },
+          {
+            id: 'packaging-systems-faq-4',
+            question: 'What production details matter most?',
+            answer:
+              'File naming, approved copy, printer specifications, color handling, dieline versions and signoff ownership. Risk often appears in later extensions done under pressure.',
+          },
+        ]}
+      />
     </>
   )
 }

@@ -49,7 +49,7 @@ const SOLUTION_CARDS = [
       </>
     ),
     description: 'More products. One recognizable brand.',
-    href: '/solutions/expand-a-product-range',
+    href: '/solutions/expand-product-range',
   },
   {
     number: '05',
@@ -61,7 +61,7 @@ const SOLUTION_CARDS = [
       </>
     ),
     description: 'Belong somewhere new without losing yourself.',
-    href: '/solutions/enter-a-new-market',
+    href: '/solutions/enter-new-market',
   },
   {
     number: '06',
@@ -73,7 +73,7 @@ const SOLUTION_CARDS = [
       </>
     ),
     description: 'A great-looking website should do something.',
-    href: '/solutions/build-a-digital-presence',
+    href: '/solutions/build-digital-presence',
   },
   {
     number: '07',
@@ -97,7 +97,7 @@ const SOLUTION_CARDS = [
       </>
     ),
     description: 'Make the right response easier.',
-    href: '/solutions/automate-customer-engagement',
+    href: '/solutions/automate-engagement',
   },
 ]
 

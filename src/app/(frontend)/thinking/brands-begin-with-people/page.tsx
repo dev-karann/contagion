@@ -241,7 +241,34 @@ export default async function BrandsBeginWithPeoplePage() {
         ariaLabel="Make your business contagious"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'brands-begin-with-people-faq-1',
+            question: 'Why look beyond demographics?',
+            answer:
+              'Age and location can define a media audience, but they rarely explain why people choose, trust or recommend a brand. Shared motivations and context usually explain more.',
+          },
+          {
+            id: 'brands-begin-with-people-faq-2',
+            question: 'What is a tribe?',
+            answer:
+              'A group of people connected by something meaningful, such as a profession, hobby, life stage, belief, place or aspiration. It does not have to be a social-media community.',
+          },
+          {
+            id: 'brands-begin-with-people-faq-3',
+            question: 'How do you research audiences?',
+            answer:
+              'We combine interviews about real recent decisions with journey evidence, search terms, support questions, reviews and observation, and we separate recurring themes from single quotes.',
+          },
+          {
+            id: 'brands-begin-with-people-faq-4',
+            question: 'What makes an audience insight useful?',
+            answer:
+              'It changes what gets made, for example a product name, a service tone, the packaging hierarchy or a campaign idea. If it guides no decision, it is only an observation.',
+          },
+        ]}
+      />
     </>
   )
 }

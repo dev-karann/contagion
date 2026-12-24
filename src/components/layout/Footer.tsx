@@ -31,12 +31,12 @@ const FOOTER_COLUMNS = [
   {
     title: 'What We Do',
     links: [
-      { label: 'Brand Strategy', href: '/what-we-do/brand-strategy' },
-      { label: 'Brand Identity', href: '/what-we-do/brand-identity' },
-      { label: 'Packaging', href: '/what-we-do/packaging' },
-      { label: 'Campaigns', href: '/what-we-do/campaigns' },
-      { label: 'Film and Motion', href: '/what-we-do/film-and-motion' },
-      { label: 'Websites', href: '/what-we-do/websites-and-digital' },
+      { label: 'Brand Strategy', href: '/services/brand-strategy' },
+      { label: 'Brand Identity', href: '/services/brand-identity' },
+      { label: 'Packaging', href: '/services/packaging' },
+      { label: 'Campaigns', href: '/services/campaigns' },
+      { label: 'Film and Motion', href: '/services/films-motion' },
+      { label: 'Websites', href: '/services/web-digital' },
     ],
   },
   {

@@ -187,7 +187,58 @@ export default async function AiNativePage() {
         ariaLabel="Make your business contagious"
       />
 
-      <FaqSection />
+      <FaqSection
+        items={[
+          {
+            id: 'ai-native-faq-1',
+            question: 'Will AI replace our creative team?',
+            answer:
+              'Our approach keeps human responsibility for the idea, brand judgment and approval. We use automation to support defined tasks.',
+          },
+          {
+            id: 'ai-native-faq-2',
+            question: 'Can we commission AI-native services without a rebrand?',
+            answer:
+              'Yes. AI-native services can work with your existing brand, guidance and approved assets.',
+          },
+          {
+            id: 'ai-native-faq-3',
+            question: 'Are all these capabilities already productized?',
+            answer:
+              'No. We distinguish working capabilities, scoped custom implementations and exploratory concepts in every proposal.',
+          },
+          {
+            id: 'ai-native-faq-4',
+            question: 'Is everything produced with AI?',
+            answer:
+              'No. We choose tools and methods according to the brief. The core idea, creative direction and approval remain human.',
+          },
+          {
+            id: 'ai-native-faq-5',
+            question: 'Who approves what the system creates?',
+            answer:
+              'Named people approve every meaningful release. Brand leads, reviewers and compliance owners are agreed before anything goes live.',
+          },
+          {
+            id: 'ai-native-faq-6',
+            question: 'Will you build a custom agent or workflow?',
+            answer:
+              'Where the brief needs it, yes. A custom implementation is proposed only after technical discovery and proof of feasibility.',
+          },
+          {
+            id: 'ai-native-faq-7',
+            question: 'Can you guarantee that AI content is free from rights or factual risk?',
+            answer:
+              'No. We reduce risk through rights review, approved source material and human checks, but we do not promise that generation is error-free.',
+          },
+          {
+            id: 'ai-native-faq-8',
+            question: 'Will automation eliminate our creative team?',
+            answer:
+              'No. Automation supports defined, repetitive tasks. Human judgment, creative direction and accountability remain at the center.',
+          },
+        ]}
+      />
     </>
   )
 }

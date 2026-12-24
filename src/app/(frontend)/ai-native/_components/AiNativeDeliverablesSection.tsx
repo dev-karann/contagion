@@ -12,7 +12,7 @@ const AI_NATIVE_DELIVERABLES = [
   { label: 'Governed creative playbooks', href: '/ai-native/brand-workflow-automation' },
   {
     label: 'AI-enabled product and website interactions',
-    href: '/ai-native/ai-ready-digital-experiences',
+    href: '/ai-native/ai-digital-experiences',
   },
 ]
 

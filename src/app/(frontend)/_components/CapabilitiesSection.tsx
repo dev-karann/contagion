@@ -16,56 +16,56 @@ const DEFAULT_CAPABILITIES: CapabilityItem[] = [
     id: 'cap-1',
     number: '0 1',
     title: 'Brand strategy and research',
-    href: '/work',
+    href: '/services/brand-strategy',
     image: '/images/Home_Banner.webp',
   },
   {
     id: 'cap-2',
     number: '0 2',
     title: 'Identity and design systems',
-    href: '/work',
+    href: '/services/brand-identity',
     image: '/images/homepage-cards-stack-1.webp',
   },
   {
     id: 'cap-3',
     number: '0 3',
     title: 'Campaigns, film and motion',
-    href: '/work',
+    href: '/services/campaigns',
     image: '/images/homepage-cards-stack-2.webp',
   },
   {
     id: 'cap-4',
     number: '0 4',
     title: 'AI-native creativity and intelligent workflows',
-    href: '/work',
+    href: '/ai-native',
     image: '/images/homepage-cards-stack-3.webp',
   },
   {
     id: 'cap-5',
     number: '0 5',
     title: 'Naming and verbal identity',
-    href: '/work',
+    href: '/services/naming-verbal-identity',
     image: '/images/homepage-cards-stack-4.webp',
   },
   {
     id: 'cap-6',
     number: '0 6',
     title: 'Packaging and product expression',
-    href: '/work',
+    href: '/services/packaging',
     image: '/images/Home_Banner.webp',
   },
   {
     id: 'cap-7',
     number: '0 7',
     title: 'Digital experiences and commerce',
-    href: '/work',
+    href: '/services/web-digital',
     image: '/images/homepage-cards-stack-1.webp',
   },
   {
     id: 'cap-8',
     number: '0 8',
-    title: 'Digital experiences and commerce',
-    href: '/work',
+    title: 'Growth and activation',
+    href: '/services/growth-activation',
     image: '/images/homepage-cards-stack-2.webp',
   },
 ]
@@ -118,7 +118,7 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({
               </div>
 
               <div className="relative z-10 pt-6 pointer-events-none">
-                <SecondaryButton>Explore Case Study</SecondaryButton>
+                <SecondaryButton>Explore This Service</SecondaryButton>
               </div>
             </Link>
           ))}

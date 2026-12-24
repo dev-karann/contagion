@@ -140,6 +140,8 @@ export function PagesDirectoryTable({ pages, onEditPage }: PagesDirectoryTablePr
         return <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-50 text-blue-700 border border-blue-200">Core</span>
       case 'blog':
         return <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-50 text-purple-700 border border-purple-200">Blog</span>
+      case 'case_study':
+        return <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-50 text-cyan-800 border border-cyan-200">Case Study</span>
       case 'legal':
         return <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-700 border border-slate-200">Legal</span>
       case 'account':

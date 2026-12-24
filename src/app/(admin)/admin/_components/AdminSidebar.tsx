@@ -24,6 +24,7 @@ import {
   FileCode,
   Image as ImageIcon,
   BookOpen,
+  Briefcase,
   Boxes,
   ArrowRightLeft,
   Construction,
@@ -84,6 +85,12 @@ export default function AdminSidebar({ session }: AdminSidebarProps) {
           href: '/admin/website-sections',
           icon: Layers,
           badge: 'Showcase',
+        },
+        {
+          name: 'Case Studies',
+          href: '/admin/case-studies',
+          icon: Briefcase,
+          badge: 'Pages',
         },
         {
           name: 'Blog & Guides',

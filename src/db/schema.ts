@@ -1,4 +1,4 @@
-import { pgTable, text, serial, timestamp, boolean, integer, jsonb, pgEnum } from 'drizzle-orm/pg-core'
+import { pgTable, text, serial, timestamp, boolean, integer, jsonb, pgEnum, primaryKey } from 'drizzle-orm/pg-core'
 
 
 export interface PaymentGateway {
@@ -802,6 +802,66 @@ export const blogTags = pgTable('custom_blog_tags', {
 
 export type BlogTag = typeof blogTags.$inferSelect
 export type NewBlogTag = typeof blogTags.$inferInsert
+
+// 21c. Case Study Categories (Portfolio Disciplines for Hardcoded /case-study/* Pages)
+export const caseStudyCategories = pgTable('custom_case_study_categories', {
+  id: serial('id').primaryKey(),
+  slug: text('slug').notNull().unique(),
+  name: text('name').notNull(),
+  description: text('description'),
+  displayOrder: integer('display_order').default(0).notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
+})
+
+export type CaseStudyCategory = typeof caseStudyCategories.$inferSelect
+export type NewCaseStudyCategory = typeof caseStudyCategories.$inferInsert
+
+// 21d. Case Study Registry (Metadata for Hardcoded Next.js /case-study/<slug>/page.tsx Routes)
+export const caseStudies = pgTable('custom_case_studies', {
+  id: serial('id').primaryKey(),
+  uuid: text('uuid').unique(),
+  slug: text('slug').notNull().unique(),
+  routePath: text('route_path').notNull(),
+  title: text('title').notNull(),
+  clientName: text('client_name'),
+  excerpt: text('excerpt'),
+  primaryCategorySlug: text('primary_category_slug'),
+  coverImage: text('cover_image'),
+  coverImageAlt: text('cover_image_alt'),
+  hoverImage: text('hover_image'),
+  workType: text('work_type').default('commissioned').notNull(), // 'commissioned' | 'concept'
+  year: text('year'),
+  deliverables: jsonb('deliverables').$type<string[]>().default([]).notNull(),
+  status: text('status').default('draft').notNull(), // 'draft' | 'published' | 'archived'
+  isFeatured: boolean('is_featured').default(false).notNull(),
+  displayOrder: integer('display_order').default(0).notNull(),
+  existsInFs: boolean('exists_in_fs').default(true).notNull(),
+  lastSyncedAt: timestamp('last_synced_at'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  deletedAt: timestamp('deleted_at'),
+})
+
+export type CaseStudy = typeof caseStudies.$inferSelect
+export type NewCaseStudy = typeof caseStudies.$inferInsert
+
+// 21e. Case Study <-> Category Join Table (Many-to-Many)
+export const caseStudyCategoryMap = pgTable(
+  'custom_case_study_category_map',
+  {
+    caseStudyId: integer('case_study_id')
+      .notNull()
+      .references(() => caseStudies.id, { onDelete: 'cascade' }),
+    categoryId: integer('category_id')
+      .notNull()
+      .references(() => caseStudyCategories.id, { onDelete: 'cascade' }),
+  },
+  (table) => [primaryKey({ columns: [table.caseStudyId, table.categoryId] })]
+)
+
+export type CaseStudyCategoryMap = typeof caseStudyCategoryMap.$inferSelect
 
 export interface BlogPostTocItem {
   id: string

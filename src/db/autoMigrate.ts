@@ -5,6 +5,7 @@ import { INITIAL_FORM_CONFIGS } from '../app/(admin)/admin/(dashboard)/leads/_co
 import { DEFAULT_JOURNEY_TRIGGERS } from '../lib/constants/defaultJourneyTriggers'
 import { ensureSeoSchema } from './seoMigration'
 import { ensureBlogSchema } from './blogMigration'
+import { ensureCaseStudySchema } from './caseStudyMigration'
 import { ensureMaintenanceSchema } from './maintenanceMigration'
 import { ensureAiGatewaySchema } from './aiGatewayMigration'
 import { ensureCookieSchema } from './cookieMigration'
@@ -1023,6 +1024,7 @@ async function runSchemaSync(): Promise<void> {
     `
     await ensureSeoSchema(sql)
     await ensureBlogSchema(sql)
+    await ensureCaseStudySchema(sql)
     await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_featured_image_on_page BOOLEAN NOT NULL DEFAULT true`
     await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_pre_text_on_page BOOLEAN NOT NULL DEFAULT true`
     await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_in_short_on_page BOOLEAN NOT NULL DEFAULT true`

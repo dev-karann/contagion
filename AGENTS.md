@@ -220,6 +220,22 @@ The following files exceed 1,000 lines and are queued for systematic decompositi
 
 *Note: Large files (`DynamicForm.tsx` [692 lines], `FormDetailClient.tsx`, `CampusSettingsClient.tsx`, `BlogEditorClient.tsx`) have already been decomposed and verified under 750 lines.*
 
+---
+
+## 11. Case Study Creation Guidelines
+
+Case studies are built as hardcoded Next.js pages under `src/app/(frontend)/case-study/<slug>/page.tsx` (starting from `src/app/(frontend)/case-study/prototype/page.tsx`). They are automatically discovered by `src/lib/seo/routeScanner.ts`, indexed in `/case-study-sitemap.xml`, and managed in SEO Pages & Audit under the **Case Studies** filter.
+
+Before building a new case study page:
+1. **Check Previous Case Studies First**: Review existing folders under `src/app/(frontend)/case-study/` for similar sections, layouts, or interactive patterns.
+2. **Extract & Reuse Shared Case Study Components**: If a section or layout pattern already exists in a previous case study (and is still inline or duplicated), extract it into a reusable component under `src/components/case-study/` and use it in both the previous and new case study.
+3. **Reuse Site Global Components**: Always prefer existing site-wide components before creating new ones:
+   - UI primitives: `src/components/ui/` (`<Button>`, `<Badge>`, `<Label>`, `<Chip>`, `<Breadcrumbs>`, `<Marquee>`, `<MediaLightbox>`, `<StatCard>`, `<VideoCard>`, etc.)
+   - Shared page sections: `src/components/shared/` (`<HeroBanner>`, `<FaqSection>`, `<SplitFeatureCtaSection>`, `<OurWorkSection>`, `<LogoCarousel>`, etc.)
+   - Editorial/blog widgets where appropriate: `src/components/blog/` (`<ArticleQuoteCard>`, `<ArticleStatCard>`, `<ArticleCalloutCard>`, etc.)
+4. **Keep Page Files Clean**: Follow the modular page architecture — put bespoke, single-use sections in `src/app/(frontend)/case-study/<slug>/_components/` and keep `page.tsx` focused on composition and metadata.
+5. **Follow Design Tokens & SEO**: Use CSS variables/Tailwind tokens (no hardcoded hex values) and add proper `export const metadata: Metadata`. Manage ongoing SEO, schemas, and indexing from **Admin → SEO → Pages & Audit** (filter: **Case Studies**).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

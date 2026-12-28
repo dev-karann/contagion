@@ -52,21 +52,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/ai-product-design-agentic-ai',
-        destination: '/ai-programme',
-        permanent: true,
-      },
-      {
-        source: '/blog-what-is-agentic-ai',
-        destination: '/post/what-is-agentic-ai',
-        permanent: true,
-      },
-      {
-        source: '/blog/what-is-agentic-ai-for-designers',
-        destination: '/post/what-is-agentic-ai',
-        permanent: true,
-      },
-      {
         source: '/blog/:slug((?!preview).+)',
         destination: '/post/:slug',
         permanent: true,
@@ -77,8 +62,63 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/what-we-do/audience-and-brand-intelligence',
+        destination: '/services/sentiment-intelligence',
+        permanent: true,
+      },
+      {
+        source: '/what-we-do/film-and-motion',
+        destination: '/services/films-motion',
+        permanent: true,
+      },
+      {
+        source: '/what-we-do/growth-and-activation',
+        destination: '/services/growth-activation',
+        permanent: true,
+      },
+      {
+        source: '/what-we-do/logos-and-wordmarks',
+        destination: '/services/logos-wordmarks',
+        permanent: true,
+      },
+      {
+        source: '/what-we-do/naming-and-verbal-identity',
+        destination: '/services/naming-verbal-identity',
+        permanent: true,
+      },
+      {
+        source: '/what-we-do/websites-and-digital',
+        destination: '/services/web-digital',
+        permanent: true,
+      },
+      {
         source: '/what-we-do/:path*',
         destination: '/services/:path*',
+        permanent: true,
+      },
+      {
+        source: '/ai-native/ai-ready-digital-experiences',
+        destination: '/ai-native/ai-digital-experiences',
+        permanent: true,
+      },
+      {
+        source: '/solutions/automate-customer-engagement',
+        destination: '/solutions/automate-engagement',
+        permanent: true,
+      },
+      {
+        source: '/solutions/build-a-digital-presence',
+        destination: '/solutions/build-digital-presence',
+        permanent: true,
+      },
+      {
+        source: '/solutions/enter-a-new-market',
+        destination: '/solutions/enter-new-market',
+        permanent: true,
+      },
+      {
+        source: '/solutions/expand-a-product-range',
+        destination: '/solutions/expand-product-range',
         permanent: true,
       },
     ]

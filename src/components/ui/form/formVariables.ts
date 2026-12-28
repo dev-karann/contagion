@@ -15,8 +15,8 @@ export function buildSettingsVarsFromData(
   const mapsUrl = s?.googleMapsUrl || base.maps_url
   const studioHours = s?.studioHours || base.studio_hours
   const enquiriesHours = s?.enquiriesHours || base.enquiries_hours
-  const privacyUrl = s?.privacyUrl || base.privacy_url || 'https://www.studioincubator.com/privacy'
-  const termsUrl = s?.termsUrl || base.terms_url || 'https://www.studioincubator.com/terms'
+  const privacyUrl = s?.privacyUrl || base.privacy_url || '/privacy'
+  const termsUrl = s?.termsUrl || base.terms_url || '/terms'
 
   return {
     ...base,
@@ -38,7 +38,7 @@ export function buildSettingsVarsFromData(
     studio_name: legalName,
     institute_name: legalName,
     instituteLegalName: legalName,
-    tagline: s?.tagline || 'AI Product Design & Agentic AI Institute',
+    tagline: s?.tagline || 'Brand Design & Video Studio',
     separator: s?.titleSeparator || '|',
     title_separator: s?.titleSeparator || '|',
     site_logo: s?.siteLogo || '/email-assets/logo-navy.png',

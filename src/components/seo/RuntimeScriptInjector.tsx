@@ -11,6 +11,12 @@ import {
 import { eq, or, and, gte, asc } from 'drizzle-orm'
 import { matchesRouteScope } from '@/lib/seo/postTypes'
 
+const DEFAULT_SITE_BASE = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.NEXT_PUBLIC_APP_URL ||
+  'https://contagion.com'
+).replace(/\/+$/, '')
+
 /**
  * Helper to fetch active scripts for a specific placement and pathname
  */
@@ -54,7 +60,7 @@ export async function SeoHeadInjector() {
   const pageMeta = pageMetadataRows?.[0]
 
   const canonicalBase =
-    globalSettings?.defaultCanonicalBase?.replace(/\/+$/, '') || 'https://www.studioincubator.com'
+    globalSettings?.defaultCanonicalBase?.replace(/\/+$/, '') || DEFAULT_SITE_BASE
   const fullCanonicalUrl =
     pageMeta?.canonicalUrl?.trim() || `${canonicalBase}${currentPath === '/' ? '' : currentPath}`
 
@@ -303,7 +309,7 @@ export async function SeoSchemaInjector() {
         const post = postRows?.[0]
         if (post) {
           const canonicalUrl =
-            post.canonicalUrl?.trim() || `https://www.studioincubator.com/post/${post.slug}`
+            post.canonicalUrl?.trim() || `${DEFAULT_SITE_BASE}/post/${post.slug}`
 
           // 1. Dynamic FAQPage Schema from post.faqs (managed in Admin Blog Editor)
           if (Array.isArray(post.faqs) && post.faqs.length > 0) {
@@ -347,10 +353,10 @@ export async function SeoSchemaInjector() {
           const ogImage =
             post.ogImage?.trim() ||
             post.featuredImage?.trim() ||
-            '/images/ux-ui-designer-ai-product-design-course-pune.jpg'
+            '/images/Home_Banner.webp'
           const fullOgImage = ogImage.startsWith('http')
             ? ogImage
-            : `https://www.studioincubator.com${ogImage.startsWith('/') ? '' : '/'}${ogImage}`
+            : `${DEFAULT_SITE_BASE}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`
 
           const blogPostingJson = {
             '@context': 'https://schema.org',
@@ -363,16 +369,16 @@ export async function SeoSchemaInjector() {
             'dateModified': post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
             'author': {
               '@type': 'Person',
-              'name': post.authorName || 'Juily Gite',
-              'jobTitle': post.authorRole || 'Faculty & Design Lead',
+              'name': post.authorName || 'Contagion Editorial',
+              'jobTitle': post.authorRole || 'Editorial Team',
             },
             'publisher': {
               '@type': 'Organization',
-              'name': 'Studio Incubator',
-              'url': 'https://www.studioincubator.com',
+              'name': 'Contagion',
+              'url': DEFAULT_SITE_BASE,
               'logo': {
                 '@type': 'ImageObject',
-                'url': 'https://www.studioincubator.com/studio-incubator-logo-navy.png',
+                'url': `${DEFAULT_SITE_BASE}/Contagion%20Logo%20White.svg`,
               },
             },
             'mainEntityOfPage': {
@@ -403,13 +409,13 @@ export async function SeoSchemaInjector() {
                 '@type': 'ListItem',
                 'position': 1,
                 'name': 'Home',
-                'item': 'https://www.studioincubator.com',
+                'item': DEFAULT_SITE_BASE,
               },
               {
                 '@type': 'ListItem',
                 'position': 2,
                 'name': 'Blog',
-                'item': 'https://www.studioincubator.com/blog',
+                'item': `${DEFAULT_SITE_BASE}/blog`,
               },
               {
                 '@type': 'ListItem',
@@ -431,119 +437,6 @@ export async function SeoSchemaInjector() {
             displayOrder: 3,
           })
         }
-      }
-    }
-
-    // Dynamic resolution for /book-a-session Event schema:
-    // Enriches or generates evergreen upcoming session dates and guarantees Google Search Console
-    // Rich Results compliance (resolves missing: validFrom, image, url, performer, organizer)
-    const isBookSessionRoute =
-      currentPath === '/book-a-session' ||
-      currentPath === '/book-a-session/' ||
-      currentPath.startsWith('/book-a-session?') ||
-      currentPath.startsWith('/book-a-session#')
-
-    const eventSchemaIndex = matchedSchemas.findIndex(
-      (s) =>
-        s.schemaType === 'Event' ||
-        (s.routePath === '/book-a-session' && s.schemaType === 'Event') ||
-        (typeof s.jsonContent === 'object' &&
-          s.jsonContent !== null &&
-          (s.jsonContent as Record<string, unknown>)['@type'] === 'Event')
-    )
-
-    if (isBookSessionRoute || eventSchemaIndex !== -1) {
-      const schedule = await resolveUpcomingEventSchedule()
-
-      let baseJson: Record<string, unknown> = {}
-      if (eventSchemaIndex !== -1) {
-        const rawContent = matchedSchemas[eventSchemaIndex].jsonContent
-        if (typeof rawContent === 'string') {
-          try {
-            baseJson = JSON.parse(rawContent)
-          } catch {
-            baseJson = {}
-          }
-        } else if (rawContent && typeof rawContent === 'object') {
-          baseJson = { ...(rawContent as Record<string, unknown>) }
-        }
-      }
-
-      const enrichedEventJson: Record<string, unknown> = {
-        '@context': 'https://schema.org',
-        '@type': 'Event',
-        name: baseJson.name || 'Free Studio Readiness Session in Shivajinagar',
-        description:
-          baseJson.description ||
-          'Hands-on 2-hour orientation to Agentic AI and AI Product Design. Meet founders Juily & JB and tour the studio.',
-        image: baseJson.image || [
-          'https://www.studioincubator.com/images/si-learner-2-ai-course-pune.jpg',
-          'https://www.studioincubator.com/images/si-learner-1-ai-course-pune.jpg',
-          'https://www.studioincubator.com/images/ux-ui-designer-ai-product-design-course-pune.jpg',
-        ],
-        startDate: schedule.startDate,
-        endDate: schedule.endDate,
-        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-        eventStatus: 'https://schema.org/EventScheduled',
-        location: baseJson.location || {
-          '@type': 'Place',
-          name: 'Studio Incubator Campus',
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: '101, Anushree Apartment, Ghole Road, Shivajinagar',
-            addressLocality: 'Pune',
-            postalCode: '411005',
-            addressCountry: 'IN',
-          },
-        },
-        organizer: baseJson.organizer || {
-          '@type': 'Organization',
-          name: 'Studio Incubator',
-          url: 'https://www.studioincubator.com',
-          logo: 'https://www.studioincubator.com/studio-incubator-logo-navy.png',
-        },
-        performer: baseJson.performer || [
-          {
-            '@type': 'Person',
-            name: 'Juily Gite',
-            jobTitle: 'Founder & Design Lead',
-          },
-          {
-            '@type': 'Person',
-            name: 'Jitendra Bhavsar (JB)',
-            jobTitle: 'Co-founder & AI Build Lead',
-          },
-        ],
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'INR',
-          ...((baseJson.offers && typeof baseJson.offers === 'object')
-            ? (baseJson.offers as Record<string, unknown>)
-            : {}),
-          // Enforce required Google GSC fields
-          availability: 'https://schema.org/InStock',
-          url: 'https://www.studioincubator.com/book-a-session',
-          validFrom: schedule.validFrom,
-        },
-      }
-
-      if (eventSchemaIndex !== -1) {
-        matchedSchemas[eventSchemaIndex] = {
-          ...matchedSchemas[eventSchemaIndex],
-          jsonContent: enrichedEventJson,
-        }
-      } else if (isBookSessionRoute) {
-        matchedSchemas.push({
-          id: 'dynamic-book-session-event',
-          scope: 'page',
-          routePath: '/book-a-session',
-          schemaType: 'Event',
-          label: 'Free Saturday Readiness Session (Live)',
-          jsonContent: enrichedEventJson,
-          isEnabled: true,
-          displayOrder: 1,
-        })
       }
     }
 
@@ -591,7 +484,12 @@ export async function SeoSchemaInjector() {
 
       // Ensure global organization schema always carries the canonical @id for Schema.org entity graph
       if (parsed && !Array.isArray(parsed) && (schemaType === 'EducationalOrganization' || schemaType === 'Organization') && !parsed['@id']) {
-        parsed['@id'] = 'https://www.studioincubator.com/#organization'
+        const siteBase = (
+          process.env.NEXT_PUBLIC_SITE_URL ||
+          process.env.NEXT_PUBLIC_APP_URL ||
+          'https://contagion.com'
+        ).replace(/\/+$/, '')
+        parsed['@id'] = `${siteBase}/#organization`
         rawJson = JSON.stringify(parsed)
       }
 

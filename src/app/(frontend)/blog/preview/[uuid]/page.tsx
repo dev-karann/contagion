@@ -37,14 +37,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!res.success || !res.data) {
     return {
-      title: 'Preview Not Found | Studio Incubator',
+      title: 'Preview Not Found | Contagion',
       robots: { index: false, follow: false },
     }
   }
 
   const post = res.data
   return {
-    title: `[Preview] ${post.title} | Studio Incubator`,
+    title: `[Preview] ${post.title} | Contagion`,
     robots: {
       index: false,
       follow: false,
@@ -177,8 +177,8 @@ export default async function BlogDraftPreviewPage({ params }: PageProps) {
           leftSidebar={
             <BlogLeftSidebar
               tocItems={tocItems}
-              shareTitle={`${post.title} | Studio Incubator`}
-              shareUrl={`https://www.studioincubator.com/blog/preview/${post.uuid}`}
+              shareTitle={`${post.title} | Contagion`}
+              shareUrl={`${(process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://contagion.com').replace(/\/+$/, '')}/blog/preview/${post.uuid}`}
             />
           }
           rightSidebar={

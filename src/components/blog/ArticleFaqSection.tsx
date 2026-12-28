@@ -130,19 +130,19 @@ export const ArticleFaqSection: React.FC<ArticleFaqSectionProps> = ({
       <div className="text-[14.5px] text-fg-3 pt-1">
         {footerText || (
           <p>
-            More answers on the{' '}
+            Explore our{' '}
             <Link
               className="text-ink underline underline-offset-[3px] hover:text-blue-link transition-colors"
-              href="/faqs"
+              href="/services"
             >
-              FAQs page
+              services
             </Link>{' '}
-            and the{' '}
+            or{' '}
             <Link
               className="text-ink underline underline-offset-[3px] hover:text-blue-link transition-colors"
-              href="/fees"
+              href="/start-a-project"
             >
-              fees and scholarships page
+              start a project
             </Link>
             .
           </p>

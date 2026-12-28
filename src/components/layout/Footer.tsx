@@ -3,7 +3,6 @@
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
 import FooterTestimonials from './footer/FooterTestimonials'
 import FooterContactForm from './footer/FooterContactForm'
 import { cdnAsset } from '@/lib/cdn'
@@ -70,11 +69,6 @@ const FOOTER_COLUMNS = [
 ]
 
 export const Footer: React.FC<FooterProps> = ({ settings, cookieConsentEnabled }) => {
-  const pathname = usePathname()
-  if (pathname.startsWith('/account/assessment/studio')) {
-    return null
-  }
-
   const privacyUrl = settings?.privacyUrl || '/privacy'
   const termsUrl = settings?.termsUrl || '/terms'
   const linkedinUrl = settings?.linkedinUrl || 'https://in.linkedin.com'

@@ -27,7 +27,7 @@ export async function sendChatMessageAction(input: {
     if (settings && !settings.chatEnabled) {
       return {
         success: false,
-        reply: 'The SIA admissions assistant is currently offline.',
+        reply: 'Our AI assistant is currently offline.',
         error: 'Chat disabled',
       }
     }
@@ -37,7 +37,7 @@ export async function sendChatMessageAction(input: {
     if (!webhookUrl || !webhookUrl.startsWith('http')) {
       return {
         success: false,
-        reply: `SIA is currently undergoing maintenance and is not connected to an active AI service. Please contact ${contactEmail}.`,
+        reply: `Our AI assistant is currently undergoing maintenance and is not connected to an active AI service. Please contact ${contactEmail}.`,
         error: 'Webhook URL not configured',
       }
     }

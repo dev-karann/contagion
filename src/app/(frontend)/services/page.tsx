@@ -83,7 +83,7 @@ const PATHWAY_CARDS: StackingCardData[] = [
     peopleLead: 'Scope & Focus',
     peopleDesc: 'AI-assisted production, controlled adaptation, agents, intelligence and workflows.',
     aiHelps: 'Explore',
-    aiDesc: '/services/ai-native/',
+    aiDesc: '/ai-native/',
     image: '/images/homepage-cards-stack-1.webp',
   },
   {

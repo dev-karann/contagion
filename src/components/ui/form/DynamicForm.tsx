@@ -112,7 +112,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
       actionType: 'card',
       successTitle: successMessage || 'Thank you, we have your message.',
       successDescription:
-        'Our admissions & faculty team will review your submission and reply within one working day.',
+        'Our team will review your submission and reply within one working day.',
       successIconStyle: 'yellow_dot',
       allowReset: true,
     }

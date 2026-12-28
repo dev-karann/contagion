@@ -21,12 +21,18 @@ import {
 
 export const dynamic = 'force-dynamic'
 
+const SITE_BASE = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.NEXT_PUBLIC_APP_URL ||
+  'https://contagion.com'
+).replace(/\/+$/, '')
+
 export const metadata: Metadata = {
-  title: 'Sitemap & Complete Directory | Studio Incubator Pune',
+  title: 'Sitemap & Complete Directory | Contagion',
   description:
-    'Comprehensive directory of all programmes, admissions, studio information, student stories, AI blog insights, and legal policies at Studio Incubator Pune.',
+    'Comprehensive directory of all services, AI-native capabilities, solutions, industries, thinking articles, case studies, and legal policies at Contagion.',
   alternates: {
-    canonical: 'https://www.studioincubator.com/sitemap',
+    canonical: `${SITE_BASE}/sitemap`,
   },
 }
 
@@ -106,7 +112,7 @@ export default async function HtmlSitemapPage() {
     const desc =
       existing?.metaDescription ||
       existing?.aeoDirectAnswer ||
-      `Explore details about ${route.pageName} at Studio Incubator Pune.`
+      `Explore details about ${route.pageName} at Contagion.`
 
     addedHrefs.add(route.routePath)
     targetGroup.items.push({
@@ -134,7 +140,7 @@ export default async function HtmlSitemapPage() {
         existing?.metaDescription ||
         blog.metaDescription ||
         blog.inShortText ||
-        `Read ${blog.title} on Studio Incubator design and AI editorial.`,
+        `Read ${blog.title} on Contagion editorial.`,
     })
   }
 
@@ -178,11 +184,11 @@ export default async function HtmlSitemapPage() {
                 <span>Site Directory & Navigational Index</span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
-                Studio Incubator Sitemap
+                Contagion Sitemap
               </h1>
               <p className="mt-2 text-sm sm:text-base text-[var(--fg-2)] max-w-2xl leading-relaxed">
-                Find every programme guide, admissions resource, studio credential, student
-                portfolio, and AI design publication across our entire platform.
+                Find every service, AI-native capability, solution pathway, industry guide,
+                article, and policy across our platform.
               </p>
             </div>
 
@@ -276,18 +282,18 @@ export default async function HtmlSitemapPage() {
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[var(--yellow)]" />
-              Verified Learning Studio — Shivajinagar, Pune
+              Contagion — Brand Design &amp; Video Studio
             </h3>
             <p className="text-xs text-[#9fb0cc] mt-1 max-w-xl">
-              101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar,
-              Pune 411005. Studio Incubator is the learning division of Qquench (432+ design projects; ISO 9001, 27001, 14001; UN preferred vendor).
+              A people-first brand design and video studio in Pune, India. Founded 2022. A studio of
+              Qquench Media Pvt. Ltd.
             </p>
           </div>
           <Link
             href="/start-a-project"
             className="shrink-0 px-4 py-2 rounded-xl bg-[var(--yellow)] text-ink text-xs font-bold hover:opacity-90 transition-opacity"
           >
-            Visit Studio Campus
+            Start a Project
           </Link>
         </div>
       </section>

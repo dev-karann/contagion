@@ -57,7 +57,7 @@ export async function GET(
 
     if (link.isRevoked) {
       return new NextResponse(
-        renderErrorPage('Link Revoked', 'This document download link has been revoked by admissions administration.'),
+        renderErrorPage('Link Revoked', 'This document download link has been revoked.'),
         { status: 403, headers: NO_CACHE_HTML_HEADERS }
       )
     }
@@ -73,7 +73,7 @@ export async function GET(
       return new NextResponse(
         renderErrorPage(
           'Document Temporarily Unavailable',
-          'This document has been temporarily paused or is being updated by admissions administration. Please contact admissions support at hello@studioincubator.com or chat with SIA.'
+          'This document has been temporarily paused or is being updated. Please contact us at hello@contagion.com.'
         ),
         {
           status: 403,
@@ -82,9 +82,9 @@ export async function GET(
       )
     }
 
-    const docTitle = doc?.title || 'Studio Incubator Programme Guide'
-    const docFileName = doc?.fileName || 'Studio-Incubator-Programme-Guide.pdf'
-    const fileUrl = doc?.fileUrl || 'https://www.studioincubator.com/downloads/Studio-Incubator-AI-Programme-Guide.pdf'
+    const docTitle = doc?.title || 'Contagion Document'
+    const docFileName = doc?.fileName || 'Contagion-Document.pdf'
+    const fileUrl = doc?.fileUrl || ''
     const allowDownload = doc?.allowDownload !== false
 
     // If candidate or external tool attempts an explicit download request (?download=1 or ?dl=1) on a view-only doc
@@ -214,7 +214,7 @@ export async function GET(
 
     if (!fileBuffer) {
       return new NextResponse(
-        renderErrorPage('File Unavailable', 'The requested document file could not be retrieved. Please contact admissions support.'),
+        renderErrorPage('File Unavailable', 'The requested document file could not be retrieved. Please contact hello@contagion.com.'),
         { status: 404, headers: NO_CACHE_HTML_HEADERS }
       )
     }

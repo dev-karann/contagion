@@ -29,7 +29,7 @@ export function renderExpiredPage({
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download Link Expired | Studio Incubator</title>
+  <title>Download Link Expired | Contagion</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -151,16 +151,12 @@ export function renderExpiredPage({
       </div>
     </div>
 
-    <a href="/ai-programme" class="btn">
+    <a href="/start-a-project" class="btn">
       Request a Fresh Copy &rarr;
     </a>
 
-    <a href="https://wa.me/917030508822?text=Hi%20Studio%20Incubator%2C%20my%20download%20link%20for%20the%20programme%20guide%20expired%20(${encodeURIComponent(recipientEmail)}).%20Can%20you%20please%20help%3F" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-      Chat with Admissions on WhatsApp
-    </a>
-
     <div class="footer">
-      Studio Incubator · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005
+      Contagion · A studio of Qquench Media Pvt. Ltd.
     </div>
   </div>
 </body>
@@ -173,7 +169,7 @@ export function renderErrorPage(title: string, message: string) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${title} | Studio Incubator</title>
+  <title>${title} | Contagion</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -225,7 +221,7 @@ export function renderErrorPage(title: string, message: string) {
   <div class="card">
     <h1>${title}</h1>
     <p>${message}</p>
-    <a href="https://www.studioincubator.com">&larr; Return to Studio Incubator</a>
+    <a href="/">&larr; Return to Contagion</a>
   </div>
 </body>
 </html>`
@@ -246,7 +242,7 @@ export function renderRestrictedDownloadPage({
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-  <title>Offline Download Restricted | Studio Incubator</title>
+  <title>Offline Download Restricted | Contagion</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -365,7 +361,7 @@ export function renderSecureDocumentPage({
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>${documentTitle} · Studio Incubator</title>
+  <title>${documentTitle} · Contagion</title>
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
   <style>
     :root {
@@ -823,7 +819,7 @@ export function renderSecureDocumentPage({
           var watermark = document.createElement('div');
           watermark.className = 'page-watermark';
           watermark.setAttribute('aria-hidden', 'true');
-          watermark.textContent = recipient + ' · Studio Incubator · Confidential Preview · ' + formattedDate;
+          watermark.textContent = recipient + ' · Contagion · Confidential Preview · ' + formattedDate;
 
           var numTag = document.createElement('div');
           numTag.className = 'page-num-tag';
@@ -859,7 +855,7 @@ export function renderSecureDocumentPage({
       function loadDocument() {
         if (!window.pdfjsLib) {
           // Fallback if CDN blocked
-          loadingBox.innerHTML = '<div style="color: #f87171;">Failed to load PDF library. Please refresh or contact admissions.</div>';
+          loadingBox.innerHTML = '<div style="color: #f87171;">Failed to load PDF library. Please refresh or contact our team.</div>';
           return;
         }
 

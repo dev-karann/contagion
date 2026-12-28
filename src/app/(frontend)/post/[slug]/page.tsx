@@ -34,13 +34,19 @@ interface PageProps {
   params: Promise<{ slug: string }>
 }
 
+const SITE_BASE = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.NEXT_PUBLIC_APP_URL ||
+  'https://contagion.com'
+).replace(/\/+$/, '')
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const res = await getBlogPostBySlugAction(slug)
 
   if (!res.success || !res.data) {
     return {
-      title: 'Article Not Found | Studio Incubator',
+      title: 'Article Not Found | Contagion',
     }
   }
 
@@ -49,16 +55,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // Hide draft articles from Google & public metadata
   if (post.status !== 'published') {
     return {
-      title: 'Article Not Found | Studio Incubator',
+      title: 'Article Not Found | Contagion',
       robots: { index: false, follow: false },
     }
   }
 
-  const title = `${post.metaTitle || post.title} | Studio Incubator`
+  const title = `${post.metaTitle || post.title} | Contagion`
   const description = resolveBlogDescription(post)
-  const canonical = `https://www.studioincubator.com/post/${post.slug}`
-  const rawOgImage =
-    post.featuredImage || '/images/ux-ui-designer-ai-product-design-course-pune.jpg'
+  const canonical = `${SITE_BASE}/post/${post.slug}`
+  const rawOgImage = post.featuredImage || '/images/Home_Banner.webp'
   const ogImage = cdnAsset(rawOgImage)
 
   return {
@@ -71,7 +76,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: post.title,
       description,
       url: canonical,
-      siteName: 'Studio Incubator',
+      siteName: 'Contagion',
       locale: 'en_IN',
       type: 'article',
       images: [
@@ -85,7 +90,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      site: '@Studioincubator',
       title: post.title,
       description,
       images: [ogImage],
@@ -215,8 +219,8 @@ export default async function BlogPostDynamicPage({ params }: PageProps) {
           leftSidebar={
             <BlogLeftSidebar
               tocItems={tocItems}
-              shareTitle={`${post.title} | Studio Incubator`}
-              shareUrl={`https://www.studioincubator.com/post/${post.slug}`}
+              shareTitle={`${post.title} | Contagion`}
+              shareUrl={`${SITE_BASE}/post/${post.slug}`}
             />
           }
           rightSidebar={
@@ -318,7 +322,7 @@ export default async function BlogPostDynamicPage({ params }: PageProps) {
               <a
                 className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--line-2)] bg-white/70 px-4 text-[14px] font-semibold text-ink hover:bg-white"
                 href={`https://wa.me/?text=${encodeURIComponent(
-                  post.title + ' https://www.studioincubator.com/post/' + post.slug
+                  post.title + ' ' + SITE_BASE + '/post/' + post.slug
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -328,7 +332,7 @@ export default async function BlogPostDynamicPage({ params }: PageProps) {
               <a
                 className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--line-2)] bg-white/70 px-4 text-[14px] font-semibold text-ink hover:bg-white"
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-                  'https://www.studioincubator.com/post/' + post.slug
+                  SITE_BASE + '/post/' + post.slug
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

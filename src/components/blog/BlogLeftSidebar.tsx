@@ -27,7 +27,7 @@ const DEFAULT_TOC: TocItem[] = [
 export const BlogLeftSidebar: React.FC<BlogLeftSidebarProps> = ({
   className = '',
   tocItems = DEFAULT_TOC,
-  shareTitle = 'What is agentic AI? A plain guide for designers | Studio Incubator',
+  shareTitle = 'Contagion',
   shareUrl,
 }) => {
   const [activeId, setActiveId] = useState<string>('different-from-chatgpt')

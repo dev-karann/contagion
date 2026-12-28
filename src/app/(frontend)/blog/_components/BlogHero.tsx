@@ -25,14 +25,13 @@ export const BlogHero: React.FC = () => {
         </h1>
 
         <AnswerCard label="In short · What do we write about?">
-          Practical, plain-language guides to agentic AI, AI product design, evaluation,
-          governance, AI tools for UI design and AI careers. Each one links to the deeper
-          picture in the{' '}
+          Practical, plain-language perspectives on brand strategy, design systems,
+          packaging, campaigns, and AI-native creative production. Explore how we work in{' '}
           <Link
             className="underline underline-offset-[3px]"
-            href="/ai-programme"
+            href="/services"
           >
-            AI programme
+            What We Do
           </Link>
           .
         </AnswerCard>

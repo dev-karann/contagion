@@ -262,7 +262,7 @@ export const SiaAssistant: React.FC<SiaAssistantProps> = ({
         {
           id: String(Date.now() + 1),
           sender: 'sia',
-          text: `SIA is currently unavailable or experiencing a connection issue. Please try again in a moment, or reach our admissions team directly at ${supportEmail} or ${deskPhone}.`,
+          text: `${assistantName} is currently unavailable or experiencing a connection issue. Please try again in a moment, or reach our team directly at ${supportEmail}${deskPhone ? ` or ${deskPhone}` : ''}.`,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         },
       ])

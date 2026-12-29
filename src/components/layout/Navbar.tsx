@@ -390,6 +390,12 @@ export const Navbar: React.FC = () => {
         }
       }}
     >
+      <div
+        className={styles.backdrop}
+        data-open={openId !== null}
+        aria-hidden="true"
+        onClick={closeAll}
+      />
       <header className={`nav wrap ${styles.bar}`} aria-label="Main">
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
@@ -413,7 +419,7 @@ export const Navbar: React.FC = () => {
 
         <div className="flex min-w-0 items-center gap-5 lg:gap-7 ml-auto">
           <nav aria-label="Main" className="hidden xl:block" onMouseLeave={() => schedule(null)}>
-            <ul className="flex items-center gap-6 lg:gap-8 text-[14.5px] font-normal">
+            <ul className="flex items-center gap-1 lg:gap-2 text-[14.5px] font-normal">
               {NAV_SECTIONS.map((section) => {
                 const isOpen = openId === section.id
                 const isActive = isSectionActive(pathname, section)
@@ -423,13 +429,15 @@ export const Navbar: React.FC = () => {
                       type="button"
                       id={`nav-trigger-${section.id}`}
                       className={`${styles.trigger} ${
-                        isLightBg
-                          ? isActive
-                            ? 'text-black font-medium'
-                            : 'text-black hover:text-black/70'
-                          : isActive
-                            ? 'text-white font-medium'
-                            : 'text-white hover:text-white/80'
+                        isOpen
+                          ? 'text-[#0b0b0b]'
+                          : isLightBg
+                            ? isActive
+                              ? 'text-black font-medium'
+                              : 'text-black hover:text-black/70'
+                            : isActive
+                              ? 'text-white font-medium'
+                              : 'text-white hover:text-white/80'
                       }`}
                       data-active={isActive}
                       aria-expanded={isOpen}

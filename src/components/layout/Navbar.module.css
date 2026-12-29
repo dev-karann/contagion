@@ -1,22 +1,72 @@
 /* Header bar ------------------------------------------------------------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: rgba(0, 0, 0, 0.32);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.backdrop[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
 .bar {
   position: static;
 }
 
 .trigger {
+  position: relative;
+  z-index: 20;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 8px 14px;
+  border-radius: 12px 12px 0 0;
   font-size: 14.5px;
   font-weight: 400;
   line-height: 1.5;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.25s ease;
+  transition: color 0.15s ease;
 }
 
 .trigger[data-active='true'] {
   font-weight: 500;
+}
+
+.trigger[aria-expanded='true'] {
+  background: #fff;
+  color: #0b0b0b;
+  padding-bottom: 22px;
+  margin-bottom: -14px;
+}
+
+.trigger[aria-expanded='true']::before,
+.trigger[aria-expanded='true']::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.trigger[aria-expanded='true']::before {
+  left: -12px;
+  background: radial-gradient(circle at 0 0, transparent 11.5px, #fff 12px);
+}
+
+.trigger[aria-expanded='true']::after {
+  right: -12px;
+  background: radial-gradient(circle at 100% 0, transparent 11.5px, #fff 12px);
 }
 
 .chevron {
@@ -31,19 +81,18 @@
 /* Desktop panel ---------------------------------------------------------- */
 .panel {
   position: absolute;
-  top: 100%;
+  top: calc(100% - 5px);
   left: 0;
   right: 0;
-  padding-top: 12px;
+  z-index: 10;
+  padding-top: 0;
   color: #0b0b0b;
-  opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, visibility 0.2s;
+  transition: visibility 0.28s;
 }
 
 .panel[data-open='true'] {
-  opacity: 1;
   visibility: visible;
 }
 
@@ -61,6 +110,12 @@
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.35);
+  clip-path: inset(0 0 100% 0 round 16px);
+  transition: clip-path 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panel[data-open='true'] .card {
+  clip-path: inset(0 0 0% 0 round 16px);
 }
 
 /* Shared pieces ----------------------------------------------------------- */
@@ -459,7 +514,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .trigger,
   .panel,
+  .card,
   .mobile,
   .chevron,
   .dashLink::after,

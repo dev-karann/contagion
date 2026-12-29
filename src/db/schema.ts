@@ -818,7 +818,15 @@ export const caseStudyCategories = pgTable('custom_case_study_categories', {
 export type CaseStudyCategory = typeof caseStudyCategories.$inferSelect
 export type NewCaseStudyCategory = typeof caseStudyCategories.$inferInsert
 
-// 21d. Case Study Registry (Metadata for Hardcoded Next.js /case-study/<slug>/page.tsx Routes)
+export interface CaseStudySectionInstance {
+  id: string
+  type: string
+  adminLabel?: string
+  isVisible: boolean
+  data: Record<string, unknown>
+}
+
+// 21d. Case Study Registry (Section-Based Dynamic CMS for /case-study/<slug>)
 export const caseStudies = pgTable('custom_case_studies', {
   id: serial('id').primaryKey(),
   uuid: text('uuid').unique(),
@@ -834,6 +842,12 @@ export const caseStudies = pgTable('custom_case_studies', {
   workType: text('work_type').default('commissioned').notNull(), // 'commissioned' | 'concept'
   year: text('year'),
   deliverables: jsonb('deliverables').$type<string[]>().default([]).notNull(),
+  sections: jsonb('sections').$type<CaseStudySectionInstance[]>().default([]).notNull(),
+  metaTitle: text('meta_title'),
+  metaDescription: text('meta_description'),
+  ogImage: text('og_image'),
+  canonicalUrl: text('canonical_url'),
+  publishedAt: timestamp('published_at'),
   status: text('status').default('draft').notNull(), // 'draft' | 'published' | 'archived'
   isFeatured: boolean('is_featured').default(false).notNull(),
   displayOrder: integer('display_order').default(0).notNull(),

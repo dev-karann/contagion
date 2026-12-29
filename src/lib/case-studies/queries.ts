@@ -90,7 +90,6 @@ export async function getPublishedCaseStudies(options?: {
 
   const conditions = [
     eq(caseStudies.status, 'published'),
-    eq(caseStudies.existsInFs, true),
     isNull(caseStudies.deletedAt),
   ]
 
@@ -119,6 +118,60 @@ export async function getPublishedCaseStudies(options?: {
   }
 
   return enriched
+}
+
+export async function getPublishedCaseStudyBySlug(
+  slug: string
+): Promise<CaseStudyWithCategories | null> {
+  await ensureDatabaseSchema()
+
+  const [row] = await db
+    .select()
+    .from(caseStudies)
+    .where(
+      and(
+        eq(caseStudies.slug, slug),
+        eq(caseStudies.status, 'published'),
+        isNull(caseStudies.deletedAt)
+      )
+    )
+    .limit(1)
+
+  if (!row) return null
+  const [enriched] = await attachCategoriesToCaseStudies([row])
+  return enriched ?? null
+}
+
+export async function getCaseStudyById(
+  id: number
+): Promise<CaseStudyWithCategories | null> {
+  await ensureDatabaseSchema()
+
+  const [row] = await db
+    .select()
+    .from(caseStudies)
+    .where(and(eq(caseStudies.id, id), isNull(caseStudies.deletedAt)))
+    .limit(1)
+
+  if (!row) return null
+  const [enriched] = await attachCategoriesToCaseStudies([row])
+  return enriched ?? null
+}
+
+export async function getCaseStudyByUuid(
+  uuid: string
+): Promise<CaseStudyWithCategories | null> {
+  await ensureDatabaseSchema()
+
+  const [row] = await db
+    .select()
+    .from(caseStudies)
+    .where(and(eq(caseStudies.uuid, uuid), isNull(caseStudies.deletedAt)))
+    .limit(1)
+
+  if (!row) return null
+  const [enriched] = await attachCategoriesToCaseStudies([row])
+  return enriched ?? null
 }
 
 export async function getCaseStudyBySlug(
@@ -161,7 +214,7 @@ export async function getCaseStudyCategoriesWithCounts(options?: {
   const counts = new Map<number, number>()
   for (const row of mappingRows) {
     if (row.deletedAt) continue
-    if (options?.publishedOnly && (row.status !== 'published' || !row.existsInFs)) {
+    if (options?.publishedOnly && row.status !== 'published') {
       continue
     }
     counts.set(row.categoryId, (counts.get(row.categoryId) ?? 0) + 1)

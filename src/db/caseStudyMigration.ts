@@ -127,6 +127,12 @@ export async function ensureCaseStudySchema(sql: postgres.Sql): Promise<void> {
       ADD COLUMN IF NOT EXISTS display_order INTEGER NOT NULL DEFAULT 0,
       ADD COLUMN IF NOT EXISTS exists_in_fs BOOLEAN NOT NULL DEFAULT true,
       ADD COLUMN IF NOT EXISTS last_synced_at TIMESTAMP,
+      ADD COLUMN IF NOT EXISTS sections JSONB NOT NULL DEFAULT '[]'::jsonb,
+      ADD COLUMN IF NOT EXISTS meta_title TEXT,
+      ADD COLUMN IF NOT EXISTS meta_description TEXT,
+      ADD COLUMN IF NOT EXISTS og_image TEXT,
+      ADD COLUMN IF NOT EXISTS canonical_url TEXT,
+      ADD COLUMN IF NOT EXISTS published_at TIMESTAMP,
       ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;
   `
 

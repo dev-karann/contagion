@@ -4,13 +4,13 @@ import React from 'react'
 import Link from 'next/link'
 import {
   Edit3,
-  ExternalLink,
   Star,
-  Globe,
-  AlertTriangle,
   Trash2,
   Image as ImageIcon,
   FolderCode,
+  Copy,
+  Eye,
+  SlidersHorizontal,
 } from 'lucide-react'
 import type { CaseStudyStatus, CaseStudyWithCategories } from './types'
 
@@ -20,6 +20,7 @@ interface CaseStudiesTableProps {
   onEdit: (item: CaseStudyWithCategories) => void
   onToggleFeatured: (item: CaseStudyWithCategories) => void
   onChangeStatus: (item: CaseStudyWithCategories, status: CaseStudyStatus) => void
+  onDuplicate: (item: CaseStudyWithCategories) => void
   onDeleteOrphan: (item: CaseStudyWithCategories) => void
   busyId: number | null
 }
@@ -41,6 +42,7 @@ export function CaseStudiesTable({
   onEdit,
   onToggleFeatured,
   onChangeStatus,
+  onDuplicate,
   onDeleteOrphan,
   busyId,
 }: CaseStudiesTableProps) {
@@ -110,25 +112,16 @@ export function CaseStudiesTable({
 
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <button
-                            type="button"
-                            onClick={() => onEdit(item)}
-                            className="text-sm font-semibold text-ink hover:text-blue-link transition-colors text-left cursor-pointer"
+                          <Link
+                            href={`/admin/case-studies/${item.id}`}
+                            className="text-sm font-semibold text-ink hover:text-blue-link transition-colors text-left"
                           >
                             {item.title}
-                          </button>
-                          {!item.existsInFs && (
-                            <span
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-2xs font-mono bg-rose-50 text-rose-700 border border-rose-200"
-                              title="Folder no longer exists under src/app/(frontend)/case-study/"
-                            >
-                              <AlertTriangle className="w-3 h-3" />
-                              Missing route
-                            </span>
-                          )}
+                          </Link>
                         </div>
                         <div className="text-xs font-mono text-[var(--fg-3)] mt-0.5 truncate">
                           {item.routePath}
+                          {` · ${Array.isArray(item.sections) ? item.sections.length : 0} sections`}
                           {item.clientName ? ` · ${item.clientName}` : ''}
                           {item.year ? ` · ${item.year}` : ''}
                         </div>
@@ -236,42 +229,59 @@ export function CaseStudiesTable({
                       <button
                         type="button"
                         onClick={() => onEdit(item)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-ink text-white hover:opacity-90 transition-opacity cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--line-2)] bg-white text-xs font-semibold text-[var(--ink)] hover:bg-slate-50 transition-colors cursor-pointer"
+                        title="Quick Edit Metadata"
                       >
-                        <Edit3 className="w-3.5 h-3.5" />
-                        Edit
+                        <SlidersHorizontal className="w-3.5 h-3.5" />
+                        <span>Quick</span>
                       </button>
 
-                      <Link
-                        href="/admin/seo/pages"
-                        className="p-1.5 rounded-lg border border-[var(--line-2)] bg-white text-[var(--fg-2)] hover:text-ink hover:bg-canvas-subtle transition-colors"
-                        title="Open SEO Pages & Audit"
-                      >
-                        <Globe className="w-3.5 h-3.5" />
-                      </Link>
-
-                      {item.existsInFs && (
+                      {(item.status === 'published' || item.uuid) && (
                         <a
-                          href={item.routePath}
+                          href={
+                            item.status === 'published'
+                              ? item.routePath
+                              : `/case-study/preview/${item.uuid}`
+                          }
                           target="_blank"
                           rel="noopener noreferrer"
                           className="p-1.5 rounded-lg border border-[var(--line-2)] bg-white text-[var(--fg-2)] hover:text-ink hover:bg-canvas-subtle transition-colors"
-                          title={`Preview ${item.routePath}`}
+                          title={
+                            item.status === 'published'
+                              ? `Open Live ${item.routePath}`
+                              : 'Open Secret Draft Preview'
+                          }
                         >
-                          <ExternalLink className="w-3.5 h-3.5" />
+                          <Eye className="w-3.5 h-3.5" />
                         </a>
                       )}
 
-                      {!item.existsInFs && (
-                        <button
-                          type="button"
-                          onClick={() => onDeleteOrphan(item)}
-                          className="p-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer"
-                          title="Remove missing route record"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      )}
+                      <Link
+                        href={`/admin/case-studies/${item.id}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--line-2)] bg-white text-xs font-semibold text-[var(--ink)] hover:bg-slate-50 transition-colors"
+                        title="Open Section Editor"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                        <span>Edit</span>
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={() => onDuplicate(item)}
+                        className="p-1.5 rounded-lg border border-[var(--line-2)] bg-white text-[var(--fg-2)] hover:text-ink hover:bg-canvas-subtle transition-colors cursor-pointer"
+                        title="Duplicate Case Study"
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => onDeleteOrphan(item)}
+                        className="p-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer"
+                        title="Delete Case Study"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   </td>
                 </tr>

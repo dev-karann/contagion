@@ -2,16 +2,19 @@
 
 import crypto from 'node:crypto'
 import { revalidatePath } from 'next/cache'
-import { asc, eq, inArray, isNull } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNull, ne } from 'drizzle-orm'
 import { db } from '@/db'
 import {
   caseStudies,
   caseStudyCategories,
   caseStudyCategoryMap,
+  pageMetadata,
+  type CaseStudySectionInstance,
 } from '@/db/schema'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
 import { getAdminSession } from '@/lib/adminAuth'
-import { scanFilesystemRoutes } from '@/lib/seo/routeScanner'
+import { instantiatePresetSections } from '@/components/case-study/sections/presets'
+import { compileCustomHtmlSections } from '@/lib/case-studies/compileCustomHtmlCss'
 import {
   attachCategoriesToCaseStudies,
   formatTitleFromSlug,
@@ -20,6 +23,7 @@ import {
   type CaseStudyCategorySummary,
   type CaseStudyWithCategories,
 } from '@/lib/case-studies/queries'
+import { scanFilesystemRoutes } from '@/lib/seo/routeScanner'
 
 const VALID_STATUSES = ['draft', 'published', 'archived'] as const
 const VALID_WORK_TYPES = ['commissioned', 'concept'] as const
@@ -29,8 +33,11 @@ type CaseStudyWorkType = (typeof VALID_WORK_TYPES)[number]
 
 function revalidateCaseStudyPaths(slug?: string) {
   revalidatePath('/admin/case-studies')
+  revalidatePath('/admin/seo/pages')
   revalidatePath('/case-study')
   revalidatePath('/case-study-sitemap.xml')
+  revalidatePath('/sitemap.xml')
+  revalidatePath('/sitemap')
   if (slug) {
     revalidatePath(`/case-study/${slug}`)
   }
@@ -367,6 +374,340 @@ export async function toggleCaseStudyFeaturedAction(
   }
 }
 
+export async function checkCaseStudySlugAction(
+  slug: string,
+  excludeId?: number
+): Promise<{ available: boolean; normalizedSlug: string }> {
+  const normalizedSlug = slugifyCaseStudyToken(slug)
+  if (!normalizedSlug) {
+    return { available: false, normalizedSlug: '' }
+  }
+  await ensureDatabaseSchema()
+  const conditions = [eq(caseStudies.slug, normalizedSlug), isNull(caseStudies.deletedAt)]
+  if (excludeId) {
+    conditions.push(ne(caseStudies.id, excludeId))
+  }
+  const [existing] = await db
+    .select({ id: caseStudies.id })
+    .from(caseStudies)
+    .where(and(...conditions))
+    .limit(1)
+
+  return { available: !existing, normalizedSlug }
+}
+
+export async function createCaseStudyAction(input: {
+  title: string
+  slug?: string
+  clientName?: string
+  workType?: CaseStudyWorkType
+  primaryCategorySlug?: string
+  presetId?: string
+}): Promise<{ success: boolean; data?: CaseStudyWithCategories; error?: string }> {
+  try {
+    const session = await getAdminSession()
+    if (!session) {
+      return { success: false, error: 'Unauthorized: Admin authentication required.' }
+    }
+
+    const title = input.title?.trim()
+    if (!title) {
+      return { success: false, error: 'Title is required.' }
+    }
+
+    const slug = slugifyCaseStudyToken(input.slug?.trim() || title)
+    if (!slug) {
+      return { success: false, error: 'A valid URL slug is required.' }
+    }
+
+    await ensureDatabaseSchema()
+
+    const [existing] = await db
+      .select({ id: caseStudies.id })
+      .from(caseStudies)
+      .where(eq(caseStudies.slug, slug))
+      .limit(1)
+
+    if (existing) {
+      return { success: false, error: `A case study with slug "${slug}" already exists.` }
+    }
+
+    const workType: CaseStudyWorkType = input.workType === 'concept' ? 'concept' : 'commissioned'
+    const sections = instantiatePresetSections(input.presetId || 'full-starter', {
+      title,
+      clientName: input.clientName?.trim(),
+    })
+
+    const [inserted] = await db
+      .insert(caseStudies)
+      .values({
+        uuid: crypto.randomUUID(),
+        slug,
+        routePath: `/case-study/${slug}`,
+        title,
+        clientName: input.clientName?.trim() || null,
+        primaryCategorySlug: input.primaryCategorySlug?.trim() || null,
+        workType,
+        sections,
+        status: 'draft',
+        isFeatured: false,
+        displayOrder: 0,
+        existsInFs: true,
+        lastSyncedAt: new Date(),
+      })
+      .returning()
+
+    if (input.primaryCategorySlug?.trim()) {
+      const [cat] = await db
+        .select({ id: caseStudyCategories.id })
+        .from(caseStudyCategories)
+        .where(eq(caseStudyCategories.slug, input.primaryCategorySlug.trim()))
+        .limit(1)
+      if (cat) {
+        await db
+          .insert(caseStudyCategoryMap)
+          .values({ caseStudyId: inserted.id, categoryId: cat.id })
+          .onConflictDoNothing()
+      }
+    }
+
+    const [enriched] = await attachCategoriesToCaseStudies([inserted])
+    revalidateCaseStudyPaths(slug)
+    return { success: true, data: enriched }
+  } catch (error) {
+    console.error('[createCaseStudyAction] Failed:', error)
+    return { success: false, error: 'Failed to create case study.' }
+  }
+}
+
+export async function duplicateCaseStudyAction(
+  id: number
+): Promise<{ success: boolean; data?: CaseStudyWithCategories; error?: string }> {
+  try {
+    const session = await getAdminSession()
+    if (!session) {
+      return { success: false, error: 'Unauthorized: Admin authentication required.' }
+    }
+
+    await ensureDatabaseSchema()
+    const [source] = await db
+      .select()
+      .from(caseStudies)
+      .where(and(eq(caseStudies.id, id), isNull(caseStudies.deletedAt)))
+      .limit(1)
+
+    if (!source) {
+      return { success: false, error: 'Case study not found.' }
+    }
+
+    let candidateSlug = `${source.slug}-copy`
+    let suffix = 2
+    while (true) {
+      const [clash] = await db
+        .select({ id: caseStudies.id })
+        .from(caseStudies)
+        .where(eq(caseStudies.slug, candidateSlug))
+        .limit(1)
+      if (!clash) break
+      candidateSlug = `${source.slug}-copy-${suffix}`
+      suffix++
+    }
+
+    const [inserted] = await db
+      .insert(caseStudies)
+      .values({
+        uuid: crypto.randomUUID(),
+        slug: candidateSlug,
+        routePath: `/case-study/${candidateSlug}`,
+        title: `${source.title} (Copy)`,
+        clientName: source.clientName,
+        excerpt: source.excerpt,
+        primaryCategorySlug: source.primaryCategorySlug,
+        coverImage: source.coverImage,
+        coverImageAlt: source.coverImageAlt,
+        hoverImage: source.hoverImage,
+        workType: source.workType,
+        year: source.year,
+        deliverables: source.deliverables,
+        sections: source.sections || [],
+        metaTitle: source.metaTitle,
+        metaDescription: source.metaDescription,
+        ogImage: source.ogImage,
+        status: 'draft',
+        isFeatured: false,
+        displayOrder: source.displayOrder,
+        existsInFs: true,
+        lastSyncedAt: new Date(),
+      })
+      .returning()
+
+    const existingMaps = await db
+      .select({ categoryId: caseStudyCategoryMap.categoryId })
+      .from(caseStudyCategoryMap)
+      .where(eq(caseStudyCategoryMap.caseStudyId, source.id))
+
+    if (existingMaps.length > 0) {
+      await db.insert(caseStudyCategoryMap).values(
+        existingMaps.map((m) => ({
+          caseStudyId: inserted.id,
+          categoryId: m.categoryId,
+        }))
+      )
+    }
+
+    const [enriched] = await attachCategoriesToCaseStudies([inserted])
+    revalidateCaseStudyPaths(candidateSlug)
+    return { success: true, data: enriched }
+  } catch (error) {
+    console.error('[duplicateCaseStudyAction] Failed:', error)
+    return { success: false, error: 'Failed to duplicate case study.' }
+  }
+}
+
+export async function saveCaseStudyFullAction(input: {
+  id: number
+  title: string
+  slug: string
+  clientName?: string | null
+  excerpt?: string | null
+  primaryCategorySlug?: string | null
+  categorySlugs: string[]
+  coverImage?: string | null
+  coverImageAlt?: string | null
+  hoverImage?: string | null
+  workType: CaseStudyWorkType
+  year?: string | null
+  deliverables: string[]
+  sections: CaseStudySectionInstance[]
+  metaTitle?: string | null
+  metaDescription?: string | null
+  ogImage?: string | null
+  canonicalUrl?: string | null
+  status: CaseStudyStatus
+  isFeatured: boolean
+  displayOrder: number
+}): Promise<{ success: boolean; data?: CaseStudyWithCategories; error?: string }> {
+  try {
+    const session = await getAdminSession()
+    if (!session) {
+      return { success: false, error: 'Unauthorized: Admin authentication required.' }
+    }
+
+    const title = input.title?.trim()
+    const slug = slugifyCaseStudyToken(input.slug?.trim() || '')
+    if (!title || !slug) {
+      return { success: false, error: 'Title and slug are required.' }
+    }
+
+    await ensureDatabaseSchema()
+
+    const [clash] = await db
+      .select({ id: caseStudies.id })
+      .from(caseStudies)
+      .where(and(eq(caseStudies.slug, slug), ne(caseStudies.id, input.id)))
+      .limit(1)
+
+    if (clash) {
+      return { success: false, error: `Slug "${slug}" is already used by another case study.` }
+    }
+
+    const status: CaseStudyStatus = VALID_STATUSES.includes(input.status) ? input.status : 'draft'
+    const workType: CaseStudyWorkType =
+      VALID_WORK_TYPES.includes(input.workType) ? input.workType : 'commissioned'
+
+    const [existingRow] = await db
+      .select({ publishedAt: caseStudies.publishedAt })
+      .from(caseStudies)
+      .where(eq(caseStudies.id, input.id))
+      .limit(1)
+
+    const publishedAt =
+      status === 'published' ? existingRow?.publishedAt || new Date() : existingRow?.publishedAt || null
+
+    const routePath = `/case-study/${slug}`
+    const compiledSections = await compileCustomHtmlSections(
+      Array.isArray(input.sections) ? input.sections : []
+    )
+
+    const [updated] = await db
+      .update(caseStudies)
+      .set({
+        title,
+        slug,
+        routePath,
+        clientName: input.clientName?.trim() || null,
+        excerpt: input.excerpt?.trim() || null,
+        primaryCategorySlug: input.primaryCategorySlug?.trim() || null,
+        coverImage: input.coverImage?.trim() || null,
+        coverImageAlt: input.coverImageAlt?.trim() || null,
+        hoverImage: input.hoverImage?.trim() || null,
+        workType,
+        year: input.year?.trim() || null,
+        deliverables: Array.isArray(input.deliverables) ? input.deliverables : [],
+        sections: compiledSections,
+        metaTitle: input.metaTitle?.trim() || null,
+        metaDescription: input.metaDescription?.trim() || null,
+        ogImage: input.ogImage?.trim() || null,
+        canonicalUrl: input.canonicalUrl?.trim() || null,
+        publishedAt,
+        status,
+        isFeatured: Boolean(input.isFeatured),
+        displayOrder: Number.isFinite(input.displayOrder) ? Math.trunc(input.displayOrder) : 0,
+        updatedAt: new Date(),
+      })
+      .where(eq(caseStudies.id, input.id))
+      .returning()
+
+    if (!updated) {
+      return { success: false, error: 'Case study not found.' }
+    }
+
+    // Sync category mappings
+    await db.delete(caseStudyCategoryMap).where(eq(caseStudyCategoryMap.caseStudyId, input.id))
+    const cleanSlugs = Array.from(new Set(input.categorySlugs.map((s) => s.trim()).filter(Boolean)))
+    if (cleanSlugs.length > 0) {
+      const catRows = await db
+        .select({ id: caseStudyCategories.id })
+        .from(caseStudyCategories)
+        .where(inArray(caseStudyCategories.slug, cleanSlugs))
+      if (catRows.length > 0) {
+        await db.insert(caseStudyCategoryMap).values(
+          catRows.map((c) => ({ caseStudyId: input.id, categoryId: c.id }))
+        )
+      }
+    }
+
+    // Bidirectional SEO sync to custom_page_metadata if a row exists
+    try {
+      await db
+        .update(pageMetadata)
+        .set({
+          pageName: title,
+          ...(input.metaTitle !== undefined ? { metaTitle: input.metaTitle?.trim() || null } : {}),
+          ...(input.metaDescription !== undefined
+            ? { metaDescription: input.metaDescription?.trim() || null }
+            : {}),
+          ...(input.ogImage !== undefined ? { ogImage: input.ogImage?.trim() || null } : {}),
+          ...(input.canonicalUrl !== undefined
+            ? { canonicalUrl: input.canonicalUrl?.trim() || null }
+            : {}),
+          updatedAt: new Date(),
+        })
+        .where(eq(pageMetadata.routePath, routePath))
+    } catch {
+      // Ignore if no page_metadata row exists yet
+    }
+
+    const [enriched] = await attachCategoriesToCaseStudies([updated])
+    revalidateCaseStudyPaths(slug)
+    revalidatePath(`/admin/case-studies/${input.id}`)
+    return { success: true, data: enriched }
+  } catch (error) {
+    console.error('[saveCaseStudyFullAction] Failed:', error)
+    return { success: false, error: 'Failed to save case study.' }
+  }
+}
+
 export async function deleteCaseStudyRecordAction(
   id: number
 ): Promise<{ success: boolean; error?: string }> {
@@ -387,20 +728,16 @@ export async function deleteCaseStudyRecordAction(
       return { success: false, error: 'Case study record not found.' }
     }
 
-    if (existing.existsInFs) {
-      return {
-        success: false,
-        error:
-          'Cannot delete a record whose hardcoded page still exists on disk. Set it to Draft or Archived instead.',
-      }
-    }
+    await db
+      .update(caseStudies)
+      .set({ deletedAt: new Date(), status: 'archived', updatedAt: new Date() })
+      .where(eq(caseStudies.id, id))
 
-    await db.delete(caseStudies).where(eq(caseStudies.id, id))
     revalidateCaseStudyPaths(existing.slug)
     return { success: true }
   } catch (error) {
     console.error('[deleteCaseStudyRecordAction] Failed:', error)
-    return { success: false, error: 'Failed to delete case study record.' }
+    return { success: false, error: 'Failed to delete case study.' }
   }
 }
 

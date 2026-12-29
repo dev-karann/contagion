@@ -1,5 +1,5 @@
 import { db } from '@/db'
-import { pageMetadata, seoGlobalSettings, blogPosts, blogCategories } from '@/db/schema'
+import { pageMetadata, seoGlobalSettings, blogPosts, blogCategories, caseStudies } from '@/db/schema'
 import { scanFilesystemRoutes } from '@/lib/seo/routeScanner'
 import { eq, desc } from 'drizzle-orm'
 import { getSiteBaseUrl, getBaseUrlFromRequest } from '@/lib/seo/siteUrl'
@@ -340,9 +340,20 @@ export async function getCaseStudySitemapData(
 ): Promise<{ baseUrl: string; entries: SitemapUrlEntry[] }> {
   const baseUrl = customBaseUrl || (await resolveSitemapBaseUrl(request))
 
-  const [dbPages, discovered] = await Promise.all([
+  const [studies, dbPages] = await Promise.all([
+    db
+      .select({
+        slug: caseStudies.slug,
+        title: caseStudies.title,
+        coverImage: caseStudies.coverImage,
+        coverImageAlt: caseStudies.coverImageAlt,
+        updatedAt: caseStudies.updatedAt,
+      })
+      .from(caseStudies)
+      .where(eq(caseStudies.status, 'published'))
+      .orderBy(desc(caseStudies.updatedAt))
+      .catch(() => []),
     db.select().from(pageMetadata).catch(() => []),
-    Promise.resolve(scanFilesystemRoutes()),
   ])
 
   const dbPageMap = new Map<string, typeof dbPages[0]>()
@@ -352,18 +363,34 @@ export async function getCaseStudySitemapData(
 
   const entries: SitemapUrlEntry[] = []
 
-  for (const route of discovered) {
-    if (route.category !== 'case_study') continue
-    const existing = dbPageMap.get(route.routePath)
+  for (const study of studies) {
+    if (!study.slug) continue
+    const routePath = `/case-study/${study.slug}`
+    const existing = dbPageMap.get(routePath)
 
-    const isIncluded = existing ? existing.sitemapIncluded && existing.robotsIndex : true
-    if (!isIncluded) continue
+    if (existing && (!existing.sitemapIncluded || !existing.robotsIndex)) {
+      continue
+    }
+
+    const images: SitemapImageItem[] = []
+    if (study.coverImage && typeof study.coverImage === 'string' && study.coverImage.trim()) {
+      const rawImg = study.coverImage.trim()
+      const fullImg = rawImg.startsWith('http')
+        ? rawImg
+        : `${baseUrl}${rawImg.startsWith('/') ? '' : '/'}${rawImg}`
+      images.push({
+        loc: fullImg,
+        title: study.title,
+        caption: study.coverImageAlt || study.title,
+      })
+    }
 
     entries.push({
-      loc: `${baseUrl}${route.routePath}`,
-      lastmod: formatDate(existing?.updatedAt),
-      changefreq: existing?.sitemapChangefreq || route.defaultChangefreq || 'monthly',
-      priority: existing?.sitemapPriority || route.defaultPriority || '0.8',
+      loc: `${baseUrl}${routePath}`,
+      lastmod: formatDate(study.updatedAt || existing?.updatedAt),
+      changefreq: existing?.sitemapChangefreq || 'monthly',
+      priority: existing?.sitemapPriority || '0.8',
+      images,
     })
   }
 

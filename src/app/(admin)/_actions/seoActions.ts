@@ -9,6 +9,7 @@ import {
   pageSchemas,
   injectedScripts,
   blogPosts,
+  caseStudies,
 } from '@/db/schema'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
 import { revalidatePath } from 'next/cache'
@@ -172,7 +173,7 @@ export async function getSeoOverviewAction(): Promise<SeoOverviewPayload> {
     // ignore
   }
 
-  const [globalSettings, dbPages, allSchemas, allScripts, allBlogPosts] = await Promise.all([
+  const [globalSettings, dbPages, allSchemas, allScripts, allBlogPosts, allCaseStudies] = await Promise.all([
     getGlobalSeoSettingsAction(),
     db.select().from(pageMetadata).catch(() => []),
     db.select().from(pageSchemas).orderBy(desc(pageSchemas.displayOrder)).catch(() => []),
@@ -193,6 +194,21 @@ export async function getSeoOverviewAction(): Promise<SeoOverviewPayload> {
       })
       .from(blogPosts)
       .where(ne(blogPosts.status, 'archived'))
+      .catch(() => []),
+    db
+      .select({
+        id: caseStudies.id,
+        slug: caseStudies.slug,
+        title: caseStudies.title,
+        status: caseStudies.status,
+        metaTitle: caseStudies.metaTitle,
+        metaDescription: caseStudies.metaDescription,
+        ogImage: caseStudies.ogImage,
+        canonicalUrl: caseStudies.canonicalUrl,
+        updatedAt: caseStudies.updatedAt,
+      })
+      .from(caseStudies)
+      .where(ne(caseStudies.status, 'archived'))
       .catch(() => []),
   ])
 
@@ -217,6 +233,22 @@ export async function getSeoOverviewAction(): Promise<SeoOverviewPayload> {
 
   // Scan filesystem routes
   const discoveredRoutes = scanFilesystemRoutes()
+
+  // Map CMS case studies and add them to discoveredRoutes
+  for (const cs of allCaseStudies) {
+    if (!cs.slug || cs.slug.includes('[') || cs.slug === 'preview') continue
+    const route = `/case-study/${cs.slug}`
+    if (!discoveredRoutes.some((d) => d.routePath === route)) {
+      discoveredRoutes.push({
+        routePath: route,
+        pageName: cs.title,
+        category: 'case_study',
+        sitemapCategory: 'Case Studies',
+        defaultPriority: '0.8',
+        defaultChangefreq: 'monthly',
+      })
+    }
+  }
 
   // Map CMS blog posts and add them to discoveredRoutes
   const allBlogMap = new Map<string, typeof allBlogPosts[0]>()

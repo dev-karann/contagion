@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import {
   Briefcase,
   FolderTree,
-  RefreshCw,
+  Plus,
   Search,
   CheckCircle2,
   AlertCircle,
@@ -14,9 +14,9 @@ import {
 } from 'lucide-react'
 import {
   deleteCaseStudyRecordAction,
+  duplicateCaseStudyAction,
   getCaseStudiesAdminAction,
   getCaseStudyCategoriesAdminAction,
-  syncCaseStudyRoutesAction,
   toggleCaseStudyFeaturedAction,
   toggleCaseStudyStatusAction,
 } from '@/app/(admin)/_actions/caseStudyActions'
@@ -25,6 +25,7 @@ import { CustomSelect } from '@/components/ui/form/CustomSelect'
 import { CaseStudiesTable } from './CaseStudiesTable'
 import { CaseStudyEditDrawer } from './CaseStudyEditDrawer'
 import { CaseStudyCategoriesTab } from './CaseStudyCategoriesTab'
+import { CreateCaseStudyModal } from './modals/CreateCaseStudyModal'
 import type {
   CaseStudyCategorySummary,
   CaseStudiesTab,
@@ -49,8 +50,8 @@ export function CaseStudiesClient({
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [categoryFilter, setCategoryFilter] = useState<string>('all')
   const [editingItem, setEditingItem] = useState<CaseStudyWithCategories | null>(null)
+  const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [busyId, setBusyId] = useState<number | null>(null)
-  const [isSyncing, startSync] = useTransition()
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogConfig | null>(null)
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(
     null
@@ -76,20 +77,16 @@ export function CaseStudiesClient({
     setFeedback({ type, message })
   }
 
-  const handleSync = () => {
-    setFeedback(null)
-    startSync(async () => {
-      const res = await syncCaseStudyRoutesAction()
-      if (!res.success) {
-        showFeedback('error', res.error || 'Failed to sync routes.')
-        return
-      }
-      await refreshAll()
-      showFeedback(
-        'success',
-        `Scanned ${res.totalScanned} hardcoded route(s). Added ${res.added} new, ${res.missing} missing on disk.`
-      )
-    })
+  const handleDuplicate = async (item: CaseStudyWithCategories) => {
+    setBusyId(item.id)
+    const res = await duplicateCaseStudyAction(item.id)
+    setBusyId(null)
+    if (!res.success) {
+      showFeedback('error', res.error || 'Failed to duplicate case study.')
+      return
+    }
+    await refreshAll()
+    showFeedback('success', `Duplicated "${item.title}" as a new draft.`)
   }
 
   const handleToggleFeatured = async (item: CaseStudyWithCategories) => {
@@ -206,7 +203,7 @@ export function CaseStudiesClient({
             </span>
           </div>
           <p className="text-xs sm:text-sm text-[var(--fg-2)] truncate">
-            Manage categories, images, excerpts, and visibility for hardcoded{' '}
+            Create, compose sections, assign categories, and publish{' '}
             <code className="font-mono text-xs">/case-study/*</code> pages (separate from{' '}
             <code className="font-mono text-xs">/work</code>).
           </p>
@@ -250,12 +247,11 @@ export function CaseStudiesClient({
 
           <button
             type="button"
-            onClick={handleSync}
-            disabled={isSyncing}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[var(--line-2)] bg-white hover:bg-slate-50 text-[var(--ink)] font-semibold text-xs tracking-tight transition-colors shadow-2xs cursor-pointer disabled:opacity-50"
+            onClick={() => setIsCreateOpen(true)}
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--ink)] text-white hover:opacity-90 font-semibold text-xs tracking-tight transition-opacity shadow-2xs cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
-            <span>{isSyncing ? 'Syncing...' : 'Sync Routes'}</span>
+            <Plus className="w-3.5 h-3.5" />
+            <span>New Case Study</span>
           </button>
         </div>
       </div>
@@ -389,6 +385,7 @@ export function CaseStudiesClient({
             onEdit={setEditingItem}
             onToggleFeatured={handleToggleFeatured}
             onChangeStatus={handleChangeStatus}
+            onDuplicate={handleDuplicate}
             onDeleteOrphan={handleDeleteOrphan}
             busyId={busyId}
           />
@@ -413,6 +410,12 @@ export function CaseStudiesClient({
           }}
         />
       )}
+
+      <CreateCaseStudyModal
+        isOpen={isCreateOpen}
+        onClose={() => setIsCreateOpen(false)}
+        categories={categories}
+      />
 
       <ConfirmDialog dialog={confirmDialog} onClose={() => setConfirmDialog(null)} />
     </div>

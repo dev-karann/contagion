@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
     'pg',
     '@aws-sdk/client-s3',
     'bcryptjs',
+    'postcss',
+    'tailwindcss',
   ],
   images: {
     remotePatterns: [

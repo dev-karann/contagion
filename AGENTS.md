@@ -224,17 +224,24 @@ The following files exceed 1,000 lines and are queued for systematic decompositi
 
 ## 11. Case Study Creation Guidelines
 
-Case studies are built as hardcoded Next.js pages under `src/app/(frontend)/case-study/<slug>/page.tsx` (starting from `src/app/(frontend)/case-study/prototype/page.tsx`). They are automatically discovered by `src/lib/seo/routeScanner.ts`, indexed in `/case-study-sitemap.xml`, and managed in SEO Pages & Audit under the **Case Studies** filter.
+Case studies are **100% dynamic, section-based pages** managed in **Admin → Case Studies** (`/admin/case-studies`) and rendered at `/case-study/<slug>` (with secret draft previews at `/case-study/preview/<uuid>`).
 
-Before building a new case study page:
-1. **Check Previous Case Studies First**: Review existing folders under `src/app/(frontend)/case-study/` for similar sections, layouts, or interactive patterns.
-2. **Extract & Reuse Shared Case Study Components**: If a section or layout pattern already exists in a previous case study (and is still inline or duplicated), extract it into a reusable component under `src/components/case-study/` and use it in both the previous and new case study.
-3. **Reuse Site Global Components**: Always prefer existing site-wide components before creating new ones:
-   - UI primitives: `src/components/ui/` (`<Button>`, `<Badge>`, `<Label>`, `<Chip>`, `<Breadcrumbs>`, `<Marquee>`, `<MediaLightbox>`, `<StatCard>`, `<VideoCard>`, etc.)
-   - Shared page sections: `src/components/shared/` (`<HeroBanner>`, `<FaqSection>`, `<SplitFeatureCtaSection>`, `<OurWorkSection>`, `<LogoCarousel>`, etc.)
-   - Editorial/blog widgets where appropriate: `src/components/blog/` (`<ArticleQuoteCard>`, `<ArticleStatCard>`, `<ArticleCalloutCard>`, etc.)
-4. **Keep Page Files Clean**: Follow the modular page architecture — put bespoke, single-use sections in `src/app/(frontend)/case-study/<slug>/_components/` and keep `page.tsx` focused on composition and metadata.
-5. **Follow Design Tokens & SEO**: Use CSS variables/Tailwind tokens (no hardcoded hex values) and add proper `export const metadata: Metadata`. Manage ongoing SEO, schemas, and indexing from **Admin → SEO → Pages & Audit** (filter: **Case Studies**).
+To add a new **reusable section type** in code:
+1. Create a React section component under `src/components/case-study/sections/items/`.
+2. Register its declarative blueprint (`fields` schema + `defaultData`) in `src/components/case-study/sections/catalog.ts`.
+3. Map its `type` in `src/components/case-study/sections/CaseStudySectionsRenderer.tsx`.
+
+Once registered, the Admin Section Composer (`/admin/case-studies/[id]`) automatically renders its picker card, visibility toggle, reorder controls, and content form. Ongoing SEO, schemas, and indexing are managed in **Admin → SEO → Pages & Audit** (filter: **Case Studies**) and `/case-study-sitemap.xml`.
+
+## 12. Images & CDN Asset Usage
+
+- Store static site images in `public/images/` (or subdirectories like `public/images/logos/`).
+- Always resolve image paths in components using `cdnAsset('/images/...')` from `@/lib/cdn` — never hardcode R2 domains.
+- How `cdnAsset()` resolves paths based on **Primary Storage Driver** in Admin Settings:
+  - **`local`**: `/images/...` serves directly from `public/images/...`.
+  - **`r2`**: `/images/...` (including subdirectories like `/images/logos/...`) maps to `${cdnBase}/site-assets/<filename>` (with spaces replaced by `_`).
+- Whenever new static images are added to `public/images/` while `r2` is enabled, run **Admin → Settings → Migrate to Cloudflare R2** so they are uploaded to `site-assets/` in R2.
+- For server-only contexts that need fresh DB settings, use `resolveServerAsset()` from `@/lib/cdn`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

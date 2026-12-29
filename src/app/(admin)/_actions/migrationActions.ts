@@ -5,7 +5,7 @@ import path from 'path'
 import { eq, or, ilike, sql } from 'drizzle-orm'
 import { db } from '@/db'
 import { mediaAssets, mediaFolders, blogPosts } from '@/db/schema'
-import { uploadToR2, listR2Objects, r2, R2_BUCKET, R2_PUBLIC_URL } from '@/lib/r2'
+import { uploadToR2, listR2Objects, getS3Client, R2_BUCKET, R2_PUBLIC_URL, type StorageCredentials } from '@/lib/r2'
 import { GetObjectCommand } from '@aws-sdk/client-s3'
 import { fetchInternalCampusSettings } from '@/lib/settings/campusSettingsService'
 import { getAdminSession, requireAdminSession } from '@/lib/adminAuth'
@@ -53,6 +53,19 @@ export interface MigrationExecutionResult {
   message: string
 }
 
+function buildR2Creds(
+  settings: Awaited<ReturnType<typeof fetchInternalCampusSettings>>
+): StorageCredentials {
+  return {
+    bucket: settings.storageBucket?.trim() || undefined,
+    accountId: settings.r2AccountId?.trim() || undefined,
+    accessKeyId: settings.r2AccessKeyId?.trim() || undefined,
+    secretAccessKey: settings.r2SecretAccessKey?.trim() || undefined,
+    customDomain: settings.r2CustomDomain?.trim() || undefined,
+    publicUrl: settings.publicEdgeUrl?.trim() || undefined,
+  }
+}
+
 /**
  * Fetch current migration statistics comparing local disk, R2 bucket, and PostgreSQL database.
  */
@@ -90,11 +103,12 @@ export async function getMigrationStatsAction(): Promise<MigrationStats> {
   await scanDirectoryRecursive(path.join(process.cwd(), 'public', 'email-assets'), 'email-assets')
 
   // 2. Query Cloudflare R2
+  const creds = buildR2Creds(settings)
   let r2Count = 0
   let r2Bytes = 0
   let r2Samples: string[] = []
   try {
-    const r2List = await listR2Objects('', '')
+    const r2List = await listR2Objects('', '', creds)
     r2Count = r2List.files.length
     r2Bytes = r2List.files.reduce((acc, f) => acc + (f.size || 0), 0)
     r2Samples = r2List.files.slice(0, 5).map((f) => f.name)
@@ -122,7 +136,7 @@ export async function getMigrationStatsAction(): Promise<MigrationStats> {
     r2: {
       totalCount: r2Count,
       totalBytes: r2Bytes,
-      bucket: R2_BUCKET || settings.storageBucket || 'studio-incubator-media',
+      bucket: settings.storageBucket?.trim() || R2_BUCKET || 'contagion-media',
       sampleFiles: r2Samples,
     },
     database: {
@@ -156,6 +170,7 @@ export async function migrateLocalToR2Action(params: {
   }
   const limit = params.limit && params.limit > 0 ? params.limit : 5
   const settings = await fetchInternalCampusSettings()
+  const creds = buildR2Creds(settings)
   let cdnBase = settings.r2CustomDomain?.trim() || settings.publicEdgeUrl?.trim() || R2_PUBLIC_URL || ''
   if (cdnBase && !cdnBase.startsWith('http://') && !cdnBase.startsWith('https://')) {
     cdnBase = `https://${cdnBase}`
@@ -280,11 +295,17 @@ export async function migrateLocalToR2Action(params: {
         }
 
         // Upload to R2
-        const uploadRes = await uploadToR2(item.key, fileBuffer, item.mimeType, {
-          originalFilename: item.filename,
-          migratedFrom: 'local-disk',
-          migratedAt: new Date().toISOString(),
-        })
+        const uploadRes = await uploadToR2(
+          item.key,
+          fileBuffer,
+          item.mimeType,
+          {
+            originalFilename: item.filename,
+            migratedFrom: 'local-disk',
+            migratedAt: new Date().toISOString(),
+          },
+          creds
+        )
 
         // Determine final public CDN delivery URL
         const finalUrl = cdnBase
@@ -446,8 +467,12 @@ export async function migrateR2ToLocalAction(params: {
   let failedCount = 0
 
   try {
+    const settings = await fetchInternalCampusSettings()
+    const creds = buildR2Creds(settings)
+    const { client, bucket } = getS3Client(creds)
+
     // 1. List objects from Cloudflare R2 bucket
-    const r2Objects = await listR2Objects('', '')
+    const r2Objects = await listR2Objects('', '', creds)
     const candidates = r2Objects.files.slice(0, limit)
 
     if (candidates.length === 0) {
@@ -466,10 +491,10 @@ export async function migrateR2ToLocalAction(params: {
     for (const obj of candidates) {
       try {
         const getCmd = new GetObjectCommand({
-          Bucket: R2_BUCKET,
+          Bucket: bucket,
           Key: obj.key,
         })
-        const res = await r2.send(getCmd)
+        const res = await client.send(getCmd)
         const bytes = await res.Body?.transformToByteArray()
         if (!bytes) {
           throw new Error('Received empty body from Cloudflare R2')

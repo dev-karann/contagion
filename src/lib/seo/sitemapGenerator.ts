@@ -191,7 +191,7 @@ export async function getPageSitemapData(
           {
             thumbnailLoc: `${baseUrl}/videos/Studio%20Worries.webp`,
             title: 'Why this programme exists · Contagion',
-            description: 'Juily and JB discuss the 12-week intensive AI Product Design and Agentic AI programme in Shivajinagar, Pune.',
+            description: 'Juily and JB discuss the 12-week intensive AI Product Design and Agentic AI programme in Pune.',
             contentLoc: `${baseUrl}/videos/Why%20this%20programme%20exists.mp4`,
             duration: 51,
           },

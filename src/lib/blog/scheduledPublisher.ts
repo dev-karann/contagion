@@ -54,7 +54,7 @@ export async function syncBlogPageMetadata(
       savedPost.keywords || (Array.isArray(savedPost.tags) ? savedPost.tags.join(', ') : undefined),
     ogTitle: savedPost.metaTitle || savedPost.title,
     ogDescription: savedPost.metaDescription || resolveBlogDescription(savedPost),
-    ogImage: savedPost.ogImage || savedPost.featuredImage || '/studio-incubator-og.png',
+    ogImage: savedPost.ogImage || savedPost.featuredImage || '',
     canonicalUrl: savedPost.canonicalUrl || `https://contagion.co.in${blogRoute}`,
     robotsIndex: isPublished,
     robotsFollow: isPublished,

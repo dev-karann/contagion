@@ -300,7 +300,7 @@ export function BroadcastComposer({
   ${current || '<p>Hello {{first_name}},</p><p>Important update regarding Contagion.</p>'}
   <div style="font-size: 12px; color: #7f8699; margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
     <strong>Contagion</strong> · UI/UX &amp; AI Design Institute<br/>
-    101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005 · Desk: {{studio_phone}}
+     · Desk: {{brand_phone}}
   </div>
 </div>
     `.trim()

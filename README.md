@@ -1,17 +1,17 @@
-# Studio Incubator
+# Contagion
 
-Official platform for **Studio Incubator** — Pune Shivajinagar Campus.
+Official website and CMS platform for **Contagion** — Brand, Digital & AI-Native Creative Consultancy.
 Built with Next.js 16 (App Router + React 19), Tailwind CSS, Drizzle ORM, PostgreSQL, and Cloudflare R2 object storage.
 
 ## Features
-- **Public & Student Portal**: Curriculum, Saturday readiness sessions, admissions application, 8-gate progression, and fees calculator.
+- **Public Site**: Home, Work & dynamic section-based Case Studies, Services, AI-Native, Solutions, Industries, Blog & Guides, and Inquiries.
 - **Admin Management Console (`/admin`)**:
-  - Admissions pipeline & 8 selection gates evaluation
-  - Candidate password provisioning & account access control
-  - Cohorts & pricing configuration
-  - Cloudflare R2 media library
-  - Inbound lead management & transactional email templates
-  - Admin team & campus operations settings
+  - Dynamic Case Studies Section Composer & Revision History
+  - Blog & Guides CMS with reusable blocks and Custom HTML Tailwind compilation
+  - AI SEO Suite (global search engine visibility, schemas, redirects, sitemaps, `robots.txt`, `llms.txt`)
+  - Cloudflare R2 media library & storage engine
+  - Inbound lead management, forms, email templates & global variables
+  - Admin team & site settings
 
 ## Quick Start - Local Setup
 
@@ -23,12 +23,8 @@ Built with Next.js 16 (App Router + React 19), Tailwind CSS, Drizzle ORM, Postgr
    ```bash
    npm install
    ```
-3. Run migrations / seed database:
-   ```bash
-   npx tsx src/db/migrate.ts
-   ```
-4. Start development server (Port 3021):
+3. Start development server (Port 3022):
    ```bash
    npm run dev
    ```
-5. Open [http://localhost:3021](http://localhost:3021) in your browser.
+4. Open [http://localhost:3022](http://localhost:3022) in your browser.

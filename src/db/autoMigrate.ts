@@ -17,7 +17,7 @@ dotenv.config()
 
 const connectionString =
   process.env.DATABASE_URL ||
-  `postgresql://${process.env.POSTGRES_USER || 'postgres'}:${process.env.POSTGRES_PASSWORD || 'postgres'}@${process.env.POSTGRES_HOST || '127.0.0.1'}:${process.env.POSTGRES_PORT || '5432'}/${process.env.POSTGRES_DB || 'studio_incubator'}`
+  `postgresql://${process.env.POSTGRES_USER || 'postgres'}:${process.env.POSTGRES_PASSWORD || 'postgres'}@${process.env.POSTGRES_HOST || '127.0.0.1'}:${process.env.POSTGRES_PORT || '5432'}/${process.env.POSTGRES_DB || 'contagion'}`
 
 let isMigrated = false
 let migrationPromise: Promise<void> | null = null
@@ -607,7 +607,7 @@ async function runSchemaSync(): Promise<void> {
       CREATE TABLE IF NOT EXISTS custom_campus_settings (
         id SERIAL PRIMARY KEY,
         institute_legal_name TEXT NOT NULL DEFAULT 'Contagion',
-        campus_location TEXT NOT NULL DEFAULT '101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005',
+        campus_location TEXT NOT NULL DEFAULT '',
         support_email TEXT NOT NULL DEFAULT 'hello@contagion.co.in',
         desk_phone TEXT NOT NULL DEFAULT '+91 70305 08811',
         storage_driver TEXT NOT NULL DEFAULT 'local',
@@ -650,8 +650,8 @@ async function runSchemaSync(): Promise<void> {
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_webhook_secret TEXT`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_assistant_name TEXT NOT NULL DEFAULT 'SIA'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_subtitle TEXT NOT NULL DEFAULT 'AI assistant'`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_greeting TEXT NOT NULL DEFAULT 'Hi, I''m SIA — Contagion''s AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!'`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_quick_pills TEXT NOT NULL DEFAULT 'The programme,Fees,Book a session,Pune Studio'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_greeting TEXT NOT NULL DEFAULT 'Hi, I''m SIA — Contagion''s AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Contagion, tuition fees, or booking a free session!'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_quick_pills TEXT NOT NULL DEFAULT 'The programme,Fees,Book a session,Contagion'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_predictive_actions TEXT NOT NULL DEFAULT 'What is the eligibility?,How much is tuition?,When is next Saturday session?,How to apply?'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_enabled BOOLEAN NOT NULL DEFAULT true`
 
@@ -681,13 +681,14 @@ async function runSchemaSync(): Promise<void> {
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS whatsapp_phone TEXT NOT NULL DEFAULT '+91 70305 08822'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS google_maps_url TEXT NOT NULL DEFAULT 'https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS enquiries_hours TEXT NOT NULL DEFAULT 'Monday to Friday, 9:00 am to 4:00 pm'`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS studio_hours TEXT NOT NULL DEFAULT 'Monday to Friday, 8:00 am to 5:00 pm'`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS landmark_notice TEXT NOT NULL DEFAULT 'Opposite MJM Hospital Lane, above Hotel Namaskar. Close to Deccan, FC Road, JM Road and Shivajinagar station.'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS brand_hours TEXT NOT NULL DEFAULT 'Monday to Friday, 8:00 am to 5:00 pm'`
+    await sql`DO $$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'custom_campus_settings' AND column_name = 'studio_hours') AND NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'custom_campus_settings' AND column_name = 'brand_hours') THEN ALTER TABLE custom_campus_settings RENAME COLUMN studio_hours TO brand_hours; END IF; END $$;`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS landmark_notice TEXT NOT NULL DEFAULT '. Close to Deccan, FC Road, JM Road and Shivajinagar station.'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS privacy_url TEXT NOT NULL DEFAULT '/privacy'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS terms_url TEXT NOT NULL DEFAULT '/terms'`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS linkedin_url TEXT NOT NULL DEFAULT 'https://in.linkedin.com/company/studio-incubator'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS linkedin_url TEXT NOT NULL DEFAULT ''`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS instagram_url TEXT NOT NULL DEFAULT 'https://www.instagram.com/studio_incubator/'`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS facebook_url TEXT NOT NULL DEFAULT 'https://www.facebook.com/PuneStudioIncubator/'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS facebook_url TEXT NOT NULL DEFAULT ''`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS youtube_url TEXT NOT NULL DEFAULT ''`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS twitter_url TEXT NOT NULL DEFAULT ''`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS tagline TEXT NOT NULL DEFAULT 'AI Product Design & Agentic AI Institute'`
@@ -699,14 +700,14 @@ async function runSchemaSync(): Promise<void> {
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS assessment_video_min_duration_seconds INTEGER NOT NULL DEFAULT 120;`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS assessment_video_max_duration_seconds INTEGER NOT NULL DEFAULT 150;`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_enabled BOOLEAN NOT NULL DEFAULT true;`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_id TEXT NOT NULL DEFAULT 'studioincubator@icici';`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_id TEXT NOT NULL DEFAULT '';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_payee_name TEXT NOT NULL DEFAULT 'Contagion';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_mcc TEXT NOT NULL DEFAULT '';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_transfer_enabled BOOLEAN NOT NULL DEFAULT true;`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_account_number TEXT NOT NULL DEFAULT '001234567890';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_ifsc TEXT NOT NULL DEFAULT 'ICIC0000012';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_name TEXT NOT NULL DEFAULT 'ICICI Bank';`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_branch TEXT NOT NULL DEFAULT 'Shivajinagar, Pune';`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_branch TEXT NOT NULL DEFAULT 'Pune';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_beneficiary_name TEXT NOT NULL DEFAULT 'Contagion Pvt Ltd';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS payment_contact_whatsapp TEXT NOT NULL DEFAULT '+91 70305 08822';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS payment_contact_email TEXT NOT NULL DEFAULT 'hello@contagion.co.in';`
@@ -731,14 +732,14 @@ async function runSchemaSync(): Promise<void> {
           'label', 'Primary Institute Account (Default)',
           'isDefault', true,
           'upiEnabled', COALESCE(upi_enabled, true),
-          'upiId', COALESCE(upi_id, 'studioincubator@icici'),
+          'upiId', COALESCE(upi_id, ''),
           'upiPayeeName', COALESCE(upi_payee_name, 'Contagion'),
           'upiMcc', COALESCE(upi_mcc, ''),
           'bankTransferEnabled', COALESCE(bank_transfer_enabled, true),
           'bankAccountNumber', COALESCE(bank_account_number, '001234567890'),
           'bankIfsc', COALESCE(bank_ifsc, 'ICIC0000012'),
           'bankName', COALESCE(bank_name, 'ICICI Bank'),
-          'bankBranch', COALESCE(bank_branch, 'Shivajinagar, Pune'),
+          'bankBranch', COALESCE(bank_branch, 'Pune'),
           'bankBeneficiaryName', COALESCE(bank_beneficiary_name, 'Contagion Pvt Ltd'),
           'paymentContactWhatsapp', COALESCE(payment_contact_whatsapp, '+91 70305 08822'),
           'paymentContactEmail', COALESCE(payment_contact_email, 'hello@contagion.co.in')
@@ -795,7 +796,7 @@ async function runSchemaSync(): Promise<void> {
         ) VALUES (
           1,
           'Contagion',
-          '101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005',
+          '',
           'hello@contagion.co.in',
           '+91 70305 08811',
           'r2',
@@ -821,7 +822,7 @@ async function runSchemaSync(): Promise<void> {
         SET 
           campus_location = CASE 
             WHEN campus_location LIKE '%Devi Gaurav%' 
-            THEN '101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005' 
+            THEN '' 
             ELSE campus_location 
           END,
           support_email = CASE 
@@ -841,7 +842,7 @@ async function runSchemaSync(): Promise<void> {
           END,
           chat_greeting = CASE 
             WHEN chat_greeting LIKE '%16-week%' 
-            THEN 'Hi, I''m SIA — Contagion''s AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!' 
+            THEN 'Hi, I''m SIA — Contagion''s AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Contagion, tuition fees, or booking a free session!' 
             ELSE chat_greeting 
           END,
           smtp_from_name = CASE 

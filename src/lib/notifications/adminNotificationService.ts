@@ -100,7 +100,7 @@ export async function dispatchFormNotificationsInternal(params: {
       const instituteName = settings?.instituteLegalName || 'Contagion'
       const venue =
         settings?.campusLocation ||
-        '101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005'
+        ''
       const phone = settings?.deskPhone || '+91 70305 08811'
 
       await sendOutboundEmail({

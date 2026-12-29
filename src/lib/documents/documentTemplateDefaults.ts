@@ -1,8 +1,8 @@
-export const DEFAULT_DOCUMENT_DISPATCH_SUBJECT = 'Your {{document_title}} — {{studio_name}}'
+export const DEFAULT_DOCUMENT_DISPATCH_SUBJECT = 'Your {{document_title}} — {{brand_name}}'
 
 export const DEFAULT_DOCUMENT_DISPATCH_HTML = `<!doctype html><html><body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #132855; background: #ffffff;">
   <div style="background: #132855; padding: 20px 24px; border-radius: 12px 12px 0 0; border-bottom: 3px solid #fffc6a;">
-    <span style="font-size: 17px; font-weight: 800; color: #ffffff;">{{studio_name}}</span>
+    <span style="font-size: 17px; font-weight: 800; color: #ffffff;">{{brand_name}}</span>
     <span style="background: rgba(255,252,106,0.2); color: #fffc6a; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-left: 10px;">Admissions &amp; Curriculum Dossier</span>
   </div>
   <div style="padding: 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
@@ -10,7 +10,7 @@ export const DEFAULT_DOCUMENT_DISPATCH_HTML = `<!doctype html><html><body style=
       Here is your {{document_title}}, {{recipient_name}}.
     </h1>
     <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: #374151;">
-      Thank you for requesting the official <strong>{{document_title}}</strong> for our 12-week intensive in Shivajinagar, Pune.
+      Thank you for requesting the official <strong>{{document_title}}</strong> for our 12-week intensive in Pune.
     </p>
     <p style="margin: 0 0 24px; font-size: 14.5px; line-height: 1.6; color: #4b5563;">
       This comprehensive dossier includes week-by-week module breakdowns (AI Agents, RAG, Automation with n8n, Evals &amp; Governance), capstone defense criteria, fee structures, and admissions milestone dates.
@@ -29,14 +29,14 @@ export const DEFAULT_DOCUMENT_DISPATCH_HTML = `<!doctype html><html><body style=
     </div>
 
     <p style="margin: 24px 0 0; font-size: 14px; line-height: 1.6; color: #374151;">
-      Have questions about admissions, prerequisites, or scheduling a visit to our Pune studio? Feel free to reply directly to this email or speak with our faculty desk at <strong>{{studio_phone}}</strong>.
+      Have questions about admissions, prerequisites, or scheduling a visit to our Contagion? Feel free to reply directly to this email or speak with our faculty desk at <strong>{{brand_phone}}</strong>.
     </p>
     <p style="margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: #132855; font-weight: 700;">
       Warm regards,<br/>
-      <span style="font-weight: 500; color: #4b5563;">Admissions Board — {{studio_name}}</span>
+      <span style="font-weight: 500; color: #4b5563;">Admissions Board — {{brand_name}}</span>
     </p>
     <p style="font-size: 12px; color: #7f8699; margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
-      {{studio_name}} · Shivajinagar, Pune, Maharashtra 411005 · Support: {{support_email}}
+      {{brand_name}} ·  · Support: {{support_email}}
     </p>
   </div>
 </body></html>`

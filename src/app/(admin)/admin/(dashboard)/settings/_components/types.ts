@@ -15,7 +15,7 @@ export interface CampusSettingsFormData {
   whatsappPhone: string
   googleMapsUrl: string
   enquiriesHours: string
-  studioHours: string
+  brandHours: string
   landmarkNotice: string
   privacyUrl: string
   termsUrl: string

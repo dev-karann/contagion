@@ -31,12 +31,12 @@ This guide explains how to connect **Claude Web / Mobile (`claude.ai`)** or **Cl
 2. Go to **Settings -> Developer -> Edit Config** (this opens `claude_desktop_config.json`):
    - **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
    - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-3. Add `"studioIncubator"` under `"mcpServers"` (replace `YOUR_CONTAGION_AI_API_KEY` with your generated key):
+3. Add `"contagion"` under `"mcpServers"` (replace `YOUR_CONTAGION_AI_API_KEY` with your generated key):
 
 ```json
 {
   "mcpServers": {
-    "studioIncubator": {
+    "contagion": {
       "command": "npx",
       "args": [
         "-y",
@@ -53,7 +53,7 @@ This guide explains how to connect **Claude Web / Mobile (`claude.ai`)** or **Cl
 > **Important**: Always use `https://contagion.co.in/api/mcp` (**without** `www.`). Cloudflare 301-redirects `contagion.co.in` to `contagion.co.in`, and `mcp-remote` rejects cross-origin `POST` redirects (`redirectPolicy: 'same-origin'`).
 
 4. Save the file and **fully quit and restart Claude Desktop**.
-5. Open a new chat and check the **tools / connector icon** in the composer bar to confirm `studioIncubator` tools are active.
+5. Open a new chat and check the **tools / connector icon** in the composer bar to confirm `contagion` tools are active.
 
 ---
 
@@ -89,7 +89,7 @@ If you prefer **no API key anywhere** (or if your Claude plan restricts custom c
 
 ## Step 3: Load the Editorial Guidelines into Claude
 
-So Claude knows your exact categories, shortcodes (`[[block:...]]`), live global variables (`{{cohort_start_date}}`, `{{studio_phone}}`, etc.), visibility flags (`showFeaturedImageOnPage`, `showPreTextOnPage`, `showInShortOnPage`), and FAQ contract:
+So Claude knows your exact categories, shortcodes (`[[block:...]]`), live global variables (`{{cohort_start_date}}`, `{{brand_phone}}`, etc.), visibility flags (`showFeaturedImageOnPage`, `showPreTextOnPage`, `showInShortOnPage`), and FAQ contract:
 
 1. Visit `https://contagion.co.in/admin/ai/blog-engine`
 2. Click **1-Click Kickoff Prompt** -> **Copy Master Prompt**.

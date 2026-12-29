@@ -99,7 +99,7 @@ const CATEGORY_META: Record<
     desc: 'Curriculum dates, syllabus URLs, seat caps & tuition fees',
   },
   studio: {
-    label: 'Studio Campus & Settings',
+    label: 'Brand Info & Settings',
     color: 'emerald',
     desc: 'Campus admissions desk, WhatsApp, physical address & operating hours',
   },

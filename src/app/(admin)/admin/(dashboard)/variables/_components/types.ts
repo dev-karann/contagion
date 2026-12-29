@@ -20,7 +20,7 @@ export interface CategoryTabItem {
 export const CATEGORY_TABS: CategoryTabItem[] = [
   { id: 'all', label: 'All Fixed Variables', description: 'Complete registry of all fixed values and tokens' },
   { id: 'urls', label: 'Programme & Site URLs', description: 'Curriculum syllabus, booking, portfolio, and legal URLs' },
-  { id: 'studio', label: 'Studio Campus & Contact', description: 'Address, phone, WhatsApp desk, hours, and location' },
+  { id: 'studio', label: 'Brand Info & Contact', description: 'Address, phone, WhatsApp desk, hours, and location' },
   { id: 'social', label: 'Social Media Profiles', description: 'Official LinkedIn, Instagram, Facebook, and YouTube links' },
   { id: 'brand', label: 'Brand & Orientation Assets', description: 'Orientation video, logo, and studio schedule' },
   { id: 'alumni', label: 'Alumni Open Studio', description: 'Next open studio date, time, location, and WhatsApp message for alumni' },
@@ -60,10 +60,10 @@ export const PRESET_SITE_URL_OPTIONS: ComboboxOption[] = [
   // External / System Absolute URLs
   { label: 'WhatsApp Admissions Chat (https://wa.me/917030508822)', value: 'https://wa.me/917030508822', badge: 'WhatsApp' },
   { label: 'Google Maps Directions (Pune Campus)', value: 'https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune', badge: 'Maps' },
-  { label: 'LinkedIn Page (https://in.linkedin.com/company/studio-incubator)', value: 'https://in.linkedin.com/company/studio-incubator', badge: 'Social' },
+  { label: 'LinkedIn Page ()', value: '', badge: 'Social' },
   { label: 'Instagram Profile (https://www.instagram.com/studio_incubator/)', value: 'https://www.instagram.com/studio_incubator/', badge: 'Social' },
-  { label: 'Facebook Page (https://www.facebook.com/PuneStudioIncubator/)', value: 'https://www.facebook.com/PuneStudioIncubator/', badge: 'Social' },
-  { label: 'YouTube Channel (https://youtube.com/@studioincubator)', value: 'https://youtube.com/@studioincubator', badge: 'Social' },
+  { label: 'Facebook Page', value: '', badge: 'Social' },
+  { label: 'YouTube Channel', value: '', badge: 'Social' },
 ]
 
 export interface VariablesManagerClientProps {

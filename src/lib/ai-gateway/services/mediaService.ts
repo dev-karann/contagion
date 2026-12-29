@@ -115,7 +115,7 @@ export async function uploadMediaFromUrl(
         signal: controller.signal,
         redirect: 'error',
         headers: {
-          'User-Agent': 'StudioIncubator-AI-Gateway/1.0',
+          'User-Agent': 'Contagion-AI-Gateway/1.0',
         },
       })
     } finally {

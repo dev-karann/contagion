@@ -60,14 +60,14 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
   <td class="stack" valign="top" style="font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#c9d2e3">
    <img src="/email-assets/logo-white.png" width="90" alt="Contagion" style="display:block;width:90px;height:auto;border:0;margin:0 0 14px">
    <span style="color:#ffffff;font-weight:700">In the studio, not on a video call.</span><br>
-   101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005<br>
+   <br>
    WhatsApp <a href="https://wa.me/917030508822" style="color:#fffc6a;text-decoration:none">+91 70305 08822</a>
   </td>
   <td class="stack" valign="top" align="right" style="font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:2;color:#c9d2e3;white-space:nowrap">
    <a href="{{programme_url}}" style="color:#ffffff;text-decoration:none">AI programme</a><br>
    <a href="https://contagion.co.in/book-a-session" style="color:#ffffff;text-decoration:none">Free Saturday session</a><br>
    <a href="https://contagion.co.in/student-work" style="color:#ffffff;text-decoration:none">Student work</a><br>
-   <a href="https://instagram.com/studioincubator" style="color:#ffffff;text-decoration:none">Instagram</a> &middot; <a href="https://linkedin.com/school/studioincubator" style="color:#ffffff;text-decoration:none">LinkedIn</a>
+   <a href="" style="color:#ffffff;text-decoration:none">Instagram</a> &middot; <a href="" style="color:#ffffff;text-decoration:none">LinkedIn</a>
   </td></tr></table>
   <p style="margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#9fb0cc">You're getting this because you studied with Contagion. <a href="#unsubscribe" style="color:#c9d2e3;text-decoration:underline">Unsubscribe</a> &middot; Contagion is the learning studio of Qquench Media Pvt Ltd.</p>
 </td></tr>
@@ -78,7 +78,7 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
   {
     id: 'contact_auto_reply',
     title: 'Website Contact Auto-Confirmation',
-    description: 'Instant receipt for general website inquiries with Pune studio details',
+    description: 'Instant receipt for general website inquiries with Contagion details',
     subject: 'We received your message, {{name}} – Contagion Pune',
     body: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px 0; background: #ffffff;">
   <div style="margin-bottom: 20px;">
@@ -94,7 +94,7 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
   <div style="padding: 18px; background: #f5f5f1; border-radius: 12px; margin-bottom: 24px;">
     <h4 style="margin: 0 0 8px 0; color: #132855; font-size: 13px; font-weight: 700;">Visiting our Pune Campus?</h4>
     <p style="margin: 0; color: #5a6178; font-size: 12.5px; line-height: 1.5;">
-      We host Free Saturday Discovery Sessions every weekend at 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune.
+      We host Free Saturday Discovery Sessions every weekend at , Ghole Road, Pune.
     </p>
   </div>
   <div style="margin-bottom: 28px;">
@@ -136,7 +136,7 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
     </a>
   </div>
   <p style="color: #7f8699; font-size: 12px; border-top: 1px solid #e2e4ea; padding-top: 16px; margin: 0;">
-    Contagion · 101, Anushree Apt, Ghole Road, Shivajinagar, Pune 411005.
+    Contagion · 101, Anushree Apt, Ghole Road, .
   </p>
 </div>`,
   },
@@ -161,7 +161,7 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
       </tr>
       <tr>
         <td style="padding: 6px 0; color: #7f8699; font-weight: 600;">WHERE:</td>
-        <td style="padding: 6px 0; font-weight: 700;">101, Anushree Apt, Ghole Road, Shivajinagar, Pune</td>
+        <td style="padding: 6px 0; font-weight: 700;">101, Anushree Apt, Ghole Road, Pune</td>
       </tr>
       <tr>
         <td style="padding: 6px 0; color: #7f8699; font-weight: 600;">PASS FOR:</td>
@@ -196,7 +196,7 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
   <p style="color: #4d5670; font-size: 13px; line-height: 1.5; margin: 0;">
     Best regards,<br />
     <strong>Industry Partnerships Committee</strong><br />
-    <span style="color: #7f8699; font-size: 12px;">Contagion · Shivajinagar, Pune</span>
+    <span style="color: #7f8699; font-size: 12px;">Contagion · Pune</span>
   </p>
 </div>`,
   },
@@ -307,8 +307,8 @@ export function buildFullEmailHtml(
     .replace(/\[Phone\]/gi, merged.phone || '+91 98230 12345')
     .replace(/\[time\]/gi, '10:00 am – 1:00 pm')
     .replace(/\[Alumni benefit, if any\.?\]/gi, 'Includes ₹2,000 alumni studio grant.')
-    .replace(/\[instagram\]/gi, 'https://instagram.com/studioincubator')
-    .replace(/\[linkedin\]/gi, 'https://linkedin.com/school/studioincubator')
+    .replace(/\[instagram\]/gi, '')
+    .replace(/\[linkedin\]/gi, '')
     .replace(/\[unsubscribe\]/gi, '#unsubscribe')
 
   // 2. Normalize relative asset paths (../email-assets/ -> /email-assets/)

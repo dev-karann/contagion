@@ -139,7 +139,7 @@ function respond(req: NextRequest, data: Record<string, unknown>, status = 200) 
     </div>
 
     <div class="footer">
-      Contagion Dispatch Webhook &bull; Shivajinagar, Pune
+      Contagion Dispatch Webhook &bull; Pune
     </div>
   </div>
 </body>

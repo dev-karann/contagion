@@ -2,7 +2,7 @@ import type { Instrumentation } from 'next'
 import { logger, serializeError } from '@/lib/logger'
 
 const globalForProcessLoggers = globalThis as unknown as {
-  __studioProcessLoggersAttached?: boolean
+  __brandProcessLoggersAttached?: boolean
 }
 
 export async function register() {
@@ -15,8 +15,8 @@ export async function register() {
       httpLogging: process.env.LOG_HTTP_REQUESTS !== 'false',
     })
 
-    if (!globalForProcessLoggers.__studioProcessLoggersAttached) {
-      globalForProcessLoggers.__studioProcessLoggersAttached = true
+    if (!globalForProcessLoggers.__brandProcessLoggersAttached) {
+      globalForProcessLoggers.__brandProcessLoggersAttached = true
 
       process.on('unhandledRejection', (reason) => {
         logger.error('process', 'Unhandled promise rejection', {

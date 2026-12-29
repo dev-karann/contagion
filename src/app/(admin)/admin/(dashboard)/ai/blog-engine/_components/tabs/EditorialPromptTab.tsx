@@ -73,7 +73,7 @@ export function EditorialPromptTab({
           <div>
             <h2 className="text-base font-bold text-ink">System Editorial Prompt & Brand Voice</h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Instructs AI models on tone of voice, mandatory workflow steps, shortcode rules, and Pune studio context.
+              Instructs AI models on tone of voice, mandatory workflow steps, shortcode rules, and Contagion context.
             </p>
           </div>
 

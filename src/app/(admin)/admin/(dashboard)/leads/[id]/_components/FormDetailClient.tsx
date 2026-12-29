@@ -74,13 +74,13 @@ export function FormDetailClient({
 
   const studioTagsList = useMemo(
     () => [
-      { tag: '{{studio_phone}}', label: 'Desk Phone', hint: liveSettingsVars.studio_phone },
-      { tag: '{{studio_whatsapp}}', label: 'WhatsApp', hint: liveSettingsVars.studio_whatsapp },
-      { tag: '{{studio_email}}', label: 'Support Email', hint: liveSettingsVars.studio_email },
-      { tag: '{{studio_name}}', label: 'Institute Name', hint: liveSettingsVars.studio_name },
-      { tag: '{{studio_address}}', label: 'Campus Venue', hint: 'Shivajinagar, Pune' },
+      { tag: '{{brand_phone}}', label: 'Desk Phone', hint: liveSettingsVars.brand_phone },
+      { tag: '{{brand_whatsapp}}', label: 'WhatsApp', hint: liveSettingsVars.brand_whatsapp },
+      { tag: '{{brand_email}}', label: 'Support Email', hint: liveSettingsVars.brand_email },
+      { tag: '{{brand_name}}', label: 'Institute Name', hint: liveSettingsVars.brand_name },
+      { tag: '{{brand_address}}', label: 'Campus Venue', hint: 'Pune' },
       { tag: '{{maps_url}}', label: 'Google Maps Link', hint: 'Google Maps' },
-      { tag: '{{studio_hours}}', label: 'Studio Hours', hint: liveSettingsVars.studio_hours },
+      { tag: '{{brand_hours}}', label: 'Brand Hours', hint: liveSettingsVars.brand_hours },
       { tag: '{{landmark_notice}}', label: 'Landmark', hint: 'Opposite MJM Hospital' },
       { tag: '{{privacy_link}}', label: 'Privacy Policy Link', hint: 'Privacy Policy' },
       { tag: '{{terms_link}}', label: 'Terms & Conditions Link', hint: 'Terms and Conditions' },
@@ -798,7 +798,7 @@ export function FormDetailClient({
               variableCategories={[
                 { id: 'form', label: 'Form Fields', color: 'blue' },
                 { id: 'programme', label: 'Programme & Schedule', color: 'purple' },
-                { id: 'studio', label: 'Studio Info', color: 'emerald' },
+                { id: 'studio', label: 'Brand Info', color: 'emerald' },
                 { id: 'tracking', label: 'Hidden Tracking', color: 'amber' },
               ] satisfies DynamicVariableCategory[]}
               triggerKey="form_inquiry"

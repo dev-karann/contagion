@@ -87,37 +87,37 @@ export const DEFAULT_SAMPLE_VARS: Record<string, string> = {
   _site_url: 'https://contagion.co.in',
 
   // Studio Settings (Centralized from Admin Settings)
-  studio_phone: '+91 70305 08811',
-  studio_mobile: '+91 70305 08811',
+  brand_phone: '+91 70305 08811',
+  brand_mobile: '+91 70305 08811',
   studioPhone: '+91 70305 08811',
   deskPhone: '+91 70305 08811',
-  studio_whatsapp: '+91 70305 08822',
+  brand_whatsapp: '+91 70305 08822',
   studioWhatsapp: '+91 70305 08822',
   whatsappPhone: '+91 70305 08822',
-  studio_email: 'hello@contagion.co.in',
+  brand_email: 'hello@contagion.co.in',
   studioEmail: 'hello@contagion.co.in',
   supportEmail: 'hello@contagion.co.in',
-  studio_name: 'Contagion',
+  brand_name: 'Contagion',
   studioName: 'Contagion',
   instituteName: 'Contagion',
-  studio_address:
-    '101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005',
+  brand_address:
+    '',
   studioAddress:
-    '101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005',
+    '',
   campusLocation:
-    '101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005',
+    '',
   landmark_notice:
-    'Opposite MJM Hospital Lane, above Hotel Namaskar. Close to Deccan, FC Road, JM Road and Shivajinagar station.',
+    '. Close to Deccan, FC Road, JM Road and Shivajinagar station.',
   landmarkNotice:
-    'Opposite MJM Hospital Lane, above Hotel Namaskar. Close to Deccan, FC Road, JM Road and Shivajinagar station.',
+    '. Close to Deccan, FC Road, JM Road and Shivajinagar station.',
   maps_url:
     'https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune',
   googleMapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune',
-  studio_hours: 'Monday to Friday, 8:00 am to 5:00 pm',
-  studioHours: 'Monday to Friday, 8:00 am to 5:00 pm',
+  brand_hours: 'Monday to Friday, 8:00 am to 5:00 pm',
+  brandHours: 'Monday to Friday, 8:00 am to 5:00 pm',
   enquiries_hours: 'Monday to Friday, 9:00 am to 4:00 pm',
   enquiriesHours: 'Monday to Friday, 9:00 am to 4:00 pm',
   privacy_url: '/privacy',
@@ -126,12 +126,12 @@ export const DEFAULT_SAMPLE_VARS: Record<string, string> = {
   terms_link: '<a href="/terms" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-[2px] hover:text-blue-link">Terms and Conditions</a>',
   privacy_policy: '<a href="/privacy" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-[2px] hover:text-blue-link">Privacy Policy</a>',
   terms_and_conditions: '<a href="/terms" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-[2px] hover:text-blue-link">Terms and Conditions</a>',
-  linkedin_url: 'https://in.linkedin.com/company/studio-incubator',
-  linkedinUrl: 'https://in.linkedin.com/company/studio-incubator',
+  linkedin_url: '',
+  linkedinUrl: '',
   instagram_url: 'https://www.instagram.com/studio_incubator/',
   instagramUrl: 'https://www.instagram.com/studio_incubator/',
-  facebook_url: 'https://www.facebook.com/PuneStudioIncubator/',
-  facebookUrl: 'https://www.facebook.com/PuneStudioIncubator/',
+  facebook_url: '',
+  facebookUrl: '',
   youtube_url: '',
   youtubeUrl: '',
   twitter_url: '',
@@ -198,10 +198,10 @@ export function getDummyValueForTag(key: string): string {
   if (clean === 'studiowhatsapp' || clean === 'whatsappphone') return '+91 70305 08822'
   if (clean === 'studioemail' || clean === 'supportemail') return 'hello@contagion.co.in'
   if (clean === 'studioname' || clean === 'institutename') return 'Contagion'
-  if (clean === 'studioaddress' || clean === 'campuslocation') return '101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005'
+  if (clean === 'studioaddress' || clean === 'campuslocation') return ''
   if (clean === 'mapsurl' || clean === 'googlemapsurl') return 'https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune'
   if (clean === 'studiohours' || clean === 'enquirieshours') return 'Monday to Friday, 9:00 am to 4:00 pm'
-  if (clean === 'landmarknotice') return 'Opposite MJM Hospital Lane, above Hotel Namaskar.'
+  if (clean === 'landmarknotice') return '.'
 
   // 4. For any custom form field, format as clean sample value rather than leaving raw brackets
   const humanLabel = key
@@ -359,7 +359,7 @@ export function renderEmailTemplate(options: RenderEmailOptions): RenderedEmailR
             ${ctaButtonHtml}
             <div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #7f8699;">
               <p style="margin: 0 0 6px 0;">Contagion · The learning studio of Qquench Media, Pune</p>
-              <p style="margin: 0;">101, Anushree Apt, Ghole Road, Shivajinagar, Pune 411005</p>
+              <p style="margin: 0;">101, Anushree Apt, Ghole Road, </p>
             </div>
           </div>
         </body>
@@ -419,7 +419,7 @@ export function renderEmailTemplate(options: RenderEmailOptions): RenderedEmailR
                 <tr>
                   <td>
                     <strong style="color: #132855;">Contagion</strong> · Qquench Media<br />
-                    101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005<br />
+                    <br />
                     Phone: <a href="tel:+917030508811" style="color: #132855; text-decoration: none;">+91 70305 08811</a> ·
                     WhatsApp: <a href="https://wa.me/917030508822" style="color: #132855; text-decoration: none;">+91 70305 08822</a>
                   </td>

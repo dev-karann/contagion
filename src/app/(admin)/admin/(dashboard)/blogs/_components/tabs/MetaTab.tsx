@@ -160,7 +160,7 @@ export const MetaTab: React.FC<MetaTabProps> = ({
     'AI Product Design',
     'For Designers',
     'Career Guide',
-    'Pune Studio',
+    'Contagion',
     'Tutorial',
     'Case Study',
   ])

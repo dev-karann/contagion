@@ -409,7 +409,7 @@ export async function runBatchSyncBlogSchemas(): Promise<{
           '@type': 'EducationalOrganization',
           name: 'Contagion',
           url: siteUrl,
-          logo: `${siteUrl}/studio-incubator-logo-navy.png`,
+          logo: `${siteUrl}/Contagion%20Logo%20White.svg`,
         },
         datePublished: (post.publishedAt || new Date()).toISOString(),
         dateModified: (post.updatedAt || new Date()).toISOString(),

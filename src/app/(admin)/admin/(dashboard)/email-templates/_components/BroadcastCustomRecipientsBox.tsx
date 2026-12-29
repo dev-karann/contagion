@@ -215,8 +215,8 @@ export function BroadcastCustomRecipientsBox({
           </li>
           <li>
             <strong>Studio &amp; Programme Tokens:</strong>{' '}
-            <code className="font-mono">{`{{studio_phone}}`}</code>,{' '}
-            <code className="font-mono">{`{{studio_address}}`}</code>, and{' '}
+            <code className="font-mono">{`{{brand_phone}}`}</code>,{' '}
+            <code className="font-mono">{`{{brand_address}}`}</code>, and{' '}
             <code className="font-mono">{`{{portal_url}}`}</code> resolve universally for all recipients.
           </li>
         </ul>

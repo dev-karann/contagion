@@ -126,7 +126,7 @@ export function TemplateVariablesResolver({
         }
       case 'studio':
         return {
-          label: 'Studio Campus',
+          label: 'Brand Info',
           bg: 'bg-emerald-50 border-emerald-200 text-emerald-800',
           icon: <Building2 className="w-3 h-3 text-emerald-600" />,
         }

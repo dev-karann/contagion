@@ -86,7 +86,7 @@ export function EditPageAeoTab({
                 type="text"
                 value={takeaway}
                 onChange={(e) => onUpdateTakeaway(idx, e.target.value)}
-                placeholder="e.g. 12-week in-person studio in Shivajinagar, Pune."
+                placeholder="e.g. 12-week in-person studio in Pune."
                 className="flex-1 text-xs py-2 px-3 rounded-xl border border-[var(--line-2)] bg-white text-ink"
               />
               {keyTakeaways.length > 1 && (

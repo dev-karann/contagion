@@ -386,13 +386,13 @@ export async function sendTestTriggerEmailAction({
       const [settingsRecord] = await db.select().from(campusSettings).limit(1)
       if (settingsRecord) {
         campusData = {
-          studio_hours: settingsRecord.studioHours || 'Monday to Friday, 8:00 am to 5:00 pm',
+          brand_hours: settingsRecord.brandHours || 'Monday to Friday, 8:00 am to 5:00 pm',
           enquiries_hours: settingsRecord.enquiriesHours || 'Monday to Friday, 9:00 am to 4:00 pm',
-          studio_phone: settingsRecord.deskPhone || '+91 70305 08811',
-          studio_whatsapp: settingsRecord.whatsappPhone || '+91 70305 08822',
-          studio_email: settingsRecord.supportEmail || 'hello@contagion.co.in',
+          brand_phone: settingsRecord.deskPhone || '+91 70305 08811',
+          brand_whatsapp: settingsRecord.whatsappPhone || '+91 70305 08822',
+          brand_email: settingsRecord.supportEmail || 'hello@contagion.co.in',
           support_email: settingsRecord.supportEmail || 'hello@contagion.co.in',
-          studio_address: settingsRecord.campusLocation || GLOBAL_VARIABLE_DEFAULTS.studio_address,
+          brand_address: settingsRecord.campusLocation || GLOBAL_VARIABLE_DEFAULTS.brand_address,
           maps_url: settingsRecord.googleMapsUrl || GLOBAL_VARIABLE_DEFAULTS.maps_url,
         }
       }
@@ -444,10 +444,10 @@ export async function sendTestTriggerEmailAction({
     const html = prepareFormEmailHtml({
       body: rawHtml,
       subject,
-      studioName: campusData.studio_name || 'Contagion',
-      studioAddress: campusData.studio_address || GLOBAL_VARIABLE_DEFAULTS.studio_address,
-      studioPhone: campusData.studio_phone || GLOBAL_VARIABLE_DEFAULTS.studio_phone,
-      studioEmail: campusData.studio_email || GLOBAL_VARIABLE_DEFAULTS.studio_email,
+      studioName: campusData.brand_name || 'Contagion',
+      studioAddress: campusData.brand_address || GLOBAL_VARIABLE_DEFAULTS.brand_address,
+      studioPhone: campusData.brand_phone || GLOBAL_VARIABLE_DEFAULTS.brand_phone,
+      studioEmail: campusData.brand_email || GLOBAL_VARIABLE_DEFAULTS.brand_email,
     })
 
     const res = await sendOutboundEmail({
@@ -507,13 +507,13 @@ export async function sendTestTriggerWhatsAppAction({
       const [settingsRecord] = await db.select().from(campusSettings).limit(1)
       if (settingsRecord) {
         campusData = {
-          studio_hours: settingsRecord.studioHours || 'Monday to Friday, 8:00 am to 5:00 pm',
+          brand_hours: settingsRecord.brandHours || 'Monday to Friday, 8:00 am to 5:00 pm',
           enquiries_hours: settingsRecord.enquiriesHours || 'Monday to Friday, 9:00 am to 4:00 pm',
-          studio_phone: settingsRecord.deskPhone || '+91 70305 08811',
-          studio_whatsapp: settingsRecord.whatsappPhone || '+91 70305 08822',
-          studio_email: settingsRecord.supportEmail || 'hello@contagion.co.in',
+          brand_phone: settingsRecord.deskPhone || '+91 70305 08811',
+          brand_whatsapp: settingsRecord.whatsappPhone || '+91 70305 08822',
+          brand_email: settingsRecord.supportEmail || 'hello@contagion.co.in',
           support_email: settingsRecord.supportEmail || 'hello@contagion.co.in',
-          studio_address: settingsRecord.campusLocation || GLOBAL_VARIABLE_DEFAULTS.studio_address,
+          brand_address: settingsRecord.campusLocation || GLOBAL_VARIABLE_DEFAULTS.brand_address,
           maps_url: settingsRecord.googleMapsUrl || GLOBAL_VARIABLE_DEFAULTS.maps_url,
         }
       }

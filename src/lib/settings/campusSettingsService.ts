@@ -16,7 +16,7 @@ export interface CampusSettingsData {
   whatsappPhone: string
   googleMapsUrl: string
   enquiriesHours: string
-  studioHours: string
+  brandHours: string
   landmarkNotice: string
   privacyUrl: string
   termsUrl: string
@@ -124,7 +124,7 @@ export const DEFAULT_CAMPUS_SETTINGS: CampusSettingsData = {
   whatsappPhone: '',
   googleMapsUrl: '',
   enquiriesHours: 'Monday to Friday, 9:00 am to 6:00 pm',
-  studioHours: 'Monday to Friday, 9:00 am to 6:00 pm',
+  brandHours: 'Monday to Friday, 9:00 am to 6:00 pm',
   landmarkNotice: '',
   privacyUrl: '/privacy',
   termsUrl: '/terms',
@@ -191,14 +191,14 @@ export const DEFAULT_CAMPUS_SETTINGS: CampusSettingsData = {
   assessmentVideoMaxDurationSeconds: 150,
 
   upiEnabled: true,
-  upiId: 'studioincubator@icici',
+  upiId: '',
   upiPayeeName: 'Contagion',
   upiMcc: '',
   bankTransferEnabled: true,
   bankAccountNumber: '001234567890',
   bankIfsc: 'ICIC0000012',
   bankName: 'ICICI Bank',
-  bankBranch: 'Shivajinagar, Pune',
+  bankBranch: 'Pune',
   bankBeneficiaryName: 'Contagion Pvt Ltd',
   paymentContactWhatsapp: '+91 70305 08822',
   paymentContactEmail: 'hello@contagion.co.in',
@@ -209,14 +209,14 @@ export const DEFAULT_CAMPUS_SETTINGS: CampusSettingsData = {
       label: 'Primary ICICI Current Account',
       isDefault: true,
       upiEnabled: true,
-      upiId: 'studioincubator@icici',
+      upiId: '',
       upiPayeeName: 'Contagion',
       upiMcc: '',
       bankTransferEnabled: true,
       bankAccountNumber: '001234567890',
       bankIfsc: 'ICIC0000012',
       bankName: 'ICICI Bank',
-      bankBranch: 'Shivajinagar, Pune',
+      bankBranch: 'Pune',
       bankBeneficiaryName: 'Contagion Pvt Ltd',
       paymentContactWhatsapp: '+91 70305 08822',
       paymentContactEmail: 'hello@contagion.co.in',
@@ -291,7 +291,7 @@ export async function fetchInternalCampusSettings(): Promise<CampusSettingsData>
         whatsappPhone: row.whatsappPhone || DEFAULT_CAMPUS_SETTINGS.whatsappPhone,
         googleMapsUrl: row.googleMapsUrl || DEFAULT_CAMPUS_SETTINGS.googleMapsUrl,
         enquiriesHours: row.enquiriesHours || DEFAULT_CAMPUS_SETTINGS.enquiriesHours,
-        studioHours: row.studioHours || DEFAULT_CAMPUS_SETTINGS.studioHours,
+        brandHours: row.brandHours || DEFAULT_CAMPUS_SETTINGS.brandHours,
         landmarkNotice: row.landmarkNotice || DEFAULT_CAMPUS_SETTINGS.landmarkNotice,
         privacyUrl: ((row as Record<string, unknown>).privacyUrl as string) || DEFAULT_CAMPUS_SETTINGS.privacyUrl,
         termsUrl: ((row as Record<string, unknown>).termsUrl as string) || DEFAULT_CAMPUS_SETTINGS.termsUrl,

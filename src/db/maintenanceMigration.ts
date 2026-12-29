@@ -24,7 +24,7 @@ const DEFAULT_COMING_SOON_HTML = `<div style="min-height: 100vh; background: #08
   </div>
   
   <p style="margin-top: 48px; font-size: 12px; color: #5a6178; font-family: 'DM Mono', monospace;">
-    Shivajinagar, Pune 411005 &bull; Contagion &bull; Qquench Learning Studio
+     &bull; Contagion &bull; Qquench Learning Studio
   </p>
 </div>`
 

@@ -78,7 +78,7 @@ export default function StudioPhotosTab({
           <span className="text-[12px] font-mono uppercase tracking-wider text-[var(--fg-3)] font-semibold">
             Inside Studio Header &amp; Subtitle
           </span>
-          <span className="text-[11.5px] text-[var(--dim)]">Pune Studio Gallery</span>
+          <span className="text-[11.5px] text-[var(--dim)]">Brand Gallery</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div>

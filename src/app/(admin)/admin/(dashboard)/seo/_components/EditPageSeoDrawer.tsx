@@ -148,7 +148,7 @@ export function EditPageSeoDrawer({
 
   const rawDescription =
     metaDescription.trim() ||
-    '12-week AI Product Design and Agentic AI course in Shivajinagar, Pune. Agents, RAG, automation, governance. No coding. Build and defend real AI products.'
+    '12-week AI Product Design and Agentic AI course in Pune. Agents, RAG, automation, governance. No coding. Build and defend real AI products.'
   const isDescOverLimit = rawDescription.length > descCharLimit
   const truncatedSerpDescription = isDescOverLimit
     ? rawDescription.slice(0, descCharLimit).trim() + '...'

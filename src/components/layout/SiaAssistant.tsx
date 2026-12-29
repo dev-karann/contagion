@@ -204,7 +204,7 @@ export const SiaAssistant: React.FC<SiaAssistantProps> = ({
     if (lower === 'the programme' || lower === 'programme') return 'Tell me about the 12-week Agentic AI UX programme'
     if (lower === 'fees' || lower === 'tuition') return 'How much is the tuition fee and what scholarships are available?'
     if (lower === 'book a session' || lower === 'book session') return 'How can I book a free Saturday studio session in Pune?'
-    if (lower === 'pune studio' || lower === 'studio' || lower === 'campus') return 'Where is the Pune studio located and what are the facilities?'
+    if (lower === 'pune studio' || lower === 'studio' || lower === 'campus') return 'Where is the Contagion located and what are the facilities?'
     return pill
   }
 

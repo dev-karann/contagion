@@ -441,7 +441,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
       result = result.replace(/{{first_name}}/gi, firstName)
     }
 
-    // 2. Interpolate studio settings variables (e.g. {{studio_phone}}, {{studio_whatsapp}}, etc.)
+    // 2. Interpolate studio settings variables (e.g. {{brand_phone}}, {{brand_whatsapp}}, etc.)
     Object.entries(settingsVars).forEach(([k, v]) => {
       result = result.replace(new RegExp(`{{${k}}}`, 'gi'), v)
     })

@@ -15,7 +15,7 @@ export const BROADCAST_VARIABLE_CATEGORIES: DynamicVariableCategory[] = [
   },
   {
     id: 'studio',
-    label: 'Studio Campus',
+    label: 'Brand Info',
     color: 'emerald',
     desc: 'Institute contact info, desk phone, WhatsApp, and location',
   },

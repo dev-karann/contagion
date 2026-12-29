@@ -61,7 +61,7 @@ const DEFAULT_QUICK_PILLS = [
   { token: '{{portal_url}}', label: 'Portal URL' },
   { token: '{{booking_url}}', label: 'Booking URL' },
   { token: '{{download_url}}', label: 'Download Link' },
-  { token: '{{studio_phone}}', label: 'Desk Phone' },
+  { token: '{{brand_phone}}', label: 'Desk Phone' },
 ]
 
 export function UniversalWhatsAppEditor({
@@ -140,8 +140,8 @@ export function UniversalWhatsAppEditor({
     document_title: 'AI Programme Blueprint & Syllabus',
     topic: 'Admissions & Portfolio Defense',
     message: 'I would like to inquire about weekend studio batch timings and merit scholarship rounds.',
-    studio_phone: '+91 70305 08811',
-    studio_whatsapp: '+91 70305 08822',
+    brand_phone: '+91 70305 08811',
+    brand_whatsapp: '+91 70305 08822',
     ...sampleOverrides,
   }
 

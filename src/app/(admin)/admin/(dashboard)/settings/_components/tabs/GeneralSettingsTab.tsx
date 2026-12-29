@@ -223,11 +223,11 @@ export function GeneralSettingsTab({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={formData.faviconUrl || '/studio-incubator-favicon.jpg'}
+                    src={formData.faviconUrl || '/favicon.ico'}
                     alt="Favicon"
                     className="w-8 h-8 rounded-md object-contain transition-transform group-hover:scale-105"
                     onError={(e) => {
-                      ;(e.target as HTMLImageElement).src = '/studio-incubator-favicon.jpg'
+                      ;(e.target as HTMLImageElement).src = '/favicon.ico'
                     }}
                   />
                   <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white text-[10px] font-semibold gap-0.5">
@@ -245,10 +245,10 @@ export function GeneralSettingsTab({
                       <ImageIcon className="w-3.5 h-3.5 text-[var(--yellow)]" />
                       <span>Change / Upload</span>
                     </button>
-                    {formData.faviconUrl !== '/studio-incubator-favicon.jpg' && (
+                    {formData.faviconUrl !== '/favicon.ico' && (
                       <button
                         type="button"
-                        onClick={() => handleResetMedia('faviconUrl', '/studio-incubator-favicon.jpg')}
+                        onClick={() => handleResetMedia('faviconUrl', '/favicon.ico')}
                         className="px-2.5 py-1.5 rounded-xl border border-[var(--line-2)] bg-white text-xs text-[var(--dim)] hover:text-ink cursor-pointer transition-colors"
                         title="Reset to default favicon"
                       >
@@ -420,8 +420,8 @@ export function GeneralSettingsTab({
             <input
               type="text"
               disabled={!isEditMode}
-              value={formData.studioHours}
-              onChange={(e) => setFormData({ ...formData, studioHours: e.target.value })}
+              value={formData.brandHours}
+              onChange={(e) => setFormData({ ...formData, brandHours: e.target.value })}
               className="w-full px-3.5 py-2 rounded-lg border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] disabled:bg-[var(--canvas-subtle)] disabled:text-[var(--fg-2)]"
             />
           </div>

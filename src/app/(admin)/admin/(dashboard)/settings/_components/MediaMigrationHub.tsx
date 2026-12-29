@@ -200,7 +200,7 @@ export const MediaMigrationHub: React.FC = () => {
             <span className="text-xs font-normal text-[var(--dim)]">objects</span>
           </div>
           <div className="text-3xs font-mono text-[var(--dim)] truncate">
-            Bucket: {stats?.r2.bucket || 'studio-incubator-media'} • {stats ? formatSize(stats.r2.totalBytes) : '—'}
+            Bucket: {stats?.r2.bucket || 'contagion-media'} • {stats ? formatSize(stats.r2.totalBytes) : '—'}
           </div>
         </div>
 

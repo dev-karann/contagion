@@ -415,7 +415,7 @@ Not sure it's for you yet? Try the [five-minute self-check](/self-check), or com
       id: 'where-can-i-learn-agentic-ai-in-pune',
       question: 'Where can I learn agentic AI in Pune?',
       answer:
-        'Contagion in Shivajinagar, Pune, runs a 12-week, studio-led AI Product Design and Agentic AI programme. Cohort 1 starts on 4 January 2027 with 12 seats, and no coding is needed to start.',
+        'Contagion in Pune, runs a 12-week, studio-led AI Product Design and Agentic AI programme. Cohort 1 starts on 4 January 2027 with 12 seats, and no coding is needed to start.',
     },
     {
       id: 'how-much-does-the-programme-cost',

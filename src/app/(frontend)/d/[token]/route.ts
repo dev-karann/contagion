@@ -196,7 +196,7 @@ export async function GET(
       if (docFileName) {
         candidatePaths.push(path.join(process.cwd(), 'public', 'downloads', docFileName))
         candidatePaths.push(path.join(process.cwd(), 'public', 'uploads', docFileName))
-        // Handle prefix variations (e.g. Studio-Incubator-Programme-Guide vs Studio-Incubator-AI-Programme-Guide)
+        // Handle prefix variations (e.g. Brand-Guide vs Studio-Incubator-AI-Programme-Guide)
         if (docFileName.includes('AI-')) {
           candidatePaths.push(path.join(process.cwd(), 'public', 'downloads', docFileName.replace('AI-', '')))
         } else {

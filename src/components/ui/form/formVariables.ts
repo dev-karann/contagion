@@ -9,33 +9,33 @@ export function buildSettingsVarsFromData(
   const deskPhone = s?.deskPhone || base.desk_phone
   const whatsappPhone = s?.whatsappPhone || base.whatsapp_phone
   const supportEmail = s?.supportEmail || base.support_email
-  const legalName = s?.instituteLegalName || base.studio_name
+  const legalName = s?.instituteLegalName || base.brand_name
   const location = s?.campusLocation || base.campus_location
   const landmark = s?.landmarkNotice || base.landmark_notice
   const mapsUrl = s?.googleMapsUrl || base.maps_url
-  const studioHours = s?.studioHours || base.studio_hours
+  const brandHours = s?.brandHours || base.brand_hours
   const enquiriesHours = s?.enquiriesHours || base.enquiries_hours
   const privacyUrl = s?.privacyUrl || base.privacy_url || '/privacy'
   const termsUrl = s?.termsUrl || base.terms_url || '/terms'
 
   return {
     ...base,
-    studio_phone: deskPhone,
-    studio_mobile: deskPhone,
+    brand_phone: deskPhone,
+    brand_mobile: deskPhone,
     desk_phone: deskPhone,
     deskPhone: deskPhone,
     phone: deskPhone,
     mobile: deskPhone,
-    studio_whatsapp: whatsappPhone,
+    brand_whatsapp: whatsappPhone,
     whatsapp_phone: whatsappPhone,
     whatsappPhone: whatsappPhone,
     studioWhatsapp: whatsappPhone,
     whatsapp: whatsappPhone,
-    studio_email: supportEmail,
+    brand_email: supportEmail,
     support_email: supportEmail,
     supportEmail: supportEmail,
     email: supportEmail,
-    studio_name: legalName,
+    brand_name: legalName,
     institute_name: legalName,
     instituteLegalName: legalName,
     tagline: s?.tagline || 'Brand Design & Video Studio',
@@ -43,7 +43,7 @@ export function buildSettingsVarsFromData(
     title_separator: s?.titleSeparator || '|',
     site_logo: s?.siteLogo || '/email-assets/logo-navy.png',
     favicon: s?.faviconUrl || '/favicon.ico',
-    studio_address: location,
+    brand_address: location,
     campus_location: location,
     campusLocation: location,
     landmark_notice: landmark,
@@ -51,8 +51,8 @@ export function buildSettingsVarsFromData(
     maps_url: mapsUrl,
     google_maps_url: mapsUrl,
     googleMapsUrl: mapsUrl,
-    studio_hours: studioHours,
-    studioHours: studioHours,
+    brand_hours: brandHours,
+    brandHours: brandHours,
     enquiries_hours: enquiriesHours,
     enquiriesHours: enquiriesHours,
     privacy_url: privacyUrl,

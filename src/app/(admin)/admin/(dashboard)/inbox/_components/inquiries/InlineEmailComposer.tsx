@@ -48,7 +48,7 @@ const TEMPLATE_PRESETS = [
     subject: (lead: FormSubmissionItem, name: string) =>
       `Regarding your inquiry to Contagion (#${lead.id})`,
     body: (firstName: string) =>
-      `Hi ${firstName},\n\nThank you for reaching out to Contagion.\n\nWarm regards,\nJuily & JB\nFounders, Contagion\n{{studio_phone}} · {{studio_email}}`,
+      `Hi ${firstName},\n\nThank you for reaching out to Contagion.\n\nWarm regards,\nJuily & JB\nFounders, Contagion\n{{brand_phone}} · {{brand_email}}`,
   },
   {
     id: 'studio_tour',
@@ -56,7 +56,7 @@ const TEMPLATE_PRESETS = [
     subject: () =>
       `Studio Tour & Free Saturday Readiness Session Invite — Contagion Pune`,
     body: (firstName: string) =>
-      `Hi ${firstName},\n\nThank you for reaching out to Contagion. We'd love to invite you to our Pune studio for a campus walkthrough and our free Saturday Readiness Session (10:30 AM – 12:30 PM).\n\nVenue: {{studio_address}}\n\nWould you like us to reserve a complimentary seat for you this upcoming Saturday? You can also explore available dates directly at https://contagion.co.in/book-a-session.\n\nWarm regards,\nJuily & JB\nFounders, Contagion\n{{studio_phone}}`,
+      `Hi ${firstName},\n\nThank you for reaching out to Contagion. We'd love to invite you to our Contagion for a campus walkthrough and our free Saturday Readiness Session (10:30 AM – 12:30 PM).\n\nVenue: {{brand_address}}\n\nWould you like us to reserve a complimentary seat for you this upcoming Saturday? You can also explore available dates directly at https://contagion.co.in/book-a-session.\n\nWarm regards,\nJuily & JB\nFounders, Contagion\n{{brand_phone}}`,
   },
   {
     id: 'fees_credits',
@@ -64,7 +64,7 @@ const TEMPLATE_PRESETS = [
     subject: () =>
       `Contagion — Programme Fee & Milestone Credit Breakdown`,
     body: (firstName: string) =>
-      `Hi ${firstName},\n\nThank you for inquiring about our 12-week AI Product Design and Agentic AI programme.\n\nHere is a quick overview of our fee structure for {{cohort_name}}:\n• Standard Tuition: {{standard_fee}}\n• Launch Offer Fee: {{launch_offer_fee}}\n• Milestone Credits: You can earn up to ₹8,000 off by exploring our 5 foundational cards and completing the preliminary assessment.\n\nWould you like to schedule a 15-minute consultation to discuss your background and eligibility?\n\nWarm regards,\nAdmissions Desk, Contagion\n{{studio_email}} · {{studio_phone}}`,
+      `Hi ${firstName},\n\nThank you for inquiring about our 12-week AI Product Design and Agentic AI programme.\n\nHere is a quick overview of our fee structure for {{cohort_name}}:\n• Standard Tuition: {{standard_fee}}\n• Launch Offer Fee: {{launch_offer_fee}}\n• Milestone Credits: You can earn up to ₹8,000 off by exploring our 5 foundational cards and completing the preliminary assessment.\n\nWould you like to schedule a 15-minute consultation to discuss your background and eligibility?\n\nWarm regards,\nAdmissions Desk, Contagion\n{{brand_email}} · {{brand_phone}}`,
   },
   {
     id: 'readiness_confirm',
@@ -72,7 +72,7 @@ const TEMPLATE_PRESETS = [
     subject: () =>
       `Your Saturday Readiness Session Confirmation — Contagion`,
     body: (firstName: string) =>
-      `Hi ${firstName},\n\nYour seat for the Saturday Readiness Session at Contagion Pune is confirmed!\n\nTiming: Saturday, 10:30 AM – 12:30 PM\nCampus: {{studio_address}}\nLandmark: Opposite MJM Hospital Lane, above Hotel Namaskar.\n\nPlease bring a laptop or notebook. We will have hot coffee, mentorship breakout discussions, and live AI product demonstrations ready for you.\n\nSee you on campus!\n\nWarm regards,\nJuily & JB\nFounders, Contagion`,
+      `Hi ${firstName},\n\nYour seat for the Saturday Readiness Session at Contagion Pune is confirmed!\n\nTiming: Saturday, 10:30 AM – 12:30 PM\nCampus: {{brand_address}}\nLandmark: .\n\nPlease bring a laptop or notebook. We will have hot coffee, mentorship breakout discussions, and live AI product demonstrations ready for you.\n\nSee you on campus!\n\nWarm regards,\nJuily & JB\nFounders, Contagion`,
   },
 ]
 
@@ -95,7 +95,7 @@ export const InlineEmailComposer: React.FC<InlineEmailComposerProps> = ({
   )
   const [bodyText, setBodyText] = useState(
     existingDraft?.bodyText ||
-      `Hi ${firstName},\n\nThank you for reaching out to Contagion.\n\nWarm regards,\nAdmissions Desk\nContagion Pune\n{{studio_phone}}`
+      `Hi ${firstName},\n\nThank you for reaching out to Contagion.\n\nWarm regards,\nAdmissions Desk\nContagion Pune\n{{brand_phone}}`
   )
   const [selectedPreset, setSelectedPreset] = useState<string>(
     existingDraft?.presetId || 'custom'
@@ -115,7 +115,7 @@ export const InlineEmailComposer: React.FC<InlineEmailComposerProps> = ({
     } else {
       setSubject(`Regarding your inquiry to Contagion (#${lead.id})`)
       setBodyText(
-        `Hi ${firstName},\n\nThank you for reaching out to Contagion.\n\nWarm regards,\nAdmissions Desk\nContagion Pune\n{{studio_phone}}`
+        `Hi ${firstName},\n\nThank you for reaching out to Contagion.\n\nWarm regards,\nAdmissions Desk\nContagion Pune\n{{brand_phone}}`
       )
       setSelectedPreset('custom')
     }
@@ -190,7 +190,7 @@ export const InlineEmailComposer: React.FC<InlineEmailComposerProps> = ({
         if (onDraftDiscarded) onDraftDiscarded()
         setSubject(`Regarding your inquiry to Contagion (#${lead.id})`)
         setBodyText(
-          `Hi ${firstName},\n\nThank you for reaching out to Contagion.\n\nWarm regards,\nAdmissions Desk\n{{studio_phone}}`
+          `Hi ${firstName},\n\nThank you for reaching out to Contagion.\n\nWarm regards,\nAdmissions Desk\n{{brand_phone}}`
         )
         setSelectedPreset('custom')
         onShowToast('Draft discarded.')
@@ -344,7 +344,7 @@ export const InlineEmailComposer: React.FC<InlineEmailComposerProps> = ({
             </span>
             {[
               { token: '{{first_name}}', label: 'First Name' },
-              { token: '{{studio_phone}}', label: 'Phone' },
+              { token: '{{brand_phone}}', label: 'Phone' },
               { token: '{{cohort_name}}', label: 'Cohort' },
               { token: '{{standard_fee}}', label: 'Fee' },
               { token: '{{credits}}', label: 'Credits' },

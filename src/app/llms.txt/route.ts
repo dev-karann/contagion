@@ -47,7 +47,7 @@ export async function GET() {
     '- **Programme**: Professional Certificate in AI Product Design and Agentic AI',
     '- **Duration**: 12 weeks (320 hours)',
     '- **Format**: In-person studio learning',
-    '- **Location**: 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune, Maharashtra 411005, India',
+    '- **Location**: ',
     '- **Tuition**: Standard ₹1,50,000; launch offer from ₹1,20,000 with milestone readiness credits',
     '- **Prerequisites**: No coding required. Open to designers, product managers, and career switchers.',
     '- **Contact**: hello@contagion.co.in | +91 70305 08811',

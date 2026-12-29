@@ -25,18 +25,18 @@ export const FIXED_GLOBAL_VARIABLE_KEYS = new Set([
   'privacy_url',
   'terms_url',
 
-  // 2. Studio Campus & Contact
-  'studio_name',
+  // 2. Brand Info & Contact
+  'brand_name',
   'tagline',
-  'studio_phone',
-  'studio_whatsapp',
+  'brand_phone',
+  'brand_whatsapp',
   'whatsapp_link',
-  'studio_email',
-  'studio_address',
+  'brand_email',
+  'brand_address',
   'campus_city',
   'landmark_notice',
   'maps_url',
-  'studio_hours',
+  'brand_hours',
   'enquiries_hours',
 
   // 3. Social Media Profiles
@@ -90,9 +90,9 @@ export async function ensureGlobalVariablesSchema(sql: Sql): Promise<void> {
             'site_url', 'programme_url', 'booking_url', 'student_work_url', 'fees_url',
             'apply_url', 'faqs_url', 'portal_url', 'login_url', 'assessment_url',
             'privacy_url', 'terms_url',
-            'studio_name', 'tagline', 'studio_phone', 'studio_whatsapp', 'whatsapp_link',
-            'studio_email', 'studio_address', 'campus_city', 'landmark_notice',
-            'maps_url', 'studio_hours', 'enquiries_hours',
+            'brand_name', 'tagline', 'brand_phone', 'brand_whatsapp', 'whatsapp_link',
+            'brand_email', 'brand_address', 'campus_city', 'landmark_notice',
+            'maps_url', 'brand_hours', 'enquiries_hours',
             'linkedin_url', 'instagram_url', 'facebook_url', 'youtube_url', 'twitter_url',
             'video_url', 'video_title', 'logo_url', 'programme_schedule', 'duration'
           )

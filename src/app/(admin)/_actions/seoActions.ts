@@ -92,7 +92,7 @@ export async function getGlobalSeoSettingsAction(): Promise<SeoGlobalSettingsDat
       titleSeparator: '|',
       defaultTitleTemplate: '%s | Contagion Pune',
       defaultDescription:
-        '12-week AI Product Design and Agentic AI course in Shivajinagar, Pune. Agents, RAG, automation, governance. No coding. Build and defend real AI products.',
+        '12-week AI Product Design and Agentic AI course in Pune. Agents, RAG, automation, governance. No coding. Build and defend real AI products.',
       defaultOgImage: '',
       defaultCanonicalBase: 'https://contagion.co.in',
       twitterHandle: '@Contagion',
@@ -117,7 +117,7 @@ export async function getGlobalSeoSettingsAction(): Promise<SeoGlobalSettingsDat
       customLlmsTxt: '',
       discourageSearchEngines: true,
       llmsSiteSummary:
-        'Contagion is an in-person design and AI learning studio in Shivajinagar, Pune offering a 12-week intensive programme in AI Product Design and Agentic AI. No coding is required.',
+        'Contagion is a brand, digital, and AI-native creative consultancy.',
       updatedAt: new Date().toISOString(),
     }
   } catch (err) {
@@ -128,7 +128,7 @@ export async function getGlobalSeoSettingsAction(): Promise<SeoGlobalSettingsDat
       tagline: 'AI Product Design & Agentic AI Institute',
       titleSeparator: '|',
       defaultTitleTemplate: '%s | Contagion Pune',
-      defaultDescription: '12-week AI Product Design and Agentic AI course in Shivajinagar, Pune.',
+      defaultDescription: '12-week AI Product Design and Agentic AI course in Pune.',
       defaultOgImage: '',
       defaultCanonicalBase: 'https://contagion.co.in',
       twitterHandle: '@Contagion',

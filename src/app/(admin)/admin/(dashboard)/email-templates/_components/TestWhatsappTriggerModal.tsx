@@ -46,7 +46,7 @@ export function TestWhatsappTriggerModal({
     booking_url: 'https://contagion.co.in/book-a-session',
     programme_url: 'https://contagion.co.in/ai-programme',
     deadline_date: '30 Nov 2026',
-    studio_phone: '+91 70305 08811',
+    brand_phone: '+91 70305 08811',
   }
 
   let previewMessage = activeContent

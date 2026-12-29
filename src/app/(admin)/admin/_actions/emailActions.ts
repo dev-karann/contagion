@@ -34,7 +34,7 @@ const DEFAULT_TEMPLATES = [
     subject: 'Congratulations: Formal Offer of Selection for Contagion Cohort 1',
     description: 'Sent when faculty admissions board issues selection decision.',
     variables: ['student_name', 'cohort_name', 'net_fee', 'deposit_amount', 'deadline_date'],
-    htmlContent: `<h1>Offer of Selection — Contagion</h1>\n<p>Dear {{student_name}},</p>\n<p>We are delighted to extend a formal offer of admission to {{cohort_name}} at our Shivajinagar, Pune campus.</p>\n<p>Your net payable fee is: <strong>₹{{net_fee}}</strong>.</p>\n<p>Please confirm your seat with a ₹{{deposit_amount}} deposit before {{deadline_date}}.</p>`,
+    htmlContent: `<h1>Offer of Selection — Contagion</h1>\n<p>Dear {{student_name}},</p>\n<p>We are delighted to extend a formal offer of admission to {{cohort_name}} at our Pune campus.</p>\n<p>Your net payable fee is: <strong>₹{{net_fee}}</strong>.</p>\n<p>Please confirm your seat with a ₹{{deposit_amount}} deposit before {{deadline_date}}.</p>`,
   },
   {
     slug: 'seat-deposit-confirmed',
@@ -47,7 +47,7 @@ const DEFAULT_TEMPLATES = [
   {
     slug: 'saturday-campus-pass',
     name: 'Saturday Readiness Session Campus Pass',
-    subject: 'Your Pune Studio Campus Pass — Saturday Readiness Session',
+    subject: 'Your Brand Pass — Saturday Readiness Session',
     description: 'Dispatched to attendees booking a Saturday studio discovery session.',
     variables: ['attendee_name', 'session_date', 'time_slot', 'campus_address', 'qr_link'],
     htmlContent: `<h1>Saturday Studio Readiness Pass</h1>\n<p>Hello {{attendee_name}},</p>\n<p>Your seat is confirmed for the Studio Readiness Session on <strong>{{session_date}}</strong> at <strong>{{time_slot}}</strong>.</p>\n<p>Location: {{campus_address}}</p>`,
@@ -57,7 +57,7 @@ const DEFAULT_TEMPLATES = [
     name: 'Document Delivery Dossier (Default)',
     subject: 'Your {{document_title}} — Contagion',
     description: 'Auto-dispatched email template when a candidate requests or receives a downloadable document or guide.',
-    variables: ['recipient_name', 'first_name', 'document_title', 'download_url', 'view_url', 'studio_phone', 'support_email'],
+    variables: ['recipient_name', 'first_name', 'document_title', 'download_url', 'view_url', 'brand_phone', 'support_email'],
     htmlContent: DEFAULT_DOCUMENT_DISPATCH_HTML,
   },
 ]

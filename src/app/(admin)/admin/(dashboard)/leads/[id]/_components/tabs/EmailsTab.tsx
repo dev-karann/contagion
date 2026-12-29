@@ -412,7 +412,7 @@ export function EmailsTab({
         categories={[
           { id: 'form', label: 'Form Fields', color: 'blue' },
           { id: 'programme', label: 'Programme & Schedule', color: 'purple' },
-          { id: 'studio', label: 'Studio Info', color: 'emerald' },
+          { id: 'studio', label: 'Brand Info', color: 'emerald' },
           { id: 'tracking', label: 'Hidden Tracking', color: 'amber' },
         ]}
         copiedTag={copiedTag}

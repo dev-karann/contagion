@@ -138,7 +138,7 @@ export const AddVariableModal: React.FC<AddVariableModalProps> = ({
             >
               <option value="urls">Programme &amp; Site URLs</option>
               <option value="programme">Programme &amp; Schedule</option>
-              <option value="studio">Studio Campus &amp; Contact</option>
+              <option value="studio">Brand Info &amp; Contact</option>
               <option value="social">Social Media Profiles</option>
               <option value="custom">Custom Variable</option>
             </select>

@@ -36,7 +36,7 @@ export const ChatSettingsTab: React.FC<ChatSettingsTabProps> = ({
     if (lower === 'the programme' || lower === 'programme') return 'Tell me about the 12-week Agentic AI UX programme'
     if (lower === 'fees' || lower === 'tuition') return 'How much is tuition and what scholarships are available?'
     if (lower === 'book a session' || lower === 'book session') return 'How can I book a free Saturday studio session in Pune?'
-    if (lower === 'pune studio' || lower === 'studio' || lower === 'campus') return 'Where is the Pune studio located and what are the timings?'
+    if (lower === 'pune studio' || lower === 'studio' || lower === 'campus') return 'Where is the Contagion located and what are the timings?'
     return trimmed
   }
 
@@ -120,7 +120,7 @@ export const ChatSettingsTab: React.FC<ChatSettingsTabProps> = ({
                 disabled={!isEditMode}
                 value={formData.chatQuickPills}
                 onChange={(e) => setFormData({ ...formData, chatQuickPills: e.target.value })}
-                placeholder="The programme, Fees, Book a session, Pune Studio"
+                placeholder="The programme, Fees, Book a session, Contagion"
                 className="w-full px-3.5 py-2 rounded-lg border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] disabled:bg-[var(--canvas-subtle)]"
               />
               <span className="text-2xs text-[var(--dim)] mt-1 block">
@@ -260,7 +260,7 @@ export const ChatSettingsTab: React.FC<ChatSettingsTabProps> = ({
           <div className="flex flex-col gap-3 px-5 pt-4 pb-2 max-h-[380px] overflow-y-auto bg-white">
             <div className="flex flex-col items-start">
               <div className="max-w-[88%] rounded-2xl rounded-tl-xs px-4 py-3 text-[13.5px] leading-relaxed shadow-2xs whitespace-pre-wrap bg-canvas text-ink border border-[var(--line-2)]">
-                {formData.chatGreeting || "Hi, I'm SIA — Contagion's AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!"}
+                {formData.chatGreeting || "Hi, I'm SIA — Contagion's AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Contagion, tuition fees, or booking a free session!"}
               </div>
               <span className="font-mono text-3xs text-[var(--dim)] mt-1 px-1">
                 01:00 PM

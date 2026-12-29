@@ -65,12 +65,12 @@ const SAMPLE_WHATSAPP_VARIABLES: Record<string, string> = {
   login_url: 'https://contagion.co.in/log-in',
   booking_url: 'https://contagion.co.in/book-a-session',
   programme_url: 'https://contagion.co.in/ai-programme',
-  studio_phone: '+91 70305 08811',
-  studio_whatsapp: '+91 70305 08822',
-  studio_email: 'hello@contagion.co.in',
+  brand_phone: '+91 70305 08811',
+  brand_whatsapp: '+91 70305 08822',
+  brand_email: 'hello@contagion.co.in',
   support_email: 'hello@contagion.co.in',
-  studio_hours: 'Monday to Friday, 8:00 am to 5:00 pm',
-  studio_address: '101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005',
+  brand_hours: 'Monday to Friday, 8:00 am to 5:00 pm',
+  brand_address: '',
   maps_url: 'https://maps.google.com/?q=Studio+Incubator',
 }
 

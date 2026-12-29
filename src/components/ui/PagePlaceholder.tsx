@@ -35,7 +35,7 @@ export const PagePlaceholder: React.FC<PagePlaceholderProps> = ({
                 ? 'Student Portal'
                 : category === 'legal'
                   ? 'Legal & Policies'
-                  : 'In person · Shivajinagar, Pune'}
+                  : 'In person · Pune'}
             </span>
           </div>
 

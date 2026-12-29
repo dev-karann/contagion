@@ -31,7 +31,7 @@ export const MAINTENANCE_PRESETS: MaintenancePreset[] = [
   </div>
   
   <p class="mt-12 text-2xs text-midnight-muted/70 font-mono">
-    Shivajinagar, Pune 411005 &bull; Contagion &bull; Qquench Learning Studio
+     &bull; Contagion &bull; Qquench Learning Studio
   </p>
 </div>`,
   },
@@ -115,11 +115,11 @@ export const MAINTENANCE_PRESETS: MaintenancePreset[] = [
     htmlContent: `<div class="w-full bg-midnight text-white px-6 py-3.5 border-t-2 border-yellow flex items-center justify-between gap-4 flex-wrap shadow-2xl">
   <div class="flex items-center gap-2.5">
     <span class="w-2 h-2 rounded-full bg-yellow shadow-[0_0_8px_#fffc6a]"></span>
-    <span class="text-xs sm:text-sm font-semibold text-white">Free Saturday Session: Experience our live physical studio in Shivajinagar, Pune.</span>
+    <span class="text-xs sm:text-sm font-semibold text-white">Free Saturday Session: Experience our live physical studio in Pune.</span>
   </div>
   <div class="flex items-center gap-2">
     <a href="/book-a-session" class="bg-[var(--yellow)] text-ink text-xs font-bold px-4 py-2 rounded-xl hover:brightness-95 transition-all shadow-3xs inline-block">
-      Book Studio Visit &rarr;
+      Get in Touch &rarr;
     </a>
   </div>
 </div>`,

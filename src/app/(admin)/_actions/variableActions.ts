@@ -423,26 +423,26 @@ export async function getLiveGlobalVariablesMap(): Promise<Record<string, string
 
     if (settings) {
       if (settings.instituteLegalName) {
-        overrides.studio_name = settings.instituteLegalName
+        overrides.brand_name = settings.instituteLegalName
         overrides.institute_name = settings.instituteLegalName
       }
       if (settings.tagline) overrides.tagline = settings.tagline
       if (settings.deskPhone) {
-        overrides.studio_phone = settings.deskPhone
-        overrides.studio_mobile = settings.deskPhone
+        overrides.brand_phone = settings.deskPhone
+        overrides.brand_mobile = settings.deskPhone
         overrides.desk_phone = settings.deskPhone
       }
       if (settings.whatsappPhone) {
-        overrides.studio_whatsapp = settings.whatsappPhone
+        overrides.brand_whatsapp = settings.whatsappPhone
         overrides.whatsapp_phone = settings.whatsappPhone
         overrides.whatsapp_link = `https://wa.me/${settings.whatsappPhone.replace(/\D/g, '')}`
       }
       if (settings.supportEmail) {
-        overrides.studio_email = settings.supportEmail
+        overrides.brand_email = settings.supportEmail
         overrides.support_email = settings.supportEmail
       }
       if (settings.campusLocation) {
-        overrides.studio_address = settings.campusLocation
+        overrides.brand_address = settings.campusLocation
         overrides.campus_location = settings.campusLocation
       }
       if (settings.landmarkNotice) overrides.landmark_notice = settings.landmarkNotice
@@ -450,7 +450,7 @@ export async function getLiveGlobalVariablesMap(): Promise<Record<string, string
         overrides.maps_url = settings.googleMapsUrl
         overrides.google_maps_url = settings.googleMapsUrl
       }
-      if (settings.studioHours) overrides.studio_hours = settings.studioHours
+      if (settings.brandHours) overrides.brand_hours = settings.brandHours
       if (settings.enquiriesHours) overrides.enquiries_hours = settings.enquiriesHours
     }
 

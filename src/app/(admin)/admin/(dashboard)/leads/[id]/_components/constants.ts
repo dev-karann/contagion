@@ -22,13 +22,13 @@ import {
 import { FormFieldType, FormFieldWidth } from './types'
 
 export const STUDIO_TAGS = [
-  { tag: '{{studio_phone}}', label: 'Desk Phone', hint: '+91 70305 08811' },
-  { tag: '{{studio_whatsapp}}', label: 'WhatsApp', hint: '+91 70305 08822' },
-  { tag: '{{studio_email}}', label: 'Support Email', hint: 'hello@contagion.co.in' },
-  { tag: '{{studio_name}}', label: 'Institute Name', hint: 'Contagion' },
-  { tag: '{{studio_address}}', label: 'Campus Venue', hint: 'Shivajinagar, Pune' },
+  { tag: '{{brand_phone}}', label: 'Desk Phone', hint: '+91 70305 08811' },
+  { tag: '{{brand_whatsapp}}', label: 'WhatsApp', hint: '+91 70305 08822' },
+  { tag: '{{brand_email}}', label: 'Support Email', hint: 'hello@contagion.co.in' },
+  { tag: '{{brand_name}}', label: 'Institute Name', hint: 'Contagion' },
+  { tag: '{{brand_address}}', label: 'Campus Venue', hint: 'Pune' },
   { tag: '{{maps_url}}', label: 'Google Maps Link', hint: 'Google Maps' },
-  { tag: '{{studio_hours}}', label: 'Studio Hours', hint: 'Mon–Fri 9am–4pm' },
+  { tag: '{{brand_hours}}', label: 'Brand Hours', hint: 'Mon–Fri 9am–4pm' },
   { tag: '{{landmark_notice}}', label: 'Landmark', hint: 'Opposite MJM Hospital' },
   { tag: '{{privacy_link}}', label: 'Privacy Policy Link', hint: 'Privacy Policy' },
   { tag: '{{terms_link}}', label: 'Terms & Conditions Link', hint: 'Terms and Conditions' },

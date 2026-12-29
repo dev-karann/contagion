@@ -168,7 +168,7 @@ export function StorageSettingsTab({
               disabled={!isEditMode}
               value={formData.storageBucket}
               onChange={(e) => setFormData({ ...formData, storageBucket: e.target.value })}
-              placeholder="e.g. studio-incubator-media"
+              placeholder="e.g. contagion-media"
               className="w-full px-3.5 py-2 rounded-lg border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] font-mono focus:outline-none focus:border-[var(--yellow)] disabled:bg-[var(--canvas-subtle)]"
             />
           </div>

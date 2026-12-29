@@ -171,7 +171,7 @@ export function TemplateResolversRow({
                   '{{cohort_name}}',
                   '{{portal_url}}',
                   '{{login_url}}',
-                  '{{studio_phone}}',
+                  '{{brand_phone}}',
                 ].map((token) => (
                   <button
                     key={token}

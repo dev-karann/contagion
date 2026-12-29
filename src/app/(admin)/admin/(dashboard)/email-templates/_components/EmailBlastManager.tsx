@@ -47,7 +47,7 @@ const DEFAULT_ANNOUNCEMENT_CONTENT = `
 
 <p>Please check your student account portal for your latest milestone credits and schedule details: <a href="{{portal_url}}">{{portal_url}}</a>.</p>
 
-<p>If you have any questions, our admissions desk is open Monday to Friday (9:00 am to 4:00 pm) at <strong>{{studio_phone}}</strong>.</p>
+<p>If you have any questions, our admissions desk is open Monday to Friday (9:00 am to 4:00 pm) at <strong>{{brand_phone}}</strong>.</p>
 
 <p>Warm regards,<br/><strong>Admissions & Mentorship Team</strong><br/>Contagion Pune</p>
 `.trim()

@@ -64,7 +64,7 @@ export async function getDocumentEmailTemplateAction(documentSlug?: string): Pro
         documentSlug && documentSlug !== 'all'
           ? `${documentSlug} Delivery Template`
           : 'Default Document Delivery Dossier',
-      subject: 'Your {{document_title}} — {{studio_name}}',
+      subject: 'Your {{document_title}} — {{brand_name}}',
       htmlContent: DEFAULT_DOCUMENT_DISPATCH_HTML,
     }
   } catch (err) {
@@ -74,7 +74,7 @@ export async function getDocumentEmailTemplateAction(documentSlug?: string): Pro
       isCustom: false,
       slug: 'document_dispatch',
       name: 'Default Document Delivery Dossier',
-      subject: 'Your {{document_title}} — {{studio_name}}',
+      subject: 'Your {{document_title}} — {{brand_name}}',
       htmlContent: DEFAULT_DOCUMENT_DISPATCH_HTML,
     }
   }
@@ -134,8 +134,8 @@ export async function saveDocumentEmailTemplateAction({
           'download_url',
           'view_url',
           'expiry_hours',
-          'studio_name',
-          'studio_phone',
+          'brand_name',
+          'brand_phone',
           'support_email',
         ],
       })
@@ -172,8 +172,8 @@ export async function sendTestDocumentEmailAction({
     }
 
     const settings = await fetchInternalCampusSettings().catch(() => null)
-    const studioName = settings?.instituteLegalName || 'Contagion'
-    const studioPhone = settings?.deskPhone || '+91 91729 11988'
+    const brandName = settings?.instituteLegalName || 'Contagion'
+    const brandPhone = settings?.deskPhone || '+91 91729 11988'
     const supportEmail = settings?.supportEmail || 'hello@contagion.co.in'
 
     const testContext: Record<string, string> = {
@@ -186,8 +186,8 @@ export async function sendTestDocumentEmailAction({
       doc_title: 'AI Programme Guide (PDF)',
       download_url: 'https://contagion.co.in/d/si_doc_preview_token',
       view_url: 'https://contagion.co.in/d/si_doc_preview_token?view=1',
-      studio_name: studioName,
-      studio_phone: studioPhone,
+      brand_name: brandName,
+      brand_phone: brandPhone,
       support_email: supportEmail,
       expiry_hours: '168',
       [`${documentSlug}_url`]: 'https://contagion.co.in/d/si_doc_preview_token',
@@ -275,7 +275,7 @@ export async function getDocumentCommunicationDataAction(documentSlug?: string):
       updatedAt: candTpl?.updatedAt ? new Date(candTpl.updatedAt).toISOString() : undefined,
       data: {
         sendToCandidate: true,
-        candidateSubject: candTpl?.subject || 'Your {{document_title}} — {{studio_name}}',
+        candidateSubject: candTpl?.subject || 'Your {{document_title}} — {{brand_name}}',
         candidateHtml: candTpl?.htmlContent || DEFAULT_DOCUMENT_DISPATCH_HTML,
         candidateRecipientEmail: 'sameer.joshi@example.com',
         candidateRecipientName: 'Sameer Joshi',
@@ -308,7 +308,7 @@ export async function getDocumentCommunicationDataAction(documentSlug?: string):
       isCustom: false,
       data: {
         sendToCandidate: true,
-        candidateSubject: 'Your {{document_title}} — {{studio_name}}',
+        candidateSubject: 'Your {{document_title}} — {{brand_name}}',
         candidateHtml: DEFAULT_DOCUMENT_DISPATCH_HTML,
         sendToAdmin: true,
         adminSubject: DEFAULT_DOCUMENT_ADMIN_SUBJECT,
@@ -373,7 +373,7 @@ export async function saveDocumentCommunicationDataAction({
       upsertTpl(
         candSlug,
         `${baseSlug} Candidate Delivery Template`,
-        data.candidateSubject || 'Your {{document_title}} — {{studio_name}}',
+        data.candidateSubject || 'Your {{document_title}} — {{brand_name}}',
         data.candidateHtml || DEFAULT_DOCUMENT_DISPATCH_HTML
       ),
       upsertTpl(

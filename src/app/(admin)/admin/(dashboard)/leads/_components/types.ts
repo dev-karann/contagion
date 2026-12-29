@@ -247,7 +247,7 @@ export const INITIAL_FORM_CONFIGS: FormConfigItem[] = [
     },
     clientTemplate: {
       enabled: true,
-      subject: 'We received your message, {{name}} — {{studio_name}}',
+      subject: 'We received your message, {{name}} — {{brand_name}}',
       body: `<!doctype html><html><body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #132855; background: #ffffff;">
   <div style="background: #132855; padding: 20px 24px; border-radius: 12px 12px 0 0; border-bottom: 3px solid #fffc6a;">
     <span style="font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: -0.3px;">Contagion</span>
@@ -264,7 +264,7 @@ export const INITIAL_FORM_CONFIGS: FormConfigItem[] = [
     <div style="padding: 16px 20px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 22px;">
       <h4 style="margin: 0 0 6px; color: #132855; font-size: 13px; font-weight: 700;">Visiting our Pune Campus?</h4>
       <p style="margin: 0; color: #64748b; font-size: 12.5px; line-height: 1.5;">
-        We host free in-person Saturday Discovery Sessions every weekend at 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune.
+        We host free in-person Saturday Discovery Sessions every weekend at , Ghole Road, Pune.
       </p>
     </div>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 20px;">
@@ -280,7 +280,7 @@ export const INITIAL_FORM_CONFIGS: FormConfigItem[] = [
       Founders, Contagion Pune
     </p>
     <p style="font-size: 12px; color: #7f8699; margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
-      {{studio_name}} · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005 · Desk: {{studio_phone}}
+      {{brand_name}} ·  · Desk: {{brand_phone}}
     </p>
   </div>
 </body></html>`,

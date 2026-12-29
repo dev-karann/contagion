@@ -56,11 +56,11 @@ export default function AdminLoginPage() {
           {/* Official Dark Wordmark Logo */}
           <div className="flex justify-center my-3">
             <Image
-              src="/studio-incubator-logo-dark.svg"
+              src="/Contagion Logo White.svg"
               alt="Contagion"
               width={220}
               height={52}
-              className="h-10 w-auto object-contain"
+              className="h-9 w-auto object-contain invert"
               priority
             />
           </div>
@@ -69,7 +69,7 @@ export default function AdminLoginPage() {
             Staff & Faculty Console
           </h1>
           <p className="text-xs text-[var(--fg-2,#4d5670)] max-w-xs mx-auto leading-relaxed">
-            Sign in with internal staff credentials to manage Admissions CRM, Cohorts, and Shivajinagar Campus operations.
+            Sign in with internal staff credentials to manage case studies, blogs, SEO, leads, and site settings.
           </p>
         </div>
 

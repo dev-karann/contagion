@@ -27,8 +27,8 @@ export function getGoogleMapsEmbedUrl(
     return raw
   }
 
-  // 3. Default place query for Contagion campus in Shivajinagar, Pune
-  let targetQuery = 'Contagion - UI UX and AI Design Institute, Ghole Road, Shivajinagar, Pune'
+  // 3. Default place query for Contagion campus in Pune
+  let targetQuery = 'Contagion - UI UX and AI Design Institute, Ghole Road, Pune'
 
   // 4. Try parsing query param from standard Google Maps URLs
   if (raw) {

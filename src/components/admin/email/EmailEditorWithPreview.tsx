@@ -466,7 +466,7 @@ export const EmailEditorWithPreview: React.FC<EmailEditorWithPreviewProps> = ({
 <div style="padding: 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px; font-size: 14.5px; line-height: 1.6; color: #334155;">
   ${current || '<p>Hello {{first_name}},</p><p>Important update regarding Contagion.</p>'}
   <div style="font-size: 12px; color: #7f8699; margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
-    <strong>Contagion</strong> · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005 · Desk: {{studio_phone}}
+    <strong>Contagion</strong> ·  · Desk: {{brand_phone}}
   </div>
 </div>
                       `.trim()

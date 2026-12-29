@@ -27,7 +27,7 @@ const BLOG_EDITORIAL_ALLOWED_CATEGORIES = new Set([
 
 const BLOG_EDITORIAL_EXCLUDED_KEYS = new Set([
   'institute_name',
-  'studio_mobile',
+  'brand_mobile',
   'desk_phone',
   'whatsapp_phone',
   'support_email',

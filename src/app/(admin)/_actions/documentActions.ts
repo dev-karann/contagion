@@ -464,8 +464,8 @@ export async function dispatchDocumentLinkAction(
     // 1. Send Outbound Email if channel is email
     if (channel === 'email') {
       const settings = await fetchInternalCampusSettings().catch(() => null)
-      const studioName = settings?.instituteLegalName || 'Contagion'
-      const studioPhone = settings?.deskPhone || '+91 91729 11988'
+      const brandName = settings?.instituteLegalName || 'Contagion'
+      const brandPhone = settings?.deskPhone || '+91 91729 11988'
       const supportEmail = settings?.supportEmail || 'hello@contagion.co.in'
 
       // Check if a customizable template exists in custom_email_templates:
@@ -486,7 +486,7 @@ export async function dispatchDocumentLinkAction(
         customTpl = defaultTpl
       }
 
-      let emailSubject = `Your ${docTitle} — ${studioName}`
+      let emailSubject = `Your ${docTitle} — ${brandName}`
       let emailHtml = ''
       let emailText = ''
 
@@ -505,8 +505,8 @@ export async function dispatchDocumentLinkAction(
           download_url: downloadUrl,
           view_url: `${downloadUrl}?view=1`,
           expiry_hours: String(doc?.expiryHours || 168),
-          studio_name: studioName,
-          studio_phone: studioPhone,
+          brand_name: brandName,
+          brand_phone: brandPhone,
           support_email: supportEmail,
           [`${link.documentSlug}_url`]: downloadUrl,
           [`${link.documentSlug}_view_url`]: `${downloadUrl}?view=1`,
@@ -515,13 +515,13 @@ export async function dispatchDocumentLinkAction(
         emailSubject = interpolateVariables(customTpl.subject, contextVariables)
         emailHtml = interpolateVariables(customTpl.htmlContent, contextVariables)
 
-        emailText = `Here is your ${docTitle}, ${recipientName}.\n\nDownload Link (Valid for 7 days):\n${downloadUrl}\n\nWarm regards,\n${studioName}`
+        emailText = `Here is your ${docTitle}, ${recipientName}.\n\nDownload Link (Valid for 7 days):\n${downloadUrl}\n\nWarm regards,\n${brandName}`
       } else {
         // Default built-in Admissions & Curriculum Dossier responsive template
         emailHtml = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 20px; border: 1px solid #e8effb; overflow: hidden; box-shadow: 0 4px 20px rgba(19,40,85,0.06);">
           <div style="background: #132855; padding: 28px 32px 24px; border-bottom: 4px solid #fffc6a;">
-            <span style="font-size: 19px; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;">${studioName}</span>
+            <span style="font-size: 19px; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;">${brandName}</span>
             <div style="font-size: 11px; font-family: monospace; color: #fffc6a; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;">Admissions & Curriculum Dossier</div>
           </div>
           <div style="padding: 32px 32px 28px;">
@@ -529,7 +529,7 @@ export async function dispatchDocumentLinkAction(
               Here is your AI Programme Guide, ${recipientName}.
             </h1>
             <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: #374151;">
-              Thank you for requesting the official <strong>${docTitle}</strong> for our 12-week intensive in Shivajinagar, Pune.
+              Thank you for requesting the official <strong>${docTitle}</strong> for our 12-week intensive in Pune.
             </p>
             <p style="margin: 0 0 24px; font-size: 14.5px; line-height: 1.6; color: #4b5563;">
               This comprehensive guide includes full week-by-week module breakdowns (AI Agents, RAG, Automation with n8n, Evals & Governance), capstone defense criteria, fee structures, and admissions milestone dates.
@@ -548,7 +548,7 @@ export async function dispatchDocumentLinkAction(
             </div>
 
             <p style="margin: 24px 0 0; font-size: 14px; line-height: 1.6; color: #374151;">
-              Have questions about Cohort 1 admissions, prerequisites, or scheduling a visit to our Pune studio? Feel free to reply directly to this email or speak with our faculty at <strong>${studioPhone}</strong>.
+              Have questions about Cohort 1 admissions, prerequisites, or scheduling a visit to our Contagion? Feel free to reply directly to this email or speak with our faculty at <strong>${brandPhone}</strong>.
             </p>
             <p style="margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: #132855; font-weight: 700;">
               Warm regards,<br/>
@@ -556,8 +556,8 @@ export async function dispatchDocumentLinkAction(
             </p>
           </div>
           <div style="background: #f8fafc; padding: 20px 32px; border-top: 1px solid #e8effb; font-size: 12px; line-height: 1.5; color: #7f8699;">
-            <p style="margin: 0 0 4px;"><strong>${studioName}</strong> · Modern Product Design &amp; Agentic AI Studio</p>
-            <p style="margin: 0;">Shivajinagar, Pune, Maharashtra 411005 · Support: ${supportEmail}</p>
+            <p style="margin: 0 0 4px;"><strong>${brandName}</strong> · Modern Product Design &amp; Agentic AI Studio</p>
+            <p style="margin: 0;"> · Support: ${supportEmail}</p>
           </div>
         </div>
       `

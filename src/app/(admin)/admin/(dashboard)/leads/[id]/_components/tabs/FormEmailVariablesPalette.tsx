@@ -94,7 +94,7 @@ export function FormEmailVariablesPalette({
             }`}
           >
             <Settings className="w-2.5 h-2.5" />
-            Studio Info
+            Brand Info
           </button>
         </div>
       </div>

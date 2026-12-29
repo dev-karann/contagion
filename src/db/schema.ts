@@ -426,24 +426,24 @@ export const campusSettings = pgTable('custom_campus_settings', {
   tagline: text('tagline').notNull().default('AI Product Design & Agentic AI Institute'),
   titleSeparator: text('title_separator').notNull().default('|'),
   siteLogo: text('site_logo').default('/email-assets/logo-navy.png'),
-  faviconUrl: text('favicon_url').default('/studio-incubator-favicon.jpg'),
-  campusLocation: text('campus_location').notNull().default('101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005'),
+  faviconUrl: text('favicon_url').default('/favicon.ico'),
+  campusLocation: text('campus_location').notNull().default(''),
   supportEmail: text('support_email').notNull().default('hello@contagion.co.in'),
   deskPhone: text('desk_phone').notNull().default('+91 70305 08811'),
   whatsappPhone: text('whatsapp_phone').notNull().default('+91 70305 08822'),
   googleMapsUrl: text('google_maps_url').notNull().default('https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune'),
   enquiriesHours: text('enquiries_hours').notNull().default('Monday to Friday, 9:00 am to 4:00 pm'),
-  studioHours: text('studio_hours').notNull().default('Monday to Friday, 8:00 am to 5:00 pm'),
-  landmarkNotice: text('landmark_notice').notNull().default('Opposite MJM Hospital Lane, above Hotel Namaskar. Close to Deccan, FC Road, JM Road and Shivajinagar station.'),
+  brandHours: text('brand_hours').notNull().default('Monday to Friday, 8:00 am to 5:00 pm'),
+  landmarkNotice: text('landmark_notice').notNull().default('. Close to Deccan, FC Road, JM Road and Shivajinagar station.'),
   
   // Legal Policies & Compliance
   privacyUrl: text('privacy_url').notNull().default('/privacy'),
   termsUrl: text('terms_url').notNull().default('/terms'),
 
   // Social Media Profiles
-  linkedinUrl: text('linkedin_url').notNull().default('https://in.linkedin.com/company/studio-incubator'),
+  linkedinUrl: text('linkedin_url').notNull().default(''),
   instagramUrl: text('instagram_url').notNull().default('https://www.instagram.com/studio_incubator/'),
-  facebookUrl: text('facebook_url').notNull().default('https://www.facebook.com/PuneStudioIncubator/'),
+  facebookUrl: text('facebook_url').notNull().default(''),
   youtubeUrl: text('youtube_url').notNull().default(''),
   twitterUrl: text('twitter_url').notNull().default(''),
 
@@ -468,14 +468,14 @@ export const campusSettings = pgTable('custom_campus_settings', {
   // Payment & Banking Controls (UPI QR & Bank Transfer)
   paymentGateways: jsonb('payment_gateways').$type<PaymentGateway[]>().default([]),
   upiEnabled: boolean('upi_enabled').notNull().default(true),
-  upiId: text('upi_id').notNull().default('studioincubator@icici'),
+  upiId: text('upi_id').notNull().default(''),
   upiPayeeName: text('upi_payee_name').notNull().default('Contagion'),
   upiMcc: text('upi_mcc').notNull().default(''),
   bankTransferEnabled: boolean('bank_transfer_enabled').notNull().default(true),
   bankAccountNumber: text('bank_account_number').notNull().default('001234567890'),
   bankIfsc: text('bank_ifsc').notNull().default('ICIC0000012'),
   bankName: text('bank_name').notNull().default('ICICI Bank'),
-  bankBranch: text('bank_branch').notNull().default('Shivajinagar, Pune'),
+  bankBranch: text('bank_branch').notNull().default('Pune'),
   bankBeneficiaryName: text('bank_beneficiary_name').notNull().default('Contagion Pvt Ltd'),
   paymentContactWhatsapp: text('payment_contact_whatsapp').notNull().default('+91 70305 08822'),
   paymentContactEmail: text('payment_contact_email').notNull().default('hello@contagion.co.in'),
@@ -492,8 +492,8 @@ export const campusSettings = pgTable('custom_campus_settings', {
   chatWebhookSecret: text('chat_webhook_secret'),
   chatAssistantName: text('chat_assistant_name').notNull().default('SIA'),
   chatSubtitle: text('chat_subtitle').notNull().default('AI assistant'),
-  chatGreeting: text('chat_greeting').notNull().default("Hi, I'm SIA — Contagion's AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!"),
-  chatQuickPills: text('chat_quick_pills').notNull().default('The programme,Fees,Book a session,Pune Studio'),
+  chatGreeting: text('chat_greeting').notNull().default("Hi, I'm SIA — Contagion's AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Contagion, tuition fees, or booking a free session!"),
+  chatQuickPills: text('chat_quick_pills').notNull().default('The programme,Fees,Book a session,Contagion'),
   chatPredictiveActions: text('chat_predictive_actions').notNull().default('What is the eligibility?,How much is tuition?,When is next Saturday session?,How to apply?'),
   chatEnabled: boolean('chat_enabled').notNull().default(true),
 
@@ -657,7 +657,7 @@ export const seoGlobalSettings = pgTable('custom_seo_global_settings', {
   defaultDescription: text('default_description')
     .notNull()
     .default(
-      '12-week AI Product Design and Agentic AI course in Shivajinagar, Pune. Agents, RAG, automation, governance. No coding. Cohort 1 starts 4 Jan 2027; launch fee from ₹1,20,000.'
+      '12-week AI Product Design and Agentic AI course in Pune. Agents, RAG, automation, governance. No coding. Cohort 1 starts 4 Jan 2027; launch fee from ₹1,20,000.'
     ),
   defaultOgImage: text('default_og_image').default(''),
   defaultCanonicalBase: text('default_canonical_base').notNull().default('https://contagion.co.in'),
@@ -689,7 +689,7 @@ export const seoGlobalSettings = pgTable('custom_seo_global_settings', {
   customLlmsTxt: text('custom_llms_txt').default(''),
   discourageSearchEngines: boolean('discourage_search_engines').notNull().default(true),
   llmsSiteSummary: text('llms_site_summary').default(
-    'Contagion is an in-person design and AI learning studio in Shivajinagar, Pune offering a 12-week intensive programme in AI Product Design and Agentic AI. No coding is required.'
+    'Contagion is an in-person design and AI learning studio in Pune offering a 12-week intensive programme in AI Product Design and Agentic AI. No coding is required.'
   ),
 
   updatedAt: timestamp('updated_at').defaultNow().notNull(),

@@ -124,21 +124,21 @@ export async function dispatchAllFormNotificationsInternal(params: {
       // Candidate email / WhatsApp never receive internal admin tracking table tokens
       tracking_table_html: '',
       trackingTableHtml: '',
-      studio_phone: settings?.deskPhone || GLOBAL_VARIABLE_DEFAULTS.studio_phone,
-      studio_mobile: settings?.deskPhone || GLOBAL_VARIABLE_DEFAULTS.studio_mobile,
+      brand_phone: settings?.deskPhone || GLOBAL_VARIABLE_DEFAULTS.brand_phone,
+      brand_mobile: settings?.deskPhone || GLOBAL_VARIABLE_DEFAULTS.brand_mobile,
       desk_phone: settings?.deskPhone || GLOBAL_VARIABLE_DEFAULTS.desk_phone,
-      studio_whatsapp: settings?.whatsappPhone || GLOBAL_VARIABLE_DEFAULTS.studio_whatsapp,
+      brand_whatsapp: settings?.whatsappPhone || GLOBAL_VARIABLE_DEFAULTS.brand_whatsapp,
       whatsapp_phone: settings?.whatsappPhone || GLOBAL_VARIABLE_DEFAULTS.whatsapp_phone,
-      studio_email: settings?.supportEmail || GLOBAL_VARIABLE_DEFAULTS.studio_email,
+      brand_email: settings?.supportEmail || GLOBAL_VARIABLE_DEFAULTS.brand_email,
       support_email: settings?.supportEmail || GLOBAL_VARIABLE_DEFAULTS.support_email,
-      studio_name: settings?.instituteLegalName || GLOBAL_VARIABLE_DEFAULTS.studio_name,
+      brand_name: settings?.instituteLegalName || GLOBAL_VARIABLE_DEFAULTS.brand_name,
       institute_name: settings?.instituteLegalName || GLOBAL_VARIABLE_DEFAULTS.institute_name,
-      studio_address: settings?.campusLocation || GLOBAL_VARIABLE_DEFAULTS.studio_address,
+      brand_address: settings?.campusLocation || GLOBAL_VARIABLE_DEFAULTS.brand_address,
       campus_location: settings?.campusLocation || GLOBAL_VARIABLE_DEFAULTS.campus_location,
       landmark_notice: settings?.landmarkNotice || GLOBAL_VARIABLE_DEFAULTS.landmark_notice,
       maps_url: settings?.googleMapsUrl || GLOBAL_VARIABLE_DEFAULTS.maps_url,
       google_maps_url: settings?.googleMapsUrl || GLOBAL_VARIABLE_DEFAULTS.google_maps_url,
-      studio_hours: settings?.studioHours || GLOBAL_VARIABLE_DEFAULTS.studio_hours,
+      brand_hours: settings?.brandHours || GLOBAL_VARIABLE_DEFAULTS.brand_hours,
       enquiries_hours: settings?.enquiriesHours || GLOBAL_VARIABLE_DEFAULTS.enquiries_hours,
       site_url: cleanBaseUrl,
       booking_url: `${cleanBaseUrl}/book-a-session`,
@@ -302,10 +302,10 @@ export async function dispatchAllFormNotificationsInternal(params: {
     ) {
       const rawSubject =
         formConfig?.clientTemplate?.subject ||
-        'Thank you for contacting {{studio_name}}, {{first_name}}'
+        'Thank you for contacting {{brand_name}}, {{first_name}}'
       const rawBody =
         formConfig?.clientTemplate?.body ||
-        'Hi {{name}},\n\nThank you for reaching out to {{studio_name}}. We have received your inquiry and our team will get back to you shortly.\n\nWarm regards,\n{{studio_name}} Team'
+        'Hi {{name}},\n\nThank you for reaching out to {{brand_name}}. We have received your inquiry and our team will get back to you shortly.\n\nWarm regards,\n{{brand_name}} Team'
 
       let resolvedBody = await resolveDocumentVariablesForRecipient({
         text: rawBody,
@@ -323,10 +323,10 @@ export async function dispatchAllFormNotificationsInternal(params: {
       const htmlBody = prepareFormEmailHtml({
         body: resolvedBody,
         subject,
-        studioName: settingsVars.studio_name,
-        studioAddress: settingsVars.studio_address,
-        studioPhone: settingsVars.studio_phone,
-        studioEmail: settingsVars.studio_email,
+        studioName: settingsVars.brand_name,
+        studioAddress: settingsVars.brand_address,
+        studioPhone: settingsVars.brand_phone,
+        studioEmail: settingsVars.brand_email,
       })
 
       const plainText = htmlToPlainText(htmlBody) || resolvedBody

@@ -64,7 +64,7 @@ const TEMPLATE_PRESETS = [
     subject: (lead: FormSubmissionItem, name: string) =>
       `Studio Tour & Free Saturday Session Invite — Contagion Pune`,
     body: (lead: FormSubmissionItem, name: string, firstName: string) =>
-      `Hi ${firstName},\n\nThank you for reaching out to Contagion. We'd love to invite you to our Pune studio for a campus visit and our free Saturday Readiness Session (10:30 AM – 12:30 PM).\n\nVenue: 101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, Shivajinagar, Pune 411005.\n\nWould you like us to reserve a complimentary seat for you this upcoming Saturday? You can also explore dates directly at https://studio.qqenchei.ai/book-a-session.\n\nWarm regards,\nJuily & JB\nFounders, Contagion\n+91 70305 08811`,
+      `Hi ${firstName},\n\nThank you for reaching out to Contagion. We'd love to invite you to our Contagion for a campus visit and our free Saturday Readiness Session (10:30 AM – 12:30 PM).\n\nVenue: .\n\nWould you like us to reserve a complimentary seat for you this upcoming Saturday? You can also explore dates directly at https://studio.qqenchei.ai/book-a-session.\n\nWarm regards,\nJuily & JB\nFounders, Contagion\n+91 70305 08811`,
   },
   {
     id: 'fees_credits',
@@ -80,7 +80,7 @@ const TEMPLATE_PRESETS = [
     subject: (lead: FormSubmissionItem, name: string) =>
       `Your Saturday Readiness Session Confirmation — Contagion`,
     body: (lead: FormSubmissionItem, name: string, firstName: string) =>
-      `Hi ${firstName},\n\nYour seat for the Saturday Readiness Session at Contagion Pune is confirmed!\n\nTiming: Saturday, 10:30 AM – 12:30 PM\nCampus: 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005\nLandmark: Opposite MJM Hospital Lane, above Hotel Namaskar.\n\nPlease bring a laptop or notebook. We will have hot coffee, mentorship breakout discussions, and live AI product demonstrations ready for you.\n\nSee you on campus!\n\nWarm regards,\nJuily & JB\nFounders, Contagion`,
+      `Hi ${firstName},\n\nYour seat for the Saturday Readiness Session at Contagion Pune is confirmed!\n\nTiming: Saturday, 10:30 AM – 12:30 PM\nCampus: \nLandmark: .\n\nPlease bring a laptop or notebook. We will have hot coffee, mentorship breakout discussions, and live AI product demonstrations ready for you.\n\nSee you on campus!\n\nWarm regards,\nJuily & JB\nFounders, Contagion`,
   },
 ]
 
@@ -258,7 +258,7 @@ export function ReplyModal({
           </div>
           <div style="background: #f8fafc; padding: 16px 28px; border-top: 1px solid #edf2f7; font-size: 12px; color: #64748b; line-height: 1.5;">
             <strong>Contagion</strong> · UI UX & AI Design Institute<br/>
-            101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005 · Desk: +91 70305 08811
+             · Desk: +91 70305 08811
           </div>
         </div>
       `
@@ -409,7 +409,7 @@ export function ReplyModal({
               </span>
               <button
                 type="button"
-                onClick={() => insertSnippet('\n\nCampus Venue: 101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, Shivajinagar, Pune 411005.\n')}
+                onClick={() => insertSnippet('\n\nCampus Venue: .\n')}
                 className="px-2 py-0.5 rounded-md bg-white border border-[var(--line-2)] text-[var(--fg-2)] hover:text-[var(--ink)] hover:border-slate-300 transition-colors cursor-pointer whitespace-nowrap"
                 title="Insert Pune Campus Address"
               >

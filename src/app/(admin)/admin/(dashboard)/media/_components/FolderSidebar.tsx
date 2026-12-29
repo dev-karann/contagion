@@ -297,7 +297,7 @@ export const FolderSidebar: React.FC<FolderSidebarProps> = ({
         <div className="space-y-1 text-xs">
           <div className="font-bold text-[var(--ink)]">Cloudflare R2 Object Storage</div>
           <div className="font-mono text-2xs text-[var(--dim)] break-all">
-            Bucket: <span className="text-[var(--fg-2)] font-medium">studio-incubator-media</span>
+            Bucket: <span className="text-[var(--fg-2)] font-medium">contagion-media</span>
           </div>
           <div className="font-mono text-2xs text-[var(--dim)] break-all">
             Delivery: <span className="text-[var(--fg-2)] font-medium">pub-2d645f...r2.dev</span>

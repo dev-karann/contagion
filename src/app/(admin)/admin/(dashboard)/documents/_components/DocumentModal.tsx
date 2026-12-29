@@ -338,7 +338,7 @@ export function DocumentModal({
                 required
                 value={fileUrl}
                 onChange={(e) => setFileUrl(e.target.value)}
-                placeholder="https://... or /downloads/Studio-Incubator-AI-Programme-Guide.pdf"
+                placeholder="https://... or /downloads/Brand-Guide.pdf"
                 className="w-full px-3 py-1.5 rounded-lg border border-[var(--line-2)] bg-white text-xs font-mono text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] shadow-2xs"
               />
             </div>
@@ -352,7 +352,7 @@ export function DocumentModal({
                   type="text"
                   value={fileName}
                   onChange={(e) => setFileName(e.target.value)}
-                  placeholder="Studio-Incubator-AI-Programme-Guide.pdf"
+                  placeholder="Brand-Guide.pdf"
                   className="w-full px-3 py-2 rounded-xl border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] shadow-2xs"
                 />
               </div>

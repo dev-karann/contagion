@@ -51,7 +51,7 @@ export function DocumentsEmailTab({
   // Outbound communications state (Email + WhatsApp, Candidate + Admin Alert)
   const [commData, setCommData] = useState<UniversalCommunicationData>({
     sendToCandidate: true,
-    candidateSubject: 'Your {{document_title}} — {{studio_name}}',
+    candidateSubject: 'Your {{document_title}} — {{brand_name}}',
     candidateHtml: '',
     candidateRecipientEmail: 'sameer.joshi@example.com',
     candidateRecipientName: 'Sameer Joshi',
@@ -252,16 +252,16 @@ export function DocumentsEmailTab({
 
       // Studio
       {
-        tag: '{{studio_name}}',
-        key: 'studio_name',
-        label: 'Studio Name',
+        tag: '{{brand_name}}',
+        key: 'brand_name',
+        label: 'Brand Name',
         desc: 'Contagion',
         sample: 'Contagion',
         category: 'studio',
       },
       {
-        tag: '{{studio_phone}}',
-        key: 'studio_phone',
+        tag: '{{brand_phone}}',
+        key: 'brand_phone',
         label: 'Desk Phone',
         desc: 'Faculty admissions desk telephone',
         sample: '+91 70305 08811',
@@ -276,11 +276,11 @@ export function DocumentsEmailTab({
         category: 'studio',
       },
       {
-        tag: '{{studio_address}}',
-        key: 'studio_address',
+        tag: '{{brand_address}}',
+        key: 'brand_address',
         label: 'Campus Location',
-        desc: 'Physical studio address in Shivajinagar, Pune',
-        sample: 'Shivajinagar, Pune 411005',
+        desc: 'Physical studio address in Pune',
+        sample: '',
         category: 'studio',
       },
     ]
@@ -327,7 +327,7 @@ export function DocumentsEmailTab({
             { id: 'document', label: 'Document Delivery', color: 'purple' },
             { id: 'candidate', label: 'Candidate & Recipient', color: 'blue' },
             { id: 'programme', label: 'Programme & Schedule', color: 'purple' },
-            { id: 'studio', label: 'Studio Campus', color: 'emerald' },
+            { id: 'studio', label: 'Brand Info', color: 'emerald' },
           ] satisfies DynamicVariableCategory[]}
           triggerKey="document"
           folderSlug="email-assets"

@@ -489,7 +489,7 @@ export function JourneyTriggersManager({
     return [
       { id: 'candidate', label: 'Candidate Profile', color: 'blue' as const },
       { id: 'programme', label: 'Programme & Schedule', color: 'purple' as const },
-      { id: 'studio', label: 'Studio Campus', color: 'emerald' as const },
+      { id: 'studio', label: 'Brand Info', color: 'emerald' as const },
       { id: 'tracking', label: 'Registration UTMs', color: 'amber' as const },
     ]
   }, [])

@@ -72,7 +72,7 @@ export async function updateCampusSettingsAction(
       ...(data.whatsappPhone !== undefined && { whatsappPhone: data.whatsappPhone.trim() }),
       ...(data.googleMapsUrl !== undefined && { googleMapsUrl: data.googleMapsUrl.trim() }),
       ...(data.enquiriesHours !== undefined && { enquiriesHours: data.enquiriesHours.trim() }),
-      ...(data.studioHours !== undefined && { studioHours: data.studioHours.trim() }),
+      ...(data.brandHours !== undefined && { brandHours: data.brandHours.trim() }),
       ...(data.landmarkNotice !== undefined && { landmarkNotice: data.landmarkNotice.trim() }),
       ...(data.privacyUrl !== undefined && { privacyUrl: data.privacyUrl.trim() }),
       ...(data.termsUrl !== undefined && { termsUrl: data.termsUrl.trim() }),
@@ -594,7 +594,7 @@ export async function testChatWebhookAction(input: {
       chatInput: 'Hello, this is a test probe from Contagion Settings.',
       message: 'Hello, this is a test probe from Contagion Settings.',
       sessionId: 'settings-test-probe',
-      source: 'studio-incubator-admin',
+      source: 'contagion-admin',
       timestamp: new Date().toISOString(),
     }
 
@@ -713,7 +713,7 @@ export async function sendTestEmailAction(input: {
               <div><strong>Time:</strong> ${new Date().toISOString()}</div>
             </div>
             <p style="color: #7f8699; font-size: 12px; margin-top: 24px; border-top: 1px solid #e2e4ea; padding-top: 12px;">
-              Contagion · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005
+              Contagion · 
             </p>
           </div>
         `,
@@ -820,7 +820,7 @@ export async function sendTestEmailAction(input: {
             <div><strong>Time:</strong> ${new Date().toISOString()}</div>
           </div>
           <p style="color: #7f8699; font-size: 12px; margin-top: 24px; border-top: 1px solid #e2e4ea; padding-top: 12px;">
-            Contagion · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005
+            Contagion · 
           </p>
         </div>
       `,

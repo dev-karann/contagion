@@ -293,7 +293,7 @@ export default function AdminSidebar({ session }: AdminSidebarProps) {
           className="flex items-center gap-2.5 group focus:outline-none"
         >
           <Image
-            src="/studio-incubator-logo-white.svg"
+            src="/Contagion Logo White.svg"
             alt="Contagion"
             width={124}
             height={28}

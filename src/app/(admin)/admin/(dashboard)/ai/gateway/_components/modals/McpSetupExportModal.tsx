@@ -34,8 +34,8 @@ export function McpSetupExportModal({ isOpen, onClose, selectedKey }: McpSetupEx
   const tokenPlaceholder =
     resolvedSecret || manualSecret.trim() || 'YOUR_CONTAGION_AI_API_KEY'
   const serverId = selectedKey
-    ? `studioIncubator_${selectedKey.name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`
-    : 'studioIncubator'
+    ? `contagion_${selectedKey.name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`
+    : 'contagion'
 
   const claudeConfig = JSON.stringify(
     {

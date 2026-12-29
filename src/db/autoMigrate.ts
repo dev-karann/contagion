@@ -1013,18 +1013,29 @@ async function runSchemaSync(): Promise<void> {
       SET notifications = REPLACE(notifications::text, 'hello@studioincubator.com', 'hello@contagion.com')::jsonb
       WHERE notifications::text LIKE '%hello@studioincubator.com%';
     `
-    await ensureSeoSchema(sql)
-    await ensureBlogSchema(sql)
-    await ensureCaseStudySchema(sql)
-    await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_featured_image_on_page BOOLEAN NOT NULL DEFAULT true`
-    await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_pre_text_on_page BOOLEAN NOT NULL DEFAULT true`
-    await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_in_short_on_page BOOLEAN NOT NULL DEFAULT true`
-    await ensureMaintenanceSchema(sql)
-    await ensureAiGatewaySchema(sql)
-    await ensureCookieSchema(sql)
-    await ensureGlobalVariablesSchema(sql)
-    await ensureWebsiteSectionsSchema(sql)
-    await ensureDocumentsSchema(sql)
+    const runStep = async (name: string, fn: () => Promise<void>) => {
+      try {
+        await fn()
+      } catch (stepErr: unknown) {
+        const msg = stepErr instanceof Error ? stepErr.message : String(stepErr)
+        console.error(`[Database] Migration step "${name}" failed:`, msg)
+      }
+    }
+
+    await runStep('seo', () => ensureSeoSchema(sql))
+    await runStep('blog', () => ensureBlogSchema(sql))
+    await runStep('caseStudy', () => ensureCaseStudySchema(sql))
+    await runStep('blogPostToggles', async () => {
+      await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_featured_image_on_page BOOLEAN NOT NULL DEFAULT true`
+      await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_pre_text_on_page BOOLEAN NOT NULL DEFAULT true`
+      await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS show_in_short_on_page BOOLEAN NOT NULL DEFAULT true`
+    })
+    await runStep('maintenance', () => ensureMaintenanceSchema(sql))
+    await runStep('aiGateway', () => ensureAiGatewaySchema(sql))
+    await runStep('cookie', () => ensureCookieSchema(sql))
+    await runStep('globalVariables', () => ensureGlobalVariablesSchema(sql))
+    await runStep('websiteSections', () => ensureWebsiteSectionsSchema(sql))
+    await runStep('documents', () => ensureDocumentsSchema(sql))
 
     // Ensure deleted_at exists on all soft-deletable tables
     await sql`

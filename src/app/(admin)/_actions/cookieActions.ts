@@ -127,18 +127,19 @@ export async function updateCookieSettingsAction(
       )
     }
 
-    const payload: Partial<NewCookieConsentSetting> = {
-      ...data,
-      categories: safeCategories,
+    const { id: _id, ...rest } = data
+    const updateFields: Partial<NewCookieConsentSetting> = {
+      ...rest,
+      ...(safeCategories !== undefined ? { categories: safeCategories } : {}),
       updatedAt: new Date(),
     }
 
     const [updated] = await db
       .insert(cookieConsentSettings)
-      .values({ id: 1, ...payload })
+      .values({ id: 1, ...updateFields })
       .onConflictDoUpdate({
         target: cookieConsentSettings.id,
-        set: payload,
+        set: updateFields,
       })
       .returning()
 

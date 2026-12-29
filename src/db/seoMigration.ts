@@ -7,6 +7,8 @@ export async function ensureSeoSchema(sql: postgres.Sql): Promise<void> {
     CREATE TABLE IF NOT EXISTS custom_seo_global_settings (
       id SERIAL PRIMARY KEY,
       site_name TEXT NOT NULL DEFAULT 'Contagion',
+      tagline TEXT NOT NULL DEFAULT 'Brand, Digital & AI-Native Creative Consultancy',
+      title_separator TEXT NOT NULL DEFAULT '|',
       default_title_template TEXT NOT NULL DEFAULT '%s | Contagion',
       default_description TEXT NOT NULL DEFAULT 'Brand, digital, and AI-native creative consultancy.',
       default_og_image TEXT DEFAULT '',
@@ -21,11 +23,20 @@ export async function ensureSeoSchema(sql: postgres.Sql): Promise<void> {
       google_verification_token TEXT DEFAULT '',
       bing_verification_token TEXT DEFAULT '',
       ai_crawler_policies JSONB DEFAULT '{"GPTBot":"allow","PerplexityBot":"allow","ClaudeBot":"allow","Google-Extended":"allow","Applebot-Extended":"allow","CCBot":"disallow","Bytespider":"disallow"}'::jsonb,
+      custom_robots_txt TEXT DEFAULT '',
+      custom_llms_txt TEXT DEFAULT '',
       discourage_search_engines BOOLEAN NOT NULL DEFAULT TRUE,
       llms_site_summary TEXT DEFAULT 'Contagion is a brand, digital, and AI-native creative consultancy.',
       updated_at TIMESTAMP NOT NULL DEFAULT NOW()
     );
   `
+
+  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS tagline TEXT NOT NULL DEFAULT 'Brand, Digital & AI-Native Creative Consultancy';`
+  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS title_separator TEXT NOT NULL DEFAULT '|';`
+  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS custom_robots_txt TEXT DEFAULT '';`
+  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS custom_llms_txt TEXT DEFAULT '';`
+  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS discourage_search_engines BOOLEAN NOT NULL DEFAULT TRUE;`
+  await sql`ALTER TABLE custom_seo_global_settings ALTER COLUMN discourage_search_engines SET DEFAULT TRUE;`
 
   // Auto-clean Studio Incubator SEO defaults if present
   await sql`
@@ -48,13 +59,6 @@ export async function ensureSeoSchema(sql: postgres.Sql): Promise<void> {
     SELECT 1
     WHERE NOT EXISTS (SELECT 1 FROM custom_seo_global_settings WHERE id = 1);
   `
-
-  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS tagline TEXT NOT NULL DEFAULT 'AI Product Design & Agentic AI Institute';`
-  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS title_separator TEXT NOT NULL DEFAULT '|';`
-  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS custom_robots_txt TEXT DEFAULT '';`
-  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS custom_llms_txt TEXT DEFAULT '';`
-  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS discourage_search_engines BOOLEAN NOT NULL DEFAULT TRUE;`
-  await sql`ALTER TABLE custom_seo_global_settings ALTER COLUMN discourage_search_engines SET DEFAULT TRUE;`
 
   // 2. Per-Page Metadata, AEO, and Indexing Overrides
   await sql`

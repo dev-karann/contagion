@@ -15,7 +15,7 @@ export async function ensureBlogSchema(sql: postgres.Sql): Promise<void> {
       deleted_at TIMESTAMP
     );
   `
-  await sql`ALTER TABLE custom_content_blocks ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
+  await sql`ALTER TABLE custom_blog_categories ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
 
   // Ensure parent_id column exists if table was already created
   await sql`
@@ -54,7 +54,7 @@ export async function ensureBlogSchema(sql: postgres.Sql): Promise<void> {
       deleted_at TIMESTAMP
     );
   `
-  await sql`ALTER TABLE custom_content_blocks ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
+  await sql`ALTER TABLE custom_blog_tags ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
 
   const defaultTags = [
     { slug: 'ai-agents', name: 'AI agents', order: 1 },
@@ -125,7 +125,7 @@ export async function ensureBlogSchema(sql: postgres.Sql): Promise<void> {
       deleted_at TIMESTAMP
     );
   `
-  await sql`ALTER TABLE custom_content_blocks ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
+  await sql`ALTER TABLE custom_blog_posts ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
 
   // 3. Ensure uuid column exists on custom_blog_posts and backfill
   await sql`

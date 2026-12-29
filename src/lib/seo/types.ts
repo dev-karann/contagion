@@ -26,6 +26,7 @@ export interface SeoGlobalSettingsData {
   aiCrawlerPolicies: Record<string, 'allow' | 'disallow'>
   customRobotsTxt?: string | null
   customLlmsTxt?: string | null
+  discourageSearchEngines: boolean
   llmsSiteSummary: string
   updatedAt: string
 }

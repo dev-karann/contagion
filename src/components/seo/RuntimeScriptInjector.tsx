@@ -65,8 +65,11 @@ export async function SeoHeadInjector() {
     pageMeta?.canonicalUrl?.trim() || `${canonicalBase}${currentPath === '/' ? '' : currentPath}`
 
   // Compute Robots Directive
-  const robotsDirectives: string[] = []
-  if (pageMeta) {
+  let robotsString = ''
+  if (globalSettings?.discourageSearchEngines) {
+    robotsString = 'noindex, nofollow'
+  } else if (pageMeta) {
+    const robotsDirectives: string[] = []
     robotsDirectives.push(pageMeta.robotsIndex ? 'index' : 'noindex')
     robotsDirectives.push(pageMeta.robotsFollow ? 'follow' : 'nofollow')
     if (pageMeta.robotsNoArchive) robotsDirectives.push('noarchive')
@@ -75,8 +78,8 @@ export async function SeoHeadInjector() {
     if (pageMeta.robotsMaxImagePreview && pageMeta.robotsMaxImagePreview !== 'none') {
       robotsDirectives.push(`max-image-preview:${pageMeta.robotsMaxImagePreview}`)
     }
+    robotsString = robotsDirectives.join(', ')
   }
-  const robotsString = robotsDirectives.join(', ')
 
   // OpenGraph & Twitter
   const ogTitle = pageMeta?.ogTitle?.trim() || pageMeta?.metaTitle?.trim() || globalSettings?.siteName

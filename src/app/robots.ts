@@ -17,6 +17,16 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     .catch(() => [])
 
   const globalSettings = globalRows?.[0]
+
+  if (globalSettings?.discourageSearchEngines) {
+    return {
+      rules: {
+        userAgent: '*',
+        disallow: '/',
+      },
+    }
+  }
+
   let baseUrl = getSiteBaseUrl(globalSettings?.defaultCanonicalBase).replace(/\/$/, '')
 
   try {
@@ -44,7 +54,11 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
 
     rules.push({
       userAgent: '*',
-      allow: allowGeneral.length > 0 ? allowGeneral : '/',
+      ...(allowGeneral.length > 0
+        ? { allow: allowGeneral }
+        : disallowGeneral.includes('/')
+          ? {}
+          : { allow: '/' }),
       disallow: disallowGeneral,
     })
 

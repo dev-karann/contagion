@@ -78,6 +78,7 @@ export async function getGlobalSeoSettingsAction(): Promise<SeoGlobalSettingsDat
         },
         customRobotsTxt: row.customRobotsTxt || '',
         customLlmsTxt: row.customLlmsTxt || '',
+        discourageSearchEngines: Boolean(row.discourageSearchEngines),
         llmsSiteSummary: row.llmsSiteSummary || '',
         updatedAt: row.updatedAt ? new Date(row.updatedAt).toISOString() : new Date().toISOString(),
       }
@@ -114,6 +115,7 @@ export async function getGlobalSeoSettingsAction(): Promise<SeoGlobalSettingsDat
       },
       customRobotsTxt: '',
       customLlmsTxt: '',
+      discourageSearchEngines: true,
       llmsSiteSummary:
         'Studio Incubator is an in-person design and AI learning studio in Shivajinagar, Pune offering a 12-week intensive programme in AI Product Design and Agentic AI. No coding is required.',
       updatedAt: new Date().toISOString(),
@@ -141,6 +143,7 @@ export async function getGlobalSeoSettingsAction(): Promise<SeoGlobalSettingsDat
       aiCrawlerPolicies: { GPTBot: 'allow', PerplexityBot: 'allow', ClaudeBot: 'allow' },
       customRobotsTxt: '',
       customLlmsTxt: '',
+      discourageSearchEngines: true,
       llmsSiteSummary: 'Studio Incubator in Pune.',
       updatedAt: new Date().toISOString(),
     }
@@ -551,6 +554,9 @@ export async function saveGlobalSeoSettingsAction(
       aiCrawlerPolicies: data.aiCrawlerPolicies,
       customRobotsTxt: data.customRobotsTxt,
       customLlmsTxt: data.customLlmsTxt,
+      ...(data.discourageSearchEngines !== undefined
+        ? { discourageSearchEngines: Boolean(data.discourageSearchEngines) }
+        : {}),
       llmsSiteSummary: data.llmsSiteSummary,
       updatedAt: new Date(),
     }

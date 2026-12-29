@@ -687,6 +687,7 @@ export const seoGlobalSettings = pgTable('custom_seo_global_settings', {
   }),
   customRobotsTxt: text('custom_robots_txt').default(''),
   customLlmsTxt: text('custom_llms_txt').default(''),
+  discourageSearchEngines: boolean('discourage_search_engines').notNull().default(true),
   llmsSiteSummary: text('llms_site_summary').default(
     'Studio Incubator is an in-person design and AI learning studio in Shivajinagar, Pune offering a 12-week intensive programme in AI Product Design and Agentic AI. No coding is required.'
   ),

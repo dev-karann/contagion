@@ -21,6 +21,7 @@ export async function ensureSeoSchema(sql: postgres.Sql): Promise<void> {
       google_verification_token TEXT DEFAULT '',
       bing_verification_token TEXT DEFAULT '',
       ai_crawler_policies JSONB DEFAULT '{"GPTBot":"allow","PerplexityBot":"allow","ClaudeBot":"allow","Google-Extended":"allow","Applebot-Extended":"allow","CCBot":"disallow","Bytespider":"disallow"}'::jsonb,
+      discourage_search_engines BOOLEAN NOT NULL DEFAULT TRUE,
       llms_site_summary TEXT DEFAULT 'Contagion is a brand, digital, and AI-native creative consultancy.',
       updated_at TIMESTAMP NOT NULL DEFAULT NOW()
     );
@@ -52,6 +53,8 @@ export async function ensureSeoSchema(sql: postgres.Sql): Promise<void> {
   await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS title_separator TEXT NOT NULL DEFAULT '|';`
   await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS custom_robots_txt TEXT DEFAULT '';`
   await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS custom_llms_txt TEXT DEFAULT '';`
+  await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS discourage_search_engines BOOLEAN NOT NULL DEFAULT TRUE;`
+  await sql`ALTER TABLE custom_seo_global_settings ALTER COLUMN discourage_search_engines SET DEFAULT TRUE;`
 
   // 2. Per-Page Metadata, AEO, and Indexing Overrides
   await sql`

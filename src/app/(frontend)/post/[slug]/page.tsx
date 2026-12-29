@@ -19,6 +19,7 @@ import {
   MobileTocAccordion,
 } from '@/components/blog'
 import { BlogContentRenderer } from '@/lib/blog/shortcodeParser'
+import { compileInlineBlogHtmlCss } from '@/lib/case-studies/compileCustomHtmlCss'
 import { interpolateBlogVariables } from '@/lib/blog/blogVariables'
 import { getBlogLiveVariablesAction } from '@/app/(admin)/_actions/blogVariableActions'
 import { getBlogDesignSystemAction } from '@/app/(admin)/_actions/blogDesignActions'
@@ -170,6 +171,7 @@ export default async function BlogPostDynamicPage({ params }: PageProps) {
 
   // Automatically extract Left Sidebar Table of Contents from markdown headings
   const tocItems = extractTocFromMarkdown(post.contentMarkdown || '')
+  const inlineCustomHtmlCss = await compileInlineBlogHtmlCss(post.contentMarkdown || '')
 
   // If post has FAQs, add FAQ entry to TOC if not already there
   if (Array.isArray(post.faqs) && post.faqs.length > 0) {
@@ -281,6 +283,9 @@ export default async function BlogPostDynamicPage({ params }: PageProps) {
           )}
 
           {/* 5. Dynamic Middle Markdown & Shortcode Content */}
+          {inlineCustomHtmlCss && (
+            <style dangerouslySetInnerHTML={{ __html: inlineCustomHtmlCss }} />
+          )}
           <BlogContentRenderer
             content={mainContent}
             syncedBlocks={syncedBlocksMap}

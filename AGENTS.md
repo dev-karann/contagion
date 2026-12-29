@@ -224,14 +224,17 @@ The following files exceed 1,000 lines and are queued for systematic decompositi
 
 ## 11. Case Study Creation Guidelines
 
-Case studies are **100% dynamic, section-based pages** managed in **Admin → Case Studies** (`/admin/case-studies`) and rendered at `/case-study/<slug>` (with secret draft previews at `/case-study/preview/<uuid>`).
+Case studies are **100% dynamic, section-based pages** managed in **Admin → Case Studies** (`/admin/case-studies` and `/admin/case-studies/[id]`) and rendered at `/case-study/<slug>` (with secret draft previews at `/case-study/preview/<uuid>`). See [sections/README.md](file:///d:/contagion/src/components/case-study/sections/README.md) for the full schema and field-type reference.
 
 To add a new **reusable section type** in code:
-1. Create a React section component under `src/components/case-study/sections/items/`.
-2. Register its declarative blueprint (`fields` schema + `defaultData`) in `src/components/case-study/sections/catalog.ts`.
-3. Map its `type` in `src/components/case-study/sections/CaseStudySectionsRenderer.tsx`.
+1. Create a React section component under `src/components/case-study/sections/items/` (use `cdnAsset()` for images and Contagion CSS variables).
+2. Register its declarative blueprint (`fields` schema + `defaultData`) in `src/components/case-study/sections/catalog.ts` (keep `catalog.ts` 100% client-safe).
+3. Map its `type` in **both** `src/components/case-study/sections/CaseStudySectionsRenderer.tsx` (live/preview) and `src/components/case-study/sections/CaseStudySectionsPreview.tsx` (Admin split-pane live preview).
 
-Once registered, the Admin Section Composer (`/admin/case-studies/[id]`) automatically renders its picker card, visibility toggle, reorder controls, and content form. Ongoing SEO, schemas, and indexing are managed in **Admin → SEO → Pages & Audit** (filter: **Case Studies**) and `/case-study-sitemap.xml`.
+Once registered, the Admin Section Composer (`/admin/case-studies/[id]`) automatically renders its picker card, visibility toggle, drag-and-drop/in-between insertion, and inspector form.
+
+- **Custom HTML / Tailwind (`custom_html`):** Sanitized via `sanitizeCustomHtml()`. Uses an isolated `sandbox="allow-scripts"` Tailwind CDN `<iframe>` in the Admin Live Preview, and compiles Tailwind utilities on save (`compileTailwindUtilitiesForHtml()`) to render **100% native DOM (zero `<iframe>`)** on live Case Study and Blog pages.
+- **SEO & Indexing:** Managed in **Admin → SEO → Pages & Audit** (filter: **Case Studies**) and `/case-study-sitemap.xml`.
 
 ## 12. Images & CDN Asset Usage
 

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
+import { CustomHtmlSection } from '@/components/case-study/sections/items/CustomHtmlSection'
 import {
   BookOpen,
   FolderTree,
@@ -274,7 +275,7 @@ function renderBlockVisual(
   }
 
   if (type === 'custom_html' || type === 'html') {
-    return <CustomHtmlRenderer html={contentBody} />
+    return <CustomHtmlSection html={contentBody} />
   }
 
   if (type === 'quote' || type === 'testimonial') {

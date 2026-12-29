@@ -1,5 +1,8 @@
 import React from 'react'
+import Script from 'next/script'
 import localFont from 'next/font/local'
+import { getCampusSettingsAction } from '@/app/(admin)/_actions/settingsActions'
+import { setCdnConfig } from '@/lib/cdn'
 import '@/app/(frontend)/styles.css'
 
 const poppins = localFont({
@@ -32,10 +35,34 @@ export const metadata = {
   description: 'Contagion Admin & CMS',
 }
 
-export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminRootLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getCampusSettingsAction().catch(() => null)
+  const cdnBase = settings?.r2CustomDomain?.trim()
+    ? `https://${settings.r2CustomDomain.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`
+    : settings?.publicEdgeUrl?.trim() || ''
+  const hasR2Config = Boolean(
+    settings?.r2AccountId?.trim() &&
+      settings?.r2AccessKeyId?.trim() &&
+      settings?.r2SecretAccessKey?.trim() &&
+      cdnBase,
+  )
+  const storageDriver: 'r2' | 'local' =
+    settings?.storageDriver === 'r2' && hasR2Config ? 'r2' : 'local'
+
+  setCdnConfig({ driver: storageDriver, cdnBase })
+
   return (
-    <html lang="en" className={poppins.variable}>
-      <body className="min-h-screen bg-[var(--bg)] text-[var(--ink)] antialiased selection:bg-[var(--primary)] selection:text-[var(--ink)] font-sans">
+    <html lang="en" className={poppins.variable} suppressHydrationWarning>
+      <head>
+        <Script
+          id="cdn-config"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `window.__STORAGE_DRIVER__=${JSON.stringify(storageDriver)};window.__CDN_BASE__=${JSON.stringify(cdnBase).replace(/</g, '\\u003c')};`,
+          }}
+        />
+      </head>
+      <body className="min-h-screen bg-[var(--bg)] text-[var(--ink)] antialiased selection:bg-[var(--primary)] selection:text-[var(--ink)] font-sans" suppressHydrationWarning>
         {children}
       </body>
     </html>

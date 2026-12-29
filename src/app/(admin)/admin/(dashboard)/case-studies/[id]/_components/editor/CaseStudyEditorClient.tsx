@@ -1,8 +1,21 @@
 'use client'
 
-import React, { useMemo, useState, useTransition } from 'react'
+import React, { useMemo, useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import { Layers, Briefcase, Globe, CheckCircle2, AlertCircle, X } from 'lucide-react'
+import {
+  Layers,
+  Briefcase,
+  Globe,
+  CheckCircle2,
+  AlertCircle,
+  X,
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  EyeOff,
+  Trash2,
+} from 'lucide-react'
 import type { CaseStudySectionInstance } from '@/db/schema'
 import { saveCaseStudyFullAction } from '@/app/(admin)/_actions/caseStudyActions'
 import { createSectionInstance } from '@/components/case-study/sections/presets'
@@ -46,6 +59,7 @@ export function CaseStudyEditorClient({
   )
 
   const { splitPercent, isDragging, containerRef, handleMouseDown } = useSplitResizer(33)
+  const leftScrollRef = useRef<HTMLDivElement>(null)
 
   const [title, setTitle] = useState(initialCaseStudy.title)
   const [slug] = useState(initialCaseStudy.slug)
@@ -57,9 +71,9 @@ export function CaseStudyEditorClient({
   const [sections, setSections] = useState<CaseStudySectionInstance[]>(
     Array.isArray(initialCaseStudy.sections) ? initialCaseStudy.sections : []
   )
-  const [selectedSectionId, setSelectedSectionId] = useState<string | null>(
-    initialCaseStudy.sections?.[0]?.id || null
-  )
+  const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null)
+  const [editingSectionId, setEditingSectionId] = useState<string | null>(null)
+  const [insertAtIndex, setInsertAtIndex] = useState<number | null>(null)
 
   const [details, setDetails] = useState({
     clientName: initialCaseStudy.clientName || '',
@@ -83,7 +97,8 @@ export function CaseStudyEditorClient({
     canonicalUrl: initialCaseStudy.canonicalUrl || '',
   })
 
-  const selectedSection = sections.find((s) => s.id === selectedSectionId) || null
+  const editingSectionIndex = sections.findIndex((s) => s.id === editingSectionId)
+  const editingSection = editingSectionIndex >= 0 ? sections[editingSectionIndex] : null
 
   const liveCaseStudy: CaseStudyWithCategories = useMemo(
     () => ({
@@ -113,17 +128,23 @@ export function CaseStudyEditorClient({
 
   const markDirty = () => setIsDirty(true)
 
+  const openAddModalAt = (index: number | null) => {
+    setInsertAtIndex(index)
+    setIsAddModalOpen(true)
+  }
+
   const handleAddSection = (type: string) => {
     const newSec = createSectionInstance(type)
-    const idx = sections.findIndex((s) => s.id === selectedSectionId)
     const next = [...sections]
-    if (idx >= 0) {
-      next.splice(idx + 1, 0, newSec)
+    if (insertAtIndex !== null && insertAtIndex >= 0 && insertAtIndex <= next.length) {
+      next.splice(insertAtIndex, 0, newSec)
     } else {
       next.push(newSec)
     }
     setSections(next)
     setSelectedSectionId(newSec.id)
+    setEditingSectionId(newSec.id)
+    setInsertAtIndex(null)
     markDirty()
   }
 
@@ -180,6 +201,9 @@ export function CaseStudyEditorClient({
     setSections(next)
     if (selectedSectionId === id) {
       setSelectedSectionId(next[0]?.id || null)
+    }
+    if (editingSectionId === id) {
+      setEditingSectionId(null)
     }
     markDirty()
   }
@@ -314,27 +338,101 @@ export function CaseStudyEditorClient({
             })}
           </div>
 
-          <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
-            {activeTab === 'sections' && (
-              <>
-                <SectionStackSidebar
-                  sections={sections}
-                  selectedId={selectedSectionId}
-                  onSelect={setSelectedSectionId}
-                  onAddClick={() => setIsAddModalOpen(true)}
-                  onToggleVisibility={handleToggleVisibility}
-                  onMove={handleMoveSection}
-                  onReorder={handleReorderSection}
-                  onDuplicate={handleDuplicateSection}
-                  onRemove={handleRemoveSection}
-                />
+          <div ref={leftScrollRef} className="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-3">
+            {activeTab === 'sections' && !editingSection && (
+              <SectionStackSidebar
+                sections={sections}
+                selectedId={selectedSectionId}
+                onSelect={(id) => {
+                  setSelectedSectionId(id)
+                  setEditingSectionId(id)
+                }}
+                onAddClick={() => openAddModalAt(null)}
+                onInsertAt={(idx) => openAddModalAt(idx)}
+                onToggleVisibility={handleToggleVisibility}
+                onReorder={handleReorderSection}
+                onDuplicate={handleDuplicateSection}
+                onRemove={handleRemoveSection}
+              />
+            )}
+
+            {activeTab === 'sections' && editingSection && (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2 bg-slate-50 border border-[var(--line-2)] rounded-xl px-2.5 py-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingSectionId(null)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)] hover:text-blue-link cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>All Sections</span>
+                  </button>
+
+                  <div className="flex items-center gap-1">
+                    <span className="text-[11px] font-mono text-[var(--fg-3)] mr-1">
+                      #{editingSectionIndex + 1} of {sections.length}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={editingSectionIndex <= 0}
+                      onClick={() => {
+                        const prev = sections[editingSectionIndex - 1]
+                        if (prev) {
+                          setSelectedSectionId(prev.id)
+                          setEditingSectionId(prev.id)
+                        }
+                      }}
+                      className="p-1 rounded border border-[var(--line-2)] bg-white text-[var(--ink)] disabled:opacity-35 cursor-pointer"
+                      title="Previous section"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={editingSectionIndex >= sections.length - 1}
+                      onClick={() => {
+                        const next = sections[editingSectionIndex + 1]
+                        if (next) {
+                          setSelectedSectionId(next.id)
+                          setEditingSectionId(next.id)
+                        }
+                      }}
+                      className="p-1 rounded border border-[var(--line-2)] bg-white text-[var(--ink)] disabled:opacity-35 cursor-pointer"
+                      title="Next section"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleVisibility(editingSection.id)}
+                      className={`p-1 rounded border border-[var(--line-2)] bg-white cursor-pointer ${
+                        editingSection.isVisible !== false ? 'text-emerald-700' : 'text-[var(--dim)]'
+                      }`}
+                      title={editingSection.isVisible !== false ? 'Visible' : 'Hidden'}
+                    >
+                      {editingSection.isVisible !== false ? (
+                        <Eye className="w-3.5 h-3.5" />
+                      ) : (
+                        <EyeOff className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveSection(editingSection.id)}
+                      className="p-1 rounded border border-rose-200 bg-rose-50 text-rose-600 cursor-pointer"
+                      title="Remove section"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
 
                 <SectionInspectorForm
-                  section={selectedSection}
+                  section={editingSection}
                   contentBlocks={contentBlocks}
                   onUpdateSection={handleUpdateSection}
                 />
-              </>
+              </div>
             )}
 
             {activeTab === 'details' && (
@@ -385,8 +483,14 @@ export function CaseStudyEditorClient({
           selectedSectionId={selectedSectionId}
           onSelectSection={(id) => {
             setSelectedSectionId(id)
+            setEditingSectionId(id)
             setActiveTab('sections')
+            if (viewMode === 'preview') {
+              setViewMode('split')
+            }
+            leftScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
           }}
+          onInsertAt={(idx) => openAddModalAt(idx)}
           contentBlocks={contentBlocks}
         />
       </div>

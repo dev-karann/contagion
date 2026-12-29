@@ -13,6 +13,7 @@ import LogoCarousel from '@/components/shared/LogoCarousel'
 import FaqSection from '@/components/shared/FaqSection'
 import { BlockRenderer } from '@/components/blocks/BlockRenderer'
 import { compileTailwindUtilitiesForHtml } from '@/lib/case-studies/compileCustomHtmlCss'
+import { sanitizeCustomHtml } from '@/lib/security/sanitizeCustomHtml'
 import ProjectMetaStripSection from './items/ProjectMetaStripSection'
 import NarrativeProseSection from './items/NarrativeProseSection'
 import FullMediaSection from './items/FullMediaSection'
@@ -243,7 +244,7 @@ export async function CaseStudySectionsRenderer({
           }
 
           case 'custom_html': {
-            const html = str(d.html).trim()
+            const html = sanitizeCustomHtml(str(d.html).trim())
             if (!html) return null
             const compiledCss =
               str(d.compiledCss).trim() || (await compileTailwindUtilitiesForHtml(html))

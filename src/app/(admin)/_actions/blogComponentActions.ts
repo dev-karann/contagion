@@ -4,6 +4,8 @@ import { db } from '@/db'
 import { contentBlocks, blogPosts, type ContentBlock, type NewContentBlock } from '@/db/schema'
 import { eq, desc, asc } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
+import { compileTailwindUtilitiesForHtml } from '@/lib/case-studies/compileCustomHtmlCss'
+import { sanitizeCustomHtml } from '@/lib/security/sanitizeCustomHtml'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
 import { getAdminSession } from '@/lib/adminAuth'
 
@@ -154,6 +156,26 @@ export async function saveContentBlockAction(data: {
       return { success: false, error: 'Valid shortcode slug is required.' }
     }
 
+    let nextProps = { ...(data.props || {}) }
+    let nextContentBody = data.contentBody || null
+    if (data.componentType === 'custom_html' || data.componentType === 'html') {
+      const rawHtml = data.contentBody || nextProps.html || ''
+      const safeHtml = sanitizeCustomHtml(rawHtml)
+      if (data.contentBody) {
+        nextContentBody = safeHtml
+      } else if (nextProps.html) {
+        nextProps = { ...nextProps, html: safeHtml }
+      }
+      if (safeHtml.trim()) {
+        const compiled = await compileTailwindUtilitiesForHtml(safeHtml)
+        if (compiled) {
+          nextProps = { ...nextProps, compiledCss: compiled }
+        }
+      } else {
+        nextProps = { ...nextProps, compiledCss: '' }
+      }
+    }
+
     const payload = {
       name: data.name.trim(),
       slug: cleanSlug,
@@ -161,8 +183,8 @@ export async function saveContentBlockAction(data: {
       blockMode: data.blockMode || 'global_synced',
       componentType: data.componentType || 'callout',
       description: data.description?.trim() || null,
-      props: data.props || {},
-      contentBody: data.contentBody || null,
+      props: nextProps,
+      contentBody: nextContentBody,
       displayOrder: data.displayOrder ?? 0,
       updatedAt: new Date(),
     }

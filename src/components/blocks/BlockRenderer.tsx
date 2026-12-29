@@ -10,6 +10,7 @@ import {
   ArticleVideoCard,
 } from '@/components/blog'
 import { BUILTIN_BLOCK_PRESETS } from '@/lib/blog/shortcodeParser'
+import { compileTailwindUtilitiesForHtml } from '@/lib/case-studies/compileCustomHtmlCss'
 
 interface BlockRendererProps {
   slug: string
@@ -87,9 +88,12 @@ export async function BlockRenderer({
 
   // 3. Custom HTML & Tailwind Block
   if (componentType === 'custom_html' || componentType === 'html') {
+    const html = bodyText || mergedProps.html || ''
+    const compiledCss =
+      mergedProps.compiledCss || (html ? await compileTailwindUtilitiesForHtml(html) : '')
     return (
       <div className={className}>
-        <CustomHtmlRenderer html={bodyText || mergedProps.html || ''} />
+        <CustomHtmlRenderer html={html} compiledCss={compiledCss} />
       </div>
     )
   }

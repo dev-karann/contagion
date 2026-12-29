@@ -40,13 +40,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function CaseStudyPreviewPage({ params, searchParams }: PageProps) {
   const { uuid } = await params
   const sp = await searchParams
-  const showHidden = sp?.showHidden === '1'
 
   const [caseStudy, sectionsData, session] = await Promise.all([
     getCaseStudyByUuid(uuid),
     getAllWebsiteSectionsAction().catch(() => null),
     getAdminSession().catch(() => null),
   ])
+
+  const showHidden = Boolean(session) && sp?.showHidden === '1'
 
   if (!caseStudy) {
     notFound()
@@ -67,26 +68,28 @@ export default async function CaseStudyPreviewPage({ params, searchParams }: Pag
         </div>
 
         <div className="flex items-center gap-2">
-          <Link
-            href={
-              showHidden
-                ? `/case-study/preview/${caseStudy.uuid}`
-                : `/case-study/preview/${caseStudy.uuid}?showHidden=1`
-            }
-            className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-medium transition-colors"
-          >
-            {showHidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            <span>{showHidden ? 'Hide Disabled Sections' : 'Show Hidden Sections'}</span>
-          </Link>
-
           {session && (
-            <Link
-              href={`/admin/case-studies/${caseStudy.id}`}
-              className="inline-flex items-center gap-1.5 bg-[var(--yellow)] text-[var(--ink)] px-3 py-1 rounded-lg font-semibold hover:opacity-90 transition-opacity"
-            >
-              <Pencil className="w-3.5 h-3.5" />
-              <span>Edit Sections</span>
-            </Link>
+            <>
+              <Link
+                href={
+                  showHidden
+                    ? `/case-study/preview/${caseStudy.uuid}`
+                    : `/case-study/preview/${caseStudy.uuid}?showHidden=1`
+                }
+                className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-medium transition-colors"
+              >
+                {showHidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                <span>{showHidden ? 'Hide Disabled Sections' : 'Show Hidden Sections'}</span>
+              </Link>
+
+              <Link
+                href={`/admin/case-studies/${caseStudy.id}`}
+                className="inline-flex items-center gap-1.5 bg-[var(--yellow)] text-[var(--ink)] px-3 py-1 rounded-lg font-semibold hover:opacity-90 transition-opacity"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                <span>Edit Sections</span>
+              </Link>
+            </>
           )}
         </div>
       </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useId, useMemo, useState } from 'react'
+import { sanitizeCustomHtml } from '@/lib/security/sanitizeCustomHtml'
 
 interface CustomHtmlSectionProps {
   html: string
@@ -13,6 +14,8 @@ export const CustomHtmlSection: React.FC<CustomHtmlSectionProps> = ({
 }) => {
   const frameId = useId()
   const [height, setHeight] = useState<number>(220)
+
+  const safeHtml = useMemo(() => sanitizeCustomHtml(html), [html])
 
   const srcDoc = useMemo(() => {
     const safeId = JSON.stringify(frameId)
@@ -42,7 +45,7 @@ export const CustomHtmlSection: React.FC<CustomHtmlSectionProps> = ({
   </style>
 </head>
 <body>
-  <div id="__cs_root">${html}</div>
+  <div id="__cs_root">${safeHtml}</div>
   <script>
     (function() {
       var id = ${safeId};
@@ -70,7 +73,7 @@ export const CustomHtmlSection: React.FC<CustomHtmlSectionProps> = ({
   </script>
 </body>
 </html>`
-  }, [html, frameId])
+  }, [safeHtml, frameId])
 
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
@@ -81,7 +84,7 @@ export const CustomHtmlSection: React.FC<CustomHtmlSectionProps> = ({
         typeof e.data.height === 'number' &&
         e.data.height > 0
       ) {
-        setHeight(Math.ceil(e.data.height))
+        setHeight(Math.min(Math.max(Math.ceil(e.data.height), 40), 12000))
       }
     }
     window.addEventListener('message', onMessage)
@@ -96,7 +99,7 @@ export const CustomHtmlSection: React.FC<CustomHtmlSectionProps> = ({
         title="Custom HTML Section"
         srcDoc={srcDoc}
         scrolling="no"
-        sandbox="allow-scripts allow-same-origin"
+        sandbox="allow-scripts"
         style={{ height: `${height}px` }}
         className={`w-full border-0 block bg-transparent ${
           interactive ? '' : 'pointer-events-none'

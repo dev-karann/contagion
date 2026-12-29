@@ -20,6 +20,7 @@ import {
   MobileTocAccordion,
 } from '@/components/blog'
 import { BlogContentRenderer, BlogProseBlock } from '@/lib/blog/shortcodeParser'
+import { compileInlineBlogHtmlCss } from '@/lib/case-studies/compileCustomHtmlCss'
 import { interpolateBlogVariables } from '@/lib/blog/blogVariables'
 import { getBlogLiveVariablesAction } from '@/app/(admin)/_actions/blogVariableActions'
 import AnswerCard from '@/components/ui/AnswerCard'
@@ -119,6 +120,7 @@ export default async function BlogDraftPreviewPage({ params }: PageProps) {
 
   // Auto-extract TOC from markdown headings
   const tocItems = extractTocFromMarkdown(post.contentMarkdown || '')
+  const inlineCustomHtmlCss = await compileInlineBlogHtmlCss(post.contentMarkdown || '')
 
   if (Array.isArray(post.faqs) && post.faqs.length > 0) {
     if (!tocItems.some((t) => t.id === 'faqs')) {
@@ -251,6 +253,9 @@ export default async function BlogDraftPreviewPage({ params }: PageProps) {
                 )}
 
                 {/* 5. Dynamic Middle Markdown & Shortcode Content */}
+                {inlineCustomHtmlCss && (
+                  <style dangerouslySetInnerHTML={{ __html: inlineCustomHtmlCss }} />
+                )}
                 <BlogContentRenderer
                   content={mainContent}
                   syncedBlocks={syncedBlocksMap}

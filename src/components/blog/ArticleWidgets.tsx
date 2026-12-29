@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { sanitizeCustomHtml } from '@/lib/security/sanitizeCustomHtml'
 
 /**
  * 1. Custom HTML & Tailwind Renderer
@@ -8,14 +9,16 @@ import React from 'react'
  */
 export const CustomHtmlRenderer: React.FC<{
   html: string
+  compiledCss?: string
   className?: string
-}> = ({ html, className = '' }) => {
+}> = ({ html, compiledCss, className = '' }) => {
   if (!html) return null
+  const safeHtml = sanitizeCustomHtml(html)
   return (
-    <div
-      className={`custom-component-block my-5 ${className}`.trim()}
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <div className={`custom-component-block my-5 ${className}`.trim()}>
+      {compiledCss && <style dangerouslySetInnerHTML={{ __html: compiledCss }} />}
+      <div dangerouslySetInnerHTML={{ __html: safeHtml }} />
+    </div>
   )
 }
 

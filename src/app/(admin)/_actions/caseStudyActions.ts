@@ -163,6 +163,10 @@ export async function getCaseStudiesAdminAction(): Promise<{
   error?: string
 }> {
   try {
+    const session = await getAdminSession()
+    if (!session) {
+      return { success: false, data: [], error: 'Unauthorized: Admin authentication required.' }
+    }
     await ensureDatabaseSchema()
     const rows = await db
       .select()
@@ -378,6 +382,10 @@ export async function checkCaseStudySlugAction(
   slug: string,
   excludeId?: number
 ): Promise<{ available: boolean; normalizedSlug: string }> {
+  const session = await getAdminSession()
+  if (!session) {
+    return { available: false, normalizedSlug: '' }
+  }
   const normalizedSlug = slugifyCaseStudyToken(slug)
   if (!normalizedSlug) {
     return { available: false, normalizedSlug: '' }

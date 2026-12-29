@@ -26,13 +26,21 @@ const DEFAULT_CDN_BASE = (process.env.NEXT_PUBLIC_CDN_URL || '').replace(/\/+$/,
 const DEFAULT_DRIVER: 'r2' | 'local' =
   (process.env.NEXT_PUBLIC_STORAGE_DRIVER as 'r2' | 'local') || 'local'
 
-let activeServerConfig: { driver?: 'r2' | 'local'; cdnBase?: string } | null = null
+const GLOBAL_CDN_KEY = '__CONTAGION_CDN_CONFIG__'
+
+function getGlobalServerConfig(): { driver?: 'r2' | 'local'; cdnBase?: string } | null {
+  return (globalThis as Record<string, unknown>)[GLOBAL_CDN_KEY] as {
+    driver?: 'r2' | 'local'
+    cdnBase?: string
+  } | null
+}
 
 /**
- * Sync server-side layout settings to module cache for consistent SSR output.
+ * Sync server-side layout settings to globalThis cache for consistent SSR output
+ * across both RSC and Client Component SSR module graphs.
  */
 export function setCdnConfig(config: { driver?: 'r2' | 'local'; cdnBase?: string }) {
-  activeServerConfig = config
+  ;(globalThis as Record<string, unknown>)[GLOBAL_CDN_KEY] = config
 }
 
 /**
@@ -70,10 +78,13 @@ export function cdnAsset(path?: string | null, options?: CdnResolverOptions): st
     const win = window as any
     if (!driver && win.__STORAGE_DRIVER__) driver = win.__STORAGE_DRIVER__
     if (!cdnBase && win.__CDN_BASE__) cdnBase = win.__CDN_BASE__
-  } else if (activeServerConfig) {
-    // 2. Server-side SSR check (synced via setCdnConfig from RootLayout)
-    if (!driver && activeServerConfig.driver) driver = activeServerConfig.driver
-    if (!cdnBase && activeServerConfig.cdnBase) cdnBase = activeServerConfig.cdnBase
+  } else {
+    const serverConfig = getGlobalServerConfig()
+    if (serverConfig) {
+      // 2. Server-side SSR check (synced via setCdnConfig from RootLayout)
+      if (!driver && serverConfig.driver) driver = serverConfig.driver
+      if (!cdnBase && serverConfig.cdnBase) cdnBase = serverConfig.cdnBase
+    }
   }
 
   driver = driver || DEFAULT_DRIVER

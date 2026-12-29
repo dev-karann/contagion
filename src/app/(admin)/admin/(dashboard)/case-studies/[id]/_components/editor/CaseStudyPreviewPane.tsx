@@ -13,6 +13,7 @@ interface CaseStudyPreviewPaneProps {
   sections: CaseStudySectionInstance[]
   selectedSectionId: string | null
   onSelectSection: (id: string) => void
+  onInsertAt?: (index: number) => void
   contentBlocks: Array<{ slug: string; name: string; componentType: string }>
 }
 
@@ -23,6 +24,7 @@ export const CaseStudyPreviewPane: React.FC<CaseStudyPreviewPaneProps> = ({
   sections,
   selectedSectionId,
   onSelectSection,
+  onInsertAt,
   contentBlocks,
 }) => {
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop')
@@ -98,6 +100,7 @@ export const CaseStudyPreviewPane: React.FC<CaseStudyPreviewPaneProps> = ({
             sections={sections}
             selectedSectionId={selectedSectionId}
             onSelectSection={onSelectSection}
+            onInsertAt={onInsertAt}
             showHidden={showHidden}
             contentBlocks={contentBlocks}
           />

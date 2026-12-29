@@ -27,6 +27,7 @@ interface CaseStudySectionsPreviewProps {
   sections: CaseStudySectionInstance[]
   selectedSectionId: string | null
   onSelectSection: (id: string) => void
+  onInsertAt?: (index: number) => void
   showHidden?: boolean
   contentBlocks?: Array<{ slug: string; name: string; componentType: string }>
 }
@@ -40,6 +41,7 @@ export const CaseStudySectionsPreview: React.FC<CaseStudySectionsPreviewProps> =
   sections,
   selectedSectionId,
   onSelectSection,
+  onInsertAt,
   showHidden = false,
   contentBlocks = [],
 }) => {
@@ -282,27 +284,55 @@ export const CaseStudySectionsPreview: React.FC<CaseStudySectionsPreviewProps> =
 
         if (!content) return null
 
+        const fullIndex = sections.findIndex((s) => s.id === section.id)
+        const insertTarget = fullIndex >= 0 ? fullIndex + 1 : idx + 1
+
         return (
-          <div
-            key={section.id}
-            onClick={() => onSelectSection(section.id)}
-            className={`relative group cursor-pointer transition-all ${
-              isSelected
-                ? 'ring-2 ring-[var(--yellow)] ring-inset'
-                : 'hover:ring-2 hover:ring-[var(--ink)]/30 hover:ring-inset'
-            } ${isHidden ? 'opacity-50' : ''}`}
-          >
+          <React.Fragment key={section.id}>
             <div
-              className={`absolute top-2 left-2 z-30 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider transition-opacity pointer-events-none ${
+              onClickCapture={(e) => {
+                if ((e.target as HTMLElement)?.closest('a')) {
+                  e.preventDefault()
+                }
+                onSelectSection(section.id)
+              }}
+              className={`relative group cursor-pointer transition-all ${
                 isSelected
-                  ? 'bg-[var(--ink)] text-[var(--yellow)] opacity-100'
-                  : 'bg-black/75 text-white opacity-0 group-hover:opacity-100'
-              }`}
+                  ? 'ring-2 ring-[var(--yellow)] ring-inset'
+                  : 'hover:ring-2 hover:ring-[var(--ink)]/30 hover:ring-inset'
+              } ${isHidden ? 'opacity-50' : ''}`}
             >
-              #{idx + 1} · {label} {isHidden ? '(Hidden)' : ''}
+              <div
+                className={`absolute top-2 left-2 z-30 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider transition-opacity pointer-events-none ${
+                  isSelected
+                    ? 'bg-[var(--ink)] text-[var(--yellow)] opacity-100'
+                    : 'bg-black/75 text-white opacity-0 group-hover:opacity-100'
+                }`}
+              >
+                #{idx + 1} · {label} {isHidden ? '(Hidden)' : ''}
+              </div>
+              {content}
             </div>
-            {content}
-          </div>
+
+            {onInsertAt && (
+              <div className="relative h-0 z-30 flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onInsertAt(insertTarget)
+                  }}
+                  className="group/ins -translate-y-1/2 inline-flex items-center justify-center h-6 min-w-6 px-1.5 rounded-full bg-white border border-[var(--line-2)] text-[var(--ink)] hover:bg-[var(--ink)] hover:border-[var(--ink)] hover:text-[var(--yellow)] shadow-sm transition-all cursor-pointer"
+                  title="Add section here"
+                >
+                  <span className="text-xs font-bold leading-none">+</span>
+                  <span className="max-w-0 overflow-hidden group-hover/ins:max-w-[110px] group-hover/ins:ml-1 text-[10px] font-mono font-semibold whitespace-nowrap transition-all duration-200">
+                    Add Section
+                  </span>
+                </button>
+              </div>
+            )}
+          </React.Fragment>
         )
       })}
     </div>

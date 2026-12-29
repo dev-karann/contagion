@@ -44,6 +44,7 @@ export const EditablePreviewBody: React.FC<EditablePreviewBodyProps> = ({
                 syncedBlocks={syncedBlocksMap}
                 designConfig={designConfig}
                 variables={variables}
+                isEditorPreview
               />
             </div>
           )

@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { CustomHtmlSection } from '@/components/case-study/sections/items/CustomHtmlSection'
 import {
   ArticleCalloutCard,
   ArticleTakeaways,
@@ -181,6 +182,7 @@ export interface BlogContentRendererProps {
   syncedBlocks?: Record<string, DBContentBlock | any>
   designConfig?: Partial<BlogDesignSystemConfig>
   variables?: Record<string, string>
+  isEditorPreview?: boolean
 }
 
 /**
@@ -192,6 +194,7 @@ export const BlogContentRenderer: React.FC<BlogContentRendererProps> = ({
   syncedBlocks = {},
   designConfig,
   variables,
+  isEditorPreview = false,
 }) => {
   const interpolatedContent = interpolateBlogVariables(content, variables)
   const blocks = parseBlogContent(interpolatedContent)
@@ -311,10 +314,21 @@ export const BlogContentRenderer: React.FC<BlogContentRendererProps> = ({
 
           // 3. Custom HTML & Tailwind Block
           if (componentType === 'custom_html' || componentType === 'html') {
+            const htmlContent = resolvedBody || resolvedProps.html || ''
+            if (isEditorPreview) {
+              return (
+                <CustomHtmlSection
+                  key={idx}
+                  html={htmlContent}
+                  interactive={false}
+                />
+              )
+            }
             return (
               <CustomHtmlRenderer
                 key={idx}
-                html={resolvedBody || resolvedProps.html || ''}
+                html={htmlContent}
+                compiledCss={resolvedProps.compiledCss}
               />
             )
           }
@@ -399,6 +413,7 @@ export const BlogContentRenderer: React.FC<BlogContentRendererProps> = ({
               <CustomHtmlRenderer
                 key={idx}
                 html={resolvedBody}
+                compiledCss={resolvedProps.compiledCss}
               />
             )
           }

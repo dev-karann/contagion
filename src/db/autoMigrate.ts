@@ -25,7 +25,7 @@ let migrationPromise: Promise<void> | null = null
 async function runSchemaSync(): Promise<void> {
   if (isMigrated) return
 
-  const sql = postgres(connectionString, { max: 1, connect_timeout: 2 })
+  const sql = postgres(connectionString, { max: 1, connect_timeout: 10 })
 
   try {
     // 1. Enums
@@ -1072,8 +1072,8 @@ async function runSchemaSync(): Promise<void> {
     await sql.end()
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err)
-    console.warn(`[Database] Auto-migration skipped (database unavailable): ${errorMsg}`)
-    isMigrated = true
+    console.error(`[Database] Auto-migration failed (will retry on next call): ${errorMsg}`)
+    isMigrated = false
     try {
       await sql.end({ timeout: 1 })
     } catch {

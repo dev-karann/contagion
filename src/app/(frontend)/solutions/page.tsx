@@ -21,7 +21,8 @@ export default async function SolutionsPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/solutions.webp')}
+        mobileImageSrc={cdnAsset('/images/solutions-resp.webp')}
         imageAlt="Solutions"
         eyebrow="WHAT BRINGS YOU HERE?"
         subtitle="Different ambitions."

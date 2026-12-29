@@ -104,7 +104,8 @@ export default async function WhatWeDoPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Services.webp')}
+        mobileImageSrc={cdnAsset('/images/Services-resp.webp')}
         imageAlt="What We Do"
         eyebrow="WHAT WE DO"
         subtitle="Ideas that connect."

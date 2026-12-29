@@ -37,7 +37,8 @@ export default async function ContactPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Contact.webp')}
+        mobileImageSrc={cdnAsset('/images/Contact-resp.webp')}
         imageAlt="Contact Contagion"
         eyebrow="LET US TALK"
         subtitle="Got a business challenge"

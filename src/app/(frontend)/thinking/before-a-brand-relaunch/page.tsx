@@ -157,7 +157,8 @@ export default async function BeforeABrandRelaunchPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Before a Brand Relaunch.webp')}
+        mobileImageSrc={cdnAsset('/images/Before a Brand Relaunch-resp.webp')}
         imageAlt="Before a Brand Relaunch"
         eyebrow="OUR THINKING"
         subtitle="Before you change the identity, discover what you"

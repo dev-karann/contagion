@@ -96,7 +96,8 @@ export default async function GrowthAndActivationPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/growth-activation.webp')}
+        mobileImageSrc={cdnAsset('/images/growth-activation-resp.webp')}
         imageAlt="Growth and Activation"
         eyebrow="WHAT WE DO"
         subtitle="Recognition is the beginning,"

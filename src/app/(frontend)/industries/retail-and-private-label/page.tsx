@@ -112,7 +112,8 @@ export default async function RetailAndPrivateLabelPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Retail and Private Label.webp')}
+        mobileImageSrc={cdnAsset('/images/Retail and Private Label-resp.webp')}
         imageAlt="Food & Beverage"
         eyebrow="INDUSTRIES"
         subtitle="Build a portfolio"

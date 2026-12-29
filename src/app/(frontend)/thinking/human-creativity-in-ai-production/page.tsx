@@ -123,7 +123,8 @@ export default async function HumanCreativityInAiProductionPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Human Creativity in AI Production.webp')}
+        mobileImageSrc={cdnAsset('/images/Human Creativity in AI Production-resp.webp')}
         imageAlt="Human Creativity in AI Production"
         eyebrow="OUR THINKING"
         subtitle="The new production question is not what AI can make."

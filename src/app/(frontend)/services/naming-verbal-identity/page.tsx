@@ -96,7 +96,8 @@ export default async function NamingAndVerbalIdentityPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/naming-verbal-identity.webp')}
+        mobileImageSrc={cdnAsset('/images/naming-verbal-identity-resp.webp')}
         imageAlt="Campaigns"
         eyebrow="WHAT WE DO"
         subtitle="Give your brand a name"

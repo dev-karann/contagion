@@ -96,7 +96,8 @@ export default async function BrandStrategyPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/brand-strategy.webp')}
+        mobileImageSrc={cdnAsset('/images/brand-strategy-resp.webp')}
         imageAlt="Brand Strategy"
         eyebrow="WHAT WE DO"
         subtitle="Find the"

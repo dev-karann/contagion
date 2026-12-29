@@ -97,7 +97,8 @@ export default async function PackagingSystemsThatScalePage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Packaging Systems That Scale.webp')}
+        mobileImageSrc={cdnAsset('/images/Packaging Systems That Scale-resp.webp')}
         imageAlt="Packaging Systems That Scale"
         eyebrow="OUR THINKING"
         subtitle="A product range should feel like a family,"

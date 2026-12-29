@@ -26,7 +26,8 @@ export default async function LaunchABrandPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/launch-a-brand.webp')}
+        mobileImageSrc={cdnAsset('/images/launch-a-brand-resp.webp')}
         imageAlt="Launch a Brand"
         eyebrow="SOLUTIONS"
         subtitle="A strong beginning starts with"

@@ -26,7 +26,8 @@ export default async function BuildADigitalPresencePage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/build-digital-presence.webp')}
+        mobileImageSrc={cdnAsset('/images/build-digital-presence-resp.webp')}
         imageAlt="Build a Digital Presence"
         eyebrow="SOLUTIONS"
         subtitle="A great-looking website"

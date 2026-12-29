@@ -35,7 +35,8 @@ export default async function AboutPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/About.webp')}
+        mobileImageSrc={cdnAsset('/images/About-resp.webp')}
         imageAlt="About Contagion"
         eyebrow="WHO WE ARE"
         subtitle="Virality is not born."

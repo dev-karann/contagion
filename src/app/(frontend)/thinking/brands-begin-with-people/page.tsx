@@ -50,7 +50,8 @@ export default async function BrandsBeginWithPeoplePage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/brands-begin-with-people.webp')}
+        mobileImageSrc={cdnAsset('/images/brands-begin-with-people-resp.webp')}
         imageAlt="Brands Begin With People"
         eyebrow="OUR THINKING"
         subtitle="A buyer is not a demographic."

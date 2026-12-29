@@ -26,7 +26,8 @@ export default async function EnterANewMarketPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/enter-new-market.webp')}
+        mobileImageSrc={cdnAsset('/images/enter-new-market-resp.webp')}
         imageAlt="Enter a New Market"
         eyebrow="SOLUTIONS"
         subtitle="Belong somewhere new"

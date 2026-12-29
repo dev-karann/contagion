@@ -26,7 +26,8 @@ export default async function ExpandAProductRangePage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/expand-product-range.webp')}
+        mobileImageSrc={cdnAsset('/images/expand-product-range-resp.webp')}
         imageAlt="Expand a Product Range"
         eyebrow="SOLUTIONS"
         subtitle="More products."

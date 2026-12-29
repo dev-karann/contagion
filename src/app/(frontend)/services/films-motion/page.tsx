@@ -97,7 +97,8 @@ export default async function FilmAndMotionPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/films-motion.webp')}
+        mobileImageSrc={cdnAsset('/images/films-motion-resp.webp')}
         imageAlt="Film and Motion"
         eyebrow="WHAT WE DO"
         subtitle="Move people,"

@@ -18,7 +18,8 @@ export default async function IndustriesPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Industry.webp')}
+        mobileImageSrc={cdnAsset('/images/Industry-home.webp')}
         imageAlt="Industries"
         eyebrow="INDUSTRIES"
         subtitle="Different worlds."

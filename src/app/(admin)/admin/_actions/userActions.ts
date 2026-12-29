@@ -69,16 +69,6 @@ async function ensureDefaultTeamMembers(): Promise<number> {
 
   const defaultAccounts = [
     {
-      email: 'hello@studioincubator.com',
-      name: 'Studio Incubator',
-      role: 'superadmin',
-      jobTitle: 'Faculty & Administrative Staff',
-      avatar: '/images/studio-incubator-logo-white.png',
-      bio: 'Official administrative and admissions desk for Studio Incubator, Shivajinagar, Pune.',
-      status: 'active',
-      passwordHash: hash,
-    },
-    {
       email: 'krishna.paralkar@qquench.ai',
       name: 'Krishna Paralkar',
       role: 'developer',
@@ -108,16 +98,6 @@ async function ensureDefaultTeamMembers(): Promise<number> {
       status: 'active',
       passwordHash: hash,
     },
-    {
-      email: 'ashish.b@qquench.ai',
-      name: 'Ashish',
-      role: 'editor',
-      jobTitle: 'Reviewer & Content Editor',
-      avatar: null,
-      bio: 'Editorial reviewer and content evaluator at Qquench and Studio Incubator.',
-      status: 'active',
-      passwordHash: hash,
-    },
   ]
 
   let touched = 0
@@ -142,9 +122,6 @@ async function ensureDefaultTeamMembers(): Promise<number> {
       if (!existing.bio && acc.bio) updates.bio = acc.bio
       if (!existing.avatar && acc.avatar) updates.avatar = acc.avatar
       if (!existing.jobTitle && acc.jobTitle) updates.jobTitle = acc.jobTitle
-      if (existing.name === 'Super Admin' && acc.email === 'hello@studioincubator.com') {
-        updates.name = 'Studio Incubator'
-      }
 
       if (Object.keys(updates).length > 0) {
         updates.updatedAt = new Date()
@@ -187,40 +164,6 @@ export async function getAdminUsersAction(): Promise<AdminUserData[]> {
       .from(adminUsers)
       .where(isNull(adminUsers.deletedAt))
       .orderBy(desc(adminUsers.createdAt))
-
-    // Ensure default core team accounts exist and have their bios populated
-    const defaultTeamEmails = [
-      'hello@studioincubator.com',
-      'krishna.paralkar@qquench.ai',
-      'jgite@qquench.ai',
-      'jbhavsar@qquench.ai',
-      'ashish.b@qquench.ai',
-    ]
-    const existingEmails = new Set((users || []).map((u) => u.email.toLowerCase()))
-    const missingDefaults = defaultTeamEmails.some((e) => !existingEmails.has(e))
-
-    if (missingDefaults || !users || users.length === 0) {
-      await ensureDefaultTeamMembers()
-      users = await db
-        .select({
-          id: adminUsers.id,
-          uuid: adminUsers.uuid,
-          email: adminUsers.email,
-          name: adminUsers.name,
-          role: adminUsers.role,
-          avatar: adminUsers.avatar,
-          status: adminUsers.status,
-          phone: adminUsers.phone,
-          jobTitle: adminUsers.jobTitle,
-          bio: adminUsers.bio,
-          lastLoginAt: adminUsers.lastLoginAt,
-          createdAt: adminUsers.createdAt,
-          updatedAt: adminUsers.updatedAt,
-        })
-        .from(adminUsers)
-        .where(isNull(adminUsers.deletedAt))
-        .orderBy(desc(adminUsers.createdAt))
-    }
 
     return users
   } catch (err) {
@@ -720,17 +663,6 @@ export async function deleteAdminUserAction(userId: number) {
 
     if (!target) {
       return { success: false, error: 'User does not exist.' }
-    }
-
-    if (target.role === 'superadmin') {
-      const superadmins = await db
-        .select({ id: adminUsers.id })
-        .from(adminUsers)
-        .where(eq(adminUsers.role, 'superadmin'))
-
-      if (superadmins.length <= 1) {
-        return { success: false, error: 'Cannot delete the only remaining Superadmin account.' }
-      }
     }
 
     const all = await db.select({ id: adminUsers.id }).from(adminUsers)

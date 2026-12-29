@@ -42,7 +42,7 @@ export function UniversalCommunicationStudio({
   defaultCandidateName = 'Sameer Joshi',
   whatsappAdminAlertsEnabled = true,
   defaultAdminPhone = '+91 70305 08822',
-  defaultAdminEmail = 'hello@studioincubator.com',
+  defaultAdminEmail = 'hello@contagion.co.in',
   onNotify,
   topRightActions,
   eventTimingDescription,
@@ -108,7 +108,7 @@ export function UniversalCommunicationStudio({
                   type="text"
                   value={data.candidateSubject}
                   onChange={(e) => onChange({ candidateSubject: e.target.value })}
-                  placeholder="Welcome to Studio Incubator, {{first_name}}"
+                  placeholder="Welcome to Contagion, {{first_name}}"
                   className="w-full text-xs font-medium bg-white border border-[var(--line-2)] rounded-xl px-3.5 py-2.5 text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] shadow-2xs"
                 />
               </div>
@@ -168,7 +168,7 @@ export function UniversalCommunicationStudio({
                   type="text"
                   value={data.adminSubject}
                   onChange={(e) => onChange({ adminSubject: e.target.value })}
-                  placeholder="[New Event Alert] {{name}} - Studio Incubator"
+                  placeholder="[New Event Alert] {{name}} - Contagion"
                   className="w-full text-xs font-medium bg-white border border-[var(--line-2)] rounded-xl px-3.5 py-2.5 text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] shadow-2xs"
                 />
               </div>
@@ -209,7 +209,7 @@ export function UniversalCommunicationStudio({
             imageUrl={data.candidateWhatsappImageUrl}
             onChangeImageUrl={(url) => onChange({ candidateWhatsappImageUrl: url })}
             recipientType="candidate"
-            previewHeaderTitle="Studio Incubator"
+            previewHeaderTitle="Contagion"
             previewHeaderSubtitle="Official Account · Candidate Confirmation"
             onOpenVariables={() => setIsVariablesModalOpen(true)}
             variableCount={variables.length}
@@ -355,7 +355,7 @@ export function UniversalCommunicationStudio({
                         type="text"
                         value={data.adminRecipients || defaultAdminEmail}
                         onChange={(e) => onChange({ adminRecipients: e.target.value })}
-                        placeholder="hello@studioincubator.com"
+                        placeholder="hello@contagion.co.in"
                         className="w-full text-xs bg-white border border-[var(--line-2)] rounded-lg px-2.5 py-1.5 text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] shadow-2xs"
                         title="Internal admissions/staff email where alert copies are sent"
                       />
@@ -583,7 +583,7 @@ export function UniversalCommunicationStudio({
                       type="text"
                       value={data.adminRecipients || defaultAdminEmail}
                       onChange={(e) => onChange({ adminRecipients: e.target.value })}
-                      placeholder="hello@studioincubator.com"
+                      placeholder="hello@contagion.co.in"
                       className="text-xs bg-white border border-[var(--line-2)] rounded-lg px-2.5 py-1.5 text-[var(--ink)] min-w-[220px] focus:outline-none focus:border-[var(--yellow)] shadow-2xs font-medium"
                       title="Internal admissions/staff email where alert copies are sent"
                     />

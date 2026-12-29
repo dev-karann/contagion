@@ -33,7 +33,7 @@ export interface AccordionProps {
   onToggleIndex?: (index: number) => void
   /**
    * Visual variant:
-   * - 'faq' (default): Minimal border-divider list matching Studio Incubator's FAQ
+   * - 'faq' (default): Minimal border-divider list matching Contagion's FAQ
    * - 'bordered': Full card bordered accordion
    */
   variant?: 'faq' | 'bordered'

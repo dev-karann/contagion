@@ -44,7 +44,7 @@ export function htmlToPlainText(html: string): string {
  * Safely prepares outbound HTML for Website Form templates:
  * - Complete HTML docs (`<!doctype>`, `<html>`, `<body>`) are preserved verbatim without wrapping or <br/> injection.
  * - HTML fragments (`<table>`, `<div>`, `<p>`, etc.) are wrapped in a minimal responsive HTML5 shell without altering markup.
- * - Plain text bodies are cleanly formatted into paragraphs inside the Studio Incubator branded container.
+ * - Plain text bodies are cleanly formatted into paragraphs inside the Contagion branded container.
  */
 export function prepareFormEmailHtml(params: {
   body: string

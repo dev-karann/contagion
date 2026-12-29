@@ -303,7 +303,7 @@ export function TrackingScriptsSection({
                 <h4 className="text-sm font-semibold text-ink">1-Click Analytics &amp; Tracking Presets</h4>
               </div>
               <p className="text-xs text-[var(--fg-3)] mt-0.5">
-                Provide your tracking container IDs below. Studio Incubator will automatically assemble and
+                Provide your tracking container IDs below. Contagion will automatically assemble and
                 inject the compliant head and body noscript tags across all pages.
               </p>
             </div>

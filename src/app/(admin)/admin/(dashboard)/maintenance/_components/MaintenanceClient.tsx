@@ -686,7 +686,7 @@ export function MaintenanceClient({ initialData }: MaintenanceClientProps) {
                     <span className="w-2 h-2 rounded-full bg-rose-500/80 inline-block" />
                     <span className="w-2 h-2 rounded-full bg-amber-500/80 inline-block" />
                     <span className="w-2 h-2 rounded-full bg-emerald-500/80 inline-block" />
-                    <span className="text-slate-400 ml-2">studioincubator.com</span>
+                    <span className="text-slate-400 ml-2">contagion.co.in</span>
                   </div>
                   <span className="text-slate-400 text-[10px]">
                     {data.position === 'top'

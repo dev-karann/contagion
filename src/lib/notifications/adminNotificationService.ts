@@ -97,7 +97,7 @@ export async function dispatchFormNotificationsInternal(params: {
   if (notificationsConfig.emailNotificationsEnabled && notificationsConfig.adminRecipients) {
     try {
       const settings = await fetchInternalCampusSettings().catch(() => null)
-      const instituteName = settings?.instituteLegalName || 'Studio Incubator'
+      const instituteName = settings?.instituteLegalName || 'Contagion'
       const venue =
         settings?.campusLocation ||
         '101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005'

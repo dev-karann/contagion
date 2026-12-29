@@ -23,8 +23,8 @@ export function McpSetupExportModal({ isOpen, onClose, selectedKey }: McpSetupEx
   }
 
   const rawOrigin =
-    typeof window !== 'undefined' ? window.location.origin : 'https://studioincubator.com'
-  const domain = rawOrigin.replace('://www.studioincubator.com', '://studioincubator.com')
+    typeof window !== 'undefined' ? window.location.origin : 'https://contagion.co.in'
+  const domain = rawOrigin.replace('://contagion.co.in', '://contagion.co.in')
   const resolvedSecret =
     selectedKey?.secretKey ||
     (selectedKey && !selectedKey.keyPrefix.endsWith('...') && selectedKey.keyPrefix.length > 26
@@ -32,7 +32,7 @@ export function McpSetupExportModal({ isOpen, onClose, selectedKey }: McpSetupEx
       : null)
   const needsRotateForAutoFill = Boolean(selectedKey && !resolvedSecret)
   const tokenPlaceholder =
-    resolvedSecret || manualSecret.trim() || 'YOUR_STUDIO_AI_API_KEY'
+    resolvedSecret || manualSecret.trim() || 'YOUR_CONTAGION_AI_API_KEY'
   const serverId = selectedKey
     ? `studioIncubator_${selectedKey.name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`
     : 'studioIncubator'
@@ -71,14 +71,14 @@ export function McpSetupExportModal({ isOpen, onClose, selectedKey }: McpSetupEx
     2
   )
 
-  const agentPrompt = `You are connected to the Studio Incubator AI Gateway & MCP Server.
+  const agentPrompt = `You are connected to the Contagion AI Gateway & MCP Server.
 Endpoint: ${domain}/api/mcp
-Client Agent: ${selectedKey ? selectedKey.name : 'Studio Incubator Agent'}
+Client Agent: ${selectedKey ? selectedKey.name : 'Contagion Agent'}
 Authorized Scopes: ${selectedKey && selectedKey.scopes.length > 0 ? selectedKey.scopes.join(', ') : 'blogs:read, blogs:create, blogs:update, seo:read, seo:write, media:read'}
 
 Mandatory Workflow:
 1. Call list_categories(), list_components(), list_variables(), and search_media(folderSlug="blog-assets") before drafting.
-2. Call create_blog or update_blog with complete Studio Incubator CMS controls:
+2. Call create_blog or update_blog with complete Contagion CMS controls:
    - Core: title, slug, categorySlug, tags, status ("draft" default), updatedDateText, authorName
    - Hook & Summary: preText (opening hook before TOC/In-Short), showPreTextOnPage, inShortLabel, inShortText, showInShortOnPage
    - Media: featuredImage, featuredImageAlt, showFeaturedImageOnPage (false hides in header while keeping for social/OG)
@@ -171,7 +171,7 @@ Mandatory Workflow:
                   type="password"
                   value={manualSecret}
                   onChange={(e) => setManualSecret(e.target.value)}
-                  placeholder="Optional: paste studio_ai_live_... to auto-fill snippet"
+                  placeholder="Optional: paste contagion_ai_live_... to auto-fill snippet"
                   autoComplete="off"
                   className="w-full px-3 py-1.5 font-mono text-xs bg-white rounded-lg border border-[var(--line-2)] text-ink placeholder:text-[var(--dim)] focus:border-[var(--yellow)] focus:outline-none"
                 />

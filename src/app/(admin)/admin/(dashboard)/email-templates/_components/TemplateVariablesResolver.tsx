@@ -73,7 +73,7 @@ export function extractVariablesFromContent(htmlContent: string, subject = ''): 
     } else if (isDoc) {
       category = 'document'
       label = `${norm.replace(/[_-]/g, ' ')} (Document)`
-      sample = 'https://www.studioincubator.com/docs/...'
+      sample = 'https://contagion.co.in/docs/...'
       isKnown = true
     }
 

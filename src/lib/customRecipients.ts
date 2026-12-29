@@ -158,7 +158,7 @@ export function parseCustomRecipients(raw?: string | null): CustomRecipient[] {
  * [
  *   {
  *     "name": "Juily Gite",
- *     "email": "juily@studioincubator.com",
+ *     "email": "hello@contagion.co.in",
  *     "role": "Faculty Lead",
  *     "company": "Google",
  *     "discount": "20%",
@@ -380,7 +380,7 @@ export function getSampleJsonTemplateContent(): string {
     [
       {
         name: 'Juily Gite',
-        email: 'juily@studioincubator.com',
+        email: 'hello@contagion.co.in',
         role: 'Faculty Lead',
         cohort_name: 'Cohort 1',
         city: 'Pune',
@@ -418,7 +418,7 @@ export function getSampleJsonTemplateContent(): string {
 export function getSampleCsvTemplateContent(): string {
   return [
     'Full Name,Email Address,Role,Company,City,Discount',
-    'Juily Gite,juily@studioincubator.com,Faculty Lead,Studio Incubator,Pune,None',
+    'Juily Gite,hello@contagion.co.in,Faculty Lead,Contagion,Pune,None',
     'Sameer Joshi,sameer.joshi@example.com,Design Lead,Thoughtworks,Mumbai,10%',
     'Priya Patil,priya.patil@example.com,Product Designer,Freelance,Bengaluru,15%',
     ',advisor@partner.com,Advisory Board,Agency.io,Remote,None',

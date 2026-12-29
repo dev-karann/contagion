@@ -87,7 +87,7 @@ export async function computeAiSeoOverview(): Promise<{
 
       const keyQueries = [
         `what is ${p.slug.replace(/-/g, ' ')}`,
-        `${p.title} pune studio incubator`,
+        `${p.title} pune contagion`,
         `ai design ${p.categorySlug}`,
       ]
 
@@ -135,7 +135,7 @@ export async function computeAiSeoOverview(): Promise<{
         hasAnswerableHeading: true,
         hasProgrammeCta: true,
         wordCount: 800,
-        keyQueries: targetQueries.length > 0 ? targetQueries : [`studio incubator ${page.pageName.toLowerCase()}`],
+        keyQueries: targetQueries.length > 0 ? targetQueries : [`contagion ${page.pageName.toLowerCase()}`],
       })
     }
 
@@ -297,7 +297,7 @@ export async function computeAiSeoOverview(): Promise<{
         ogImage: post.featuredImage,
         suggestedTitle:
           titleLen < 30 || titleLen > 65
-            ? `${title.substring(0, 48)} | Studio Incubator Pune`
+            ? `${title.substring(0, 48)} | Contagion Pune`
             : undefined,
         suggestedDescription:
           descLen < 110 || descLen > 165
@@ -403,11 +403,11 @@ export async function runBatchSyncBlogSchemas(): Promise<{
         author: {
           '@type': 'Person',
           name: post.authorName || 'Juily Gite',
-          jobTitle: post.authorRole || 'Founder, Studio Incubator',
+          jobTitle: post.authorRole || 'Founder, Contagion',
         },
         publisher: {
           '@type': 'EducationalOrganization',
-          name: 'Studio Incubator',
+          name: 'Contagion',
           url: siteUrl,
           logo: `${siteUrl}/studio-incubator-logo-navy.png`,
         },

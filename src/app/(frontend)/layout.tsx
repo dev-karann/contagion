@@ -1,4 +1,5 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import Script from 'next/script'
 import localFont from 'next/font/local'
 import Navbar from '@/components/layout/Navbar'
@@ -18,7 +19,7 @@ import { MaintenanceNoticeRenderer } from '@/components/maintenance/MaintenanceN
 import { getCookieSettingsAction } from '@/app/(admin)/_actions/cookieActions'
 import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner'
 import { AttributionTracker } from '@/components/analytics/AttributionTracker'
-import { setCdnConfig } from '@/lib/cdn'
+import { setCdnConfig, resolveServerAsset } from '@/lib/cdn'
 import './styles.css'
 
 const lemon = localFont({
@@ -78,9 +79,20 @@ const poppins = localFont({
   display: 'swap',
 })
 
-export const metadata = {
-  title: 'Contagion',
-  description: 'Contagion',
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getCampusSettingsAction().catch(() => null)
+  const rawFavicon = settings?.faviconUrl?.trim()
+  const favicon = rawFavicon ? await resolveServerAsset(rawFavicon) : '/favicon.ico'
+
+  return {
+    title: settings?.instituteLegalName?.trim() || 'Contagion',
+    description: settings?.tagline?.trim() || 'Contagion',
+    icons: {
+      icon: favicon,
+      shortcut: favicon,
+      apple: favicon,
+    },
+  }
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {

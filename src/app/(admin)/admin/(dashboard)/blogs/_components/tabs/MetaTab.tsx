@@ -701,7 +701,7 @@ export const MetaTab: React.FC<MetaTabProps> = ({
                 ✓ Automatic 301 Redirect Protection
               </span>
               <p>
-                Studio Incubator will automatically create a permanent 301 redirect from{' '}
+                Contagion will automatically create a permanent 301 redirect from{' '}
                 <code className="font-mono font-bold">/post/{slug}</code> to your new slug when you save, so existing bookmarks and search engine rankings will not break.
               </p>
             </div>

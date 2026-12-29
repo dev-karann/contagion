@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: EditBlogPageProps): Promise<M
   }
 
   return {
-    title: `${postTitle} | Blog CMS | Studio Incubator Admin`,
+    title: `${postTitle} | Blog CMS | Contagion Admin`,
   }
 }
 

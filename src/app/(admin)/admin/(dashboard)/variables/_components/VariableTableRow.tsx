@@ -92,7 +92,7 @@ export const VariableTableRow: React.FC<VariableTableRowProps> = ({
     if (isSaving) return
     let valToSave = editValue.trim()
     if (isUrl && valToSave.startsWith('/') && !valToSave.startsWith('//')) {
-      valToSave = `https://www.studioincubator.com${valToSave}`
+      valToSave = `https://contagion.co.in${valToSave}`
       setEditValue(valToSave)
     }
     setIsSaving(true)

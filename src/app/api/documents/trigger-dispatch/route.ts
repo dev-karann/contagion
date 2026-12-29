@@ -95,7 +95,7 @@ function respond(req: NextRequest, data: Record<string, unknown>, status = 200) 
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>${isSuccess ? 'Dispatch Triggered' : 'Dispatch Failed'} — Studio Incubator</title>
+  <title>${isSuccess ? 'Dispatch Triggered' : 'Dispatch Failed'} — Contagion</title>
   <style>
     body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #f4f4f4; color: #132855; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
     .card { max-width: 540px; width: 90%; background: #ffffff; border-radius: 24px; border: 1px solid #e2e8f0; padding: 36px 32px; box-shadow: 0 20px 40px -10px rgba(19,40,85,0.12); text-align: left; }
@@ -139,7 +139,7 @@ function respond(req: NextRequest, data: Record<string, unknown>, status = 200) 
     </div>
 
     <div class="footer">
-      Studio Incubator Dispatch Webhook &bull; Shivajinagar, Pune
+      Contagion Dispatch Webhook &bull; Shivajinagar, Pune
     </div>
   </div>
 </body>

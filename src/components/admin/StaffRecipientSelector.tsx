@@ -22,9 +22,9 @@ export interface AdminUserOption {
 }
 
 export interface StaffRecipientSelectorProps {
-  value: string // Comma-separated list of emails e.g. "hello@studioincubator.com, admissions@studioincubator.com"
+  value: string // Comma-separated list of emails e.g. "hello@contagion.co.in, hello@contagion.co.in"
   onChange: (value: string) => void
-  defaultSupportEmail?: string // From Settings e.g. "hello@studioincubator.com"
+  defaultSupportEmail?: string // From Settings e.g. "hello@contagion.co.in"
   adminUsersList?: AdminUserOption[]
   label?: string
   className?: string
@@ -33,7 +33,7 @@ export interface StaffRecipientSelectorProps {
 export const StaffRecipientSelector: React.FC<StaffRecipientSelectorProps> = ({
   value = '',
   onChange,
-  defaultSupportEmail = 'hello@studioincubator.com',
+  defaultSupportEmail = 'hello@contagion.co.in',
   adminUsersList = [],
   label = 'Staff Recipient Email(s)',
   className = '',

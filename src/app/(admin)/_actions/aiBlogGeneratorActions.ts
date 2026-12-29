@@ -19,7 +19,7 @@ export interface GenerateArticleInput {
 }
 
 /**
- * Synthesizes a structured article adhering 100% to the Studio Incubator 13-point design contract.
+ * Synthesizes a structured article adhering 100% to the Contagion 13-point design contract.
  */
 export async function generateAiArticleDraftAction(input: GenerateArticleInput) {
   try {
@@ -69,7 +69,7 @@ export async function generateAiArticleDraftAction(input: GenerateArticleInput) 
     // Build Section 3: Callout Card to Studio Programme
     let section3 = ''
     if (input.includeCalloutCard !== false) {
-      section3 = `## Building agents that survive production\n\nDesigning these interactions cannot be learned from slide decks or static mockups. You have to build real agents, watch them fail on edge cases, and tune their decision boundaries.\n\n[[block:callout variant="white" overline="If you learn better by doing" title="This is the kind of thing we build in the studio." ctaText="See how the studio works" ctaHref="/ai-programme" imageSrc="${featuredImage}" imageAlt="Studio Incubator, Pune"]]\nTwelve weeks in Pune, in small pods, with Juily and JB in the room. No coding needed to start.\n[[/block]]`
+      section3 = `## Building agents that survive production\n\nDesigning these interactions cannot be learned from slide decks or static mockups. You have to build real agents, watch them fail on edge cases, and tune their decision boundaries.\n\n[[block:callout variant="white" overline="If you learn better by doing" title="This is the kind of thing we build in the studio." ctaText="See how the studio works" ctaHref="/ai-programme" imageSrc="${featuredImage}" imageAlt="Contagion, Pune"]]\nTwelve weeks in Pune, in small pods, with Juily and JB in the room. No coding needed to start.\n[[/block]]`
     }
 
     // Build Section 4: Key Takeaways
@@ -108,7 +108,7 @@ export async function generateAiArticleDraftAction(input: GenerateArticleInput) 
       },
       {
         question: 'Where can I practise building these systems in person?',
-        answer: 'Studio Incubator runs 12-week intensive cohorts in Pune where participants build and stress-test autonomous systems with hands-on faculty guidance.',
+        answer: 'Contagion runs 12-week intensive cohorts in Pune where participants build and stress-test autonomous systems with hands-on faculty guidance.',
       },
     ]
 
@@ -122,7 +122,7 @@ export async function generateAiArticleDraftAction(input: GenerateArticleInput) 
         inShortText,
         contentMarkdown,
         featuredImage,
-        featuredImageAlt: `${title} - Studio Incubator`,
+        featuredImageAlt: `${title} - Contagion`,
         faqs,
         tags: ['Agentic AI', 'AI product design', 'For designers'],
         authorUserId: author.authorUserId || undefined,

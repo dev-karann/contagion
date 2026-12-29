@@ -43,13 +43,13 @@ export interface EmailBlastManagerProps {
 const DEFAULT_ANNOUNCEMENT_CONTENT = `
 <p>Hello {{first_name}},</p>
 
-<p>We are reaching out to share an important announcement regarding your application and upcoming milestone dates for Studio Incubator Cohort 1.</p>
+<p>We are reaching out to share an important announcement regarding your application and upcoming milestone dates for Contagion Cohort 1.</p>
 
 <p>Please check your student account portal for your latest milestone credits and schedule details: <a href="{{portal_url}}">{{portal_url}}</a>.</p>
 
 <p>If you have any questions, our admissions desk is open Monday to Friday (9:00 am to 4:00 pm) at <strong>{{studio_phone}}</strong>.</p>
 
-<p>Warm regards,<br/><strong>Admissions & Mentorship Team</strong><br/>Studio Incubator Pune</p>
+<p>Warm regards,<br/><strong>Admissions & Mentorship Team</strong><br/>Contagion Pune</p>
 `.trim()
 
 export function EmailBlastManager({

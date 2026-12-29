@@ -269,7 +269,7 @@ export async function GET(
       })
     }
 
-    // Default: Render the Studio Incubator Secure Canvas Document Reader with right-click protection & security headers
+    // Default: Render the Contagion Secure Canvas Document Reader with right-click protection & security headers
     return new NextResponse(
       renderSecureDocumentPage({
         documentTitle: docTitle,

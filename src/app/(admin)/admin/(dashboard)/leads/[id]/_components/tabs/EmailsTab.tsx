@@ -368,8 +368,8 @@ export function EmailsTab({
               onChangeHtml={setAdminBody}
               subject={adminSubject}
               recipientName="Admissions Team"
-              recipientEmail="hello@studioincubator.com"
-              senderLine="Studio Incubator Gateway <system@studioincubator.com>"
+              recipientEmail="hello@contagion.co.in"
+              senderLine="Contagion Gateway <hello@contagion.co.in>"
               allowedVariables={submissionTags}
               sampleOverrides={{
                 name: 'Aarav Sharma',

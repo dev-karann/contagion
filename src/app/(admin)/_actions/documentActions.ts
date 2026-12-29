@@ -452,21 +452,21 @@ export async function dispatchDocumentLinkAction(
       process.env.NEXT_PUBLIC_SERVER_URL ||
       process.env.NEXT_PUBLIC_APP_URL ||
       process.env.APP_URL ||
-      'https://www.studioincubator.com'
+      'https://contagion.co.in'
     ).replace(/\/$/, '')
     const downloadUrl = `${baseUrl}/d/${link.token}`
 
     const channel = params.channel || 'email'
     const recipientName = link.recipientName || 'Candidate'
     const firstName = recipientName ? recipientName.split(' ')[0] : 'Candidate'
-    const docTitle = doc.title || 'Studio Incubator Programme Guide'
+    const docTitle = doc.title || 'Contagion Programme Guide'
 
     // 1. Send Outbound Email if channel is email
     if (channel === 'email') {
       const settings = await fetchInternalCampusSettings().catch(() => null)
-      const studioName = settings?.instituteLegalName || 'Studio Incubator'
+      const studioName = settings?.instituteLegalName || 'Contagion'
       const studioPhone = settings?.deskPhone || '+91 91729 11988'
-      const supportEmail = settings?.supportEmail || 'hello@studioincubator.com'
+      const supportEmail = settings?.supportEmail || 'hello@contagion.co.in'
 
       // Check if a customizable template exists in custom_email_templates:
       // Priority 1: Document-specific template (e.g. `${link.documentSlug}_dispatch`)
@@ -552,7 +552,7 @@ export async function dispatchDocumentLinkAction(
             </p>
             <p style="margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: #132855; font-weight: 700;">
               Warm regards,<br/>
-              <span style="font-weight: 500; color: #4b5563;">Juily &amp; JB — Founders, Studio Incubator</span>
+              <span style="font-weight: 500; color: #4b5563;">Juily &amp; JB — Founders, Contagion</span>
             </p>
           </div>
           <div style="background: #f8fafc; padding: 20px 32px; border-top: 1px solid #e8effb; font-size: 12px; line-height: 1.5; color: #7f8699;">
@@ -562,7 +562,7 @@ export async function dispatchDocumentLinkAction(
         </div>
       `
 
-        emailText = `Here is your AI Programme Guide, ${recipientName}.\n\nDownload Link (Valid for 7 days):\n${downloadUrl}\n\nWarm regards,\nJuily & JB\nFounders, Studio Incubator`
+        emailText = `Here is your AI Programme Guide, ${recipientName}.\n\nDownload Link (Valid for 7 days):\n${downloadUrl}\n\nWarm regards,\nJuily & JB\nFounders, Contagion`
       }
 
       await sendOutboundEmail({

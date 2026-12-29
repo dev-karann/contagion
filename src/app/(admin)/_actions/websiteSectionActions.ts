@@ -64,7 +64,7 @@ function getDefaultSectionData(id: WebsiteSectionType): WebsiteSectionData {
     const defaultReviews = [
       {
         id: 'tanvi',
-        quote: 'I completed my UI/UX course with Studio Incubator, and it was a great experience.',
+        quote: 'I completed my UI/UX course with Contagion, and it was a great experience.',
         author: 'Tanvi',
         role: 'UI/UX alumni',
         source: 'Google',
@@ -74,7 +74,7 @@ function getDefaultSectionData(id: WebsiteSectionType): WebsiteSectionData {
       {
         id: 'govind',
         quote:
-          "I came to know about Studio incubator through Google and after getting feedback from alumni i decided to join them. I come from civil engineering background and didn't knew much about the UI/UX design . But after enrolling myself into the UI/UX design course i learned lot about it and was also able make my own portfolio Thanks to studio incubator mentors because of them I was able to crack into the industry and get a job",
+          "I came to know about Studio incubator through Google and after getting feedback from alumni i decided to join them. I come from civil engineering background and didn't knew much about the UI/UX design . But after enrolling myself into the UI/UX design course i learned lot about it and was also able make my own portfolio Thanks to contagion mentors because of them I was able to crack into the industry and get a job",
         author: 'Govind',
         role: 'UI/UX alumni',
         source: 'Google',
@@ -84,7 +84,7 @@ function getDefaultSectionData(id: WebsiteSectionType): WebsiteSectionData {
       {
         id: 'sharanya',
         quote:
-          'I had a great experience with Studio Incubator. I took the course on UX/UI design and they explained design thinking with presentations, workshops and activities. It’s a very hands on learning experience with studio incubator and they encourage and facilitate students to stay engaged throughout the course. We also had technical classes on photoshop, illustrator, Adobe XD with assignments. There is one main project we work on, which is broken down into smaller assignments! They provide assistance right from the initial stages of the class to guiding while finalizing the portfolio! They also provide placements, which as a fresher, can be quite difficult on your own! Overall a great experience with studio Incubator’s UX/UI course! I’d suggest it to anyone interested in this field!',
+          'I had a great experience with Contagion. I took the course on UX/UI design and they explained design thinking with presentations, workshops and activities. It’s a very hands on learning experience with contagion and they encourage and facilitate students to stay engaged throughout the course. We also had technical classes on photoshop, illustrator, Adobe XD with assignments. There is one main project we work on, which is broken down into smaller assignments! They provide assistance right from the initial stages of the class to guiding while finalizing the portfolio! They also provide placements, which as a fresher, can be quite difficult on your own! Overall a great experience with studio Incubator’s UX/UI course! I’d suggest it to anyone interested in this field!',
         author: 'Sharanya',
         role: 'UI/UX alumni',
         source: 'Google',
@@ -94,7 +94,7 @@ function getDefaultSectionData(id: WebsiteSectionType): WebsiteSectionData {
       {
         id: 'avanti',
         quote:
-          'Studio Incubator was an amazing place to learn UI/UX from scratch to a project of your own. I cant wait to apply all the new learnings and skill sets that I acquired here in my professional life. The instructors have been really helpful and patient throughout the process. I thoroughly enjoyed the 3 months of training.',
+          'Contagion was an amazing place to learn UI/UX from scratch to a project of your own. I cant wait to apply all the new learnings and skill sets that I acquired here in my professional life. The instructors have been really helpful and patient throughout the process. I thoroughly enjoyed the 3 months of training.',
         author: 'Avanti',
         role: 'UI/UX alumni',
         source: 'Google',

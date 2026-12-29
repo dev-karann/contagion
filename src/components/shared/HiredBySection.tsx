@@ -53,7 +53,7 @@ export const HiredBySection: React.FC<HiredBySectionProps> = ({
       Our students have been hired by <span className="grey">teams like these.</span>
     </>
   ),
-  subtitle = 'Studio Incubator UI/UX alumni, since 2015. Past record is no guarantee of future prospects.',
+  subtitle = 'Contagion UI/UX alumni, since 2015. Past record is no guarantee of future prospects.',
   items,
   row1Logos = DEFAULT_ROW_1_LOGOS,
   row2Logos = DEFAULT_ROW_2_LOGOS,
@@ -87,7 +87,7 @@ export const HiredBySection: React.FC<HiredBySectionProps> = ({
       </div>
 
       {/* Logos Tickers Container */}
-      <div role="region" aria-label="Companies that have hired Studio Incubator alumni">
+      <div role="region" aria-label="Companies that have hired Contagion alumni">
         {/* Row 1: Forward Marquee */}
         <div className={styles.lgRow}>
           <div className={styles.logosTrack}>

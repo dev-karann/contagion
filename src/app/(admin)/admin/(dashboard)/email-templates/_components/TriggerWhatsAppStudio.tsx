@@ -60,15 +60,15 @@ const SAMPLE_WHATSAPP_VARIABLES: Record<string, string> = {
   programme_start: '15 Jan 2027',
   balance_due_date: '7 Jan 2027',
   cohort_balance_due_date: '7 Jan 2027',
-  portal_url: 'https://www.studioincubator.com/account',
-  assessment_url: 'https://www.studioincubator.com/account/assessment',
-  login_url: 'https://www.studioincubator.com/log-in',
-  booking_url: 'https://www.studioincubator.com/book-a-session',
-  programme_url: 'https://www.studioincubator.com/ai-programme',
+  portal_url: 'https://contagion.co.in/account',
+  assessment_url: 'https://contagion.co.in/account/assessment',
+  login_url: 'https://contagion.co.in/log-in',
+  booking_url: 'https://contagion.co.in/book-a-session',
+  programme_url: 'https://contagion.co.in/ai-programme',
   studio_phone: '+91 70305 08811',
   studio_whatsapp: '+91 70305 08822',
-  studio_email: 'hello@studioincubator.com',
-  support_email: 'hello@studioincubator.com',
+  studio_email: 'hello@contagion.co.in',
+  support_email: 'hello@contagion.co.in',
   studio_hours: 'Monday to Friday, 8:00 am to 5:00 pm',
   studio_address: '101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005',
   maps_url: 'https://maps.google.com/?q=Studio+Incubator',
@@ -224,7 +224,7 @@ export const TriggerWhatsAppStudio: React.FC<TriggerWhatsAppStudioProps> = ({
                 </div>
                 <div>
                   <div className="text-xs font-bold text-slate-800 leading-tight">
-                    Studio Incubator
+                    Contagion
                   </div>
                   <div className="text-2xs text-emerald-600 font-medium">Official Account</div>
                 </div>

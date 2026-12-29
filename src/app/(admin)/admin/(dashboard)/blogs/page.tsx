@@ -8,7 +8,7 @@ import BlogListClient from './_components/BlogListClient'
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
-  title: 'Blog & Guides CMS | Studio Incubator',
+  title: 'Blog & Guides CMS | Contagion',
   description: 'Manage articles, editorial guides, author metadata, and interactive component blocks.',
 }
 

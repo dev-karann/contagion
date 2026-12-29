@@ -392,7 +392,7 @@ export const BlogPreviewPane: React.FC<BlogPreviewPaneProps> = ({
               leftSidebar={
                 <BlogLeftSidebar
                   tocItems={liveTocItems}
-                  shareTitle={`${title || 'Article'} | Studio Incubator`}
+                  shareTitle={`${title || 'Article'} | Contagion`}
                   shareUrl={slug ? `${getSiteBaseUrl()}/post/${slug}` : undefined}
                 />
               }

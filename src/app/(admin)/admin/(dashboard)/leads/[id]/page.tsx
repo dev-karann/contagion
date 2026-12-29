@@ -50,19 +50,19 @@ export default async function FormDetailPage({ params }: PageProps) {
       ],
       clientTemplate: {
         enabled: true,
-        subject: 'Thank you for contacting Studio Incubator, {{name}}',
-        body: 'Hi {{name}},\n\nThank you for reaching out to Studio Incubator. We have received your submission and our team will get in touch shortly.\n\nWarm regards,\nJuily & JB\nFounders, Studio Incubator',
+        subject: 'Thank you for contacting Contagion, {{name}}',
+        body: 'Hi {{name}},\n\nThank you for reaching out to Contagion. We have received your submission and our team will get in touch shortly.\n\nWarm regards,\nJuily & JB\nFounders, Contagion',
       },
       adminTemplate: {
         enabled: true,
-        targetRecipient: 'admissions@studioincubator.com',
+        targetRecipient: 'hello@contagion.co.in',
         subject: '[New Submission] {{name}} submitted New Form',
         body: 'New form submission received:\n\nName: {{name}}\nEmail: {{email}}\nMessage: {{message}}',
       },
       notifications: {
         enabled: false,
         emailNotificationsEnabled: true,
-        adminRecipients: 'admissions@studioincubator.com',
+        adminRecipients: 'hello@contagion.co.in',
         clientAutoReplyEnabled: true,
         webhookEnabled: false,
         webhookUrl: '',

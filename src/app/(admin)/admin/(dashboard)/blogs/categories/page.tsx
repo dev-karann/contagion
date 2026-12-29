@@ -5,7 +5,7 @@ import CategoryManagerClient from './_components/CategoryManagerClient'
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
-  title: 'Blog Categories & Hierarchy | Studio Incubator Admin',
+  title: 'Blog Categories & Hierarchy | Contagion Admin',
   description: 'Manage article categories, hierarchical parent topics, slugs, descriptions, and sort orders.',
 }
 

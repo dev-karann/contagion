@@ -7,7 +7,7 @@ import { getBlogLiveVariablesAction } from '@/app/(admin)/_actions/blogVariableA
 import ComponentManagerClient from './_components/ComponentManagerClient'
 
 export const metadata: Metadata = {
-  title: 'Blog Components & Reusable Blocks | Studio Incubator Admin',
+  title: 'Blog Components & Reusable Blocks | Contagion Admin',
 }
 
 export const dynamic = 'force-dynamic'

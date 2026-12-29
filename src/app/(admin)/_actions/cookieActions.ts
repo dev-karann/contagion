@@ -26,7 +26,7 @@ const DEFAULT_SETTINGS_FALLBACK: CookieConsentSetting = {
   layoutPosition: 'bottom_right',
   isFloating: true,
   themeMode: 'canvas',
-  title: 'Welcome to Studio Incubator!',
+  title: 'Welcome to Contagion!',
   badgeText: 'Privacy First',
   description:
     'We use cookies to ensure you get the best Experience on our website.',
@@ -173,7 +173,7 @@ export async function resetCookieSettingsAction(): Promise<CookieSettingsResult>
         layoutPosition: 'bottom_right',
         isFloating: true,
         themeMode: 'canvas',
-        title: 'Welcome to Studio Incubator!',
+        title: 'Welcome to Contagion!',
         badgeText: 'Privacy First',
         description:
           'We use cookies to ensure you get the best Experience on our website.',

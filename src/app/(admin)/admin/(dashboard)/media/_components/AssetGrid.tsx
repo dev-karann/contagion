@@ -98,7 +98,7 @@ export const AssetGrid: React.FC<AssetGridProps> = ({
     if (
       cleanUrl &&
       !cleanUrl.startsWith('/') &&
-      (cleanUrl.includes('studioincubator.com') || cleanUrl.includes('r2.dev'))
+      (cleanUrl.includes('contagion.co.in') || cleanUrl.includes('r2.dev'))
     ) {
       return `https://${cleanUrl.replace(/^\/+/, '')}`
     }
@@ -292,7 +292,7 @@ export const AssetGrid: React.FC<AssetGridProps> = ({
                   {formatBadge}
                 </span>
                 {asset.publicUrl?.startsWith('http') ||
-                asset.publicUrl?.includes('studioincubator.com') ||
+                asset.publicUrl?.includes('contagion.co.in') ||
                 asset.publicUrl?.includes('r2.dev') ? (
                   <span className="font-mono text-3xs font-bold px-1.5 py-0.5 rounded bg-blue-600/90 text-white backdrop-blur-xs shadow-2xs">
                     ☁️ R2

@@ -1,7 +1,7 @@
 /**
  * 1-Click Multi-Format External AI Ingestion Parser
  * Accepts complete structured JSON, Markdown with YAML frontmatter, or HTML.
- * Extracts ALL Studio Incubator Blog CMS fields, visibility toggles, Pre-Text, In-Short,
+ * Extracts ALL Contagion Blog CMS fields, visibility toggles, Pre-Text, In-Short,
  * Featured Image controls, FAQs, SEO metadata, and Sidebar Cohort CTA overrides.
  */
 

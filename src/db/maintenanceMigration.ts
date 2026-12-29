@@ -11,11 +11,11 @@ const DEFAULT_COMING_SOON_HTML = `<div style="min-height: 100vh; background: #08
   </h1>
   
   <p style="font-size: 16px; color: #9fb0cc; max-width: 600px; line-height: 1.6; margin: 0 0 36px;">
-    Studio Incubator's 12-week intensive programme in Shivajinagar. We are currently performing scheduled platform upgrades and onboarding Cohort 1 candidates.
+    Contagion's 12-week intensive programme in Shivajinagar. We are currently performing scheduled platform upgrades and onboarding Cohort 1 candidates.
   </p>
   
   <div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;">
-    <a href="mailto:hello@studioincubator.com" style="display: inline-flex; align-items: center; gap: 8px; background: #fffc6a; color: #132855; font-weight: 700; font-size: 14px; padding: 13px 26px; border-radius: 12px; text-decoration: none;">
+    <a href="mailto:hello@contagion.co.in" style="display: inline-flex; align-items: center; gap: 8px; background: #fffc6a; color: #132855; font-weight: 700; font-size: 14px; padding: 13px 26px; border-radius: 12px; text-decoration: none;">
       Contact Admissions Desk &rarr;
     </a>
     <a href="tel:+917030508811" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #ffffff; font-weight: 600; font-size: 14px; padding: 13px 26px; border-radius: 12px; text-decoration: none;">
@@ -24,7 +24,7 @@ const DEFAULT_COMING_SOON_HTML = `<div style="min-height: 100vh; background: #08
   </div>
   
   <p style="margin-top: 48px; font-size: 12px; color: #5a6178; font-family: 'DM Mono', monospace;">
-    Shivajinagar, Pune 411005 &bull; Studio Incubator &bull; Qquench Learning Studio
+    Shivajinagar, Pune 411005 &bull; Contagion &bull; Qquench Learning Studio
   </p>
 </div>`
 

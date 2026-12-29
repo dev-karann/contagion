@@ -87,15 +87,15 @@ export async function getGlobalSeoSettingsAction(): Promise<SeoGlobalSettingsDat
     // Default fallback
     return {
       id: 1,
-      siteName: 'Studio Incubator',
+      siteName: 'Contagion',
       tagline: 'AI Product Design & Agentic AI Institute',
       titleSeparator: '|',
-      defaultTitleTemplate: '%s | Studio Incubator Pune',
+      defaultTitleTemplate: '%s | Contagion Pune',
       defaultDescription:
         '12-week AI Product Design and Agentic AI course in Shivajinagar, Pune. Agents, RAG, automation, governance. No coding. Build and defend real AI products.',
       defaultOgImage: '',
-      defaultCanonicalBase: 'https://www.studioincubator.com',
-      twitterHandle: '@StudioIncubator',
+      defaultCanonicalBase: 'https://contagion.co.in',
+      twitterHandle: '@Contagion',
       twitterCardType: 'summary_large_image',
       gtmContainerId: '',
       ga4MeasurementId: '',
@@ -117,21 +117,21 @@ export async function getGlobalSeoSettingsAction(): Promise<SeoGlobalSettingsDat
       customLlmsTxt: '',
       discourageSearchEngines: true,
       llmsSiteSummary:
-        'Studio Incubator is an in-person design and AI learning studio in Shivajinagar, Pune offering a 12-week intensive programme in AI Product Design and Agentic AI. No coding is required.',
+        'Contagion is an in-person design and AI learning studio in Shivajinagar, Pune offering a 12-week intensive programme in AI Product Design and Agentic AI. No coding is required.',
       updatedAt: new Date().toISOString(),
     }
   } catch (err) {
     console.warn('[SEO] Failed to fetch global settings:', err)
     return {
       id: 1,
-      siteName: 'Studio Incubator',
+      siteName: 'Contagion',
       tagline: 'AI Product Design & Agentic AI Institute',
       titleSeparator: '|',
-      defaultTitleTemplate: '%s | Studio Incubator Pune',
+      defaultTitleTemplate: '%s | Contagion Pune',
       defaultDescription: '12-week AI Product Design and Agentic AI course in Shivajinagar, Pune.',
       defaultOgImage: '',
-      defaultCanonicalBase: 'https://www.studioincubator.com',
-      twitterHandle: '@StudioIncubator',
+      defaultCanonicalBase: 'https://contagion.co.in',
+      twitterHandle: '@Contagion',
       twitterCardType: 'summary_large_image',
       gtmContainerId: '',
       ga4MeasurementId: '',
@@ -144,7 +144,7 @@ export async function getGlobalSeoSettingsAction(): Promise<SeoGlobalSettingsDat
       customRobotsTxt: '',
       customLlmsTxt: '',
       discourageSearchEngines: true,
-      llmsSiteSummary: 'Studio Incubator in Pune.',
+      llmsSiteSummary: 'Contagion in Pune.',
       updatedAt: new Date().toISOString(),
     }
   }

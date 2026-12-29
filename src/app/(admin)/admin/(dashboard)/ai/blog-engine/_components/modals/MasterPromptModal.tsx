@@ -50,7 +50,7 @@ When generating output for **1-Click AI Import** (rather than calling \`create_b
   "faqs": [
     { "question": "Question 1?", "answer": "Practical studio-led answer." }
   ],
-  "metaTitle": "SEO Title | Studio Incubator",
+  "metaTitle": "SEO Title | Contagion",
   "metaDescription": "120-155 char Google/OG summary description.",
   "keywords": "Agentic AI, AI Product Design, UI UX Pune",
   "sidebarCohortOverride": { "hide": false }
@@ -128,7 +128,7 @@ export function MasterPromptModal({
       sections.push(
         `---
 
-### LIVE WORKSPACE CONTEXT (Synced from Studio Incubator Database)
+### LIVE WORKSPACE CONTEXT (Synced from Contagion Database)
 - **Allowed Category Slugs**:
 ${catLines}
 - **Registered Content Blocks**:

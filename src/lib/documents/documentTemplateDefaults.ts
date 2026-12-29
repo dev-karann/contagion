@@ -45,7 +45,7 @@ export const DEFAULT_DOCUMENT_ADMIN_SUBJECT = '[Document Download Alert] {{recip
 
 export const DEFAULT_DOCUMENT_ADMIN_HTML = `<!doctype html><html><body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #132855; background: #ffffff;">
   <div style="background: #132855; padding: 20px 24px; border-radius: 12px 12px 0 0; border-bottom: 3px solid #fffc6a;">
-    <span style="font-size: 16px; font-weight: 800; color: #ffffff;">Studio Incubator Admissions</span>
+    <span style="font-size: 16px; font-weight: 800; color: #ffffff;">Contagion Admissions</span>
     <span style="font-size: 11px; font-weight: 700; color: #fffc6a; background: rgba(255,252,106,0.15); padding: 3px 8px; border-radius: 4px; margin-left: 10px; text-transform: uppercase;">Document Access Notice</span>
   </div>
   <div style="padding: 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px; color: #334155; font-size: 14px; line-height: 1.6;">
@@ -67,7 +67,7 @@ export const DEFAULT_DOCUMENT_ADMIN_HTML = `<!doctype html><html><body style="fo
   </div>
 </body></html>`
 
-export const DEFAULT_DOCUMENT_CANDIDATE_WA = `Hi {{first_name}} 👋 Here is your secure copy of *{{document_title}}* from Studio Incubator:
+export const DEFAULT_DOCUMENT_CANDIDATE_WA = `Hi {{first_name}} 👋 Here is your secure copy of *{{document_title}}* from Contagion:
 
 📥 Download PDF: {{download_url}}
 📖 Read Online: {{view_url}}
@@ -77,7 +77,7 @@ export const DEFAULT_DOCUMENT_CANDIDATE_WA = `Hi {{first_name}} 👋 Here is you
 Feel free to reply here if you have any questions about curriculum or admissions!
 
 Warm regards,
-*Studio Incubator Admissions Team*`
+*Contagion Admissions Team*`
 
 export const DEFAULT_DOCUMENT_ADMIN_WA = `🔔 *New Document Download Alert*
 

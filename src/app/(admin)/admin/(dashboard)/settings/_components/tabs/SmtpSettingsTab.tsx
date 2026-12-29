@@ -286,7 +286,7 @@ export const SmtpSettingsTab: React.FC<SmtpSettingsTabProps> = ({
               </label>
               <div className="p-3 rounded-xl border border-[var(--line-2)] bg-[var(--canvas-subtle)] text-2xs font-mono text-[var(--ink)] leading-relaxed overflow-x-auto">
                 <code>
-                  &#123;&nbsp;&quot;event&quot;: &quot;email.send&quot;, &quot;to&quot;: &quot;candidate@example.com&quot;, &quot;fromName&quot;: &quot;Studio Incubator Admissions&quot;, &quot;fromEmail&quot;: &quot;admissions@studioincubator.com&quot;, &quot;subject&quot;: &quot;...&quot;, &quot;text&quot;: &quot;...&quot;, &quot;html&quot;: &quot;&lt;div&gt;...&lt;/div&gt;&quot;, &quot;timestamp&quot;: &quot;2026-11-02T...&quot;&nbsp;&#125;
+                  &#123;&nbsp;&quot;event&quot;: &quot;email.send&quot;, &quot;to&quot;: &quot;candidate@example.com&quot;, &quot;fromName&quot;: &quot;Contagion Admissions&quot;, &quot;fromEmail&quot;: &quot;hello@contagion.co.in&quot;, &quot;subject&quot;: &quot;...&quot;, &quot;text&quot;: &quot;...&quot;, &quot;html&quot;: &quot;&lt;div&gt;...&lt;/div&gt;&quot;, &quot;timestamp&quot;: &quot;2026-11-02T...&quot;&nbsp;&#125;
                 </code>
               </div>
             </div>
@@ -311,7 +311,7 @@ export const SmtpSettingsTab: React.FC<SmtpSettingsTabProps> = ({
               disabled={!isEditMode}
               value={formData.smtpFromName}
               onChange={(e) => setFormData({ ...formData, smtpFromName: e.target.value })}
-              placeholder="Studio Incubator Admissions"
+              placeholder="Contagion Admissions"
               className="w-full px-3.5 py-2 rounded-lg border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] disabled:bg-[var(--canvas-subtle)]"
             />
           </div>
@@ -325,7 +325,7 @@ export const SmtpSettingsTab: React.FC<SmtpSettingsTabProps> = ({
               disabled={!isEditMode}
               value={formData.smtpFromEmail}
               onChange={(e) => setFormData({ ...formData, smtpFromEmail: e.target.value })}
-              placeholder="admissions@studioincubator.com"
+              placeholder="hello@contagion.co.in"
               className="w-full px-3.5 py-2 rounded-lg border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] disabled:bg-[var(--canvas-subtle)]"
             />
           </div>

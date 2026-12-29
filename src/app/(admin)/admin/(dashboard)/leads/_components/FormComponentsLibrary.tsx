@@ -627,7 +627,7 @@ export const FormComponentsLibrary: React.FC = () => {
                 checked={checkboxVal}
                 onChange={(e) => setCheckboxVal(e.target.checked)}
                 label="I agree to admission evaluation terms"
-                description="Studio Incubator does not send spam or share applicant details."
+                description="Contagion does not send spam or share applicant details."
               />
               <div className="text-[11px] text-fg-3 flex items-center justify-between pt-1 border-t border-slate-100">
                 <span>Electric yellow indicator tick</span>

@@ -5,7 +5,7 @@ import WebsiteSectionsClient from './_components/WebsiteSectionsClient'
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
-  title: 'Website Sections | Studio Incubator Admin',
+  title: 'Website Sections | Contagion Admin',
   description: 'Manage logos, testimonials, and studio photos on marketing pages.',
 }
 

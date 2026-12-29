@@ -158,7 +158,7 @@ export const AssetDetailSheet: React.FC<AssetDetailSheetProps> = ({
   const isCloudflareDomain = Boolean(
     cleanPublicUrl &&
       !cleanPublicUrl.startsWith('/') &&
-      (cleanPublicUrl.includes('studioincubator.com') || cleanPublicUrl.includes('r2.dev'))
+      (cleanPublicUrl.includes('contagion.co.in') || cleanPublicUrl.includes('r2.dev'))
   )
 
   const cleanDomainUrl = (domain: string, key: string) => {

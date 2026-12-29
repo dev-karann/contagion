@@ -37,7 +37,7 @@ const sizeClasses: Record<DrawerSize, string> = {
 
 /**
  * Reusable slide-over Drawer component with portal mounting, body scroll locking,
- * keyboard accessibility, and Studio Incubator design system styling.
+ * keyboard accessibility, and Contagion design system styling.
  */
 export const Drawer: React.FC<DrawerProps> = ({
   isOpen,

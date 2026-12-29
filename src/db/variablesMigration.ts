@@ -106,12 +106,12 @@ export async function ensureGlobalVariablesSchema(sql: Sql): Promise<void> {
     // Standardize any relative URLs in existing rows to full canonical URLs
     await sql`
       UPDATE custom_global_variables
-      SET value = 'https://www.studioincubator.com' || value
+      SET value = 'https://contagion.co.in' || value
       WHERE value LIKE '/%' AND (key LIKE '%_url' OR key = 'site_url');
     `
     await sql`
       UPDATE custom_global_variables
-      SET default_value = 'https://www.studioincubator.com' || default_value
+      SET default_value = 'https://contagion.co.in' || default_value
       WHERE default_value LIKE '/%' AND (key LIKE '%_url' OR key = 'site_url');
     `
 
@@ -132,7 +132,7 @@ export async function ensureGlobalVariablesSchema(sql: Sql): Promise<void> {
       // Ensure canonical default
       let canonicalDefault = v.defaultValue
       if (canonicalDefault.startsWith('/') && !canonicalDefault.startsWith('//')) {
-        canonicalDefault = `https://www.studioincubator.com${canonicalDefault}`
+        canonicalDefault = `https://contagion.co.in${canonicalDefault}`
       }
 
       await sql`

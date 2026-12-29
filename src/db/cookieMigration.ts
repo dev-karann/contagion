@@ -18,7 +18,7 @@ export const DEFAULT_COOKIE_CATEGORIES = [
   {
     id: 'functional',
     name: 'Functional & AI Assistant',
-    description: 'Powers SIA (Studio Incubator AI Assistant) context memory, interactive code previews, and UI theme preferences.',
+    description: 'Powers SIA (Contagion AI Assistant) context memory, interactive code previews, and UI theme preferences.',
     isRequired: false,
     defaultEnabled: true,
   },
@@ -100,7 +100,7 @@ export async function ensureCookieSchema(sql: postgres.Sql): Promise<void> {
   await sql`ALTER TABLE custom_cookie_settings ADD COLUMN IF NOT EXISTS layout_position TEXT NOT NULL DEFAULT 'bottom_right';`
   await sql`ALTER TABLE custom_cookie_settings ADD COLUMN IF NOT EXISTS is_floating BOOLEAN NOT NULL DEFAULT true;`
   await sql`ALTER TABLE custom_cookie_settings ADD COLUMN IF NOT EXISTS theme_mode TEXT NOT NULL DEFAULT 'canvas';`
-  await sql`ALTER TABLE custom_cookie_settings ADD COLUMN IF NOT EXISTS title TEXT NOT NULL DEFAULT 'Welcome to Studio Incubator!';`
+  await sql`ALTER TABLE custom_cookie_settings ADD COLUMN IF NOT EXISTS title TEXT NOT NULL DEFAULT 'Welcome to Contagion!';`
   await sql`ALTER TABLE custom_cookie_settings ADD COLUMN IF NOT EXISTS description TEXT NOT NULL DEFAULT 'We use cookies to ensure you get the best Experience on our website.';`
   await sql`ALTER TABLE custom_cookie_settings ADD COLUMN IF NOT EXISTS privacy_policy_url TEXT NOT NULL DEFAULT '/privacy';`
   await sql`ALTER TABLE custom_cookie_settings ADD COLUMN IF NOT EXISTS privacy_policy_label TEXT NOT NULL DEFAULT 'Cookie Policy';`

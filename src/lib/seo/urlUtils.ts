@@ -1,7 +1,7 @@
 /**
  * Utility functions for URL normalization and redirect sanitization.
  * Automatically trims local dev origins (e.g. http://localhost:3021) and site domains
- * (e.g. https://www.studioincubator.com) to relative paths (/blog/...), while preserving
+ * (e.g. https://contagion.co.in) to relative paths (/blog/...), while preserving
  * true third-party external destinations (e.g. https://medium.com/@...).
  */
 
@@ -10,17 +10,17 @@ const KNOWN_INTERNAL_HOSTS = new Set([
   '127.0.0.1',
   '0.0.0.0',
   '[::1]',
-  'studioincubator.com',
-  'www.studioincubator.com',
+  'contagion.co.in',
+  'contagion.co.in',
 ])
 
 /**
- * Checks whether a hostname belongs to local development or the Studio Incubator domain.
+ * Checks whether a hostname belongs to local development or the Contagion domain.
  */
 export function isInternalHostname(hostname: string): boolean {
   const host = hostname.toLowerCase().trim()
   if (KNOWN_INTERNAL_HOSTS.has(host)) return true
-  if (host.endsWith('.studioincubator.com')) return true
+  if (host.endsWith('.contagion.co.in')) return true
   if (host.endsWith('.vercel.app') && host.includes('studio-incubator')) return true
 
   // Check client-side window location
@@ -48,7 +48,7 @@ export function isInternalHostname(hostname: string): boolean {
  * Examples:
  * - "http://localhost:3021/blog/fsdfsdfsdf" -> "/blog/fsdfsdfsdf"
  * - "http://localhost:3000/fees?ref=nav" -> "/fees?ref=nav"
- * - "https://www.studioincubator.com/admissions" -> "/admissions"
+ * - "https://contagion.co.in/admissions" -> "/admissions"
  * - "localhost:3021/blog/fsdfsdfsdf" -> "/blog/fsdfsdfsdf"
  * - "blog/fsdfsdfsdf" -> "/blog/fsdfsdfsdf"
  * - "https://medium.com/@studioincubator" -> "https://medium.com/@studioincubator" (preserved)
@@ -62,13 +62,13 @@ export function normalizeRedirectUrl(input: string): string {
   if (candidate.startsWith('//')) {
     candidate = `https:${candidate}`
   } else if (!candidate.startsWith('http://') && !candidate.startsWith('https://')) {
-    // Check if user entered "localhost:3021/..." or "studioincubator.com/..." without protocol
+    // Check if user entered "localhost:3021/..." or "contagion.co.in/..." without protocol
     const firstSlash = candidate.indexOf('/')
     const potentialHost = firstSlash > -1 ? candidate.slice(0, firstSlash) : candidate
     if (
       potentialHost.includes('localhost') ||
       potentialHost.includes('127.0.0.1') ||
-      potentialHost.includes('studioincubator.com')
+      potentialHost.includes('contagion.co.in')
     ) {
       candidate = `http://${candidate}`
     }

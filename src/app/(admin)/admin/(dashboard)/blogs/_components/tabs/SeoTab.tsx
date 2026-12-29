@@ -66,7 +66,7 @@ export const SeoTab: React.FC<SeoTabProps> = ({
           </label>
           <button
             type="button"
-            onClick={() => setMetaTitle(title ? `${title} | Studio Incubator` : '')}
+            onClick={() => setMetaTitle(title ? `${title} | Contagion` : '')}
             className="text-2xs text-blue-link hover:underline font-mono cursor-pointer"
             title="Auto-fill with article title"
           >
@@ -77,7 +77,7 @@ export const SeoTab: React.FC<SeoTabProps> = ({
           type="text"
           value={metaTitle}
           onChange={(e) => setMetaTitle(e.target.value)}
-          placeholder={title ? `${title} | Studio Incubator` : 'Article Title | Studio Incubator'}
+          placeholder={title ? `${title} | Contagion` : 'Article Title | Contagion'}
           className="w-full rounded-xl border border-[var(--line-2)] bg-white p-2.5 text-xs text-ink focus:border-[var(--yellow)] focus:outline-none"
         />
         <div className="flex items-center justify-between mt-1 text-2xs text-fg-3">
@@ -167,12 +167,12 @@ export const SeoTab: React.FC<SeoTabProps> = ({
         </div>
         <div className="bg-white rounded-lg p-3 border border-[var(--line-2)] shadow-2xs space-y-1">
           <div className="text-[11px] text-slate-500 font-mono truncate flex items-center gap-1">
-            <span>studioincubator.com</span>
+            <span>contagion.co.in</span>
             <span>›</span>
             <span>blog</span>
           </div>
           <div className="text-sm font-semibold text-[#1a0dab] hover:underline cursor-pointer truncate">
-            {metaTitle || title || 'Article Title | Studio Incubator'}
+            {metaTitle || title || 'Article Title | Contagion'}
           </div>
           <div className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
             {metaDescription || inShortText || 'Summary description for search engines and social cards...'}

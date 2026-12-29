@@ -54,33 +54,33 @@ const TEMPLATE_PRESETS = [
     id: 'custom',
     label: 'Custom Reply (Blank)',
     subject: (lead: FormSubmissionItem, name: string) =>
-      `Regarding your inquiry to Studio Incubator (#${lead.id})`,
+      `Regarding your inquiry to Contagion (#${lead.id})`,
     body: (lead: FormSubmissionItem, name: string, firstName: string) =>
-      `Hi ${firstName},\n\nThank you for reaching out to Studio Incubator.\n\nWarm regards,\nJuily & JB\nFounders, Studio Incubator\n+91 70305 08811 · hello@studioincubator.com`,
+      `Hi ${firstName},\n\nThank you for reaching out to Contagion.\n\nWarm regards,\nJuily & JB\nFounders, Contagion\n+91 70305 08811 · hello@contagion.co.in`,
   },
   {
     id: 'studio_tour',
     label: 'Studio Tour & Saturday Session Invite',
     subject: (lead: FormSubmissionItem, name: string) =>
-      `Studio Tour & Free Saturday Session Invite — Studio Incubator Pune`,
+      `Studio Tour & Free Saturday Session Invite — Contagion Pune`,
     body: (lead: FormSubmissionItem, name: string, firstName: string) =>
-      `Hi ${firstName},\n\nThank you for reaching out to Studio Incubator. We'd love to invite you to our Pune studio for a campus visit and our free Saturday Readiness Session (10:30 AM – 12:30 PM).\n\nVenue: 101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, Shivajinagar, Pune 411005.\n\nWould you like us to reserve a complimentary seat for you this upcoming Saturday? You can also explore dates directly at https://studio.qqenchei.ai/book-a-session.\n\nWarm regards,\nJuily & JB\nFounders, Studio Incubator\n+91 70305 08811`,
+      `Hi ${firstName},\n\nThank you for reaching out to Contagion. We'd love to invite you to our Pune studio for a campus visit and our free Saturday Readiness Session (10:30 AM – 12:30 PM).\n\nVenue: 101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, Shivajinagar, Pune 411005.\n\nWould you like us to reserve a complimentary seat for you this upcoming Saturday? You can also explore dates directly at https://studio.qqenchei.ai/book-a-session.\n\nWarm regards,\nJuily & JB\nFounders, Contagion\n+91 70305 08811`,
   },
   {
     id: 'fees_credits',
     label: 'Tuition Fee Structure & Milestone Credits',
     subject: (lead: FormSubmissionItem, name: string) =>
-      `Studio Incubator — Programme Fee & Milestone Credit Breakdown`,
+      `Contagion — Programme Fee & Milestone Credit Breakdown`,
     body: (lead: FormSubmissionItem, name: string, firstName: string) =>
-      `Hi ${firstName},\n\nThank you for inquiring about our 12-week AI Product Design and Agentic AI programme.\n\nHere is a quick overview of our fee structure for Cohort 1:\n• Standard Tuition: ₹1,50,000\n• Launch Offer Fee: ₹1,20,000\n• Milestone Credits: You can earn up to ₹8,000 off by exploring our 5 foundational cards and completing the preliminary assessment.\n\nWould you like to schedule a 15-minute consultation to discuss your background and band eligibility?\n\nWarm regards,\nAdmissions Desk, Studio Incubator\nhello@studioincubator.com · +91 70305 08811`,
+      `Hi ${firstName},\n\nThank you for inquiring about our 12-week AI Product Design and Agentic AI programme.\n\nHere is a quick overview of our fee structure for Cohort 1:\n• Standard Tuition: ₹1,50,000\n• Launch Offer Fee: ₹1,20,000\n• Milestone Credits: You can earn up to ₹8,000 off by exploring our 5 foundational cards and completing the preliminary assessment.\n\nWould you like to schedule a 15-minute consultation to discuss your background and band eligibility?\n\nWarm regards,\nAdmissions Desk, Contagion\hello@contagion.co.in · +91 70305 08811`,
   },
   {
     id: 'readiness_confirm',
     label: 'Saturday Readiness Booking Confirmation',
     subject: (lead: FormSubmissionItem, name: string) =>
-      `Your Saturday Readiness Session Confirmation — Studio Incubator`,
+      `Your Saturday Readiness Session Confirmation — Contagion`,
     body: (lead: FormSubmissionItem, name: string, firstName: string) =>
-      `Hi ${firstName},\n\nYour seat for the Saturday Readiness Session at Studio Incubator Pune is confirmed!\n\nTiming: Saturday, 10:30 AM – 12:30 PM\nCampus: 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005\nLandmark: Opposite MJM Hospital Lane, above Hotel Namaskar.\n\nPlease bring a laptop or notebook. We will have hot coffee, mentorship breakout discussions, and live AI product demonstrations ready for you.\n\nSee you on campus!\n\nWarm regards,\nJuily & JB\nFounders, Studio Incubator`,
+      `Hi ${firstName},\n\nYour seat for the Saturday Readiness Session at Contagion Pune is confirmed!\n\nTiming: Saturday, 10:30 AM – 12:30 PM\nCampus: 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005\nLandmark: Opposite MJM Hospital Lane, above Hotel Namaskar.\n\nPlease bring a laptop or notebook. We will have hot coffee, mentorship breakout discussions, and live AI product demonstrations ready for you.\n\nSee you on campus!\n\nWarm regards,\nJuily & JB\nFounders, Contagion`,
   },
 ]
 
@@ -92,7 +92,7 @@ export function ReplyModal({
   onDraftSaved,
   onDraftDiscarded,
   getFormMeta,
-  supportEmail = 'hello@studioincubator.com',
+  supportEmail = 'hello@contagion.co.in',
 }: ReplyModalProps) {
   const formMeta = getFormMeta(lead.formName)
   const recipientName = getLeadDisplayName(lead.data, 'Candidate')
@@ -106,7 +106,7 @@ export function ReplyModal({
     existingDraft?.presetId || 'custom'
   )
   const [subject, setSubject] = useState(
-    () => existingDraft?.subject || `Regarding your inquiry to Studio Incubator (#${lead.id})`
+    () => existingDraft?.subject || `Regarding your inquiry to Contagion (#${lead.id})`
   )
   const [bodyText, setBodyText] = useState(() => {
     if (existingDraft?.bodyText) return existingDraft.bodyText
@@ -140,7 +140,7 @@ export function ReplyModal({
     } else {
       setSelectedPresetId('custom')
       const defaultPreset = TEMPLATE_PRESETS[0]
-      setSubject(`Regarding your inquiry to Studio Incubator (#${lead.id})`)
+      setSubject(`Regarding your inquiry to Contagion (#${lead.id})`)
       setBodyText(defaultPreset.body(lead, recipientName, firstName))
       setHasExistingDraft(false)
       setDraftSavedAt(null)
@@ -218,7 +218,7 @@ export function ReplyModal({
           // Reset to default preset
           setSelectedPresetId('custom')
           const defaultPreset = TEMPLATE_PRESETS[0]
-          setSubject(`Regarding your inquiry to Studio Incubator (#${lead.id})`)
+          setSubject(`Regarding your inquiry to Contagion (#${lead.id})`)
           setBodyText(defaultPreset.body(lead, recipientName, firstName))
         } catch (err: unknown) {
           setErrorMsg(err instanceof Error ? err.message : 'Error discarding draft')
@@ -247,7 +247,7 @@ export function ReplyModal({
       const formattedHtml = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden;">
           <div style="background: #132855; padding: 22px 28px; border-bottom: 3px solid #fffc6a;">
-            <span style="font-size: 16px; font-weight: 800; color: #ffffff;">Studio Incubator</span>
+            <span style="font-size: 16px; font-weight: 800; color: #ffffff;">Contagion</span>
             <span style="font-size: 11px; font-weight: 700; color: #fffc6a; background: rgba(255,252,106,0.15); padding: 2px 8px; border-radius: 4px; margin-left: 10px; text-transform: uppercase;">Admissions Response</span>
           </div>
           <div style="padding: 28px; font-size: 14.5px; line-height: 1.6; color: #334155;">
@@ -257,7 +257,7 @@ export function ReplyModal({
               .join('')}
           </div>
           <div style="background: #f8fafc; padding: 16px 28px; border-top: 1px solid #edf2f7; font-size: 12px; color: #64748b; line-height: 1.5;">
-            <strong>Studio Incubator</strong> · UI UX & AI Design Institute<br/>
+            <strong>Contagion</strong> · UI UX & AI Design Institute<br/>
             101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005 · Desk: +91 70305 08811
           </div>
         </div>
@@ -363,7 +363,7 @@ export function ReplyModal({
                 From:
               </span>
               <div className="flex items-center gap-1.5 min-w-0 truncate">
-                <span className="font-semibold text-[var(--ink)] truncate">Studio Incubator</span>
+                <span className="font-semibold text-[var(--ink)] truncate">Contagion</span>
                 <span className="text-[var(--dim)] font-mono text-[11px] truncate">&lt;{supportEmail}&gt;</span>
               </div>
             </div>
@@ -462,7 +462,7 @@ export function ReplyModal({
           <div className="p-2.5 rounded-xl bg-slate-50 border border-[var(--line-2)] flex items-center justify-between text-[11px] text-[var(--dim)] font-mono">
             <span className="flex items-center gap-1.5 truncate">
               <FileText className="w-3.5 h-3.5 text-[var(--dim)] shrink-0" />
-              <span className="truncate">Auto-enclosed in official Studio Incubator Admissions email card on dispatch.</span>
+              <span className="truncate">Auto-enclosed in official Contagion Admissions email card on dispatch.</span>
             </span>
             <span className="text-[10px] shrink-0 ml-2">
               {bodyText.trim().split(/\s+/).filter(Boolean).length} words

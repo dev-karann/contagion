@@ -37,7 +37,7 @@ let memoryVariables: GlobalVariableItem[] = ALL_GLOBAL_VARIABLES
 
     let canonicalDefault = v.defaultValue
     if (canonicalDefault.startsWith('/') && !canonicalDefault.startsWith('//')) {
-      canonicalDefault = `https://www.studioincubator.com${canonicalDefault}`
+      canonicalDefault = `https://contagion.co.in${canonicalDefault}`
     }
 
     return {
@@ -129,7 +129,7 @@ export async function updateGlobalVariableAction(
     await ensureDatabaseSchema()
     let trimmedVal = value.trim()
     if (trimmedVal.startsWith('/') && !trimmedVal.startsWith('//') && (key.includes('url') || key.includes('link'))) {
-      trimmedVal = `https://www.studioincubator.com${trimmedVal}`
+      trimmedVal = `https://contagion.co.in${trimmedVal}`
     }
 
     const [updated] = await db

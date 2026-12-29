@@ -50,7 +50,7 @@ export const BUILTIN_BLOCK_PRESETS: Record<
       ctaText: 'See the programme',
       ctaHref: '/ai-programme',
       imageSrc: '/images/card-designers-ai-product-design-course-pune.jpg',
-      imageAlt: 'A designer at Studio Incubator, Pune',
+      imageAlt: 'A designer at Contagion, Pune',
     },
     body: 'Studio-led, faculty in the room, no coding to start. Cohort 1 begins {{cohort_start_date}}, with {{seat_capacity}} seats.',
   },
@@ -186,7 +186,7 @@ export interface BlogContentRendererProps {
 }
 
 /**
- * Renders parsed blocks into React nodes with Studio Incubator design styling.
+ * Renders parsed blocks into React nodes with Contagion design styling.
  */
 export const BlogContentRenderer: React.FC<BlogContentRendererProps> = ({
   content,

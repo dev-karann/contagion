@@ -46,7 +46,7 @@ const SAMPLE_FORMS_JSON = JSON.stringify(
               background: 'UX & UI Designers',
               utm_source: 'google',
               downloadToken: 'tok_abc123xyz',
-              downloadUrl: 'https://studioincubator.com/documents/view/programme-guide?token=...',
+              downloadUrl: 'https://contagion.co.in/documents/view/programme-guide?token=...',
             },
             createdAt: '2026-11-26T08:00:00.000Z',
           },
@@ -110,7 +110,7 @@ export function FormsApiDocsModal() {
       ? `/api/forms/submissions?${queryParts.join('&')}`
       : '/api/forms/submissions'
 
-  const curlGetCommand = `curl -X GET "https://www.studioincubator.com${endpointPath}" \\
+  const curlGetCommand = `curl -X GET "https://contagion.co.in${endpointPath}" \\
   -H "x-api-key: YOUR_API_KEY" \\
   -H "Accept: application/json"`
 
@@ -378,7 +378,7 @@ export function FormsApiDocsModal() {
             {/* Modal Footer */}
             <div className="flex items-center justify-between px-6 py-3 border-t border-[var(--line-2)] bg-[var(--canvas-subtle)] text-2xs text-[var(--fg-2)]">
               <span>
-                Studio Incubator Admissions &amp; Inbound Automation Engine
+                Contagion Admissions &amp; Inbound Automation Engine
               </span>
               <button
                 type="button"

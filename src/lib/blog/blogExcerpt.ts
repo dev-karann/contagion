@@ -108,5 +108,5 @@ export function resolveBlogDescription(post: {
   }
 
   // 4. Safe informative fallback
-  return `Comprehensive guide, practical frameworks, and tactical takeaways on ${post?.title || 'AI product design'} from Studio Incubator.`
+  return `Comprehensive guide, practical frameworks, and tactical takeaways on ${post?.title || 'AI product design'} from Contagion.`
 }

@@ -72,7 +72,7 @@ export const CANONICAL_BLOGS: CanonicalBlogPostSeed[] = [
       {
         "id": "faq-6",
         "question": "Where can I learn agentic AI in Pune?",
-        "answer": "Studio Incubator in Shivajinagar runs a 12-week, studio-led AI Product Design and Agentic AI programme. Cohort 1 starts on 4 January 2027 with 12 seats."
+        "answer": "Contagion in Shivajinagar runs a 12-week, studio-led AI Product Design and Agentic AI programme. Cohort 1 starts on 4 January 2027 with 12 seats."
       }
     ],
     "tags": [
@@ -124,7 +124,7 @@ export const CANONICAL_BLOGS: CanonicalBlogPostSeed[] = [
       {
         "id": "faq-6",
         "question": "Where can I learn to build with RAG in Pune?",
-        "answer": "Studio Incubator in Shivajinagar teaches RAG on real data in its 12-week AI Product Design and Agentic AI programme. Cohort 1 starts on 4 January 2027."
+        "answer": "Contagion in Shivajinagar teaches RAG on real data in its 12-week AI Product Design and Agentic AI programme. Cohort 1 starts on 4 January 2027."
       }
     ],
     "tags": [
@@ -176,7 +176,7 @@ export const CANONICAL_BLOGS: CanonicalBlogPostSeed[] = [
       {
         "id": "faq-6",
         "question": "Where can I learn AI product design in Pune?",
-        "answer": "Studio Incubator in Shivajinagar runs a 12-week, studio-led AI Product Design and Agentic AI programme. Cohort 1 starts on 4 January 2027 with 12 seats."
+        "answer": "Contagion in Shivajinagar runs a 12-week, studio-led AI Product Design and Agentic AI programme. Cohort 1 starts on 4 January 2027 with 12 seats."
       }
     ],
     "tags": [
@@ -228,7 +228,7 @@ export const CANONICAL_BLOGS: CanonicalBlogPostSeed[] = [
       {
         "id": "faq-6",
         "question": "Where can I learn AI evaluation in Pune?",
-        "answer": "Studio Incubator in Shivajinagar teaches evaluation, red teaming and guardrails in its 12-week AI Product Design and Agentic AI programme. Cohort 1 starts on 4 January 2027."
+        "answer": "Contagion in Shivajinagar teaches evaluation, red teaming and guardrails in its 12-week AI Product Design and Agentic AI programme. Cohort 1 starts on 4 January 2027."
       }
     ],
     "tags": [
@@ -263,7 +263,7 @@ export async function ensureExactBlogsSeeded(force: boolean = false): Promise<vo
 
     const authorId = author?.id || null
     const authorName = author?.name || (item.authorEmail.includes('jgite') ? 'Juily Gite' : 'Jitendra Bhavsar (JB)')
-    const authorRole = author?.jobTitle || (item.authorEmail.includes('jgite') ? 'Founder, Studio Incubator' : 'Co-faculty, AI build')
+    const authorRole = author?.jobTitle || (item.authorEmail.includes('jgite') ? 'Founder, Contagion' : 'Co-faculty, AI build')
     const authorAvatarText = authorName ? authorName[0].toUpperCase() : 'J'
     const authorAvatarImage = author?.avatar || (item.authorEmail.includes('jgite') ? '/images/juily-gite.webp' : '/images/jitendra-bhavsar.webp')
     const authorBio = (author?.bio || '').replace(/\s*\[photo\]\s*$/i, '').trim()

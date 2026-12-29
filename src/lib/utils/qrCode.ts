@@ -2,10 +2,10 @@
 import QRCode from 'qrcode'
 
 /**
- * Stylized QR Code SVG Generator matching Studio Incubator Brand & Reference:
+ * Stylized QR Code SVG Generator matching Contagion Brand & Reference:
  * - Circular ring finder patterns with rounded square inner dots
  * - Dot modules (smooth circles) instead of harsh squares
- * - Center Studio Incubator logo badge with signature yellow dot (#fffc6a) and INCUBATOR tag
+ * - Center Contagion logo badge with signature yellow dot (#fffc6a) and INCUBATOR tag
  * - Error correction level 'H' (30%) for instant, 100% reliable camera scanning
  */
 export function generateQrSvg(text: string, size = 200): string {
@@ -73,7 +73,7 @@ export function generateQrSvg(text: string, size = 200): string {
       `
     })
 
-    // 3. Center Studio Incubator Logo Badge
+    // 3. Center Contagion Logo Badge
     const badgeSize = logoModules * cellSize
     const badgeX = offsetX + centerStart * cellSize
     const badgeY = offsetY + centerStart * cellSize
@@ -89,7 +89,7 @@ export function generateQrSvg(text: string, size = 200): string {
     const transY = innerY + (innerSize - logoHeight) / 2
 
     const logoSvg = `
-      <!-- Center Studio Incubator Badge -->
+      <!-- Center Contagion Badge -->
       <rect x="${badgeX.toFixed(2)}" y="${badgeY.toFixed(2)}" width="${badgeSize.toFixed(2)}" height="${badgeSize.toFixed(2)}" rx="${(cellSize * 1.5).toFixed(2)}" fill="#ffffff"/>
       <rect x="${innerX.toFixed(2)}" y="${innerY.toFixed(2)}" width="${innerSize.toFixed(2)}" height="${innerSize.toFixed(2)}" rx="${(cellSize * 1.2).toFixed(2)}" fill="#132855"/>
       <g transform="translate(${transX.toFixed(2)}, ${transY.toFixed(2)}) scale(${logoScale.toFixed(5)})">

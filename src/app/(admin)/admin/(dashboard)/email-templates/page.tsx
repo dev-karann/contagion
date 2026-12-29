@@ -18,7 +18,7 @@ export default async function EmailTemplatesPage() {
     getCampusSettingsAction().catch(() => null),
   ])
 
-  const defaultRecipientEmail = session?.email || settings?.supportEmail || 'hello@studioincubator.com'
+  const defaultRecipientEmail = session?.email || settings?.supportEmail || 'hello@contagion.co.in'
 
   return (
     <EmailTemplatesClient

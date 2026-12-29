@@ -2,7 +2,7 @@
  * CDN Asset Resolver & Storage Provider Adapter
  *
  * Dynamically resolves asset paths based on the Primary Storage Driver:
- * - When Cloud (Cloudflare R2): routes assets through https://media.studioincubator.com/...
+ * - When Cloud (Cloudflare R2): routes assets through https://media.contagion.co.in/...
  * - When Local: serves assets from local Next.js /public directory (/images/..., /videos/...)
  *
  * Controlled directly by the "Primary Storage Driver" toggle in Admin Settings.
@@ -16,7 +16,7 @@ export interface CdnResolverOptions {
   driver?: 'r2' | 'local'
   /**
    * Explicit override for CDN base URL.
-   * Defaults to window.__CDN_BASE__, NEXT_PUBLIC_CDN_URL, or 'https://media.studioincubator.com'.
+   * Defaults to window.__CDN_BASE__, NEXT_PUBLIC_CDN_URL, or 'https://media.contagion.co.in'.
    */
   cdnBase?: string
 }
@@ -49,12 +49,12 @@ export function setCdnConfig(config: { driver?: 'r2' | 'local'; cdnBase?: string
  *
  * @example
  * cdnAsset('/images/role-7.webp')
- * // Cloud (R2): "https://media.studioincubator.com/site-assets/role-7.webp"
+ * // Cloud (R2): "https://media.contagion.co.in/site-assets/role-7.webp"
  * // Local:      "/images/role-7.webp"
  *
  * @example
  * cdnAsset('/videos/Studio Worries.webp')
- * // Cloud (R2): "https://media.studioincubator.com/site-assets/Studio_Worries.webp"
+ * // Cloud (R2): "https://media.contagion.co.in/site-assets/Studio_Worries.webp"
  * // Local:      "/videos/Studio Worries.webp"
  */
 export function cdnAsset(path?: string | null, options?: CdnResolverOptions): string {

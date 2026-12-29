@@ -1,5 +1,5 @@
 /**
- * Extensible Post Types & SEO Scope Architecture for Studio Incubator
+ * Extensible Post Types & SEO Scope Architecture for Contagion
  * Enables scoping schemas, scripts, and audits to:
  * 1. Global (Sitewide)
  * 2. Specific Post Type Collections (/blog/*, /case-studies/*, etc.)
@@ -154,7 +154,7 @@ export function getTargetPreviewUrl(
   routePath: string,
   sampleBlogPath?: string
 ): string {
-  const base = 'https://www.studioincubator.com'
+  const base = 'https://contagion.co.in'
   if (scope === 'global' || routePath === '*') return base
 
   if (routePath.endsWith('/*')) {

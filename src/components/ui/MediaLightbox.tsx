@@ -178,7 +178,7 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
       // 3. Domain without protocol in publicUrl
       if (
         cleanUrl &&
-        (cleanUrl.includes('studioincubator.com') || cleanUrl.includes('r2.dev'))
+        (cleanUrl.includes('contagion.co.in') || cleanUrl.includes('r2.dev'))
       ) {
         return `https://${cleanUrl.replace(/^\/+/, '')}`
       }

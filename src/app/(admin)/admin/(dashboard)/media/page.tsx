@@ -12,7 +12,7 @@ interface AdminMediaPageProps {
 }
 
 export const metadata = {
-  title: 'Media Library | Studio Incubator Admin',
+  title: 'Media Library | Contagion Admin',
   description: 'Folder-based media asset library connected to Cloudflare R2 object storage.',
 }
 

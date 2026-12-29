@@ -528,7 +528,7 @@ export function BroadcastChannelSection({
                     onChange={(e) =>
                       onSecondaryConfigChange({ ...secondaryConfig, fromName: e.target.value })
                     }
-                    placeholder="Studio Incubator Announcements"
+                    placeholder="Contagion Announcements"
                     className="w-full text-xs bg-white border border-[var(--line-2)] rounded-lg px-2.5 py-1.5 text-[var(--ink)] placeholder:text-[var(--dim)] outline-none focus:border-[var(--yellow)] shadow-3xs"
                   />
                 </div>

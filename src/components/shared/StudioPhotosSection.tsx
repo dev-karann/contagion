@@ -24,7 +24,7 @@ export const DEFAULT_ROW_1_PICS: StudioPhotoItem[] = [
   },
   {
     title: 'Our studio, Shivajinagar',
-    alt: 'The Studio Incubator studio with plants and pendant lights',
+    alt: 'The Contagion studio with plants and pendant lights',
     src: '/images/studio/our-studio-shivajinagar.webp',
   },
   {

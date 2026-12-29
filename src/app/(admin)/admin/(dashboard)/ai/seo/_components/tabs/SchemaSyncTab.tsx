@@ -67,7 +67,7 @@ export const SchemaSyncTab: React.FC<SchemaSyncTabProps> = ({ schemas, siteUrl, 
       url: `${activeBaseUrl}${item.routePath}`,
       publisher: {
         '@type': 'EducationalOrganization',
-        name: 'Studio Incubator',
+        name: 'Contagion',
         url: activeBaseUrl,
       },
     }

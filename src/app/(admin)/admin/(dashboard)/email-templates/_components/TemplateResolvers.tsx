@@ -33,7 +33,7 @@ export interface TemplateResolversProps {
   defaultTab?: 'all' | 'variables' | 'links' | 'images'
 }
 
-function toAbsoluteEmailUrl(url: string, domain = 'https://studioincubator.com'): string {
+function toAbsoluteEmailUrl(url: string, domain = 'https://contagion.co.in'): string {
   if (!url) return ''
   const trimmed = url.trim()
   if (

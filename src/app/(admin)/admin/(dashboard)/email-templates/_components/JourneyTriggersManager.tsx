@@ -396,7 +396,7 @@ export function JourneyTriggersManager({
 
   // Test Email Modal State
   const [testModalTrigger, setTestModalTrigger] = useState<JourneyTriggerItem | null>(null)
-  const [testEmailInput, setTestEmailInput] = useState(defaultRecipientEmail || 'hello@studioincubator.com')
+  const [testEmailInput, setTestEmailInput] = useState(defaultRecipientEmail || 'hello@contagion.co.in')
   const [testEmailVariant, setTestEmailVariant] = useState<'candidate' | 'admin'>('candidate')
   const [testSending, setTestSending] = useState(false)
 
@@ -446,7 +446,7 @@ export function JourneyTriggersManager({
 
   const openTestModal = (trigger: JourneyTriggerItem) => {
     setTestModalTrigger(trigger)
-    setTestEmailInput(defaultRecipientEmail || 'hello@studioincubator.com')
+    setTestEmailInput(defaultRecipientEmail || 'hello@contagion.co.in')
   }
 
   // Filtered triggers according to main tab, category sub-filter, and search query
@@ -1111,13 +1111,13 @@ export function JourneyTriggersManager({
                     <span className="text-2xs text-[var(--dim)] font-mono">Email to:</span>
                     <input
                       type="text"
-                      value={selectedTrigger.adminRecipients || 'hello@studioincubator.com'}
+                      value={selectedTrigger.adminRecipients || 'hello@contagion.co.in'}
                       onChange={(e) =>
                         handleUpdateField(selectedTrigger.id, {
                           adminRecipients: e.target.value,
                         })
                       }
-                      placeholder="hello@studioincubator.com"
+                      placeholder="hello@contagion.co.in"
                       className="text-xs bg-white border border-[var(--line-2)] rounded-lg px-2.5 py-1.5 text-[var(--ink)] min-w-[240px]"
                     />
                   </div>
@@ -1320,7 +1320,7 @@ export function JourneyTriggersManager({
                       }
                       triggerKey={selectedTrigger.triggerKey}
                       folderSlug="email-assets"
-                      recipientEmail={selectedTrigger.adminRecipients || 'hello@studioincubator.com'}
+                      recipientEmail={selectedTrigger.adminRecipients || 'hello@contagion.co.in'}
                       recipientName="Admissions Operations Desk"
                       placeholder="Enter custom HTML alert for admissions team, or leave blank to use the standard notification header."
                       onNotify={(type, msg) =>
@@ -1342,7 +1342,7 @@ export function JourneyTriggersManager({
                     handleUpdateField(selectedTrigger.id, { whatsappImageUrl: url })
                   }
                   recipientType="candidate"
-                  previewHeaderTitle="Studio Incubator"
+                  previewHeaderTitle="Contagion"
                   previewHeaderSubtitle="Official Account · Automated Dispatch"
                   onOpenVariables={() => setIsVariablesModalOpen(true)}
                   variableCount={currentTriggerVariables.length}
@@ -1517,11 +1517,11 @@ export function JourneyTriggersManager({
                 type="email"
                 value={testEmailInput}
                 onChange={(e) => setTestEmailInput(e.target.value)}
-                placeholder={defaultRecipientEmail || 'hello@studioincubator.com'}
+                placeholder={defaultRecipientEmail || 'hello@contagion.co.in'}
                 className="w-full text-xs bg-white border border-[var(--line-2)] rounded-xl px-3 py-2 text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)]"
               />
               <p className="text-[11px] text-[var(--dim)] mt-1.5 leading-relaxed">
-                Pre-filled with your current administrator email ({defaultRecipientEmail || 'hello@studioincubator.com'}). You can test with any destination inbox.
+                Pre-filled with your current administrator email ({defaultRecipientEmail || 'hello@contagion.co.in'}). You can test with any destination inbox.
               </p>
             </div>
 

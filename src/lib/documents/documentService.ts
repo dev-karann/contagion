@@ -93,7 +93,7 @@ export async function generateExpiringDocumentLink(
       process.env.NEXT_PUBLIC_SERVER_URL ||
       process.env.NEXT_PUBLIC_APP_URL ||
       process.env.APP_URL ||
-      'https://www.studioincubator.com'
+      'https://contagion.co.in'
     ).replace(/\/$/, '')
     const expiryHours = doc.expiryHours || 168
 
@@ -220,8 +220,8 @@ export async function syncDocumentGlobalVariable(doc: DownloadableDocument): Pro
         key: varKey,
         label: `${doc.title} Secure Link`,
         category: 'programme',
-        value: `https://www.studioincubator.com/d/sample-${doc.slug}-preview`,
-        defaultValue: `https://www.studioincubator.com/d/sample-${doc.slug}-preview`,
+        value: `https://contagion.co.in/d/sample-${doc.slug}-preview`,
+        defaultValue: `https://contagion.co.in/d/sample-${doc.slug}-preview`,
         description: `Unique time-expiring secure link for ${doc.title}. Auto-generated per candidate lead.`,
         isSystem: false,
       })
@@ -241,8 +241,8 @@ export async function syncDocumentGlobalVariable(doc: DownloadableDocument): Pro
         key: viewKey,
         label: `${doc.title} View-Only Link`,
         category: 'programme',
-        value: `https://www.studioincubator.com/d/sample-${doc.slug}-preview`,
-        defaultValue: `https://www.studioincubator.com/d/sample-${doc.slug}-preview`,
+        value: `https://contagion.co.in/d/sample-${doc.slug}-preview`,
+        defaultValue: `https://contagion.co.in/d/sample-${doc.slug}-preview`,
         description: `Protected in-browser view-only reader link for ${doc.title} (restricts saving/downloading).`,
         isSystem: false,
       })
@@ -262,8 +262,8 @@ export async function syncDocumentGlobalVariable(doc: DownloadableDocument): Pro
         key: triggerKey,
         label: `${doc.title} Webhook Trigger URL`,
         category: 'programme',
-        value: `https://www.studioincubator.com/api/documents/trigger-dispatch?token=sample-token&channel=email`,
-        defaultValue: `https://www.studioincubator.com/api/documents/trigger-dispatch?token=sample-token&channel=email`,
+        value: `https://contagion.co.in/api/documents/trigger-dispatch?token=sample-token&channel=email`,
+        defaultValue: `https://contagion.co.in/api/documents/trigger-dispatch?token=sample-token&channel=email`,
         description: `One-click webhook URL to dispatch ${doc.title} to candidate via email or WhatsApp.`,
         isSystem: false,
       })
@@ -282,25 +282,25 @@ export async function syncDocumentGlobalVariable(doc: DownloadableDocument): Pro
         {
           key: 'view_url',
           label: 'Active Document View Link (alias)',
-          value: 'https://www.studioincubator.com/d/sample-token',
+          value: 'https://contagion.co.in/d/sample-token',
           description: 'Context-aware view-only reader link for requested document.',
         },
         {
           key: 'viewUrl',
           label: 'Active Document View Link (camelCase)',
-          value: 'https://www.studioincubator.com/d/sample-token',
+          value: 'https://contagion.co.in/d/sample-token',
           description: 'Context-aware view-only reader link alias.',
         },
         {
           key: 'trigger_dispatch_url',
           label: 'Webhook Trigger URL (alias)',
-          value: 'https://www.studioincubator.com/api/documents/trigger-dispatch?token=sample-token&channel=email',
+          value: 'https://contagion.co.in/api/documents/trigger-dispatch?token=sample-token&channel=email',
           description: 'Context-aware webhook URL to dispatch document to candidate.',
         },
         {
           key: 'triggerDispatchUrl',
           label: 'Webhook Trigger URL (camelCase)',
-          value: 'https://www.studioincubator.com/api/documents/trigger-dispatch?token=sample-token&channel=email',
+          value: 'https://contagion.co.in/api/documents/trigger-dispatch?token=sample-token&channel=email',
           description: 'Context-aware webhook URL alias for n8n/automations.',
         },
       ]

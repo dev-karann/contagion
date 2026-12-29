@@ -188,7 +188,7 @@ export function NotificationsHubClient({
             )}
           </div>
           <p className="text-xs sm:text-sm text-[var(--fg-2)] mt-1 max-w-2xl">
-            Central event hub tracking live operations across Studio Incubator: candidate admissions gates, Saturday session registrations, website leads, and automated system relays.
+            Central event hub tracking live operations across Contagion: candidate admissions gates, Saturday session registrations, website leads, and automated system relays.
           </p>
         </div>
 
@@ -539,7 +539,7 @@ export function NotificationsHubClient({
         <Radio className="w-4 h-4 text-purple-600 mt-0.5 shrink-0" />
         <div className="text-xs text-[var(--fg-2)] leading-relaxed">
           <span className="font-bold text-[var(--ink)] block mb-0.5">
-            About the Studio Incubator Notifications Architecture
+            About the Contagion Notifications Architecture
           </span>
           Notifications are emitted platform-wide across student admissions, gate progressions, Saturday sessions, and inbound form inquiries. Form-level outbound webhooks (under Forms &amp; Submissions) are strictly optional and disabled by default, allowing external systems like Slack and n8n to be attached per form endpoint without interfering with internal platform events.
         </div>

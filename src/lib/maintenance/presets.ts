@@ -18,11 +18,11 @@ export const MAINTENANCE_PRESETS: MaintenancePreset[] = [
   </h1>
   
   <p class="text-sm sm:text-base text-midnight-muted max-w-xl mb-8 leading-relaxed">
-    Studio Incubator's 12-week intensive programme in Shivajinagar. We are finalizing candidate onboarding and studio infrastructure.
+    Contagion's 12-week intensive programme in Shivajinagar. We are finalizing candidate onboarding and studio infrastructure.
   </p>
   
   <div class="flex flex-wrap items-center justify-center gap-3">
-    <a href="mailto:hello@studioincubator.com" class="inline-flex items-center gap-2 bg-[var(--yellow)] text-ink font-bold text-xs sm:text-sm px-6 py-3 rounded-xl hover:brightness-95 transition-all shadow-sm">
+    <a href="mailto:hello@contagion.co.in" class="inline-flex items-center gap-2 bg-[var(--yellow)] text-ink font-bold text-xs sm:text-sm px-6 py-3 rounded-xl hover:brightness-95 transition-all shadow-sm">
       Contact Admissions Desk &rarr;
     </a>
     <a href="tel:+917030508811" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-xl transition-all">
@@ -31,7 +31,7 @@ export const MAINTENANCE_PRESETS: MaintenancePreset[] = [
   </div>
   
   <p class="mt-12 text-2xs text-midnight-muted/70 font-mono">
-    Shivajinagar, Pune 411005 &bull; Studio Incubator &bull; Qquench Learning Studio
+    Shivajinagar, Pune 411005 &bull; Contagion &bull; Qquench Learning Studio
   </p>
 </div>`,
   },
@@ -55,12 +55,12 @@ export const MAINTENANCE_PRESETS: MaintenancePreset[] = [
   </h1>
   
   <p class="text-xs sm:text-sm text-fg-2 max-w-lg mb-8 leading-relaxed">
-    Studio Incubator is temporarily offline for scheduled infrastructure improvements. We will resume normal access shortly.
+    Contagion is temporarily offline for scheduled infrastructure improvements. We will resume normal access shortly.
   </p>
   
   <div class="bg-white border border-[var(--line-2)] rounded-2xl p-5 max-w-md w-full shadow-2xs">
     <p class="text-2xs text-fg-3 mb-1.5 font-bold uppercase tracking-wider font-mono">Admissions Desk Direct Contact</p>
-    <p class="text-xs sm:text-sm text-ink font-semibold">Juily & JB &bull; hello@studioincubator.com &bull; +91 70305 08811</p>
+    <p class="text-xs sm:text-sm text-ink font-semibold">Juily & JB &bull; hello@contagion.co.in &bull; +91 70305 08811</p>
   </div>
 </div>`,
   },

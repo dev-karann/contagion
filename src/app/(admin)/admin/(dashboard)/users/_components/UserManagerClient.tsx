@@ -434,7 +434,7 @@ export function UserManagerClient({
             <button
               type="button"
               onClick={() => {
-                const creds = `Studio Incubator Staff Access\nEmail: ${credentialsBanner.email}\nPassword: ${credentialsBanner.password}\nLogin URL: ${getSiteBaseUrl()}/admin/login`
+                const creds = `Contagion Staff Access\nEmail: ${credentialsBanner.email}\nPassword: ${credentialsBanner.password}\nLogin URL: ${getSiteBaseUrl()}/admin/login`
                 handleCopy(creds, 'Credentials')
               }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--ink)] text-[var(--yellow)] hover:bg-[#0c1b3b] text-xs font-semibold cursor-pointer shrink-0"
@@ -863,7 +863,7 @@ export function UserManagerClient({
                 required
                 value={newEmail}
                 onChange={(e) => setNewEmail(e.target.value)}
-                placeholder="juily@studioincubator.com"
+                placeholder="hello@contagion.co.in"
                 className="w-full px-3 py-2 rounded-xl border border-[var(--line-2)] text-xs text-[var(--ink)] focus:border-[var(--yellow)] focus:outline-none"
               />
             </div>

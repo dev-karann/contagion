@@ -1,5 +1,5 @@
 /**
- * Complete MCP Tools Manifest for Studio Incubator AI Gateway
+ * Complete MCP Tools Manifest for Contagion AI Gateway
  * Exports tool definitions with comprehensive JSON schemas for Claude Desktop, Cursor, and AGY.
  */
 
@@ -197,7 +197,7 @@ export const MCP_TOOLS_MANIFEST = [
   },
   {
     name: 'audit_blog',
-    description: 'Audit an existing blog article against the Studio Incubator 13-point design and editorial contract. Returns compliance score (0-100), letter grade (A/B/C/D), critical issues, and actionable suggestions.',
+    description: 'Audit an existing blog article against the Contagion 13-point design and editorial contract. Returns compliance score (0-100), letter grade (A/B/C/D), critical issues, and actionable suggestions.',
     inputSchema: {
       type: 'object',
       properties: {

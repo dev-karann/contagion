@@ -1,6 +1,6 @@
-# Studio Incubator — Workspace Agent Guidelines & Design System
+# Contagion — Workspace Agent Guidelines & Design System
 
-This document outlines the architecture, design tokens, form styling rules, and development conventions for the Studio Incubator project. Both the Antigravity pair programmer and Antigravity IDE strictly adhere to these rules.
+This document outlines the architecture, design tokens, form styling rules, and development conventions for the Contagion project. Both the Antigravity pair programmer and Antigravity IDE strictly adhere to these rules.
 
 ---
 
@@ -50,7 +50,7 @@ Strictly adhere to the following rules for all interactive form inputs (`<input>
 
 ## 3. Typography & Micro-Scale
 
-Studio Incubator uses **DM Mono** for uppercase badges, chips, and timestamps, and **Manrope** for primary text and headings.
+Contagion uses **DM Mono** for uppercase badges, chips, and timestamps, and **Manrope** for primary text and headings.
 
 ### Half-Pixel Typography Scale (in `tailwind.config.ts`)
 | Class | Size | Line Height | Usage |

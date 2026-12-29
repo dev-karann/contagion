@@ -44,7 +44,7 @@ export default async function InboxPage({ searchParams }: PageProps) {
   const initialSelectedId = params?.id ? Number(params.id) : undefined
 
   const supportEmail =
-    settings?.supportEmail || session?.email || 'hello@studioincubator.com'
+    settings?.supportEmail || session?.email || 'hello@contagion.co.in'
 
   return (
     <InboxClient

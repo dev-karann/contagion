@@ -34,7 +34,7 @@ interface DocumentsEmailTabProps {
 export function DocumentsEmailTab({
   documents,
   onNotify,
-  defaultRecipientEmail = 'hello@studioincubator.com',
+  defaultRecipientEmail = 'hello@contagion.co.in',
 }: DocumentsEmailTabProps) {
   const [selectedSlug, setSelectedSlug] = useState<string>('all')
   const [isCustom, setIsCustom] = useState<boolean>(false)
@@ -164,7 +164,7 @@ export function DocumentsEmailTab({
         key: 'download_url',
         label: 'Cryptographic Download URL',
         desc: 'Time-expiring direct download link for PDF',
-        sample: 'https://www.studioincubator.com/d/sample_token',
+        sample: 'https://contagion.co.in/d/sample_token',
         category: 'document',
       },
       {
@@ -172,7 +172,7 @@ export function DocumentsEmailTab({
         key: 'view_url',
         label: 'Protected Reader URL',
         desc: 'Canvas-rendered protected online reader link',
-        sample: 'https://www.studioincubator.com/d/sample_token?view=1',
+        sample: 'https://contagion.co.in/d/sample_token?view=1',
         category: 'document',
       },
       {
@@ -255,8 +255,8 @@ export function DocumentsEmailTab({
         tag: '{{studio_name}}',
         key: 'studio_name',
         label: 'Studio Name',
-        desc: 'Studio Incubator',
-        sample: 'Studio Incubator',
+        desc: 'Contagion',
+        sample: 'Contagion',
         category: 'studio',
       },
       {
@@ -272,7 +272,7 @@ export function DocumentsEmailTab({
         key: 'support_email',
         label: 'Support Email',
         desc: 'Official support & admissions email',
-        sample: 'hello@studioincubator.com',
+        sample: 'hello@contagion.co.in',
         category: 'studio',
       },
       {
@@ -333,8 +333,8 @@ export function DocumentsEmailTab({
           folderSlug="email-assets"
           sampleOverrides={{
             document_title: selectedDoc?.title || 'AI Programme Guide (PDF)',
-            download_url: 'https://www.studioincubator.com/d/sample_token',
-            view_url: 'https://www.studioincubator.com/d/sample_token?view=1',
+            download_url: 'https://contagion.co.in/d/sample_token',
+            view_url: 'https://contagion.co.in/d/sample_token?view=1',
             expiry_hours: String(selectedDoc?.expiryHours || 168),
             recipient_name: 'Sameer Joshi',
             first_name: 'Sameer',

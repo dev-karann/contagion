@@ -130,7 +130,7 @@ export const COMPONENT_ARCHETYPES: ComponentArchetype[] = [
       company: 'Razorpay',
       avatarSrc: '',
     },
-    defaultBody: 'Studio Incubator gave me the mental models to design agents people actually trust, not just chat bubbles.',
+    defaultBody: 'Contagion gave me the mental models to design agents people actually trust, not just chat bubbles.',
   },
   {
     id: 'stat',

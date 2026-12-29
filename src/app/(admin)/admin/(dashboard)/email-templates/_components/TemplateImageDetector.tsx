@@ -111,7 +111,7 @@ function resolveDisplaySrc(rawSrc: string, libraryMatchUrl?: string, cacheBustKe
 /**
  * Helper to convert relative URLs to absolute email URLs so email clients (e.g. Gmail) can load them.
  */
-export function toAbsoluteEmailUrl(url: string, domain = 'https://studioincubator.com'): string {
+export function toAbsoluteEmailUrl(url: string, domain = 'https://contagion.co.in'): string {
   if (!url) return ''
   const trimmed = url.trim()
   if (
@@ -297,7 +297,7 @@ export const TemplateImageDetector: React.FC<TemplateImageDetectorProps> = ({
     }
   }
 
-  // Convert all relative image URLs in the template to full domain URLs (https://studioincubator.com)
+  // Convert all relative image URLs in the template to full domain URLs (https://contagion.co.in)
   const handleFixRelativeUrls = () => {
     let currentHtml = htmlContent
     let count = 0
@@ -314,7 +314,7 @@ export const TemplateImageDetector: React.FC<TemplateImageDetectorProps> = ({
       refreshLibraryAssets()
       onNotify?.(
         'success',
-        `Updated ${count} image URL(s) to absolute domain (https://studioincubator.com)`
+        `Updated ${count} image URL(s) to absolute domain (https://contagion.co.in)`
       )
     }
   }
@@ -482,7 +482,7 @@ export const TemplateImageDetector: React.FC<TemplateImageDetectorProps> = ({
               type="button"
               onClick={handleFixRelativeUrls}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 shadow-2xs transition-all cursor-pointer"
-              title="Convert relative image URLs to https://studioincubator.com domain so Gmail and email clients can load them properly"
+              title="Convert relative image URLs to https://contagion.co.in domain so Gmail and email clients can load them properly"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Add Domain to URLs ({relativeImages.length})</span>
@@ -683,7 +683,7 @@ export const TemplateImageDetector: React.FC<TemplateImageDetectorProps> = ({
                         }
                       }}
                       className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[10.5px] font-semibold text-blue-700 cursor-pointer transition-colors"
-                      title="Add https://studioincubator.com domain to this image URL"
+                      title="Add https://contagion.co.in domain to this image URL"
                     >
                       <ExternalLink className="w-2.5 h-2.5" />
                       <span>+ Domain</span>

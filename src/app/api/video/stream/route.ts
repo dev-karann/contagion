@@ -37,11 +37,11 @@ export async function GET(req: NextRequest) {
     !referer.includes(host) &&
     !referer.includes('localhost') &&
     !referer.includes('127.0.0.1') &&
-    !referer.includes('studioincubator.com')
+    !referer.includes('contagion.co.in')
 
   if (isDirectTabNavigation || isUnauthorizedReferer) {
     return new NextResponse(
-      'Access Denied: Direct video downloads and external embedding are restricted. Please watch on studioincubator.com.',
+      'Access Denied: Direct video downloads and external embedding are restricted. Please watch on contagion.co.in.',
       {
         status: 403,
         headers: {

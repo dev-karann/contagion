@@ -87,7 +87,7 @@ export async function dispatchAllFormNotificationsInternal(params: {
       process.env.NEXT_PUBLIC_SERVER_URL ||
       process.env.NEXT_PUBLIC_APP_URL ||
       process.env.APP_URL ||
-      'https://www.studioincubator.com'
+      'https://contagion.co.in'
     const cleanBaseUrl = rawSiteUrl.replace(/\/$/, '')
 
     const cohortVars: Record<string, string> = {}
@@ -352,7 +352,7 @@ export async function dispatchAllFormNotificationsInternal(params: {
       formConfig?.adminTemplate?.targetRecipient ||
       notificationsConfig?.adminRecipients ||
       settings?.supportEmail ||
-      'hello@studioincubator.com'
+      'hello@contagion.co.in'
 
     const shouldSendAdminEmail =
       !isStudentAccountForm &&
@@ -408,7 +408,7 @@ export async function dispatchAllFormNotificationsInternal(params: {
         adminHtmlBody = `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #e8effb; overflow: hidden;">
             <div style="background: #132855; padding: 20px 28px; border-bottom: 3px solid #fffc6a;">
-              <span style="font-size: 16px; font-weight: 800; color: #ffffff;">Studio Incubator — Inbound Lead</span>
+              <span style="font-size: 16px; font-weight: 800; color: #ffffff;">Contagion — Inbound Lead</span>
             </div>
             <div style="padding: 24px 28px;">
               <h3 style="margin: 0 0 12px; color: #132855; font-size: 17px;">${adminSubject}</h3>
@@ -477,8 +477,8 @@ export async function dispatchAllFormNotificationsInternal(params: {
       const rawCandidateWa =
         (notifications?.whatsappCandidateMessage as string) ||
         (isSessionForm
-          ? `Hi {{first_name}}! Your Saturday Readiness Session spot for *{{session_label}}* ({{session_time}}) is confirmed at Studio Incubator Pune. Pass Code: *{{pass_code}}*.`
-          : `Hi {{name}}! Thank you for contacting Studio Incubator. We have received your inquiry for *${formName.replace(/_/g, ' ')}* and our admissions team will connect with you shortly.`)
+          ? `Hi {{first_name}}! Your Saturday Readiness Session spot for *{{session_label}}* ({{session_time}}) is confirmed at Contagion Pune. Pass Code: *{{pass_code}}*.`
+          : `Hi {{name}}! Thank you for contacting Contagion. We have received your inquiry for *${formName.replace(/_/g, ' ')}* and our admissions team will connect with you shortly.`)
       let candidateWaText = await resolveDocumentVariablesForRecipient({
         text: rawCandidateWa,
         recipientEmail: submitterEmail,
@@ -508,7 +508,7 @@ export async function dispatchAllFormNotificationsInternal(params: {
 
       const rawAdminWa =
         (notifications?.whatsappAdminMessage as string) ||
-        `🚨 *New Form Lead Received!*\n\nForm: *${formName.replace(/_/g, ' ').toUpperCase()}*\nName: *${submitterName}*\nPhone: ${submitterPhone || 'Not provided'}\nEmail: ${submitterEmail || 'Not provided'}\nDetails: ${String(formData.session_label || formData.topic || formData.message || formData.background || 'Inbound inquiry').slice(0, 150)}\n\n👉 View in Admin Console: https://www.studioincubator.com/admin/${isSessionForm ? 'readiness-sessions' : `inbox?form=${formName}`}`
+        `🚨 *New Form Lead Received!*\n\nForm: *${formName.replace(/_/g, ' ').toUpperCase()}*\nName: *${submitterName}*\nPhone: ${submitterPhone || 'Not provided'}\nEmail: ${submitterEmail || 'Not provided'}\nDetails: ${String(formData.session_label || formData.topic || formData.message || formData.background || 'Inbound inquiry').slice(0, 150)}\n\n👉 View in Admin Console: https://contagion.co.in/admin/${isSessionForm ? 'readiness-sessions' : `inbox?form=${formName}`}`
       const adminAlertWaText = interpolateText(rawAdminWa)
 
       sendOutboundWhatsApp({

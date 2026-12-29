@@ -463,7 +463,7 @@ export const MediaMigrationHub: React.FC = () => {
                   <span className="font-semibold text-[var(--fg-3)]">Target CDN / Delivery:</span>
                   <span className="font-mono text-3xs text-[var(--ink)] truncate max-w-[260px]">
                     {confirmModal.direction === 'to-r2'
-                      ? 'https://media.studioincubator.com/...'
+                      ? 'https://media.contagion.co.in/...'
                       : '/uploads/...'}
                   </span>
                 </div>

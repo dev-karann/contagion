@@ -107,7 +107,7 @@ export const EmailEditorWithPreview: React.FC<EmailEditorWithPreviewProps> = ({
   origin,
   recipientEmail,
   recipientName,
-  senderLine = 'Studio Incubator <admissions@studioincubator.com>',
+  senderLine = 'Contagion <hello@contagion.co.in>',
   folderSlug = 'email-assets',
   onNotify,
   topRightActions,
@@ -236,7 +236,7 @@ export const EmailEditorWithPreview: React.FC<EmailEditorWithPreviewProps> = ({
     const siteOrigin =
       origin ||
       (typeof window !== 'undefined' && window.location.origin) ||
-      'https://www.studioincubator.com'
+      'https://contagion.co.in'
 
     const interpolated = interpolateEmailPreview(htmlContent || '', {
       triggerKey,
@@ -308,7 +308,7 @@ export const EmailEditorWithPreview: React.FC<EmailEditorWithPreviewProps> = ({
     const siteOrigin =
       origin ||
       (typeof window !== 'undefined' && window.location.origin) ||
-      'https://www.studioincubator.com'
+      'https://contagion.co.in'
     const res = interpolateEmailPreview(subject, {
       triggerKey,
       origin: siteOrigin,
@@ -434,7 +434,7 @@ export const EmailEditorWithPreview: React.FC<EmailEditorWithPreviewProps> = ({
                     type="button"
                     onClick={() =>
                       handleInsertSnippet(
-                        '<a href="https://studioincubator.com" style="color: #226cc5; text-decoration: underline;">Link Text</a>'
+                        '<a href="https://contagion.co.in" style="color: #226cc5; text-decoration: underline;">Link Text</a>'
                       )
                     }
                     className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[var(--ink)] text-[10.5px] font-mono border border-slate-200 transition-colors cursor-pointer"
@@ -446,7 +446,7 @@ export const EmailEditorWithPreview: React.FC<EmailEditorWithPreviewProps> = ({
                     type="button"
                     onClick={() =>
                       handleInsertSnippet(
-                        '\n<div style="margin: 20px 0;"><a href="https://studioincubator.com/book-a-session" style="display: inline-block; padding: 12px 24px; background: #132855; color: #fffc6a; font-weight: 700; font-size: 13px; text-decoration: none; border-radius: 10px;">Book a Free Studio Tour →</a></div>\n'
+                        '\n<div style="margin: 20px 0;"><a href="https://contagion.co.in/book-a-session" style="display: inline-block; padding: 12px 24px; background: #132855; color: #fffc6a; font-weight: 700; font-size: 13px; text-decoration: none; border-radius: 10px;">Book a Free Studio Tour →</a></div>\n'
                       )
                     }
                     className="px-2 py-0.5 rounded bg-yellow-100 hover:bg-yellow-200 text-yellow-900 text-[10.5px] font-mono border border-yellow-300 font-bold transition-colors cursor-pointer"
@@ -460,21 +460,21 @@ export const EmailEditorWithPreview: React.FC<EmailEditorWithPreviewProps> = ({
                       const current = (htmlContent || '').trim()
                       const wrapped = `
 <div style="background: #132855; padding: 18px 24px; border-radius: 12px 12px 0 0; border-bottom: 3px solid #fffc6a;">
-  <span style="font-size: 16px; font-weight: 800; color: #ffffff;">Studio Incubator</span>
+  <span style="font-size: 16px; font-weight: 800; color: #ffffff;">Contagion</span>
   <span style="background: rgba(255,252,106,0.2); color: #fffc6a; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-left: 10px;">Official Dispatch</span>
 </div>
 <div style="padding: 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px; font-size: 14.5px; line-height: 1.6; color: #334155;">
-  ${current || '<p>Hello {{first_name}},</p><p>Important update regarding Studio Incubator.</p>'}
+  ${current || '<p>Hello {{first_name}},</p><p>Important update regarding Contagion.</p>'}
   <div style="font-size: 12px; color: #7f8699; margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
-    <strong>Studio Incubator</strong> · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005 · Desk: {{studio_phone}}
+    <strong>Contagion</strong> · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005 · Desk: {{studio_phone}}
   </div>
 </div>
                       `.trim()
                       onChangeHtml(wrapped)
-                      onNotify?.('success', 'Applied Studio Incubator branded shell.')
+                      onNotify?.('success', 'Applied Contagion branded shell.')
                     }}
                     className="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-[10.5px] font-mono border border-indigo-200 font-semibold transition-colors cursor-pointer flex items-center gap-1"
-                    title="Wrap content with official Studio Incubator branded shell"
+                    title="Wrap content with official Contagion branded shell"
                   >
                     <Sparkles className="w-3 h-3 text-amber-500" />
                     <span>Branded Shell</span>

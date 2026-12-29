@@ -143,7 +143,7 @@ function pushToDataLayer(prefs: Record<string, boolean>) {
   }
   win.dataLayer = win.dataLayer || []
 
-  // 1. Studio Incubator Custom Event for custom GTM Triggers
+  // 1. Contagion Custom Event for custom GTM Triggers
   win.dataLayer.push({
     event: 'cookie_consent_update',
     consent_necessary: true,

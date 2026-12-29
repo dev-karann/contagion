@@ -24,8 +24,8 @@ import { FormFieldType, FormFieldWidth } from './types'
 export const STUDIO_TAGS = [
   { tag: '{{studio_phone}}', label: 'Desk Phone', hint: '+91 70305 08811' },
   { tag: '{{studio_whatsapp}}', label: 'WhatsApp', hint: '+91 70305 08822' },
-  { tag: '{{studio_email}}', label: 'Support Email', hint: 'hello@studioincubator.com' },
-  { tag: '{{studio_name}}', label: 'Institute Name', hint: 'Studio Incubator' },
+  { tag: '{{studio_email}}', label: 'Support Email', hint: 'hello@contagion.co.in' },
+  { tag: '{{studio_name}}', label: 'Institute Name', hint: 'Contagion' },
   { tag: '{{studio_address}}', label: 'Campus Venue', hint: 'Shivajinagar, Pune' },
   { tag: '{{maps_url}}', label: 'Google Maps Link', hint: 'Google Maps' },
   { tag: '{{studio_hours}}', label: 'Studio Hours', hint: 'Mon–Fri 9am–4pm' },

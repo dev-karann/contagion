@@ -40,7 +40,7 @@ export async function generateAiApiKey(input: CreateAiApiKeyInput) {
 
     // 1. Generate secure secret token
     const randomHex = crypto.randomBytes(24).toString('hex')
-    const rawKey = `studio_ai_live_${randomHex}`
+    const rawKey = `contagion_ai_live_${randomHex}`
     const keyPrefix = `${rawKey.slice(0, 20)}...`
     const keyHash = hashApiKey(rawKey)
     const encryptedSecret = encryptVaultSecret(rawKey)
@@ -271,7 +271,7 @@ export async function regenerateAiApiKeySecret(id: number) {
     await requireAdminSession()
     await ensureDatabaseSchema()
     const randomHex = crypto.randomBytes(24).toString('hex')
-    const rawKey = `studio_ai_live_${randomHex}`
+    const rawKey = `contagion_ai_live_${randomHex}`
     const keyHash = hashApiKey(rawKey)
     const encryptedSecret = encryptVaultSecret(rawKey)
 

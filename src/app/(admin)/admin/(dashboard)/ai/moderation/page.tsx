@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 
 /**
  * ARCHITECTURAL HOOK: Future Comments & Moderation
- * Plugs directly into the Studio Incubator AI Gateway via 'comments:moderate' scope.
+ * Plugs directly into the Contagion AI Gateway via 'comments:moderate' scope.
  * Planned Capabilities:
  * - Real-time spam detection and link scrubbing
  * - Sentiment classification and constructive discussion tagging

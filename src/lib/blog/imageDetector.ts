@@ -1,7 +1,7 @@
 /**
  * Image Detector & Replacer for Blog Editor
  * Scans markdown, HTML, and component shortcodes for image references,
- * allowing 1-click replacement via the Studio Incubator Media Library.
+ * allowing 1-click replacement via the Contagion Media Library.
  */
 
 export interface DetectedBlogImage {

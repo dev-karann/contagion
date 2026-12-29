@@ -71,9 +71,9 @@ export function DocumentsHelpTab({ documents = [], onNotify }: DocumentsHelpTabP
           documentSlug: activeSlug,
           documentActive: true,
           token: 'sec_8f91a2bc4e7d013f9a56',
-          downloadUrl: 'https://www.studioincubator.com/d/sec_8f91a2bc4e7d013f9a56',
-          viewUrl: 'https://www.studioincubator.com/d/sec_8f91a2bc4e7d013f9a56?view=1',
-          triggerDispatchUrl: 'https://www.studioincubator.com/api/documents/trigger-dispatch?token=sec_8f91a2bc4e7d013f9a56',
+          downloadUrl: 'https://contagion.co.in/d/sec_8f91a2bc4e7d013f9a56',
+          viewUrl: 'https://contagion.co.in/d/sec_8f91a2bc4e7d013f9a56?view=1',
+          triggerDispatchUrl: 'https://contagion.co.in/api/documents/trigger-dispatch?token=sec_8f91a2bc4e7d013f9a56',
           isDispatched: false,
           dispatchedAt: null,
           downloadCount: 0,
@@ -88,13 +88,13 @@ export function DocumentsHelpTab({ documents = [], onNotify }: DocumentsHelpTabP
     2
   )
 
-  const curlGetRequests = `curl -X GET "https://www.studioincubator.com/api/documents/requests?slug=${activeSlug}&status=pending" \\
+  const curlGetRequests = `curl -X GET "https://contagion.co.in/api/documents/requests?slug=${activeSlug}&status=pending" \\
   -H "x-api-key: YOUR_API_KEY" \\
   -H "Accept: application/json"`
 
-  const curlTriggerDispatch = `curl -X GET "https://www.studioincubator.com/api/documents/trigger-dispatch?token=YOUR_TOKEN_HERE&key=YOUR_API_KEY"`
+  const curlTriggerDispatch = `curl -X GET "https://contagion.co.in/api/documents/trigger-dispatch?token=YOUR_TOKEN_HERE&key=YOUR_API_KEY"`
 
-  const curlPostDispatch = `curl -X POST "https://www.studioincubator.com/api/documents/trigger-dispatch" \\
+  const curlPostDispatch = `curl -X POST "https://contagion.co.in/api/documents/trigger-dispatch" \\
   -H "x-api-key: YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -259,14 +259,14 @@ export function DocumentsHelpTab({ documents = [], onNotify }: DocumentsHelpTabP
         </section>
       )}
 
-      {/* Section 2: Inside Studio Incubator */}
+      {/* Section 2: Inside Contagion */}
       {(activeSection === 'all' || activeSection === 'inside') && (
         <section className="p-6 rounded-2xl bg-white border border-[var(--line-2)] shadow-2xs space-y-6">
           <div className="flex items-center gap-2.5 border-b border-[var(--line-2)] pb-3">
             <Zap className="w-5 h-5 text-amber-500" />
             <div>
               <h3 className="text-base font-bold text-[var(--ink)]">
-                2. Using it Inside Studio Incubator
+                2. Using it Inside Contagion
               </h3>
               <p className="text-xs text-[var(--fg-3)] mt-0.5">
                 Website form integration, dynamic template variables, and manual admin dispatch

@@ -172,9 +172,9 @@ export async function sendTestDocumentEmailAction({
     }
 
     const settings = await fetchInternalCampusSettings().catch(() => null)
-    const studioName = settings?.instituteLegalName || 'Studio Incubator'
+    const studioName = settings?.instituteLegalName || 'Contagion'
     const studioPhone = settings?.deskPhone || '+91 91729 11988'
-    const supportEmail = settings?.supportEmail || 'hello@studioincubator.com'
+    const supportEmail = settings?.supportEmail || 'hello@contagion.co.in'
 
     const testContext: Record<string, string> = {
       ...GLOBAL_VARIABLE_DEFAULTS,
@@ -184,14 +184,14 @@ export async function sendTestDocumentEmailAction({
       candidate_name: 'Sameer Joshi',
       document_title: 'AI Programme Guide (PDF)',
       doc_title: 'AI Programme Guide (PDF)',
-      download_url: 'https://www.studioincubator.com/d/si_doc_preview_token',
-      view_url: 'https://www.studioincubator.com/d/si_doc_preview_token?view=1',
+      download_url: 'https://contagion.co.in/d/si_doc_preview_token',
+      view_url: 'https://contagion.co.in/d/si_doc_preview_token?view=1',
       studio_name: studioName,
       studio_phone: studioPhone,
       support_email: supportEmail,
       expiry_hours: '168',
-      [`${documentSlug}_url`]: 'https://www.studioincubator.com/d/si_doc_preview_token',
-      [`${documentSlug}_view_url`]: 'https://www.studioincubator.com/d/si_doc_preview_token?view=1',
+      [`${documentSlug}_url`]: 'https://contagion.co.in/d/si_doc_preview_token',
+      [`${documentSlug}_view_url`]: 'https://contagion.co.in/d/si_doc_preview_token?view=1',
     }
 
     const compiledSubj = `[Test Preview] ${interpolateVariables(subject, testContext)}`
@@ -283,7 +283,7 @@ export async function getDocumentCommunicationDataAction(documentSlug?: string):
         sendToAdmin: true,
         adminSubject: adminTpl?.subject || DEFAULT_DOCUMENT_ADMIN_SUBJECT,
         adminHtml: adminTpl?.htmlContent || DEFAULT_DOCUMENT_ADMIN_HTML,
-        adminRecipients: 'hello@studioincubator.com',
+        adminRecipients: 'hello@contagion.co.in',
 
         sendWhatsappCandidate: true,
         candidateWhatsappMessage: waCandTpl?.htmlContent || DEFAULT_DOCUMENT_CANDIDATE_WA,
@@ -313,7 +313,7 @@ export async function getDocumentCommunicationDataAction(documentSlug?: string):
         sendToAdmin: true,
         adminSubject: DEFAULT_DOCUMENT_ADMIN_SUBJECT,
         adminHtml: DEFAULT_DOCUMENT_ADMIN_HTML,
-        adminRecipients: 'hello@studioincubator.com',
+        adminRecipients: 'hello@contagion.co.in',
         sendWhatsappCandidate: true,
         candidateWhatsappMessage: DEFAULT_DOCUMENT_CANDIDATE_WA,
         sendWhatsappAdmin: true,

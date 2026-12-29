@@ -281,7 +281,7 @@ export const BlogLockInterceptScreen: React.FC<BlogLockInterceptScreenProps> = (
 
       {/* Footer */}
       <div className="text-center text-2xs text-[var(--dim)] py-2 font-mono">
-        Studio Incubator &middot; Single-Editor Concurrency Protection
+        Contagion &middot; Single-Editor Concurrency Protection
       </div>
     </div>
   )

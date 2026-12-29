@@ -159,7 +159,7 @@ export function NotificationsTab({
                       value={webhookUrl}
                       onChange={(e) => setWebhookUrl(e.target.value)}
                       className="flex-1 h-10 px-3 rounded-xl border border-[var(--line-2)] bg-white text-xs font-mono text-[var(--ink)] focus:border-[var(--yellow)] outline-none"
-                      placeholder="https://n8n.studioincubator.com/webhook/..."
+                      placeholder="https://n8n.contagion.co.in/webhook/..."
                     />
                     <button
                       type="button"

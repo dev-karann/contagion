@@ -108,17 +108,17 @@ export async function sendOutboundEmail(
       payload.fromName?.trim() ||
       (isOverride && override?.fromName?.trim()) ||
       settings.smtpFromName ||
-      'Studio Incubator'
+      'Contagion'
     const fromEmail =
       payload.fromEmail?.trim() ||
       (isOverride && override?.fromEmail?.trim()) ||
       settings.smtpFromEmail ||
-      'hello@studioincubator.com'
-    const subject = payload.subject.trim() || 'Notification from Studio Incubator'
+      'hello@contagion.co.in'
+    const subject = payload.subject.trim() || 'Notification from Contagion'
 
     const envUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || ''
     const siteBaseUrl = (
-      envUrl && !envUrl.includes('localhost') ? envUrl : 'https://studioincubator.com'
+      envUrl && !envUrl.includes('localhost') ? envUrl : 'https://contagion.co.in'
     ).replace(/\/$/, '')
 
     let normalizedHtml = payload.html || ''

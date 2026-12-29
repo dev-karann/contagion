@@ -350,7 +350,7 @@ export function generateRobotsTxt({
   generalRules,
   blocks,
   sitemaps = [],
-  canonicalBase = 'https://www.studioincubator.com',
+  canonicalBase = 'https://contagion.co.in',
 }: {
   generalRules: RobotDirectiveRule[]
   blocks: RobotUserAgentBlock[]
@@ -360,7 +360,7 @@ export function generateRobotsTxt({
   const lines: string[] = []
 
   lines.push('# ================================================================')
-  lines.push('# Studio Incubator robots.txt')
+  lines.push('# Contagion robots.txt')
   lines.push('# Dynamic AEO & Search Engine Crawler Policies')
   lines.push('# ================================================================')
   lines.push('')
@@ -535,5 +535,5 @@ Disallow: /
 User-agent: SemrushBot
 Disallow: /
 
-Sitemap: https://www.studioincubator.com/sitemap.xml
+Sitemap: https://contagion.co.in/sitemap.xml
 `

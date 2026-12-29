@@ -343,7 +343,7 @@ export function AddEditRedirectDrawer({
             {/*
             <div className="text-[11px] text-[var(--fg-3)] pt-1">
               <span>
-                Domain & local dev ports (<code className="font-mono text-slate-700 bg-slate-100 px-1 py-0.5 rounded">http://localhost:3021</code>, <code className="font-mono text-slate-700 bg-slate-100 px-1 py-0.5 rounded">studioincubator.com</code>) are automatically trimmed to clean relative paths.
+                Domain & local dev ports (<code className="font-mono text-slate-700 bg-slate-100 px-1 py-0.5 rounded">http://localhost:3021</code>, <code className="font-mono text-slate-700 bg-slate-100 px-1 py-0.5 rounded">contagion.co.in</code>) are automatically trimmed to clean relative paths.
               </span>
             </div>
             */}

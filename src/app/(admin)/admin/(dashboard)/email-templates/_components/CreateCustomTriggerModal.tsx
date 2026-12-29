@@ -50,7 +50,7 @@ export function CreateCustomTriggerModal({
   const [htmlContent, setHtmlContent] = useState('')
   const [sendCandidate, setSendCandidate] = useState(true)
   const [sendAdmin, setSendAdmin] = useState(false)
-  const [adminEmail, setAdminEmail] = useState(defaultRecipientEmail || 'hello@studioincubator.com')
+  const [adminEmail, setAdminEmail] = useState(defaultRecipientEmail || 'hello@contagion.co.in')
   const [delayHours, setDelayHours] = useState(24)
   const [cronExpression, setCronExpression] = useState('0 10 * * *')
   const [rules, setRules] = useState<TriggerConditionRule[]>([
@@ -369,7 +369,7 @@ export function CreateCustomTriggerModal({
                   type="email"
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
-                  placeholder="hello@studioincubator.com"
+                  placeholder="hello@contagion.co.in"
                   className="text-xs bg-white border border-[var(--line-2)] rounded-lg px-2.5 py-1 text-[var(--ink)] font-mono font-medium min-w-[220px]"
                 />
               </div>

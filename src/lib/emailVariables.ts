@@ -226,7 +226,7 @@ export function interpolateEmailPreview(
     return { html: '', unmappedTags: [], resolvedCount: 0 }
   }
 
-  const origin = options?.origin || (typeof window !== 'undefined' && window.location.origin) || 'https://www.studioincubator.com'
+  const origin = options?.origin || (typeof window !== 'undefined' && window.location.origin) || 'https://contagion.co.in'
 
   // Build complete sample dictionary
   const sampleMap: Record<string, string> = {

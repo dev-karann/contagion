@@ -111,7 +111,7 @@ export const AiArticleGeneratorModal: React.FC<AiArticleGeneratorModalProps> = (
                 AI Article Studio
               </h2>
               <p className="text-2xs text-fg-3">
-                Synthesizes a 13-point production draft conforming to Studio Incubator guidelines
+                Synthesizes a 13-point production draft conforming to Contagion guidelines
               </p>
             </div>
           </div>
@@ -272,7 +272,7 @@ export const AiArticleGeneratorModal: React.FC<AiArticleGeneratorModalProps> = (
                       ))
                     ) : (
                       <>
-                        <option value={2}>Juily Gite (Founder, Studio Incubator)</option>
+                        <option value={2}>Juily Gite (Founder, Contagion)</option>
                         <option value={3}>Jitendra Bhavsar (JB) (Co-faculty, AI build)</option>
                         <option value={4}>Krishna Paralkar (Lead Developer)</option>
                       </>

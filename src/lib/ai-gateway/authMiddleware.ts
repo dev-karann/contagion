@@ -58,7 +58,7 @@ export async function verifyAiGatewayRequest(
       error: formatAiError({
         code: 'MISSING_API_KEY',
         issue: 'No API key provided in Authorization header, x-api-key, or apiKey query parameter.',
-        resolution: 'Pass your API key as a Bearer token: "Authorization: Bearer studio_ai_live_..."',
+        resolution: 'Pass your API key as a Bearer token: "Authorization: Bearer contagion_ai_live_..."',
       }),
     }
   }
@@ -102,7 +102,7 @@ export async function verifyAiGatewayRequest(
       error: formatAiError({
         code: 'API_KEY_INACTIVITY_TIMEOUT',
         issue: `API key '${keyRecord.name}' was automatically disabled after 30 minutes of inactivity.`,
-        resolution: 'Go to Studio Incubator Admin Console -> AI & Automation -> AI Gateway & MCP (/admin/ai/gateway) and toggle this key back ON to reactivate it.',
+        resolution: 'Go to Contagion Admin Console -> AI & Automation -> AI Gateway & MCP (/admin/ai/gateway) and toggle this key back ON to reactivate it.',
         details: {
           keyName: keyRecord.name,
           inactivityMinutes: Math.round((Date.now() - lastActiveTimestamp) / 60000),
@@ -118,7 +118,7 @@ export async function verifyAiGatewayRequest(
       error: formatAiError({
         code: 'API_KEY_DEACTIVATED',
         issue: `API key '${keyRecord.name}' is currently DISABLED.`,
-        resolution: 'Go to Studio Incubator Admin Console -> AI & Automation -> AI Gateway & MCP (/admin/ai/gateway) and toggle this key back ON to reactivate it.',
+        resolution: 'Go to Contagion Admin Console -> AI & Automation -> AI Gateway & MCP (/admin/ai/gateway) and toggle this key back ON to reactivate it.',
         details: {
           keyName: keyRecord.name,
         },
@@ -208,7 +208,7 @@ export function checkMasterKillswitch(
         return formatAiError({
           code: 'MASTER_KILLSWITCH_BLOCKED',
           blockedScope: scope,
-          issue: 'Direct live publishing is disabled in Studio Incubator settings.',
+          issue: 'Direct live publishing is disabled in Contagion settings.',
           resolution: 'Save the article with status: "draft" instead, or request an administrator to enable "Allow Direct Publishing" in /admin/ai/gateway.',
         })
       }

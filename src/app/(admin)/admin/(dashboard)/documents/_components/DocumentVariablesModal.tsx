@@ -56,7 +56,7 @@ export function DocumentVariablesModal({
       badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
       description:
         'Resolves to the candidate’s personalized, time-expiring cryptographic download link (e.g. /d/sec_8f91...).',
-      example: 'https://www.studioincubator.com/d/TOKEN',
+      example: 'https://contagion.co.in/d/TOKEN',
     },
     {
       id: 'view_url',
@@ -67,7 +67,7 @@ export function DocumentVariablesModal({
       badgeColor: 'bg-blue-50 text-blue-800 border-blue-200',
       description:
         'Opens document in a secure, canvas-rendered reader with right-click, download, and printing options blocked.',
-      example: 'https://www.studioincubator.com/d/TOKEN?view=1',
+      example: 'https://contagion.co.in/d/TOKEN?view=1',
     },
     {
       id: 'trigger_dispatch_url',
@@ -78,11 +78,11 @@ export function DocumentVariablesModal({
       badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
       description:
         'When accessed by external bots (WhatsApp/n8n) or clicked by admin, automatically marks this link as Dispatched in the registry.',
-      example: 'https://www.studioincubator.com/api/documents/trigger-dispatch?token=TOKEN',
+      example: 'https://contagion.co.in/api/documents/trigger-dispatch?token=TOKEN',
     },
   ]
 
-  const apiFilterUrl = `https://www.studioincubator.com/api/documents/requests?slug=${slug}&status=pending`
+  const apiFilterUrl = `https://contagion.co.in/api/documents/requests?slug=${slug}&status=pending`
 
   return (
     <div

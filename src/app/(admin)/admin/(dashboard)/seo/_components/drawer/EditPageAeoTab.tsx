@@ -142,7 +142,7 @@ export function EditPageAeoTab({
                 type="text"
                 value={query}
                 onChange={(e) => onUpdateQuery(idx, e.target.value)}
-                placeholder="e.g. What is the fee for AI product design at Studio Incubator?"
+                placeholder="e.g. What is the fee for AI product design at Contagion?"
                 className="flex-1 text-xs py-2 px-3 rounded-xl border border-[var(--line-2)] bg-white text-ink"
               />
               {targetQueries.length > 1 && (

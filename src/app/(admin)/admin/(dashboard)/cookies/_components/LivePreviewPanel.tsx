@@ -339,7 +339,7 @@ export function LivePreviewPanel({ settings }: LivePreviewPanelProps) {
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
             <div className="flex-1 max-w-[200px] mx-auto bg-white/70 rounded px-2 py-0.5 text-3xs font-mono text-slate-500 truncate text-center">
-              studioincubator.com
+              contagion.co.in
             </div>
           </div>
 

@@ -109,7 +109,7 @@ export default function LogosTab({
               value={subtitle}
               onChange={(e) => onUpdateHeader({ subtitle: e.target.value })}
               className="w-full text-[13.5px] px-3 py-1.5 rounded-lg border border-[var(--line-2)] bg-white text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)]"
-              placeholder="Studio Incubator UI/UX alumni..."
+              placeholder="Contagion UI/UX alumni..."
             />
           </div>
         </div>

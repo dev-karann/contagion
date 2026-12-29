@@ -202,7 +202,7 @@ export const INITIAL_FORM_CONFIGS: FormConfigItem[] = [
           'Fees and instalments',
           'The UI/UX crash course',
           'Booking a readiness session',
-          'Hiring from Studio Incubator',
+          'Hiring from Contagion',
           "I'm an alumnus",
           'Something else',
         ],
@@ -250,13 +250,13 @@ export const INITIAL_FORM_CONFIGS: FormConfigItem[] = [
       subject: 'We received your message, {{name}} — {{studio_name}}',
       body: `<!doctype html><html><body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #132855; background: #ffffff;">
   <div style="background: #132855; padding: 20px 24px; border-radius: 12px 12px 0 0; border-bottom: 3px solid #fffc6a;">
-    <span style="font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: -0.3px;">Studio Incubator</span>
+    <span style="font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: -0.3px;">Contagion</span>
     <span style="font-size: 11px; font-weight: 700; color: #fffc6a; background: rgba(255,252,106,0.15); padding: 3px 9px; border-radius: 6px; margin-left: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Admissions &amp; Inquiry</span>
   </div>
   <div style="padding: 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px; font-size: 14.5px; line-height: 1.65; color: #1e293b;">
     <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 800; color: #132855; letter-spacing: -0.5px;">We received your inquiry, {{first_name}}.</h2>
     <p style="margin: 0 0 14px; color: #475569;">
-      Thank you for reaching out to Studio Incubator Pune regarding: <strong>{{topic}}</strong>.
+      Thank you for reaching out to Contagion Pune regarding: <strong>{{topic}}</strong>.
     </p>
     <p style="margin: 0 0 18px; color: #475569;">
       Our faculty and admissions team reviews inquiries within one working day (Monday to Friday, 8:00 am to 5:00 pm). If your inquiry is regarding our 12-week AI Product &amp; Agentic AI Programme, Cohort 1 admissions close {{cohort_deadline}}.
@@ -277,7 +277,7 @@ export const INITIAL_FORM_CONFIGS: FormConfigItem[] = [
     <p style="margin: 0; color: #64748b; font-size: 13px;">
       Warm regards,<br/>
       <strong style="color: #132855;">Juily &amp; JB</strong><br/>
-      Founders, Studio Incubator Pune
+      Founders, Contagion Pune
     </p>
     <p style="font-size: 12px; color: #7f8699; margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
       {{studio_name}} · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005 · Desk: {{studio_phone}}
@@ -287,7 +287,7 @@ export const INITIAL_FORM_CONFIGS: FormConfigItem[] = [
     },
     adminTemplate: {
       enabled: true,
-      targetRecipient: 'hello@studioincubator.com',
+      targetRecipient: 'hello@contagion.co.in',
       subject: '[New Contact Inquiry] {{name}} - {{topic}}',
       body: `New enquiry submitted on /contact:\n\nName: {{name}}\nEmail: {{email}}\nMobile: {{phone}}\nTopic: {{topic}}\nReply Preference: {{replyMethod}}\n\nQuestion:\n{{message}}\n\nOpen dossier in Admin Console: https://studio.qqenchei.ai/admin/leads`,
     },
@@ -295,7 +295,7 @@ export const INITIAL_FORM_CONFIGS: FormConfigItem[] = [
     notifications: {
       enabled: false,
       emailNotificationsEnabled: false,
-      adminRecipients: 'hello@studioincubator.com',
+      adminRecipients: 'hello@contagion.co.in',
       clientAutoReplyEnabled: false,
       webhookEnabled: false,
       webhookUrl: '',

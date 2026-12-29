@@ -163,7 +163,7 @@ export const ACCENT_COLOR_OPTIONS = [
   {
     value: 'yellow',
     label: 'Electric Yellow',
-    description: 'Primary Studio Incubator brand yellow (#fffc6a) with deep ink text.',
+    description: 'Primary Contagion brand yellow (#fffc6a) with deep ink text.',
     previewClass: 'bg-[var(--yellow,#fffc6a)] text-[#132855]',
   },
   {

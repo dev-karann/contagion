@@ -30,28 +30,34 @@ export function getSiteBaseUrl(canonicalBase?: string | null): string {
     }
   }
 
-  // 2. Explicit environment variables (e.g. Vercel, Docker, staging)
+  // 2. Configured canonical base from DB settings (when valid and not a token)
+  if (cleanCanonical) {
+    return cleanCanonical
+  }
+
+  // 3. Explicit environment variables (e.g. Vercel, Docker, staging)
   const envUrl =
     process.env.NEXT_PUBLIC_APP_URL ||
-    process.env.APP_URL ||
-    process.env.NEXT_PUBLIC_SITE_URL
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.NEXT_PUBLIC_SERVER_URL ||
+    process.env.APP_URL
   if (envUrl) {
     return envUrl.replace(/\/+$/, '')
   }
 
-  // 3. Local development server fallback (check PORT env if set)
+  // 4. Local development server fallback (check PORT env if set)
   if (process.env.NODE_ENV === 'development') {
     const port = process.env.PORT || '3000'
     return `http://localhost:${port}`
   }
 
-  // 4. Configured canonical base from DB settings (when valid and not a token)
-  if (cleanCanonical) {
-    return cleanCanonical
+  // 5. Client-side browser origin fallback
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return window.location.origin.replace(/\/+$/, '')
   }
 
-  // 5. Production standard default
-  return 'https://studioincubator.com'
+  // 6. Production standard default
+  return 'https://contagion.co.in'
 }
 
 /**

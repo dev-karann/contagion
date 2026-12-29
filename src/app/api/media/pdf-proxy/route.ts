@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic'
 const MAX_PDF_BYTES = 50 * 1024 * 1024
 
 async function getAllowedPdfHosts(): Promise<string[]> {
-  const hosts = new Set<string>(['studioincubator.com', 'media.studioincubator.com'])
+  const hosts = new Set<string>(['contagion.co.in', 'media.contagion.co.in'])
   for (const envVal of [
     process.env.R2_PUBLIC_URL,
     process.env.R2_CUSTOM_DOMAIN,

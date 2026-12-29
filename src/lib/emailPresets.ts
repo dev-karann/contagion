@@ -37,7 +37,7 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
 <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:28px;overflow:hidden">
 <tr><td class="px" style="padding:26px 40px 8px">
  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-  <td><img src="/email-assets/logo-navy.png" width="86" alt="Studio Incubator" style="display:block;width:86px;height:auto;border:0"></td>
+  <td><img src="/email-assets/logo-navy.png" width="86" alt="Contagion" style="display:block;width:86px;height:auto;border:0"></td>
   <td align="right" style="font-family:'DM Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4d5670">Cohort 1 &middot; 4 Jan 2027</td>
  </tr></table>
 </td></tr>
@@ -51,25 +51,25 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
  </tr></table>
 </td></tr>
 <tr><td class="px" style="padding:28px 40px 30px">
-<p style="margin:0 0 16px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:#1c2538;font-weight:400">Hi [First name],</p><p style="margin:0 0 16px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:#1c2538;font-weight:400">It's been a while. I've been watching our alumni at Persistent, Cybage, Oracle and beyond, and one thing keeps coming up: every product now has an AI part, and someone has to design how it behaves.</p><p style="margin:0 0 16px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:#1c2538;font-weight:400">So we've built the next step. <b>AI Product Design and Agentic AI</b> is a 12-week, in-person programme at the studio. You design and build a real AI product, agents included, and defend it before a panel. No coding needed to start.</p><p style="margin:0 0 16px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:#1c2538;font-weight:400">It builds directly on what you learnt with us: users, flows, critique. We just point it at AI.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px"><tr><td style="padding:18px 20px;border-radius:18px;background:#fbf7d9;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.5;color:#3d3a00"><b>Alumni open studio</b><br>Saturday 28 November &middot; 10:00 am – 1:00 pm &middot; Shivajinagar<br><span style='font-size:15px'>See the space, meet JB and me, and see what this cohort will build.</span></td></tr></table><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 22px"><tr><td bgcolor="#fffc6a" style="border-radius:999px;box-shadow:0 0 0 1px rgba(160,150,0,.25)"><a href="https://www.studioincubator.com/alumni?utm_source=email&utm_medium=email&utm_campaign=cohort1&utm_content=A1" style="display:inline-block;padding:16px 30px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;font-weight:700;color:#14171f;text-decoration:none;border-radius:999px">Save my spot &rarr;</a></td></tr></table><p style="margin:0 0 8px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:#1c2538;font-weight:400">Warmly,</p><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 4px"><tr><td style="padding-right:14px"><span style="display:inline-block;width:48px;height:48px;line-height:48px;border-radius:50%;background:#fbf7d9;text-align:center;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;color:#132855">J</span></td><td style="font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;font-weight:700;color:#132855">Juily</td></tr></table><p style="margin:0 0 0px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#4d5670;font-weight:400">P.S. Cohort 1 has 12 seats and starts on 4 January. Includes ₹2,000 alumni studio grant.</p>
+<p style="margin:0 0 16px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:#1c2538;font-weight:400">Hi [First name],</p><p style="margin:0 0 16px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:#1c2538;font-weight:400">It's been a while. I've been watching our alumni at Persistent, Cybage, Oracle and beyond, and one thing keeps coming up: every product now has an AI part, and someone has to design how it behaves.</p><p style="margin:0 0 16px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:#1c2538;font-weight:400">So we've built the next step. <b>AI Product Design and Agentic AI</b> is a 12-week, in-person programme at the studio. You design and build a real AI product, agents included, and defend it before a panel. No coding needed to start.</p><p style="margin:0 0 16px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:#1c2538;font-weight:400">It builds directly on what you learnt with us: users, flows, critique. We just point it at AI.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px"><tr><td style="padding:18px 20px;border-radius:18px;background:#fbf7d9;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.5;color:#3d3a00"><b>Alumni open studio</b><br>Saturday 28 November &middot; 10:00 am – 1:00 pm &middot; Shivajinagar<br><span style='font-size:15px'>See the space, meet JB and me, and see what this cohort will build.</span></td></tr></table><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 22px"><tr><td bgcolor="#fffc6a" style="border-radius:999px;box-shadow:0 0 0 1px rgba(160,150,0,.25)"><a href="https://contagion.co.in/alumni?utm_source=email&utm_medium=email&utm_campaign=cohort1&utm_content=A1" style="display:inline-block;padding:16px 30px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;font-weight:700;color:#14171f;text-decoration:none;border-radius:999px">Save my spot &rarr;</a></td></tr></table><p style="margin:0 0 8px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:#1c2538;font-weight:400">Warmly,</p><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 4px"><tr><td style="padding-right:14px"><span style="display:inline-block;width:48px;height:48px;line-height:48px;border-radius:50%;background:#fbf7d9;text-align:center;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;color:#132855">J</span></td><td style="font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;font-weight:700;color:#132855">Juily</td></tr></table><p style="margin:0 0 0px;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#4d5670;font-weight:400">P.S. Cohort 1 has 12 seats and starts on 4 January. Includes ₹2,000 alumni studio grant.</p>
 </td></tr>
 
-<tr><td style="padding:0"><img src="/email-assets/footer-studio.jpg" width="600" alt="Learners at Studio Incubator, Pune" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>
+<tr><td style="padding:0"><img src="/email-assets/footer-studio.jpg" width="600" alt="Learners at Contagion, Pune" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>
 <tr><td class="px" bgcolor="#132855" style="background:#132855;padding:28px 40px 32px">
  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
   <td class="stack" valign="top" style="font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#c9d2e3">
-   <img src="/email-assets/logo-white.png" width="90" alt="Studio Incubator" style="display:block;width:90px;height:auto;border:0;margin:0 0 14px">
+   <img src="/email-assets/logo-white.png" width="90" alt="Contagion" style="display:block;width:90px;height:auto;border:0;margin:0 0 14px">
    <span style="color:#ffffff;font-weight:700">In the studio, not on a video call.</span><br>
    101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005<br>
    WhatsApp <a href="https://wa.me/917030508822" style="color:#fffc6a;text-decoration:none">+91 70305 08822</a>
   </td>
   <td class="stack" valign="top" align="right" style="font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:2;color:#c9d2e3;white-space:nowrap">
    <a href="{{programme_url}}" style="color:#ffffff;text-decoration:none">AI programme</a><br>
-   <a href="https://www.studioincubator.com/book-a-session" style="color:#ffffff;text-decoration:none">Free Saturday session</a><br>
-   <a href="https://www.studioincubator.com/student-work" style="color:#ffffff;text-decoration:none">Student work</a><br>
+   <a href="https://contagion.co.in/book-a-session" style="color:#ffffff;text-decoration:none">Free Saturday session</a><br>
+   <a href="https://contagion.co.in/student-work" style="color:#ffffff;text-decoration:none">Student work</a><br>
    <a href="https://instagram.com/studioincubator" style="color:#ffffff;text-decoration:none">Instagram</a> &middot; <a href="https://linkedin.com/school/studioincubator" style="color:#ffffff;text-decoration:none">LinkedIn</a>
   </td></tr></table>
-  <p style="margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#9fb0cc">You're getting this because you studied with Studio Incubator. <a href="#unsubscribe" style="color:#c9d2e3;text-decoration:underline">Unsubscribe</a> &middot; Studio Incubator is the learning studio of Qquench Media Pvt Ltd.</p>
+  <p style="margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#9fb0cc">You're getting this because you studied with Contagion. <a href="#unsubscribe" style="color:#c9d2e3;text-decoration:underline">Unsubscribe</a> &middot; Contagion is the learning studio of Qquench Media Pvt Ltd.</p>
 </td></tr>
 </table>
 </td></tr></table>
@@ -79,14 +79,14 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
     id: 'contact_auto_reply',
     title: 'Website Contact Auto-Confirmation',
     description: 'Instant receipt for general website inquiries with Pune studio details',
-    subject: 'We received your message, {{name}} – Studio Incubator Pune',
+    subject: 'We received your message, {{name}} – Contagion Pune',
     body: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px 0; background: #ffffff;">
   <div style="margin-bottom: 20px;">
-    <span style="display: inline-block; padding: 4px 10px; background: #fffc6a; color: #132855; font-size: 11px; font-weight: 700; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Studio Incubator</span>
+    <span style="display: inline-block; padding: 4px 10px; background: #fffc6a; color: #132855; font-size: 11px; font-weight: 700; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Contagion</span>
   </div>
   <h2 style="color: #132855; font-size: 22px; font-weight: 800; margin-top: 0; margin-bottom: 16px;">Hi {{name}}, we have your message.</h2>
   <p style="color: #4d5670; font-size: 14px; line-height: 1.6; margin-bottom: 16px;">
-    Thank you for reaching out to Studio Incubator Pune regarding: <strong>{{subject}}</strong>.
+    Thank you for reaching out to Contagion Pune regarding: <strong>{{subject}}</strong>.
   </p>
   <p style="color: #4d5670; font-size: 14px; line-height: 1.6; margin-bottom: 24px;">
     Our faculty and admissions team reviews inquiries within one working day (Monday–Saturday, 9 am–6 pm). If your inquiry is regarding our 12-week AI Product &amp; Agentic AI Programme, Cohort 1 admissions close {{cohort_deadline}}.
@@ -98,14 +98,14 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
     </p>
   </div>
   <div style="margin-bottom: 28px;">
-    <a href="https://studioincubator.com/book-a-session" style="display: inline-block; padding: 12px 24px; background: #132855; color: #fffc6a; font-weight: 700; font-size: 13px; text-decoration: none; border-radius: 10px;">
+    <a href="https://contagion.co.in/book-a-session" style="display: inline-block; padding: 12px 24px; background: #132855; color: #fffc6a; font-weight: 700; font-size: 13px; text-decoration: none; border-radius: 10px;">
       Book a Free Studio Tour →
     </a>
   </div>
   <p style="color: #4d5670; font-size: 13px; line-height: 1.5; margin-bottom: 0;">
     Warm regards,<br />
     <strong>Juily &amp; JB</strong><br />
-    <span style="color: #7f8699; font-size: 12px;">Studio Incubator · Pune, Maharashtra</span>
+    <span style="color: #7f8699; font-size: 12px;">Contagion · Pune, Maharashtra</span>
   </p>
 </div>`,
   },
@@ -113,7 +113,7 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
     id: 'candidate_verification',
     title: 'Candidate Application Received & Verification',
     description: 'Admissions check notice with ₹2,000 Early Bird Credit and portal login link',
-    subject: "We're verifying your details, {{name}} – Studio Incubator",
+    subject: "We're verifying your details, {{name}} – Contagion",
     body: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px 0; background: #ffffff;">
   <div style="margin-bottom: 20px;">
     <span style="display: inline-block; padding: 4px 10px; background: #fffc6a; color: #132855; font-size: 11px; font-weight: 700; border-radius: 6px; text-transform: uppercase;">Cohort 1 Application</span>
@@ -131,12 +131,12 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
     Once verified, you will receive a secure temporary password to log in to see the full programme details, your fee structure, and the Gate 1 Creative AI Diagnostic.
   </p>
   <div style="margin-bottom: 24px;">
-    <a href="https://studioincubator.com/log-in" style="display: inline-block; padding: 12px 24px; background: #132855; color: #fffc6a; font-weight: 700; font-size: 13px; text-decoration: none; border-radius: 10px;">
+    <a href="https://contagion.co.in/log-in" style="display: inline-block; padding: 12px 24px; background: #132855; color: #fffc6a; font-weight: 700; font-size: 13px; text-decoration: none; border-radius: 10px;">
       Log In to Student Portal →
     </a>
   </div>
   <p style="color: #7f8699; font-size: 12px; border-top: 1px solid #e2e4ea; padding-top: 16px; margin: 0;">
-    Studio Incubator · 101, Anushree Apt, Ghole Road, Shivajinagar, Pune 411005.
+    Contagion · 101, Anushree Apt, Ghole Road, Shivajinagar, Pune 411005.
   </p>
 </div>`,
   },
@@ -181,7 +181,7 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
     id: 'employer_partnership',
     title: 'Corporate & Hiring Partner Confirmation',
     description: 'Talent recruitment and capstone challenge acknowledgment for hiring partners',
-    subject: 'Studio Incubator Talent Partnership – {{name}}',
+    subject: 'Contagion Talent Partnership – {{name}}',
     body: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px 0; background: #ffffff;">
   <div style="margin-bottom: 20px;">
     <span style="display: inline-block; padding: 4px 10px; background: #132855; color: #fffc6a; font-size: 11px; font-weight: 700; border-radius: 6px;">HIRING &amp; CAPSTONE PARTNER</span>
@@ -196,7 +196,7 @@ export const CLIENT_EMAIL_PRESETS: EmailPreset[] = [
   <p style="color: #4d5670; font-size: 13px; line-height: 1.5; margin: 0;">
     Best regards,<br />
     <strong>Industry Partnerships Committee</strong><br />
-    <span style="color: #7f8699; font-size: 12px;">Studio Incubator · Shivajinagar, Pune</span>
+    <span style="color: #7f8699; font-size: 12px;">Contagion · Shivajinagar, Pune</span>
   </p>
 </div>`,
   },
@@ -211,7 +211,7 @@ export const ADMIN_EMAIL_PRESETS: EmailPreset[] = [
     body: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px 0; background: #ffffff;">
   <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
     <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #fffc6a; border: 2px solid #132855;"></span>
-    <span style="font-size: 12px; font-weight: 700; color: #132855; text-transform: uppercase;">Studio Incubator Leads Relay</span>
+    <span style="font-size: 12px; font-weight: 700; color: #132855; text-transform: uppercase;">Contagion Leads Relay</span>
   </div>
   <h2 style="color: #132855; font-size: 18px; font-weight: 800; margin: 0 0 14px 0;">New Inbound Lead: {{form_name}}</h2>
   <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
@@ -235,11 +235,11 @@ export const ADMIN_EMAIL_PRESETS: EmailPreset[] = [
     </table>
   </div>
   <div style="margin-bottom: 16px;">
-    <a href="https://studioincubator.com/admin/leads" style="display: inline-block; padding: 10px 20px; background: #132855; color: #fffc6a; font-weight: 700; font-size: 12px; text-decoration: none; border-radius: 8px;">
+    <a href="https://contagion.co.in/admin/leads" style="display: inline-block; padding: 10px 20px; background: #132855; color: #fffc6a; font-weight: 700; font-size: 12px; text-decoration: none; border-radius: 8px;">
       Open in Leads Console →
     </a>
   </div>
-  <p style="color: #94a3b8; font-size: 11px; margin: 0;">Automated lead alert dispatched via Studio Incubator unified outbound gateway.</p>
+  <p style="color: #94a3b8; font-size: 11px; margin: 0;">Automated lead alert dispatched via Contagion unified outbound gateway.</p>
 </div>`,
   },
   {
@@ -260,7 +260,7 @@ export const ADMIN_EMAIL_PRESETS: EmailPreset[] = [
     <div><strong>Email:</strong> {{email}}</div>
     <div><strong>Phone:</strong> {{phone}}</div>
   </div>
-  <a href="https://studioincubator.com/admin/students" style="display: inline-block; padding: 10px 20px; background: #9f1239; color: #ffffff; font-weight: 700; font-size: 12px; text-decoration: none; border-radius: 8px;">
+  <a href="https://contagion.co.in/admin/students" style="display: inline-block; padding: 10px 20px; background: #9f1239; color: #ffffff; font-weight: 700; font-size: 12px; text-decoration: none; border-radius: 8px;">
     Review Applicant in Students Hub →
   </a>
 </div>`,

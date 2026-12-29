@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
           <div className="flex justify-center my-3">
             <Image
               src="/studio-incubator-logo-dark.svg"
-              alt="Studio Incubator"
+              alt="Contagion"
               width={220}
               height={52}
               className="h-10 w-auto object-contain"
@@ -108,7 +108,7 @@ export default function AdminLoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@studioincubator.com"
+                placeholder="hello@contagion.co.in"
                 className="w-full px-4 py-2.5 rounded-xl border border-[var(--line,#dde1ea)] bg-white text-[var(--ink,#132855)] text-sm transition-all placeholder:text-[var(--dim,#7f8699)] placeholder:opacity-80 focus:border-[var(--yellow,#fffc6a)] focus:outline-none focus:ring-0"
               />
             </div>

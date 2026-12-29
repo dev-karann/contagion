@@ -49,7 +49,7 @@ export function EditorialPromptTab({
       isOpen: true,
       title: 'Reset Editorial Prompt',
       description:
-        'Reset prompt back to Studio Incubator default? Any customizations or local guidelines will be replaced.',
+        'Reset prompt back to Contagion default? Any customizations or local guidelines will be replaced.',
       confirmLabel: 'Reset Prompt',
       cancelLabel: 'Cancel',
       variant: 'danger',

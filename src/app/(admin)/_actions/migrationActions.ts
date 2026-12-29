@@ -357,9 +357,9 @@ export async function migrateLocalToR2Action(params: {
           `/uploads/${item.key}`,
           `/uploads/${item.filename}`,
           `/${item.filename}`,
-          `https://studioincubator.com/uploads/${item.key}`,
-          `https://studioincubator.com/uploads/${item.filename}`,
-          `https://studioincubator.com/images/${item.filename}`,
+          `https://contagion.co.in/uploads/${item.key}`,
+          `https://contagion.co.in/uploads/${item.filename}`,
+          `https://contagion.co.in/images/${item.filename}`,
         ]
         for (const oldUrl of possibleOldUrls) {
           try {

@@ -1,5 +1,5 @@
 /**
- * Utility for rendering dynamic HTML emails using Studio Incubator templates
+ * Utility for rendering dynamic HTML emails using Contagion templates
  * and variable interpolation.
  */
 
@@ -69,7 +69,7 @@ export const DEFAULT_SAMPLE_VARS: Record<string, string> = {
   course: 'AI Product Design (Batch 2027)',
   date: 'Saturday, 15 Nov at 11:00 AM',
   time: '11:00 AM',
-  actionUrl: 'https://studioincubator.com/account',
+  actionUrl: 'https://contagion.co.in/account',
   studentId: 'SI-2027-048',
 
   // System & Mail-Tags
@@ -82,9 +82,9 @@ export const DEFAULT_SAMPLE_VARS: Record<string, string> = {
   allFieldsTable: DUMMY_FIELDS_TABLE,
 
   // Site Headers (CF7 style)
-  _site_title: 'Studio Incubator',
-  _site_admin_email: 'admissions@studioincubator.com',
-  _site_url: 'https://studioincubator.com',
+  _site_title: 'Contagion',
+  _site_admin_email: 'hello@contagion.co.in',
+  _site_url: 'https://contagion.co.in',
 
   // Studio Settings (Centralized from Admin Settings)
   studio_phone: '+91 70305 08811',
@@ -94,12 +94,12 @@ export const DEFAULT_SAMPLE_VARS: Record<string, string> = {
   studio_whatsapp: '+91 70305 08822',
   studioWhatsapp: '+91 70305 08822',
   whatsappPhone: '+91 70305 08822',
-  studio_email: 'hello@studioincubator.com',
-  studioEmail: 'hello@studioincubator.com',
-  supportEmail: 'hello@studioincubator.com',
-  studio_name: 'Studio Incubator',
-  studioName: 'Studio Incubator',
-  instituteName: 'Studio Incubator',
+  studio_email: 'hello@contagion.co.in',
+  studioEmail: 'hello@contagion.co.in',
+  supportEmail: 'hello@contagion.co.in',
+  studio_name: 'Contagion',
+  studioName: 'Contagion',
+  instituteName: 'Contagion',
   studio_address:
     '101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005',
   studioAddress:
@@ -186,18 +186,18 @@ export function getDummyValueForTag(key: string): string {
   if (clean.includes('submitterphone') || clean.includes('phone') || clean.includes('mobile') || clean.includes('whatsapp') || clean.includes('contact')) return '+91 98234 56789'
   if (clean.includes('submittername') || clean.includes('fullname') || clean.includes('name')) return 'Aditi Kulkarni'
   if (clean.includes('course') || clean.includes('program') || clean.includes('batch')) return 'AI Product Design (Batch 2027)'
-  if (clean.includes('url') || clean.includes('link') || clean.includes('site') || clean.includes('web') || clean.includes('portfolio')) return 'https://studioincubator.com/account'
+  if (clean.includes('url') || clean.includes('link') || clean.includes('site') || clean.includes('web') || clean.includes('portfolio')) return 'https://contagion.co.in/account'
   if (clean.includes('city') || clean.includes('location') || clean.includes('address')) return 'Pune, Maharashtra'
   if (clean.includes('message') || clean.includes('inquiry') || clean.includes('comment') || clean.includes('feedback') || clean.includes('note') || clean.includes('desc')) return 'Interested in applying for the upcoming incubation cohort.'
   if (clean.includes('student') || clean.includes('roll')) return 'SI-2027-048'
   if (clean.includes('resume') || clean.includes('cv') || clean.includes('file') || clean.includes('upload')) return 'aditi-portfolio-2026.pdf'
-  if (clean === 'sitetitle' || clean === '_sitetitle') return 'Studio Incubator'
-  if (clean === 'siteadminemail' || clean === '_siteadminemail') return 'hello@studioincubator.com'
-  if (clean === 'siteurl' || clean === '_siteurl') return 'https://studioincubator.com'
+  if (clean === 'sitetitle' || clean === '_sitetitle') return 'Contagion'
+  if (clean === 'siteadminemail' || clean === '_siteadminemail') return 'hello@contagion.co.in'
+  if (clean === 'siteurl' || clean === '_siteurl') return 'https://contagion.co.in'
   if (clean === 'studiophone' || clean === 'studiomobile' || clean === 'deskphone') return '+91 70305 08811'
   if (clean === 'studiowhatsapp' || clean === 'whatsappphone') return '+91 70305 08822'
-  if (clean === 'studioemail' || clean === 'supportemail') return 'hello@studioincubator.com'
-  if (clean === 'studioname' || clean === 'institutename') return 'Studio Incubator'
+  if (clean === 'studioemail' || clean === 'supportemail') return 'hello@contagion.co.in'
+  if (clean === 'studioname' || clean === 'institutename') return 'Contagion'
   if (clean === 'studioaddress' || clean === 'campuslocation') return '101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005'
   if (clean === 'mapsurl' || clean === 'googlemapsurl') return 'https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune'
   if (clean === 'studiohours' || clean === 'enquirieshours') return 'Monday to Friday, 9:00 am to 4:00 pm'
@@ -351,14 +351,14 @@ export function renderEmailTemplate(options: RenderEmailOptions): RenderedEmailR
         <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #ffffff; color: #132855; margin: 0; padding: 40px 20px; line-height: 1.6; font-size: 15px;">
           <div style="max-width: 580px; margin: 0 auto;">
             <div style="margin-bottom: 28px;">
-              <span style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em; color: #132855;">Studio Incubator</span>
+              <span style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em; color: #132855;">Contagion</span>
             </div>
             <div>
               ${interpolatedBody}
             </div>
             ${ctaButtonHtml}
             <div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #7f8699;">
-              <p style="margin: 0 0 6px 0;">Studio Incubator · The learning studio of Qquench Media, Pune</p>
+              <p style="margin: 0 0 6px 0;">Contagion · The learning studio of Qquench Media, Pune</p>
               <p style="margin: 0;">101, Anushree Apt, Ghole Road, Shivajinagar, Pune 411005</p>
             </div>
           </div>
@@ -391,7 +391,7 @@ export function renderEmailTemplate(options: RenderEmailOptions): RenderedEmailR
                 <tr>
                   <td>
                     <span style="color: #ffffff; font-weight: 800; font-size: 18px; letter-spacing: -0.02em;">
-                      Studio Incubator
+                      Contagion
                     </span>
                   </td>
                   <td style="text-align: right;">
@@ -418,7 +418,7 @@ export function renderEmailTemplate(options: RenderEmailOptions): RenderedEmailR
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td>
-                    <strong style="color: #132855;">Studio Incubator</strong> · Qquench Media<br />
+                    <strong style="color: #132855;">Contagion</strong> · Qquench Media<br />
                     101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005<br />
                     Phone: <a href="tel:+917030508811" style="color: #132855; text-decoration: none;">+91 70305 08811</a> ·
                     WhatsApp: <a href="https://wa.me/917030508822" style="color: #132855; text-decoration: none;">+91 70305 08822</a>

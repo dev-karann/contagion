@@ -62,7 +62,7 @@ export const FacultySection: React.FC<FacultySectionProps> = ({
             </h2>
           </div>
           <p className="txt self-end !pt-0 !text-[#c9d2e3]">
-            Studio Incubator is the learning studio of Qquench, which designs learning, UX and AI
+            Contagion is the learning studio of Qquench, which designs learning, UX and AI
             automation for organisations worldwide. Juily, JB and other working professionals teach
             in the studio.
           </p>

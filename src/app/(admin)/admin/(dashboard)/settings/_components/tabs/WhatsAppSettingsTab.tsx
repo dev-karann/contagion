@@ -31,7 +31,7 @@ export const WhatsAppSettingsTab: React.FC<WhatsAppSettingsTabProps> = ({
   const [showPassword, setShowPassword] = useState(false)
   const [testPhone, setTestPhone] = useState(formData.whatsappAdminAlertPhone || '+91 70305 08822')
   const [testMessage, setTestMessage] = useState(
-    '🚀 Studio Incubator: Automated WhatsApp Gateway test message dispatched via GoWA multi-device server.'
+    '🚀 Contagion: Automated WhatsApp Gateway test message dispatched via GoWA multi-device server.'
   )
   const [isSendingTest, setIsSendingTest] = useState(false)
   const [testResult, setTestResult] = useState<{

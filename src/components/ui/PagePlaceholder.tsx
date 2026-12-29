@@ -15,7 +15,7 @@ export interface PagePlaceholderProps {
 }
 
 export const PagePlaceholder: React.FC<PagePlaceholderProps> = ({
-  badge = 'Studio Incubator',
+  badge = 'Contagion',
   title,
   subtitle,
   description = 'This page is being migrated to Next.js fullstack. Full content and interactive components are coming next.',

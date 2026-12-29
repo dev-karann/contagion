@@ -47,7 +47,7 @@ export const AssetList: React.FC<AssetListProps> = ({
     if (!url) return ''
     const clean = url.split('?')[0]
     if (clean.startsWith('http://') || clean.startsWith('https://') || clean.startsWith('/')) return clean
-    if (clean.includes('studioincubator.com') || clean.includes('r2.dev')) {
+    if (clean.includes('contagion.co.in') || clean.includes('r2.dev')) {
       return `https://${clean.replace(/^\/+/, '')}`
     }
     return `/${clean}`

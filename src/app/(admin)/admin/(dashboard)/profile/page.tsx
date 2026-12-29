@@ -8,7 +8,7 @@ import AdminProfileClient from './_components/AdminProfileClient'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'My Profile | Studio Incubator Console',
+  title: 'My Profile | Contagion Console',
   description: 'Manage administrative profile credentials, avatar, and personal security settings.',
 }
 

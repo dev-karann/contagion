@@ -159,8 +159,8 @@ export async function getSecondarySmtpSettingsAction(): Promise<SecondarySmtpCon
       port: 587,
       user: '',
       password: '',
-      fromName: 'Studio Incubator Announcements',
-      fromEmail: 'announcements@studioincubator.com',
+      fromName: 'Contagion Announcements',
+      fromEmail: 'hello@contagion.co.in',
       secure: false,
       enabled: false,
     }
@@ -174,8 +174,8 @@ export async function getSecondarySmtpSettingsAction(): Promise<SecondarySmtpCon
         port: 587,
         user: '',
         password: '',
-        fromName: 'Studio Incubator Announcements',
-        fromEmail: 'announcements@studioincubator.com',
+        fromName: 'Contagion Announcements',
+        fromEmail: 'hello@contagion.co.in',
         secure: false,
         enabled: false,
       }
@@ -185,8 +185,8 @@ export async function getSecondarySmtpSettingsAction(): Promise<SecondarySmtpCon
       port: row.secondarySmtpPort ?? 587,
       user: row.secondarySmtpUser || '',
       password: row.secondarySmtpPassword || '',
-      fromName: row.secondarySmtpFromName || 'Studio Incubator Announcements',
-      fromEmail: row.secondarySmtpFromEmail || 'announcements@studioincubator.com',
+      fromName: row.secondarySmtpFromName || 'Contagion Announcements',
+      fromEmail: row.secondarySmtpFromEmail || 'hello@contagion.co.in',
       secure: row.secondarySmtpSecure ?? false,
       enabled: row.secondarySmtpEnabled ?? false,
     }
@@ -196,8 +196,8 @@ export async function getSecondarySmtpSettingsAction(): Promise<SecondarySmtpCon
       port: 587,
       user: '',
       password: '',
-      fromName: 'Studio Incubator Announcements',
-      fromEmail: 'announcements@studioincubator.com',
+      fromName: 'Contagion Announcements',
+      fromEmail: 'hello@contagion.co.in',
       secure: false,
       enabled: false,
     }
@@ -219,7 +219,7 @@ export async function saveSecondarySmtpSettingsAction(
       .replace(/@/g, '.')
       .trim()
     const cleanFromEmail = (config.fromEmail || '').trim().toLowerCase()
-    const cleanFromName = (config.fromName || '').trim() || 'Studio Incubator Announcements'
+    const cleanFromName = (config.fromName || '').trim() || 'Contagion Announcements'
     const port = Number(config.port) || 587
 
     const [existing] = await db.select({ id: campusSettings.id }).from(campusSettings).limit(1)
@@ -235,7 +235,7 @@ export async function saveSecondarySmtpSettingsAction(
             secondarySmtpPassword: config.password.trim(),
           }),
           secondarySmtpFromName: cleanFromName,
-          secondarySmtpFromEmail: cleanFromEmail || 'announcements@studioincubator.com',
+          secondarySmtpFromEmail: cleanFromEmail || 'hello@contagion.co.in',
           secondarySmtpSecure: Boolean(config.secure),
           secondarySmtpEnabled: Boolean(config.enabled ?? cleanHost.length > 0),
         })
@@ -305,7 +305,7 @@ export async function saveSmtpRelayAction(relay: {
 
     const cleanName = (relay.name || '').trim() || cleanHost
     const cleanFromEmail = (relay.fromEmail || '').trim().toLowerCase()
-    const cleanFromName = (relay.fromName || '').trim() || 'Studio Incubator Announcements'
+    const cleanFromName = (relay.fromName || '').trim() || 'Contagion Announcements'
     const port = Number(relay.port) || 587
 
     const [existing] = await db.select().from(campusSettings).limit(1)
@@ -332,7 +332,7 @@ export async function saveSmtpRelayAction(relay: {
         ? currentList[existingIndex].password
         : '',
       fromName: cleanFromName,
-      fromEmail: cleanFromEmail || 'announcements@studioincubator.com',
+      fromEmail: cleanFromEmail || 'hello@contagion.co.in',
       secure: Boolean(relay.secure),
       createdAt:
         existingIndex >= 0 ? currentList[existingIndex].createdAt : new Date().toISOString(),
@@ -357,7 +357,7 @@ export async function saveSmtpRelayAction(relay: {
           secondarySmtpPassword: relay.password.trim(),
         }),
         secondarySmtpFromName: cleanFromName,
-        secondarySmtpFromEmail: cleanFromEmail || 'announcements@studioincubator.com',
+        secondarySmtpFromEmail: cleanFromEmail || 'hello@contagion.co.in',
         secondarySmtpSecure: Boolean(relay.secure),
         secondarySmtpEnabled: true,
       })

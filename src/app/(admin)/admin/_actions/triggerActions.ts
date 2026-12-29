@@ -81,7 +81,7 @@ export async function getJourneyTriggersAction(): Promise<JourneyTriggerItem[]> 
           adminWhatsappContent: t.adminWhatsappContent || buildDefaultAdminAlertWhatsApp(t.name),
           delayHours: t.delayHours,
           cronExpression: t.cronExpression,
-          adminRecipients: 'hello@studioincubator.com',
+          adminRecipients: 'hello@contagion.co.in',
           isSystem: true,
           conditionRules: [],
         })
@@ -118,7 +118,7 @@ export async function getJourneyTriggersAction(): Promise<JourneyTriggerItem[]> 
           adminWhatsappContent: t.adminWhatsappContent || buildDefaultAdminAlertWhatsApp(t.name),
           delayHours: t.delayHours,
           cronExpression: t.cronExpression,
-          adminRecipients: 'hello@studioincubator.com',
+          adminRecipients: 'hello@contagion.co.in',
           isSystem: true,
           conditionRules: [],
         })
@@ -221,7 +221,7 @@ export async function createCustomTriggerAction(data: {
         sendWhatsappAdmin: data.sendWhatsappAdmin ?? false,
         whatsappContent: data.whatsappContent || null,
         whatsappImageUrl: data.whatsappImageUrl || null,
-        adminRecipients: data.adminRecipients?.trim() || 'hello@studioincubator.com',
+        adminRecipients: data.adminRecipients?.trim() || 'hello@contagion.co.in',
         adminWhatsappImageUrl: data.adminWhatsappImageUrl || null,
         delayHours: data.delayHours ?? 24,
         cronExpression: data.cronExpression?.trim() || '0 10 * * *',
@@ -377,7 +377,7 @@ export async function sendTestTriggerEmailAction({
       return { success: false, error: `Trigger '${triggerKey}' not found and no custom template was provided.` }
     }
 
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || 'https://www.studioincubator.com'
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || 'https://contagion.co.in'
     const cleanBaseUrl = baseUrl.replace(/\/$/, '')
 
     // Fetch live campus settings from database
@@ -390,8 +390,8 @@ export async function sendTestTriggerEmailAction({
           enquiries_hours: settingsRecord.enquiriesHours || 'Monday to Friday, 9:00 am to 4:00 pm',
           studio_phone: settingsRecord.deskPhone || '+91 70305 08811',
           studio_whatsapp: settingsRecord.whatsappPhone || '+91 70305 08822',
-          studio_email: settingsRecord.supportEmail || 'hello@studioincubator.com',
-          support_email: settingsRecord.supportEmail || 'hello@studioincubator.com',
+          studio_email: settingsRecord.supportEmail || 'hello@contagion.co.in',
+          support_email: settingsRecord.supportEmail || 'hello@contagion.co.in',
           studio_address: settingsRecord.campusLocation || GLOBAL_VARIABLE_DEFAULTS.studio_address,
           maps_url: settingsRecord.googleMapsUrl || GLOBAL_VARIABLE_DEFAULTS.maps_url,
         }
@@ -432,8 +432,8 @@ export async function sendTestTriggerEmailAction({
       cards_read_count: '5',
     }
 
-    let subject = customSubject || trigger?.subject || 'Studio Incubator Notification'
-    let rawHtml = customHtml || trigger?.htmlContent || '<p>Studio Incubator notification content</p>'
+    let subject = customSubject || trigger?.subject || 'Contagion Notification'
+    let rawHtml = customHtml || trigger?.htmlContent || '<p>Contagion notification content</p>'
 
     for (const [key, val] of Object.entries(dummyData)) {
       const regex = new RegExp(`{{${key}}}`, 'gi')
@@ -444,7 +444,7 @@ export async function sendTestTriggerEmailAction({
     const html = prepareFormEmailHtml({
       body: rawHtml,
       subject,
-      studioName: campusData.studio_name || 'Studio Incubator',
+      studioName: campusData.studio_name || 'Contagion',
       studioAddress: campusData.studio_address || GLOBAL_VARIABLE_DEFAULTS.studio_address,
       studioPhone: campusData.studio_phone || GLOBAL_VARIABLE_DEFAULTS.studio_phone,
       studioEmail: campusData.studio_email || GLOBAL_VARIABLE_DEFAULTS.studio_email,
@@ -499,7 +499,7 @@ export async function sendTestTriggerWhatsAppAction({
       return { success: false, error: 'Trigger has no WhatsApp message template copy defined.' }
     }
 
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || 'https://www.studioincubator.com'
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || 'https://contagion.co.in'
     const cleanBaseUrl = baseUrl.replace(/\/$/, '')
 
     let campusData: Record<string, string> = {}
@@ -511,8 +511,8 @@ export async function sendTestTriggerWhatsAppAction({
           enquiries_hours: settingsRecord.enquiriesHours || 'Monday to Friday, 9:00 am to 4:00 pm',
           studio_phone: settingsRecord.deskPhone || '+91 70305 08811',
           studio_whatsapp: settingsRecord.whatsappPhone || '+91 70305 08822',
-          studio_email: settingsRecord.supportEmail || 'hello@studioincubator.com',
-          support_email: settingsRecord.supportEmail || 'hello@studioincubator.com',
+          studio_email: settingsRecord.supportEmail || 'hello@contagion.co.in',
+          support_email: settingsRecord.supportEmail || 'hello@contagion.co.in',
           studio_address: settingsRecord.campusLocation || GLOBAL_VARIABLE_DEFAULTS.studio_address,
           maps_url: settingsRecord.googleMapsUrl || GLOBAL_VARIABLE_DEFAULTS.maps_url,
         }

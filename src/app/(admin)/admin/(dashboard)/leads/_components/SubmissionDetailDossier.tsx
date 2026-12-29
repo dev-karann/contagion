@@ -452,7 +452,7 @@ export function SubmissionDetailDossier({
             </button>
           ) : (
             <a
-              href={`mailto:${email}?subject=Regarding your inquiry to Studio Incubator (#${lead.id})`}
+              href={`mailto:${email}?subject=Regarding your inquiry to Contagion (#${lead.id})`}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--yellow)] hover:bg-[#fff745] text-[var(--ink)] font-bold text-xs transition-colors shadow-2xs cursor-pointer"
             >
               <Mail className="w-4 h-4" />

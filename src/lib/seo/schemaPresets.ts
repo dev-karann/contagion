@@ -10,16 +10,16 @@ export interface SchemaPresetTemplate {
 export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
   {
     type: 'Organization',
-    label: 'Studio Incubator Organization',
-    description: 'Defines Studio Incubator as an educational organization, including logo, contact points, and verified social profiles.',
+    label: 'Contagion Organization',
+    description: 'Defines Contagion as an educational organization, including logo, contact points, and verified social profiles.',
     defaultScope: 'global',
     defaultRoute: '*',
     sampleJson: {
       '@context': 'https://schema.org',
       '@type': 'EducationalOrganization',
-      '@id': 'https://www.studioincubator.com/#organization',
-      name: 'Studio Incubator',
-      url: 'https://www.studioincubator.com',
+      '@id': 'https://contagion.co.in/#organization',
+      name: 'Contagion',
+      url: 'https://contagion.co.in',
       logo: 'https://www.studioincubator.com/studio-incubator-logo-navy.png',
       description: 'The learning studio of Qquench in Shivajinagar, Pune offering in-person intensive AI Product Design and Agentic AI programmes.',
       address: {
@@ -40,64 +40,64 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
   },
   {
     type: 'WebSite',
-    label: 'Studio Incubator WebSite',
+    label: 'Contagion WebSite',
     description: 'Establishes sitewide search, publisher identity, and primary domain authority.',
     defaultScope: 'global',
     defaultRoute: '*',
     sampleJson: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'Studio Incubator',
-      url: 'https://www.studioincubator.com',
+      name: 'Contagion',
+      url: 'https://contagion.co.in',
       inLanguage: 'en-IN',
       potentialAction: {
         '@type': 'SearchAction',
-        target: 'https://www.studioincubator.com/blog?q={search_term_string}',
+        target: 'https://contagion.co.in/blog?q={search_term_string}',
         'query-input': 'required name=search_term_string',
       },
     },
   },
   {
     type: 'ItemList',
-    label: 'Studio Incubator - Global Site Navigation',
+    label: 'Contagion - Global Site Navigation',
     description: 'Sitewide hierarchical navigation schema for Google sitelinks and primary landing routes.',
     defaultScope: 'global',
     defaultRoute: '*',
     sampleJson: {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      '@id': 'https://www.studioincubator.com/#site-navigation',
-      name: 'Studio Incubator Main Navigation',
+      '@id': 'https://contagion.co.in/#site-navigation',
+      name: 'Contagion Main Navigation',
       itemListElement: [
         {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          url: 'https://www.studioincubator.com/',
+          url: 'https://contagion.co.in/',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'AI Product Design & Agentic AI Course',
-          url: 'https://www.studioincubator.com/ai-programme',
+          url: 'https://contagion.co.in/ai-programme',
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Fees & Scholarships',
-          url: 'https://www.studioincubator.com/fees',
+          url: 'https://contagion.co.in/fees',
         },
         {
           '@type': 'ListItem',
           position: 4,
           name: 'Book a Free Studio Session',
-          url: 'https://www.studioincubator.com/book-a-session',
+          url: 'https://contagion.co.in/book-a-session',
         },
         {
           '@type': 'ListItem',
           position: 5,
           name: 'Apply for Admission',
-          url: 'https://www.studioincubator.com/apply',
+          url: 'https://contagion.co.in/apply',
         },
       ],
     },
@@ -115,8 +115,8 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
       description: '12-week, 320-hour intensive in-person programme in Pune covering Agentic AI, LLM orchestration, no-code agents, and responsible AI product design. No coding required.',
       provider: {
         '@type': 'EducationalOrganization',
-        name: 'Studio Incubator',
-        sameAs: 'https://www.studioincubator.com',
+        name: 'Contagion',
+        sameAs: 'https://contagion.co.in',
       },
       timeRequired: 'PT320H',
       educationalCredentialAwarded: 'Professional Certificate in AI Product Design and Agentic AI',
@@ -149,7 +149,7 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'Do I need coding or a computer science degree to join Studio Incubator?',
+          name: 'Do I need coding or a computer science degree to join Contagion?',
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'No. The programme is strictly non-coding and designed for designers, product managers, researchers, and career switchers. Prototyping is conducted using modern no-code platforms such as n8n, Flowise, and direct LLM orchestration.',
@@ -165,7 +165,7 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
         },
         {
           '@type': 'Question',
-          name: 'Where is the Studio Incubator campus located in Pune?',
+          name: 'Where is the Contagion campus located in Pune?',
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'Our physical campus is located at 101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune 411005.',
@@ -183,7 +183,7 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
     sampleJson: {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
-      name: 'Studio Incubator Pune',
+      name: 'Contagion Pune',
       image: 'https://www.studioincubator.com/studio-incubator-og.png',
       telephone: '+917030508811',
       priceRange: '₹₹₹',
@@ -228,9 +228,9 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
       name: 'Free Studio Readiness Session in Shivajinagar',
       description: 'Hands-on 2-hour orientation to Agentic AI and AI Product Design. Meet founders Juily & JB and tour the studio.',
       image: [
-        'https://www.studioincubator.com/images/si-learner-2-ai-course-pune.jpg',
-        'https://www.studioincubator.com/images/si-learner-1-ai-course-pune.jpg',
-        'https://www.studioincubator.com/images/ux-ui-designer-ai-product-design-course-pune.jpg',
+        'https://contagion.co.in/images/si-learner-2-ai-course-pune.jpg',
+        'https://contagion.co.in/images/si-learner-1-ai-course-pune.jpg',
+        'https://contagion.co.in/images/ux-ui-designer-ai-product-design-course-pune.jpg',
       ],
       startDate: '2026-11-28T10:30:00+05:30',
       endDate: '2026-11-28T12:30:00+05:30',
@@ -238,7 +238,7 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
       eventStatus: 'https://schema.org/EventScheduled',
       location: {
         '@type': 'Place',
-        name: 'Studio Incubator Campus',
+        name: 'Contagion Campus',
         address: {
           '@type': 'PostalAddress',
           streetAddress: '101, Anushree Apartment, Ghole Road, Shivajinagar',
@@ -249,8 +249,8 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
       },
       organizer: {
         '@type': 'Organization',
-        name: 'Studio Incubator',
-        url: 'https://www.studioincubator.com',
+        name: 'Contagion',
+        url: 'https://contagion.co.in',
         logo: 'https://www.studioincubator.com/studio-incubator-logo-navy.png',
       },
       performer: [
@@ -270,7 +270,7 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
         price: '0',
         priceCurrency: 'INR',
         availability: 'https://schema.org/InStock',
-        url: 'https://www.studioincubator.com/book-a-session',
+        url: 'https://contagion.co.in/book-a-session',
         validFrom: '2026-11-01T00:00:00+05:30',
       },
     },
@@ -289,13 +289,13 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://www.studioincubator.com',
+          item: 'https://contagion.co.in',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'AI Programme',
-          item: 'https://www.studioincubator.com/ai-programme',
+          item: 'https://contagion.co.in/ai-programme',
         },
       ],
     },
@@ -313,12 +313,12 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
       description: 'Practical guides and mental models for AI product designers and builders.',
       author: {
         '@type': 'Organization',
-        name: 'Studio Incubator',
-        url: 'https://www.studioincubator.com',
+        name: 'Contagion',
+        url: 'https://contagion.co.in',
       },
       publisher: {
         '@type': 'Organization',
-        name: 'Studio Incubator',
+        name: 'Contagion',
         logo: {
           '@type': 'ImageObject',
           url: 'https://www.studioincubator.com/studio-incubator-logo-navy.png',
@@ -359,9 +359,9 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
       '@graph': [
         {
           '@type': 'EducationalOrganization',
-          '@id': 'https://www.studioincubator.com/#organization',
-          name: 'Studio Incubator',
-          url: 'https://www.studioincubator.com',
+          '@id': 'https://contagion.co.in/#organization',
+          name: 'Contagion',
+          url: 'https://contagion.co.in',
           logo: 'https://www.studioincubator.com/studio-incubator-logo-navy.png',
           description: 'The learning studio of Qquench in Shivajinagar, Pune offering in-person intensive AI Product Design and Agentic AI programmes.',
           telephone: '+917030508811',
@@ -376,25 +376,25 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
         },
         {
           '@type': 'WebSite',
-          '@id': 'https://www.studioincubator.com/#website',
-          url: 'https://www.studioincubator.com',
-          name: 'Studio Incubator',
+          '@id': 'https://contagion.co.in/#website',
+          url: 'https://contagion.co.in',
+          name: 'Contagion',
           potentialAction: {
             '@type': 'SearchAction',
-            target: 'https://www.studioincubator.com/blog?q={search_term_string}',
+            target: 'https://contagion.co.in/blog?q={search_term_string}',
             'query-input': 'required name=search_term_string',
           },
         },
         {
           '@type': 'ItemList',
-          '@id': 'https://www.studioincubator.com/#site-navigation',
-          name: 'Studio Incubator Main Navigation',
+          '@id': 'https://contagion.co.in/#site-navigation',
+          name: 'Contagion Main Navigation',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', url: 'https://www.studioincubator.com/' },
-            { '@type': 'ListItem', position: 2, name: 'AI Programme', url: 'https://www.studioincubator.com/ai-programme' },
-            { '@type': 'ListItem', position: 3, name: 'Fees & Scholarships', url: 'https://www.studioincubator.com/fees' },
-            { '@type': 'ListItem', position: 4, name: 'Book a Session', url: 'https://www.studioincubator.com/book-a-session' },
-            { '@type': 'ListItem', position: 5, name: 'Apply', url: 'https://www.studioincubator.com/apply' },
+            { '@type': 'ListItem', position: 1, name: 'Home', url: 'https://contagion.co.in/' },
+            { '@type': 'ListItem', position: 2, name: 'AI Programme', url: 'https://contagion.co.in/ai-programme' },
+            { '@type': 'ListItem', position: 3, name: 'Fees & Scholarships', url: 'https://contagion.co.in/fees' },
+            { '@type': 'ListItem', position: 4, name: 'Book a Session', url: 'https://contagion.co.in/book-a-session' },
+            { '@type': 'ListItem', position: 5, name: 'Apply', url: 'https://contagion.co.in/apply' },
           ],
         },
       ],
@@ -411,13 +411,13 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
       '@graph': [
         {
           '@type': 'Course',
-          '@id': 'https://www.studioincubator.com/ai-programme#course',
+          '@id': 'https://contagion.co.in/ai-programme#course',
           name: 'Professional Certificate Programme in AI Product Design and Agentic AI',
           description: '12-week intensive in-person programme in Pune covering Agentic AI, LLM orchestration, and AI product design.',
           provider: {
             '@type': 'EducationalOrganization',
-            name: 'Studio Incubator',
-            url: 'https://www.studioincubator.com',
+            name: 'Contagion',
+            url: 'https://contagion.co.in',
           },
           offers: {
             '@type': 'Offer',
@@ -428,7 +428,7 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
         },
         {
           '@type': 'FAQPage',
-          '@id': 'https://www.studioincubator.com/ai-programme#faq',
+          '@id': 'https://contagion.co.in/ai-programme#faq',
           mainEntity: [
             {
               '@type': 'Question',
@@ -442,10 +442,10 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
         },
         {
           '@type': 'BreadcrumbList',
-          '@id': 'https://www.studioincubator.com/ai-programme#breadcrumb',
+          '@id': 'https://contagion.co.in/ai-programme#breadcrumb',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studioincubator.com' },
-            { '@type': 'ListItem', position: 2, name: 'AI Programme', item: 'https://www.studioincubator.com/ai-programme' },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://contagion.co.in' },
+            { '@type': 'ListItem', position: 2, name: 'AI Programme', item: 'https://contagion.co.in/ai-programme' },
           ],
         },
       ],
@@ -465,7 +465,7 @@ export const SCHEMA_PRESETS: SchemaPresetTemplate[] = [
         description: '12-week intensive programme in Pune.',
         provider: {
           '@type': 'EducationalOrganization',
-          name: 'Studio Incubator',
+          name: 'Contagion',
         },
       },
       {

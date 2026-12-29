@@ -621,7 +621,7 @@ export async function deleteBlogForAi(identifier: {
 }
 
 /**
- * Evaluates an existing article against the 13-point Studio Incubator design contract.
+ * Evaluates an existing article against the 13-point Contagion design contract.
  */
 export async function auditBlogForAi(identifier: BlogIdentifier): Promise<AiResponse> {
   try {

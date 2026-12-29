@@ -133,10 +133,10 @@ export function UniversalWhatsAppEditor({
     final_fee: '₹1,24,000',
     net_fee: '₹1,24,000',
     cohort_name: 'Cohort 1',
-    portal_url: 'https://www.studioincubator.com/account',
-    booking_url: 'https://www.studioincubator.com/book-a-session',
-    download_url: 'https://www.studioincubator.com/d/si_doc_example?token=sec_preview',
-    view_url: 'https://www.studioincubator.com/reader/programme_guide',
+    portal_url: 'https://contagion.co.in/account',
+    booking_url: 'https://contagion.co.in/book-a-session',
+    download_url: 'https://contagion.co.in/d/si_doc_example?token=sec_preview',
+    view_url: 'https://contagion.co.in/reader/programme_guide',
     document_title: 'AI Programme Blueprint & Syllabus',
     topic: 'Admissions & Portfolio Defense',
     message: 'I would like to inquire about weekend studio batch timings and merit scholarship rounds.',
@@ -190,7 +190,7 @@ export function UniversalWhatsAppEditor({
   const charCount = content.length
   const headerTitle =
     previewHeaderTitle ||
-    (recipientType === 'candidate' ? 'Studio Incubator' : 'SI Admissions Desk')
+    (recipientType === 'candidate' ? 'Contagion' : 'SI Admissions Desk')
   const headerSubtitle =
     previewHeaderSubtitle ||
     (recipientType === 'candidate' ? 'Official Account · Automated Dispatch' : 'Internal Ops Notification')
@@ -333,7 +333,7 @@ export function UniversalWhatsAppEditor({
               onChange={(e) => onChange(e.target.value)}
               placeholder={
                 recipientType === 'candidate'
-                  ? 'Hi {{first_name}}! Welcome to Studio Incubator. Your application is confirmed.\n\nPortal: {{portal_url}}\n\nWarm regards,\nFounders, Studio Incubator'
+                  ? 'Hi {{first_name}}! Welcome to Contagion. Your application is confirmed.\n\nPortal: {{portal_url}}\n\nWarm regards,\nFounders, Contagion'
                   : '🚨 *New Lead Alert*\n\nCandidate: *{{name}}*\nEmail: {{email}}\nPhone: {{phone}}\nDetails: {{topic}} - {{message}}'
               }
               className="w-full text-xs font-mono bg-white border border-[var(--line-2)] rounded-xl p-3.5 text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] shadow-2xs leading-relaxed resize-y"

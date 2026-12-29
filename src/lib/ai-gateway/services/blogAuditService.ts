@@ -23,7 +23,7 @@ export interface BlogAuditReport {
 }
 
 /**
- * Evaluates a blog post against the Studio Incubator 13-point design and editorial contract.
+ * Evaluates a blog post against the Contagion 13-point design and editorial contract.
  */
 export function auditBlogPost(post: Partial<BlogPost>): BlogAuditReport {
   const checks: AuditCheckResult[] = []

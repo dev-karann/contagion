@@ -33,7 +33,7 @@ export function renderSitemapIndexHtml(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>XML Sitemap Index · Studio Incubator</title>
+  <title>XML Sitemap Index · Contagion</title>
   <meta name="robots" content="noindex, follow">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -167,7 +167,7 @@ export function renderSitemapIndexHtml(
 <body>
   <div class="container">
     <div class="header">
-      <h1>Studio Incubator · Search Engine Sitemap Index</h1>
+      <h1>Contagion · Search Engine Sitemap Index</h1>
       <p>This is the master XML Sitemap index generated for search engines (Google, Bing). Click any sub-sitemap below to explore its URLs.</p>
     </div>
 
@@ -193,7 +193,7 @@ export function renderSitemapIndexHtml(
     </div>
 
     <div class="footer">
-      Studio Incubator • AI Product Design &amp; Agentic AI Institute • Pune, India • <a href="/admin/seo/sitemaps">Manage Sitemaps</a>
+      Contagion • AI Product Design &amp; Agentic AI Institute • Pune, India • <a href="/admin/seo/sitemaps">Manage Sitemaps</a>
     </div>
   </div>
 </body>
@@ -236,7 +236,7 @@ export function renderUrlsetHtml(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeXml(title)} · Studio Incubator</title>
+  <title>${escapeXml(title)} · Contagion</title>
   <meta name="robots" content="noindex, follow">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -430,7 +430,7 @@ export function renderUrlsetHtml(
     </div>
 
     <div class="footer">
-      Studio Incubator • AI Product Design &amp; Agentic AI Institute • Pune, India • <a href="/admin/seo/sitemaps">Manage Sitemaps</a>
+      Contagion • AI Product Design &amp; Agentic AI Institute • Pune, India • <a href="/admin/seo/sitemaps">Manage Sitemaps</a>
     </div>
   </div>
 </body>

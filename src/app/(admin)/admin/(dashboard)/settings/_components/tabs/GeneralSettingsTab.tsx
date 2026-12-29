@@ -19,6 +19,8 @@ interface GeneralSettingsTabProps {
   formData: CampusSettingsFormData
   setFormData: React.Dispatch<React.SetStateAction<CampusSettingsFormData>>
   isEditMode: boolean
+  siteBaseUrl: string
+  setSiteBaseUrl: (val: string) => void
   setMediaPickerTarget: (target: 'siteLogo' | 'faviconUrl' | null) => void
   handleResetMedia: (target: 'siteLogo' | 'faviconUrl', defaultUrl: string) => void
 }
@@ -27,6 +29,8 @@ export function GeneralSettingsTab({
   formData,
   setFormData,
   isEditMode,
+  siteBaseUrl,
+  setSiteBaseUrl,
   setMediaPickerTarget,
   handleResetMedia,
 }: GeneralSettingsTabProps) {
@@ -55,7 +59,7 @@ export function GeneralSettingsTab({
               disabled={!isEditMode}
               value={formData.instituteLegalName}
               onChange={(e) => setFormData({ ...formData, instituteLegalName: e.target.value })}
-              placeholder="Studio Incubator"
+              placeholder="Contagion"
               className="w-full px-3.5 py-2 rounded-lg border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] disabled:bg-[var(--canvas-subtle)] disabled:text-[var(--fg-2)]"
             />
             <span className="text-[11px] text-[var(--dim)] mt-1 block">Global token: <code className="font-mono">&#123;&#123;site_name&#125;&#125;</code></span>
@@ -117,10 +121,12 @@ export function GeneralSettingsTab({
               Site Base URL
             </label>
             <input
-              type="text"
-              readOnly
-              value={getSiteBaseUrl()}
-              className="w-full px-3.5 py-2 rounded-lg border border-[var(--line-2)] bg-[var(--canvas-subtle)] text-xs text-[var(--ink)] font-mono focus:outline-none"
+              type="url"
+              disabled={!isEditMode}
+              value={siteBaseUrl}
+              onChange={(e) => setSiteBaseUrl(e.target.value)}
+              placeholder={getSiteBaseUrl()}
+              className="w-full px-3.5 py-2 rounded-lg border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] font-mono focus:outline-none focus:border-[var(--yellow)] disabled:bg-[var(--canvas-subtle)] disabled:text-[var(--fg-2)]"
             />
             <span className="text-[11px] text-[var(--dim)] mt-1 block">
               Global token: <code className="font-mono">&#123;&#123;site_url&#125;&#125;</code> · <Link href="/admin/seo/global" className="text-blue-link hover:underline">SEO domain</Link>

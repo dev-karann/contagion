@@ -49,7 +49,7 @@ export function FormDetailClient({
   initialForm,
   submissions,
   isNew = false,
-  defaultSupportEmail = 'hello@studioincubator.com',
+  defaultSupportEmail = 'hello@contagion.co.in',
   adminUsersList = [],
   campusSettings,
   livePreviewOverrides = {},
@@ -127,7 +127,7 @@ export function FormDetailClient({
   const [adminBody, setAdminBody] = useState(initialForm.adminTemplate.body)
   const [adminRecipients, setAdminRecipients] = useState(() => {
     const raw = initialForm.notifications?.adminRecipients
-    if (!raw || raw === 'admissions@studioincubator.com') {
+    if (!raw || raw === 'hello@contagion.co.in') {
       return defaultSupportEmail
     }
     return raw

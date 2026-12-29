@@ -144,8 +144,8 @@ export function BroadcastComposer({
     port: 587,
     user: '',
     password: '',
-    fromName: 'Studio Incubator Announcements',
-    fromEmail: 'announcements@studioincubator.com',
+    fromName: 'Contagion Announcements',
+    fromEmail: 'hello@contagion.co.in',
     secure: false,
     enabled: false,
   })
@@ -166,7 +166,7 @@ export function BroadcastComposer({
   })
 
   // Test send state (kept strictly independent from audience/recipient lists)
-  const [testEmail, setTestEmail] = useState(defaultTestEmail || 'hello@studioincubator.com')
+  const [testEmail, setTestEmail] = useState(defaultTestEmail || 'hello@contagion.co.in')
   const [isTestSending, setIsTestSending] = useState(false)
   const [showTestModal, setShowTestModal] = useState(false)
   const [testModalError, setTestModalError] = useState<string | null>(null)
@@ -293,19 +293,19 @@ export function BroadcastComposer({
     const current = htmlContent.trim()
     const wrapped = `
 <div style="background: #132855; padding: 18px 24px; border-radius: 12px 12px 0 0; border-bottom: 3px solid #fffc6a;">
-  <span style="font-size: 16px; font-weight: 800; color: #ffffff;">Studio Incubator</span>
+  <span style="font-size: 16px; font-weight: 800; color: #ffffff;">Contagion</span>
   <span style="background: rgba(255,252,106,0.2); color: #fffc6a; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-left: 10px;">Announcement</span>
 </div>
 <div style="padding: 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px; font-size: 14.5px; line-height: 1.6; color: #334155;">
-  ${current || '<p>Hello {{first_name}},</p><p>Important update regarding Studio Incubator.</p>'}
+  ${current || '<p>Hello {{first_name}},</p><p>Important update regarding Contagion.</p>'}
   <div style="font-size: 12px; color: #7f8699; margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
-    <strong>Studio Incubator</strong> · UI/UX &amp; AI Design Institute<br/>
+    <strong>Contagion</strong> · UI/UX &amp; AI Design Institute<br/>
     101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005 · Desk: {{studio_phone}}
   </div>
 </div>
     `.trim()
     setHtmlContent(wrapped)
-    onNotify('Applied Studio Incubator branded shell.')
+    onNotify('Applied Contagion branded shell.')
   }
 
   const handleTriggerTestSend = async (targetEmailArg?: string) => {
@@ -631,7 +631,7 @@ export function BroadcastComposer({
             </div>
             <input
               type="text"
-              placeholder="e.g. Important notice regarding Studio Incubator Cohort 1"
+              placeholder="e.g. Important notice regarding Contagion Cohort 1"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               className="w-full text-xs font-semibold bg-white border border-[var(--line-2)] rounded-xl px-3.5 py-2.5 text-[var(--ink)] focus:outline-none focus:border-[var(--yellow)] shadow-2xs placeholder:font-normal"
@@ -660,7 +660,7 @@ export function BroadcastComposer({
                   type="button"
                   onClick={handleWrapBrandedTemplate}
                   className="text-xs text-[var(--fg-2)] hover:text-[var(--ink)] font-medium flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--line-2)] bg-white hover:bg-slate-100 cursor-pointer shadow-3xs"
-                  title="Wrap content with official Studio Incubator branded shell"
+                  title="Wrap content with official Contagion branded shell"
                 >
                   <Sparkles className="w-3 h-3 text-amber-500" />
                   <span className="hidden sm:inline">Apply Branded Shell</span>

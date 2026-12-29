@@ -23,7 +23,7 @@ export const KNOWN_ROUTES: DiscoveredRoute[] = [
   },
   {
     routePath: '/about',
-    pageName: 'About Studio Incubator',
+    pageName: 'About Contagion',
     category: 'frontend_core',
     sitemapCategory: 'Campus & Studio',
     defaultPriority: '0.8',
@@ -119,7 +119,7 @@ export const KNOWN_ROUTES: DiscoveredRoute[] = [
   },
   {
     routePath: '/careers',
-    pageName: 'Careers at Studio Incubator',
+    pageName: 'Careers at Contagion',
     category: 'frontend_core',
     sitemapCategory: 'Campus & Studio',
     defaultPriority: '0.6',

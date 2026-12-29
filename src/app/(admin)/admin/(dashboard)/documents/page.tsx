@@ -5,7 +5,7 @@ import { getCampusSettingsAction } from '@/app/(admin)/_actions/settingsActions'
 import { DocumentsManagerClient } from './_components/DocumentsManagerClient'
 
 export const metadata: Metadata = {
-  title: 'Downloadable Documents & Expiring Links | Studio Incubator Admin',
+  title: 'Downloadable Documents & Expiring Links | Contagion Admin',
   description: 'Manage downloadable candidate PDFs, dynamic URL variables, and time-expiring download links.',
 }
 
@@ -18,7 +18,7 @@ export default async function DocumentsPage() {
     getCampusSettingsAction().catch(() => null),
   ])
 
-  const defaultRecipientEmail = session?.email || settings?.supportEmail || 'hello@studioincubator.com'
+  const defaultRecipientEmail = session?.email || settings?.supportEmail || 'hello@contagion.co.in'
 
   return (
     <div className="p-6 max-w-7xl mx-auto">

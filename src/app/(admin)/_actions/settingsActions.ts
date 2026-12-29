@@ -28,7 +28,7 @@ export async function getCampusSettingsAction(): Promise<CampusSettingsData> {
 }
 
 export async function updateCampusSettingsAction(
-  data: Partial<Omit<CampusSettingsData, 'id' | 'updatedAt'>>
+  data: Partial<Omit<CampusSettingsData, 'id' | 'updatedAt'>> & { siteBaseUrl?: string }
 ): Promise<{ success: boolean; settings?: CampusSettingsData; error?: string }> {
   try {
     await ensureDatabaseSchema()
@@ -164,9 +164,9 @@ export async function updateCampusSettingsAction(
             svg = generateUpiQrSvg(
               {
                 upiId: gw.upiId.trim(),
-                payeeName: gw.upiPayeeName ? gw.upiPayeeName.trim() : 'Studio Incubator',
+                payeeName: gw.upiPayeeName ? gw.upiPayeeName.trim() : 'Contagion',
                 amount: deposit,
-                note: 'Studio Incubator Seat Deposit',
+                note: 'Contagion Seat Deposit',
                 mcc: gw.upiMcc ? gw.upiMcc.trim() : undefined,
               },
               240
@@ -237,7 +237,7 @@ export async function updateCampusSettingsAction(
           upiId: vpa,
           payeeName: name,
           amount: deposit,
-          note: 'Studio Incubator Seat Deposit',
+          note: 'Contagion Seat Deposit',
         }, 240)
         ;(payload as Record<string, unknown>).upiQrSvg = svg
       } catch (err) {
@@ -261,7 +261,12 @@ export async function updateCampusSettingsAction(
         }
         setInMemoryCampusSettings(nextCache)
 
-        if (data.instituteLegalName !== undefined || data.tagline !== undefined || data.titleSeparator !== undefined) {
+        if (
+          data.instituteLegalName !== undefined ||
+          data.tagline !== undefined ||
+          data.titleSeparator !== undefined ||
+          data.siteBaseUrl !== undefined
+        ) {
           try {
             await db
               .update(seoGlobalSettings)
@@ -269,6 +274,9 @@ export async function updateCampusSettingsAction(
                 ...(data.instituteLegalName !== undefined && { siteName: data.instituteLegalName.trim() }),
                 ...(data.tagline !== undefined && { tagline: data.tagline.trim() }),
                 ...(data.titleSeparator !== undefined && { titleSeparator: data.titleSeparator.trim() }),
+                ...(data.siteBaseUrl !== undefined && {
+                  defaultCanonicalBase: data.siteBaseUrl.trim().replace(/\/+$/, ''),
+                }),
               })
               .where(eq(seoGlobalSettings.id, 1))
           } catch (seoErr) {
@@ -278,8 +286,12 @@ export async function updateCampusSettingsAction(
 
         try {
           revalidatePath('/admin/settings')
+          revalidatePath('/admin/seo/global')
+          revalidatePath('/sitemap.xml')
+          revalidatePath('/robots.txt')
           revalidatePath('/admin/media')
           revalidatePath('/', 'layout')
+          revalidatePath('/admin', 'layout')
           revalidatePath('/book-a-session')
           revalidatePath('/start-a-project')
           revalidatePath('/fees')
@@ -304,6 +316,7 @@ export async function updateCampusSettingsAction(
       revalidatePath('/admin/settings')
       revalidatePath('/admin/media')
       revalidatePath('/', 'layout')
+      revalidatePath('/admin', 'layout')
       revalidatePath('/book-a-session')
       revalidatePath('/start-a-project')
       revalidatePath('/fees')
@@ -398,8 +411,8 @@ export async function testWebhookAction(input: {
     const testPayload = {
       event: 'system.ping',
       timestamp: new Date().toISOString(),
-      source: 'Studio Incubator Admin Console',
-      message: 'Test ping from Studio Incubator webhook configuration',
+      source: 'Contagion Admin Console',
+      message: 'Test ping from Contagion webhook configuration',
     }
 
     const res = await fetch(input.webhookUrl, {
@@ -578,8 +591,8 @@ export async function testChatWebhookAction(input: {
     }
 
     const payload = {
-      chatInput: 'Hello, this is a test probe from Studio Incubator Settings.',
-      message: 'Hello, this is a test probe from Studio Incubator Settings.',
+      chatInput: 'Hello, this is a test probe from Contagion Settings.',
+      message: 'Hello, this is a test probe from Contagion Settings.',
       sessionId: 'settings-test-probe',
       source: 'studio-incubator-admin',
       timestamp: new Date().toISOString(),
@@ -656,9 +669,9 @@ export async function sendTestEmailAction(input: {
       return { success: false, message: 'Please enter a valid recipient email address.' }
     }
 
-    const fromName = input.fromName?.trim() || 'Studio Incubator Admissions'
-    const fromEmail = input.fromEmail?.trim() || 'admissions@studioincubator.com'
-    const subject = 'Test Email from Studio Incubator Console'
+    const fromName = input.fromName?.trim() || 'Contagion Admissions'
+    const fromEmail = input.fromEmail?.trim() || 'hello@contagion.co.in'
+    const subject = 'Test Email from Contagion Console'
 
     // Mode A: n8n / HTTP Webhook Mailer
     if (input.driver === 'webhook') {
@@ -681,18 +694,18 @@ export async function sendTestEmailAction(input: {
         fromName,
         fromEmail,
         subject,
-        message: `Hello!\n\nThis is a verified test email dispatched from Studio Incubator Console via n8n webhook.\n\nTimestamp: ${new Date().toISOString()}`,
-        text: `Hello!\n\nThis is a verified test email dispatched from Studio Incubator Console to confirm your n8n mailer webhook is working.\n\nRecipient: ${targetRecipient}\nTimestamp: ${new Date().toISOString()}`,
+        message: `Hello!\n\nThis is a verified test email dispatched from Contagion Console via n8n webhook.\n\nTimestamp: ${new Date().toISOString()}`,
+        text: `Hello!\n\nThis is a verified test email dispatched from Contagion Console to confirm your n8n mailer webhook is working.\n\nRecipient: ${targetRecipient}\nTimestamp: ${new Date().toISOString()}`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e4ea; border-radius: 12px; background: #ffffff;">
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
               <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #fffc6a; border: 2px solid #132855;"></span>
-              <h2 style="margin: 0; color: #132855; font-size: 18px;">Studio Incubator</h2>
+              <h2 style="margin: 0; color: #132855; font-size: 18px;">Contagion</h2>
             </div>
             <p style="color: #4d5670; font-size: 14px; line-height: 1.6;">Hello,</p>
             <p style="color: #132855; font-size: 15px; font-weight: bold;">Your n8n email webhook dispatcher is connected!</p>
             <p style="color: #4d5670; font-size: 14px; line-height: 1.6;">
-              This test message confirms that your Studio Incubator console can successfully dispatch outbound notifications, candidate invitations, and admissions receipts via your n8n workflow.
+              This test message confirms that your Contagion console can successfully dispatch outbound notifications, candidate invitations, and admissions receipts via your n8n workflow.
             </p>
             <div style="margin: 20px 0; padding: 12px 16px; background: #f5f5f1; border-radius: 8px; font-family: monospace; font-size: 12px; color: #132855;">
               <div><strong>Webhook URL:</strong> ${url}</div>
@@ -700,7 +713,7 @@ export async function sendTestEmailAction(input: {
               <div><strong>Time:</strong> ${new Date().toISOString()}</div>
             </div>
             <p style="color: #7f8699; font-size: 12px; margin-top: 24px; border-top: 1px solid #e2e4ea; padding-top: 12px;">
-              Studio Incubator · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005
+              Contagion · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005
             </p>
           </div>
         `,
@@ -785,20 +798,20 @@ export async function sendTestEmailAction(input: {
     const transporter = nodemailer.createTransport(transportConfig as any)
 
     const info = await transporter.sendMail({
-      from: `"${fromName}" <${fromEmail || input.user || 'hello@studioincubator.com'}>`,
+      from: `"${fromName}" <${fromEmail || input.user || 'hello@contagion.co.in'}>`,
       to: targetRecipient,
       subject,
-      text: `Hello!\n\nThis is a verified test email sent from the Studio Incubator Console to confirm your email delivery configuration is working.\n\nTimestamp: ${new Date().toLocaleString('en-IN')}\nHost: ${cleanHost}:${port}\nStudio Incubator Pune`,
+      text: `Hello!\n\nThis is a verified test email sent from the Contagion Console to confirm your email delivery configuration is working.\n\nTimestamp: ${new Date().toLocaleString('en-IN')}\nHost: ${cleanHost}:${port}\nContagion Pune`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e4ea; border-radius: 12px; background: #ffffff;">
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
             <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #fffc6a; border: 2px solid #132855;"></span>
-            <h2 style="margin: 0; color: #132855; font-size: 18px;">Studio Incubator</h2>
+            <h2 style="margin: 0; color: #132855; font-size: 18px;">Contagion</h2>
           </div>
           <p style="color: #4d5670; font-size: 14px; line-height: 1.6;">Hello,</p>
           <p style="color: #132855; font-size: 15px; font-weight: bold;">Your email delivery service is configured and connected!</p>
           <p style="color: #4d5670; font-size: 14px; line-height: 1.6;">
-            This test message confirms that your Studio Incubator console can successfully dispatch outbound notifications, candidate invitations, and admissions receipts.
+            This test message confirms that your Contagion console can successfully dispatch outbound notifications, candidate invitations, and admissions receipts.
           </p>
           <div style="margin: 20px 0; padding: 12px 16px; background: #f5f5f1; border-radius: 8px; font-family: monospace; font-size: 12px; color: #132855;">
             <div><strong>Host:</strong> ${cleanHost}:${port}</div>
@@ -807,7 +820,7 @@ export async function sendTestEmailAction(input: {
             <div><strong>Time:</strong> ${new Date().toISOString()}</div>
           </div>
           <p style="color: #7f8699; font-size: 12px; margin-top: 24px; border-top: 1px solid #e2e4ea; padding-top: 12px;">
-            Studio Incubator · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005
+            Contagion · 101, Anushree Apartment, Ghole Road, Shivajinagar, Pune 411005
           </p>
         </div>
       `,

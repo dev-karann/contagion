@@ -38,7 +38,7 @@ export async function ensureSeoSchema(sql: postgres.Sql): Promise<void> {
   await sql`ALTER TABLE custom_seo_global_settings ADD COLUMN IF NOT EXISTS discourage_search_engines BOOLEAN NOT NULL DEFAULT TRUE;`
   await sql`ALTER TABLE custom_seo_global_settings ALTER COLUMN discourage_search_engines SET DEFAULT TRUE;`
 
-  // Auto-clean Studio Incubator SEO defaults if present
+  // Auto-clean Contagion SEO defaults if present
   await sql`
     UPDATE custom_seo_global_settings
     SET
@@ -149,7 +149,7 @@ export async function ensureSeoSchema(sql: postgres.Sql): Promise<void> {
     `
   }
 
-  // Auto-clean Studio Incubator JSON-LD schemas and page metadata
+  // Auto-clean Contagion JSON-LD schemas and page metadata
   await sql`
     DELETE FROM custom_page_schemas
     WHERE json_content::text ILIKE '%studioincubator%'

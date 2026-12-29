@@ -51,7 +51,7 @@ export const BlogDesignDrawer: React.FC<BlogDesignDrawerProps> = ({
 
   const handleReset = () => {
     onChangeConfig(DEFAULT_BLOG_DESIGN_CONFIG)
-    onNotify?.('success', 'Reset design system to Studio Incubator default.')
+    onNotify?.('success', 'Reset design system to Contagion default.')
   }
 
   const handleSaveSitewide = async () => {

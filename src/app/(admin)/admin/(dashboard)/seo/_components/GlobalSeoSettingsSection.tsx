@@ -179,7 +179,7 @@ export function GlobalSeoSettingsSection({
                 type="text"
                 value={siteName}
                 onChange={(e) => setSiteName(e.target.value)}
-                placeholder="Studio Incubator"
+                placeholder="Contagion"
                 className="w-full text-xs py-2.5 px-3 rounded-xl border border-[var(--line-2)] bg-white text-ink"
               />
               <span className="text-[11px] text-[var(--dim)] mt-1 block">Used in variable &#123;&#123;site_name&#125;&#125;</span>
@@ -406,7 +406,7 @@ export function GlobalSeoSettingsSection({
                 type="text"
                 value={twitterHandle}
                 onChange={(e) => setTwitterHandle(e.target.value)}
-                placeholder="@StudioIncubator"
+                placeholder="@Contagion"
                 className="w-full text-xs py-2.5 px-3 rounded-xl border border-[var(--line-2)] bg-white text-ink font-mono"
               />
             </div>

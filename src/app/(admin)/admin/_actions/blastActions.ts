@@ -558,8 +558,8 @@ export async function sendTestBlastEmailAction({
       cohort_name: liveGlobalVars.cohort_name || 'Cohort 1',
       status: 'Selected',
       deadline_date: 'TBA',
-      portal_url: liveGlobalVars.portal_url || 'https://www.studioincubator.com/account',
-      assessment_url: liveGlobalVars.assessment_url || 'https://www.studioincubator.com/account/assessment',
+      portal_url: liveGlobalVars.portal_url || 'https://contagion.co.in/account',
+      assessment_url: liveGlobalVars.assessment_url || 'https://contagion.co.in/account/assessment',
       total_score: '84/100',
       ...(sampleOverrides || {}),
       // Always bind test recipient email variables to the custom test inbox rather than list samples

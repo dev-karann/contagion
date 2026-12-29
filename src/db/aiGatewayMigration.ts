@@ -26,7 +26,7 @@ Select the appropriate author via \`authorUserId\` or \`authorName\`:
 ---
 
 ### 3. Complete Blog CMS Fields & Display Controls
-Every Studio Incubator article supports these exact fields across both MCP tools (\`create_blog\` / \`update_blog\`) and **1-Click AI Import JSON**:
+Every Contagion article supports these exact fields across both MCP tools (\`create_blog\` / \`update_blog\`) and **1-Click AI Import JSON**:
 
 1. **Core Identity & Publishing**:
    - \`title\`: Compelling headline (25–90 chars ideal).

@@ -67,7 +67,7 @@ export async function ensureDocumentsSchema(sql: postgres.Sql): Promise<void> {
   await sql`CREATE INDEX IF NOT EXISTS idx_doc_access_lead_id ON custom_document_access_links (lead_id);`
   await sql`CREATE INDEX IF NOT EXISTS idx_doc_access_dispatched ON custom_document_access_links (is_dispatched);`
 
-  // Auto-clean Studio Incubator Programme Guide seed if present
+  // Auto-clean Contagion Programme Guide seed if present
   await sql`
     DELETE FROM custom_downloadable_documents
     WHERE slug = 'programme_guide'
@@ -93,43 +93,43 @@ export async function ensureDocumentsSchema(sql: postgres.Sql): Promise<void> {
     {
       key: 'programme_guide_url',
       label: 'Programme Guide Secure Link',
-      value: 'https://www.studioincubator.com/d/sample-preview',
+      value: 'https://contagion.co.in/d/sample-preview',
       desc: 'Unique, time-expiring secure link for the AI Programme Guide PDF. Automatically generated per lead.',
     },
     {
       key: 'programme_guide_view_url',
       label: 'Programme Guide View-Only Link',
-      value: 'https://www.studioincubator.com/d/sample-preview',
+      value: 'https://contagion.co.in/d/sample-preview',
       desc: 'Protected in-browser view-only reader link for Programme Guide (no save/download).',
     },
     {
       key: 'view_url',
       label: 'Active Document View Link (alias)',
-      value: 'https://www.studioincubator.com/d/sample-preview',
+      value: 'https://contagion.co.in/d/sample-preview',
       desc: 'Context-aware view-only reader link for requested document.',
     },
     {
       key: 'viewUrl',
       label: 'Active Document View Link (camelCase)',
-      value: 'https://www.studioincubator.com/d/sample-preview',
+      value: 'https://contagion.co.in/d/sample-preview',
       desc: 'Context-aware view-only reader link alias.',
     },
     {
       key: 'programme_guide_trigger_url',
       label: 'Programme Guide Webhook Trigger URL',
-      value: 'https://www.studioincubator.com/api/documents/trigger-dispatch?token=sample-token&channel=email',
+      value: 'https://contagion.co.in/api/documents/trigger-dispatch?token=sample-token&channel=email',
       desc: 'One-click webhook URL to dispatch PDF email/WhatsApp to candidate.',
     },
     {
       key: 'trigger_dispatch_url',
       label: 'Webhook Trigger URL (alias)',
-      value: 'https://www.studioincubator.com/api/documents/trigger-dispatch?token=sample-token&channel=email',
+      value: 'https://contagion.co.in/api/documents/trigger-dispatch?token=sample-token&channel=email',
       desc: 'Context-aware webhook URL to dispatch document to candidate.',
     },
     {
       key: 'triggerDispatchUrl',
       label: 'Webhook Trigger URL (camelCase)',
-      value: 'https://www.studioincubator.com/api/documents/trigger-dispatch?token=sample-token&channel=email',
+      value: 'https://contagion.co.in/api/documents/trigger-dispatch?token=sample-token&channel=email',
       desc: 'Context-aware webhook URL alias for n8n/automations.',
     },
   ]

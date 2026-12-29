@@ -14,7 +14,7 @@ export interface UpiUriParams {
  */
 export function buildUpiUri(params: UpiUriParams): string {
   const vpa = (params.upiId || '').trim()
-  const name = encodeURIComponent((params.payeeName || 'Studio Incubator').trim())
+  const name = encodeURIComponent((params.payeeName || 'Contagion').trim())
   let uri = `upi://pay?pa=${vpa}&pn=${name}&cu=INR`
 
   if (params.amount && params.amount > 0) {
@@ -53,7 +53,7 @@ export function buildPaymentWhatsappLink(params: {
   const amount = params.depositAmount ? `₹${params.depositAmount.toLocaleString('en-IN')}` : '₹10,000'
   const utrPart = params.utrNumber ? ` My UTR / Ref Number is: ${params.utrNumber}.` : ''
 
-  const message = `Hi Studio Incubator Admissions,\n\nI am ${name}. I have confirmed my seat in ${cohort} and completed the seat deposit payment of ${amount}.${utrPart}\n\nAttaching my payment transaction screenshot here for verification.`
+  const message = `Hi Contagion Admissions,\n\nI am ${name}. I have confirmed my seat in ${cohort} and completed the seat deposit payment of ${amount}.${utrPart}\n\nAttaching my payment transaction screenshot here for verification.`
 
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`
 }

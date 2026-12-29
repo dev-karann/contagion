@@ -6,7 +6,7 @@ import { getMaintenanceSettingsAction } from '@/app/(admin)/_actions/maintenance
 import { MaintenanceClient } from './_components/MaintenanceClient'
 
 export const metadata: Metadata = {
-  title: 'Coming Soon & Maintenance Mode | Studio Incubator Admin',
+  title: 'Coming Soon & Maintenance Mode | Contagion Admin',
   description: 'Manage site-wide coming soon screens, maintenance takeovers, and adaptive-height announcement banners.',
 }
 

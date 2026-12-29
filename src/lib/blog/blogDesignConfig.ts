@@ -1,5 +1,5 @@
 /**
- * Studio Incubator — Blog Design System & Typography Engine Tokens
+ * Contagion — Blog Design System & Typography Engine Tokens
  * Controls global typography, scale, body line height, reading width, and media styling.
  */
 

@@ -33,7 +33,7 @@ export const GLOBAL_TITLE_VARIABLES: TitleVariableDefinition[] = [
   {
     token: '{{site_name}}',
     label: 'Site Name',
-    sample: 'Studio Incubator',
+    sample: 'Contagion',
     description: 'Primary institute/platform brand name',
   },
   {
@@ -59,13 +59,13 @@ export interface ResolveTitleParams {
 export function resolveTitleTemplate({
   template,
   pageTitle = 'Home',
-  siteName = 'Studio Incubator',
+  siteName = 'Contagion',
   tagline = 'AI Product Design & Agentic AI Institute',
   separator = '|',
   fallback,
 }: ResolveTitleParams): string {
   const effectivePageTitle = (pageTitle || '').trim() || 'Home'
-  const effectiveSiteName = (siteName || '').trim() || 'Studio Incubator'
+  const effectiveSiteName = (siteName || '').trim() || 'Contagion'
   const effectiveTagline = (tagline || '').trim() || 'AI Product Design & Agentic AI Institute'
   const effectiveSeparator = (separator || '').trim() || '|'
 

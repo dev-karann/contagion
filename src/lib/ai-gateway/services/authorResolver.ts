@@ -16,7 +16,7 @@ export interface ResolvedAuthor {
 const DEFAULT_AUTHOR: ResolvedAuthor = {
   authorUserId: 2,
   authorName: 'Juily Gite',
-  authorRole: 'Founder, Studio Incubator',
+  authorRole: 'Founder, Contagion',
   authorAvatarText: 'J',
   authorAvatarImage: '/images/juily-gite.webp',
   authorBio:
@@ -25,7 +25,7 @@ const DEFAULT_AUTHOR: ResolvedAuthor = {
 
 /**
  * Resolves an author from custom_admin_users by user ID, email, or name.
- * If no author is found, falls back safely to default Studio Incubator faculty.
+ * If no author is found, falls back safely to default Contagion faculty.
  */
 export async function resolveAuthorCredentials(
   identifier?: {
@@ -94,7 +94,7 @@ export async function resolveAuthorCredentials(
     }
 
     if (matchedUser) {
-      const authorName = matchedUser.name || 'Studio Incubator'
+      const authorName = matchedUser.name || 'Contagion'
       const authorRole =
         matchedUser.jobTitle ||
         (matchedUser.role === 'developer'

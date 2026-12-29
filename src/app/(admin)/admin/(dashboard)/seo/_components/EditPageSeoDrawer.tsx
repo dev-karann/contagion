@@ -132,7 +132,7 @@ export function EditPageSeoDrawer({
   const evaluatedSerpTitle = resolveTitleTemplate({
     template: metaTitle,
     pageTitle: page.pageName,
-    fallback: `${page.pageName} | Studio Incubator Pune`,
+    fallback: `${page.pageName} | Contagion Pune`,
   })
 
   // Google SERP Character Limits:
@@ -405,7 +405,7 @@ export function EditPageSeoDrawer({
                         S
                       </div>
                       <div className="flex items-center gap-1.5 truncate text-[12px] font-sans">
-                        <span className="font-semibold text-[#202124]">Studio Incubator</span>
+                        <span className="font-semibold text-[#202124]">Contagion</span>
                         <span className="text-[#5f6368] text-[11px] font-mono">
                           {activeBaseUrl}{page.routePath === '/' ? '' : ` › ${page.routePath.replace(/^\//, '')}`}
                         </span>
@@ -437,7 +437,7 @@ export function EditPageSeoDrawer({
                           S
                         </div>
                         <div className="min-w-0">
-                          <div className="text-xs font-semibold text-[#202124] truncate">Studio Incubator</div>
+                          <div className="text-xs font-semibold text-[#202124] truncate">Contagion</div>
                           <div className="text-[10px] text-[#5f6368] font-mono truncate">
                             {activeDisplayHost}{page.routePath === '/' ? '' : ` › ${page.routePath.replace(/^\//, '')}`}
                           </div>

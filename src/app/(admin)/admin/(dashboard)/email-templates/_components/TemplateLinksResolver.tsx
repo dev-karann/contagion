@@ -38,7 +38,7 @@ export interface TemplateLinksResolverProps {
 export const COMMON_URL_VARIABLES = [
   { token: '{{portal_url}}', label: 'Candidate Portal', hint: '/account dashboard' },
   { token: '{{login_url}}', label: 'Login URL', hint: '/log-in page' },
-  { token: '{{site_url}}', label: 'Website Root', hint: 'https://www.studioincubator.com' },
+  { token: '{{site_url}}', label: 'Website Root', hint: 'https://contagion.co.in' },
   { token: '{{booking_url}}', label: 'Saturday Session', hint: '/book-a-session' },
   { token: '{{programme_url}}', label: 'AI Programme', hint: '/ai-programme syllabus' },
   { token: '{{maps_url}}', label: 'Google Maps Pin', hint: 'Pune campus pin' },
@@ -58,7 +58,7 @@ export function getSuggestedVariableForUrl(url: string): string | null {
   if (u.includes('/account') || u.includes('dashboard')) return '{{portal_url}}'
   if (u.includes('book-a-session') || u.includes('booking') || u.includes('saturday')) return '{{booking_url}}'
   if (u.includes('programme') || u.includes('curriculum')) return '{{programme_url}}'
-  if (u.includes('studioincubator.com') && (u.endsWith('.com') || u.endsWith('.com/'))) return '{{site_url}}'
+  if (u.includes('contagion.co.in') && (u.endsWith('.com') || u.endsWith('.com/'))) return '{{site_url}}'
   return null
 }
 

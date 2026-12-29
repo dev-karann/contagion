@@ -294,7 +294,7 @@ export default function AdminSidebar({ session }: AdminSidebarProps) {
         >
           <Image
             src="/studio-incubator-logo-white.svg"
-            alt="Studio Incubator"
+            alt="Contagion"
             width={124}
             height={28}
             className="h-5 w-auto object-contain"

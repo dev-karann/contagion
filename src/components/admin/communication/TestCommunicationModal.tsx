@@ -32,7 +32,7 @@ export function TestCommunicationModal({
   onClose,
   data,
   triggerKey = 'welcome',
-  defaultEmail = 'hello@studioincubator.com',
+  defaultEmail = 'hello@contagion.co.in',
   defaultPhone = '+91 70305 08822',
   initialChannel = 'email',
   initialRecipient = 'candidate',
@@ -89,7 +89,7 @@ export function TestCommunicationModal({
           return
         }
 
-        const messageToSend = activeWaMessage.trim() || 'Hi! This is a test message from Studio Incubator.'
+        const messageToSend = activeWaMessage.trim() || 'Hi! This is a test message from Contagion.'
         const activeImageUrl =
           recipient === 'candidate'
             ? data.candidateWhatsappImageUrl
@@ -219,7 +219,7 @@ export function TestCommunicationModal({
                 type="email"
                 value={targetEmail}
                 onChange={(e) => setTargetEmail(e.target.value)}
-                placeholder="you@studioincubator.com"
+                placeholder="hello@contagion.co.in"
                 className="w-full h-10 px-3.5 rounded-xl border border-[var(--line-2)] text-xs text-[var(--ink)] font-mono outline-none focus:border-[var(--yellow)] shadow-2xs"
               />
             ) : (

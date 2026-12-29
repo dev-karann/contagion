@@ -1,8 +1,9 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import Script from 'next/script'
 import localFont from 'next/font/local'
 import { getCampusSettingsAction } from '@/app/(admin)/_actions/settingsActions'
-import { setCdnConfig } from '@/lib/cdn'
+import { setCdnConfig, resolveServerAsset } from '@/lib/cdn'
 import '@/app/(frontend)/styles.css'
 
 const poppins = localFont({
@@ -30,9 +31,20 @@ const poppins = localFont({
   display: 'swap',
 })
 
-export const metadata = {
-  title: 'Contagion Admin',
-  description: 'Contagion Admin & CMS',
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getCampusSettingsAction().catch(() => null)
+  const rawFavicon = settings?.faviconUrl?.trim()
+  const favicon = rawFavicon ? await resolveServerAsset(rawFavicon) : '/favicon.ico'
+
+  return {
+    title: `${settings?.instituteLegalName?.trim() || 'Contagion'} Admin`,
+    description: `${settings?.instituteLegalName?.trim() || 'Contagion'} Admin & CMS`,
+    icons: {
+      icon: favicon,
+      shortcut: favicon,
+      apple: favicon,
+    },
+  }
 }
 
 export default async function AdminRootLayout({ children }: { children: React.ReactNode }) {

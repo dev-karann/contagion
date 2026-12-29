@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 
 /**
  * ARCHITECTURAL HOOK: Future SIA Assistant Engine
- * Plugs directly into the Studio Incubator AI Gateway via 'assistant:manage' scope.
+ * Plugs directly into the Contagion AI Gateway via 'assistant:manage' scope.
  * Planned Capabilities:
  * - Sync blog posts, syllabus modules, and admission FAQs into SIA vector embeddings
  * - Real-time conversational context retrieval for the public floating chat widget

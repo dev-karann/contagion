@@ -358,7 +358,7 @@ export const journeyTriggers = pgTable('custom_journey_triggers', {
   sendWhatsappAdmin: boolean('send_whatsapp_admin').notNull().default(false),
   whatsappContent: text('whatsapp_content'),
   whatsappImageUrl: text('whatsapp_image_url'),
-  adminRecipients: text('admin_recipients').default('hello@studioincubator.com'),
+  adminRecipients: text('admin_recipients').default('hello@contagion.co.in'),
   adminSubject: text('admin_subject'),
   adminHtmlContent: text('admin_html_content'),
   adminWhatsappContent: text('admin_whatsapp_content'),
@@ -422,13 +422,13 @@ export const formConfigs = pgTable('custom_form_configs', {
 // 9. Campus & System Settings
 export const campusSettings = pgTable('custom_campus_settings', {
   id: serial('id').primaryKey(),
-  instituteLegalName: text('institute_legal_name').notNull().default('Studio Incubator'),
+  instituteLegalName: text('institute_legal_name').notNull().default('Contagion'),
   tagline: text('tagline').notNull().default('AI Product Design & Agentic AI Institute'),
   titleSeparator: text('title_separator').notNull().default('|'),
   siteLogo: text('site_logo').default('/email-assets/logo-navy.png'),
   faviconUrl: text('favicon_url').default('/studio-incubator-favicon.jpg'),
   campusLocation: text('campus_location').notNull().default('101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005'),
-  supportEmail: text('support_email').notNull().default('hello@studioincubator.com'),
+  supportEmail: text('support_email').notNull().default('hello@contagion.co.in'),
   deskPhone: text('desk_phone').notNull().default('+91 70305 08811'),
   whatsappPhone: text('whatsapp_phone').notNull().default('+91 70305 08822'),
   googleMapsUrl: text('google_maps_url').notNull().default('https://www.google.com/maps/search/?api=1&query=Studio+Incubator+Ghole+Road+Shivajinagar+Pune'),
@@ -469,16 +469,16 @@ export const campusSettings = pgTable('custom_campus_settings', {
   paymentGateways: jsonb('payment_gateways').$type<PaymentGateway[]>().default([]),
   upiEnabled: boolean('upi_enabled').notNull().default(true),
   upiId: text('upi_id').notNull().default('studioincubator@icici'),
-  upiPayeeName: text('upi_payee_name').notNull().default('Studio Incubator'),
+  upiPayeeName: text('upi_payee_name').notNull().default('Contagion'),
   upiMcc: text('upi_mcc').notNull().default(''),
   bankTransferEnabled: boolean('bank_transfer_enabled').notNull().default(true),
   bankAccountNumber: text('bank_account_number').notNull().default('001234567890'),
   bankIfsc: text('bank_ifsc').notNull().default('ICIC0000012'),
   bankName: text('bank_name').notNull().default('ICICI Bank'),
   bankBranch: text('bank_branch').notNull().default('Shivajinagar, Pune'),
-  bankBeneficiaryName: text('bank_beneficiary_name').notNull().default('Studio Incubator Pvt Ltd'),
+  bankBeneficiaryName: text('bank_beneficiary_name').notNull().default('Contagion Pvt Ltd'),
   paymentContactWhatsapp: text('payment_contact_whatsapp').notNull().default('+91 70305 08822'),
-  paymentContactEmail: text('payment_contact_email').notNull().default('hello@studioincubator.com'),
+  paymentContactEmail: text('payment_contact_email').notNull().default('hello@contagion.co.in'),
   upiQrSvg: text('upi_qr_svg'),
 
   // 10. Webhooks (Outbound Events)
@@ -492,7 +492,7 @@ export const campusSettings = pgTable('custom_campus_settings', {
   chatWebhookSecret: text('chat_webhook_secret'),
   chatAssistantName: text('chat_assistant_name').notNull().default('SIA'),
   chatSubtitle: text('chat_subtitle').notNull().default('AI assistant'),
-  chatGreeting: text('chat_greeting').notNull().default("Hi, I'm SIA — Studio Incubator's AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!"),
+  chatGreeting: text('chat_greeting').notNull().default("Hi, I'm SIA — Contagion's AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!"),
   chatQuickPills: text('chat_quick_pills').notNull().default('The programme,Fees,Book a session,Pune Studio'),
   chatPredictiveActions: text('chat_predictive_actions').notNull().default('What is the eligibility?,How much is tuition?,When is next Saturday session?,How to apply?'),
   chatEnabled: boolean('chat_enabled').notNull().default(true),
@@ -505,8 +505,8 @@ export const campusSettings = pgTable('custom_campus_settings', {
   smtpPort: integer('smtp_port').notNull().default(587),
   smtpUser: text('smtp_user'),
   smtpPassword: text('smtp_password'),
-  smtpFromName: text('smtp_from_name').notNull().default('Studio Incubator'),
-  smtpFromEmail: text('smtp_from_email').notNull().default('hello@studioincubator.com'),
+  smtpFromName: text('smtp_from_name').notNull().default('Contagion'),
+  smtpFromEmail: text('smtp_from_email').notNull().default('hello@contagion.co.in'),
   smtpSecure: boolean('smtp_secure').notNull().default(false),
 
   // 12b. Secondary SMTP Relay (Dedicated Bulk / Broadcast Relay)
@@ -514,8 +514,8 @@ export const campusSettings = pgTable('custom_campus_settings', {
   secondarySmtpPort: integer('secondary_smtp_port').notNull().default(587),
   secondarySmtpUser: text('secondary_smtp_user'),
   secondarySmtpPassword: text('secondary_smtp_password'),
-  secondarySmtpFromName: text('secondary_smtp_from_name').notNull().default('Studio Incubator Announcements'),
-  secondarySmtpFromEmail: text('secondary_smtp_from_email').notNull().default('announcements@studioincubator.com'),
+  secondarySmtpFromName: text('secondary_smtp_from_name').notNull().default('Contagion Announcements'),
+  secondarySmtpFromEmail: text('secondary_smtp_from_email').notNull().default('hello@contagion.co.in'),
   secondarySmtpSecure: boolean('secondary_smtp_secure').notNull().default(false),
   secondarySmtpEnabled: boolean('secondary_smtp_enabled').notNull().default(false),
   savedSmtpRelays: jsonb('saved_smtp_relays').$type<Record<string, unknown>[]>().notNull().default([]),
@@ -650,18 +650,18 @@ export const assessmentMobileSessions = pgTable('custom_assessment_mobile_sessio
 // 17. Global SEO, AEO & Analytics Settings
 export const seoGlobalSettings = pgTable('custom_seo_global_settings', {
   id: serial('id').primaryKey(),
-  siteName: text('site_name').notNull().default('Studio Incubator'),
+  siteName: text('site_name').notNull().default('Contagion'),
   tagline: text('tagline').notNull().default('AI Product Design & Agentic AI Institute'),
   titleSeparator: text('title_separator').notNull().default('|'),
-  defaultTitleTemplate: text('default_title_template').notNull().default('%s | Studio Incubator Pune'),
+  defaultTitleTemplate: text('default_title_template').notNull().default('%s | Contagion Pune'),
   defaultDescription: text('default_description')
     .notNull()
     .default(
       '12-week AI Product Design and Agentic AI course in Shivajinagar, Pune. Agents, RAG, automation, governance. No coding. Cohort 1 starts 4 Jan 2027; launch fee from ₹1,20,000.'
     ),
   defaultOgImage: text('default_og_image').default(''),
-  defaultCanonicalBase: text('default_canonical_base').notNull().default('https://www.studioincubator.com'),
-  twitterHandle: text('twitter_handle').notNull().default('@StudioIncubator'),
+  defaultCanonicalBase: text('default_canonical_base').notNull().default('https://contagion.co.in'),
+  twitterHandle: text('twitter_handle').notNull().default('@Contagion'),
   twitterCardType: text('twitter_card_type').notNull().default('summary_large_image'),
 
   // Tracking Container & Measurement IDs
@@ -689,7 +689,7 @@ export const seoGlobalSettings = pgTable('custom_seo_global_settings', {
   customLlmsTxt: text('custom_llms_txt').default(''),
   discourageSearchEngines: boolean('discourage_search_engines').notNull().default(true),
   llmsSiteSummary: text('llms_site_summary').default(
-    'Studio Incubator is an in-person design and AI learning studio in Shivajinagar, Pune offering a 12-week intensive programme in AI Product Design and Agentic AI. No coding is required.'
+    'Contagion is an in-person design and AI learning studio in Shivajinagar, Pune offering a 12-week intensive programme in AI Product Design and Agentic AI. No coding is required.'
   ),
 
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
@@ -1058,7 +1058,7 @@ export type NewSiteMaintenanceSetting = typeof siteMaintenanceSettings.$inferIns
 export const aiApiKeys = pgTable('custom_ai_api_keys', {
   id: serial('id').primaryKey(),
   name: text('name').notNull(),                 // e.g. "Claude Desktop - Juily"
-  keyPrefix: text('key_prefix').notNull(),       // e.g. "studio_ai_live_8f9a..."
+  keyPrefix: text('key_prefix').notNull(),       // e.g. "contagion_ai_live_8f9a..."
   keyHash: text('key_hash').notNull().unique(), // SHA-256 hash of secret
   encryptedSecret: text('encrypted_secret'),    // AES-256-GCM encrypted copy for authenticated admin reveal/copy
   scopes: jsonb('scopes').$type<string[]>().default([
@@ -1159,7 +1159,7 @@ export const cookieConsentSettings = pgTable('custom_cookie_settings', {
   layoutPosition: text('layout_position').notNull().default('bottom_right'), // 'bottom_left' | 'bottom_right' | 'top_left' | 'top_right' | 'top_banner' | 'bottom_banner'
   isFloating: boolean('is_floating').notNull().default(true),
   themeMode: text('theme_mode').notNull().default('canvas'), // 'canvas' | 'midnight' | 'ink' | 'custom'
-  title: text('title').notNull().default('Welcome to Studio Incubator!'),
+  title: text('title').notNull().default('Welcome to Contagion!'),
   badgeText: text('badge_text').notNull().default('Privacy First'),
   description: text('description').notNull().default('We use cookies to ensure you get the best Experience on our website.'),
   privacyPolicyUrl: text('privacy_policy_url').notNull().default('/privacy'),
@@ -1204,7 +1204,7 @@ export const cookieConsentSettings = pgTable('custom_cookie_settings', {
     {
       id: 'functional',
       name: 'Functional & AI Assistant',
-      description: 'Powers SIA (Studio Incubator AI Assistant) context memory, interactive code previews, and UI theme preferences.',
+      description: 'Powers SIA (Contagion AI Assistant) context memory, interactive code previews, and UI theme preferences.',
       isRequired: false,
       defaultEnabled: true,
     },

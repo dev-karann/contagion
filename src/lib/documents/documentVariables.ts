@@ -142,7 +142,7 @@ export function applyDocumentLinkToText(
   if (doc.fileName) {
     result = result.split(`/downloads/${doc.fileName}`).join(linkResult.url)
     result = result
-      .split(`https://www.studioincubator.com/downloads/${doc.fileName}`)
+      .split(`https://contagion.co.in/downloads/${doc.fileName}`)
       .join(linkResult.url)
   }
 

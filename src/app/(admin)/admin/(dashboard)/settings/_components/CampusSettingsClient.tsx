@@ -24,10 +24,14 @@ import { SmtpSettingsTab } from './tabs/SmtpSettingsTab'
 import { WhatsAppSettingsTab } from './tabs/WhatsAppSettingsTab'
 import { SecuritySettingsTab } from './tabs/SecuritySettingsTab'
 
-export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
+export const CampusSettingsClient: React.FC<
+  CampusSettingsClientProps & { initialSiteBaseUrl?: string }
+> = ({
   initialSettings,
+  initialSiteBaseUrl = '',
 }) => {
   const [isPending, startTransition] = useTransition()
+  const [siteBaseUrl, setSiteBaseUrl] = useState(initialSiteBaseUrl)
   const router = useRouter()
   const searchParams = useSearchParams()
   const tabParam = searchParams.get('tab') as SettingsTab | null
@@ -128,8 +132,8 @@ export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
     smtpPort: initialSettings.smtpPort ?? 587,
     smtpUser: initialSettings.smtpUser || '',
     smtpPassword: initialSettings.smtpPassword || '',
-    smtpFromName: initialSettings.smtpFromName || 'Studio Incubator',
-    smtpFromEmail: initialSettings.smtpFromEmail || 'hello@studioincubator.com',
+    smtpFromName: initialSettings.smtpFromName || 'Contagion',
+    smtpFromEmail: initialSettings.smtpFromEmail || 'hello@contagion.co.in',
     smtpSecure: initialSettings.smtpSecure ?? false,
 
     // WhatsApp Outbound Gateway
@@ -144,16 +148,16 @@ export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
     // Payment & Banking Controls
     upiEnabled: initialSettings.upiEnabled ?? true,
     upiId: initialSettings.upiId || 'studioincubator@icici',
-    upiPayeeName: initialSettings.upiPayeeName || 'Studio Incubator',
+    upiPayeeName: initialSettings.upiPayeeName || 'Contagion',
     upiMcc: initialSettings.upiMcc ?? '',
     bankTransferEnabled: initialSettings.bankTransferEnabled ?? true,
     bankAccountNumber: initialSettings.bankAccountNumber || '001234567890',
     bankIfsc: initialSettings.bankIfsc || 'ICIC0000012',
     bankName: initialSettings.bankName || 'ICICI Bank',
     bankBranch: initialSettings.bankBranch || 'Shivajinagar, Pune',
-    bankBeneficiaryName: initialSettings.bankBeneficiaryName || 'Studio Incubator Pvt Ltd',
+    bankBeneficiaryName: initialSettings.bankBeneficiaryName || 'Contagion Pvt Ltd',
     paymentContactWhatsapp: initialSettings.paymentContactWhatsapp || '+91 70305 08822',
-    paymentContactEmail: initialSettings.paymentContactEmail || 'hello@studioincubator.com',
+    paymentContactEmail: initialSettings.paymentContactEmail || 'hello@contagion.co.in',
     upiQrSvg: initialSettings.upiQrSvg || null,
     paymentGateways: initialSettings.paymentGateways || [],
   })
@@ -387,16 +391,16 @@ export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
       // Payment & Banking Controls
       upiEnabled: savedSettings.upiEnabled ?? true,
       upiId: savedSettings.upiId || 'studioincubator@icici',
-      upiPayeeName: savedSettings.upiPayeeName || 'Studio Incubator',
+      upiPayeeName: savedSettings.upiPayeeName || 'Contagion',
       upiMcc: savedSettings.upiMcc ?? '',
       bankTransferEnabled: savedSettings.bankTransferEnabled ?? true,
       bankAccountNumber: savedSettings.bankAccountNumber || '001234567890',
       bankIfsc: savedSettings.bankIfsc || 'ICIC0000012',
       bankName: savedSettings.bankName || 'ICICI Bank',
       bankBranch: savedSettings.bankBranch || 'Shivajinagar, Pune',
-      bankBeneficiaryName: savedSettings.bankBeneficiaryName || 'Studio Incubator Pvt Ltd',
+      bankBeneficiaryName: savedSettings.bankBeneficiaryName || 'Contagion Pvt Ltd',
       paymentContactWhatsapp: savedSettings.paymentContactWhatsapp || '+91 70305 08822',
-      paymentContactEmail: savedSettings.paymentContactEmail || 'hello@studioincubator.com',
+      paymentContactEmail: savedSettings.paymentContactEmail || 'hello@contagion.co.in',
       upiQrSvg: savedSettings.upiQrSvg || null,
       paymentGateways: savedSettings.paymentGateways || [],
     })
@@ -412,7 +416,7 @@ export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
     setShowConfirmModal(false)
     startTransition(async () => {
       try {
-        const res = await updateCampusSettingsAction(formData)
+        const res = await updateCampusSettingsAction({ ...formData, siteBaseUrl })
         if (res.success && res.settings) {
           setSavedSettings(res.settings)
           setIsEditMode(false)
@@ -466,6 +470,8 @@ export const CampusSettingsClient: React.FC<CampusSettingsClientProps> = ({
           formData={formData}
           setFormData={setFormData}
           isEditMode={isEditMode}
+          siteBaseUrl={siteBaseUrl}
+          setSiteBaseUrl={setSiteBaseUrl}
           setMediaPickerTarget={setMediaPickerTarget}
           handleResetMedia={handleResetMedia}
         />

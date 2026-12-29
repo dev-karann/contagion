@@ -6,7 +6,7 @@ import { SeoDashboardOverview } from './_components/SeoDashboardOverview'
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
-  title: 'SEO Dashboard & Overview | Studio Incubator Admin',
+  title: 'SEO Dashboard & Overview | Contagion Admin',
   description:
     'Executive overview of search engine optimization, AI answer engine crawlers, structured data schemas, and tracking scripts.',
 }

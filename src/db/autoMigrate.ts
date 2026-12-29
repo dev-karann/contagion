@@ -380,7 +380,7 @@ async function runSchemaSync(): Promise<void> {
         is_enabled BOOLEAN NOT NULL DEFAULT TRUE,
         send_to_candidate BOOLEAN NOT NULL DEFAULT TRUE,
         send_to_admin BOOLEAN NOT NULL DEFAULT FALSE,
-        admin_recipients TEXT DEFAULT 'hello@studioincubator.com',
+        admin_recipients TEXT DEFAULT 'hello@contagion.co.in',
         delay_hours INTEGER DEFAULT 24,
         cron_expression TEXT DEFAULT '0 10 * * *',
         is_system BOOLEAN NOT NULL DEFAULT FALSE,
@@ -413,7 +413,7 @@ async function runSchemaSync(): Promise<void> {
           ) VALUES (
             ${t.triggerKey}, ${t.name}, ${t.category}, ${t.description}, ${t.subject}, ${t.htmlContent},
             true, ${t.sendToCandidate}, ${t.sendToAdmin}, ${t.delayHours},
-            ${t.cronExpression}, 'hello@studioincubator.com', true, '[]'::jsonb,
+            ${t.cronExpression}, 'hello@contagion.co.in', true, '[]'::jsonb,
             ${t.adminSubject || null}, ${t.adminHtmlContent || null}, ${t.adminWhatsappContent || null}
           ) ON CONFLICT (trigger_key) DO UPDATE SET
             admin_subject = COALESCE(custom_journey_triggers.admin_subject, EXCLUDED.admin_subject),
@@ -606,9 +606,9 @@ async function runSchemaSync(): Promise<void> {
     await sql`
       CREATE TABLE IF NOT EXISTS custom_campus_settings (
         id SERIAL PRIMARY KEY,
-        institute_legal_name TEXT NOT NULL DEFAULT 'Studio Incubator',
+        institute_legal_name TEXT NOT NULL DEFAULT 'Contagion',
         campus_location TEXT NOT NULL DEFAULT '101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005',
-        support_email TEXT NOT NULL DEFAULT 'hello@studioincubator.com',
+        support_email TEXT NOT NULL DEFAULT 'hello@contagion.co.in',
         desk_phone TEXT NOT NULL DEFAULT '+91 70305 08811',
         storage_driver TEXT NOT NULL DEFAULT 'local',
         storage_bucket TEXT NOT NULL DEFAULT 'contagion-media',
@@ -650,7 +650,7 @@ async function runSchemaSync(): Promise<void> {
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_webhook_secret TEXT`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_assistant_name TEXT NOT NULL DEFAULT 'SIA'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_subtitle TEXT NOT NULL DEFAULT 'AI assistant'`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_greeting TEXT NOT NULL DEFAULT 'Hi, I''m SIA — Studio Incubator''s AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_greeting TEXT NOT NULL DEFAULT 'Hi, I''m SIA — Contagion''s AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_quick_pills TEXT NOT NULL DEFAULT 'The programme,Fees,Book a session,Pune Studio'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_predictive_actions TEXT NOT NULL DEFAULT 'What is the eligibility?,How much is tuition?,When is next Saturday session?,How to apply?'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS chat_enabled BOOLEAN NOT NULL DEFAULT true`
@@ -663,8 +663,8 @@ async function runSchemaSync(): Promise<void> {
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS smtp_port INTEGER NOT NULL DEFAULT 587`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS smtp_user TEXT`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS smtp_password TEXT`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS smtp_from_name TEXT NOT NULL DEFAULT 'Studio Incubator'`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS smtp_from_email TEXT NOT NULL DEFAULT 'hello@studioincubator.com'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS smtp_from_name TEXT NOT NULL DEFAULT 'Contagion'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS smtp_from_email TEXT NOT NULL DEFAULT 'hello@contagion.co.in'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS smtp_secure BOOLEAN NOT NULL DEFAULT false`
 
     // Secondary SMTP Relay (Dedicated Bulk / Broadcast Relay)
@@ -672,8 +672,8 @@ async function runSchemaSync(): Promise<void> {
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_port INTEGER NOT NULL DEFAULT 587`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_user TEXT`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_password TEXT`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_from_name TEXT NOT NULL DEFAULT 'Studio Incubator Announcements'`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_from_email TEXT NOT NULL DEFAULT 'announcements@studioincubator.com'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_from_name TEXT NOT NULL DEFAULT 'Contagion Announcements'`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_from_email TEXT NOT NULL DEFAULT 'hello@contagion.co.in'`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_secure BOOLEAN NOT NULL DEFAULT false`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS secondary_smtp_enabled BOOLEAN NOT NULL DEFAULT false`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS saved_smtp_relays JSONB NOT NULL DEFAULT '[]'`
@@ -700,16 +700,16 @@ async function runSchemaSync(): Promise<void> {
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS assessment_video_max_duration_seconds INTEGER NOT NULL DEFAULT 150;`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_enabled BOOLEAN NOT NULL DEFAULT true;`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_id TEXT NOT NULL DEFAULT 'studioincubator@icici';`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_payee_name TEXT NOT NULL DEFAULT 'Studio Incubator';`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_payee_name TEXT NOT NULL DEFAULT 'Contagion';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_mcc TEXT NOT NULL DEFAULT '';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_transfer_enabled BOOLEAN NOT NULL DEFAULT true;`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_account_number TEXT NOT NULL DEFAULT '001234567890';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_ifsc TEXT NOT NULL DEFAULT 'ICIC0000012';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_name TEXT NOT NULL DEFAULT 'ICICI Bank';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_branch TEXT NOT NULL DEFAULT 'Shivajinagar, Pune';`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_beneficiary_name TEXT NOT NULL DEFAULT 'Studio Incubator Pvt Ltd';`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS bank_beneficiary_name TEXT NOT NULL DEFAULT 'Contagion Pvt Ltd';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS payment_contact_whatsapp TEXT NOT NULL DEFAULT '+91 70305 08822';`
-    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS payment_contact_email TEXT NOT NULL DEFAULT 'hello@studioincubator.com';`
+    await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS payment_contact_email TEXT NOT NULL DEFAULT 'hello@contagion.co.in';`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS upi_qr_svg TEXT;`
     await sql`ALTER TABLE custom_campus_settings ADD COLUMN IF NOT EXISTS payment_gateways JSONB;`
 
@@ -732,16 +732,16 @@ async function runSchemaSync(): Promise<void> {
           'isDefault', true,
           'upiEnabled', COALESCE(upi_enabled, true),
           'upiId', COALESCE(upi_id, 'studioincubator@icici'),
-          'upiPayeeName', COALESCE(upi_payee_name, 'Studio Incubator'),
+          'upiPayeeName', COALESCE(upi_payee_name, 'Contagion'),
           'upiMcc', COALESCE(upi_mcc, ''),
           'bankTransferEnabled', COALESCE(bank_transfer_enabled, true),
           'bankAccountNumber', COALESCE(bank_account_number, '001234567890'),
           'bankIfsc', COALESCE(bank_ifsc, 'ICIC0000012'),
           'bankName', COALESCE(bank_name, 'ICICI Bank'),
           'bankBranch', COALESCE(bank_branch, 'Shivajinagar, Pune'),
-          'bankBeneficiaryName', COALESCE(bank_beneficiary_name, 'Studio Incubator Pvt Ltd'),
+          'bankBeneficiaryName', COALESCE(bank_beneficiary_name, 'Contagion Pvt Ltd'),
           'paymentContactWhatsapp', COALESCE(payment_contact_whatsapp, '+91 70305 08822'),
-          'paymentContactEmail', COALESCE(payment_contact_email, 'hello@studioincubator.com')
+          'paymentContactEmail', COALESCE(payment_contact_email, 'hello@contagion.co.in')
         )
       )
       WHERE payment_gateways IS NULL OR jsonb_array_length(payment_gateways) = 0;
@@ -794,17 +794,17 @@ async function runSchemaSync(): Promise<void> {
           bcrypt_hashing_enabled, jwt_sessions_enabled
         ) VALUES (
           1,
-          'Studio Incubator',
+          'Contagion',
           '101, Anushree Apartment, Ghole Road, opposite MJM Hospital Lane, above Hotel Namaskar, Shivajinagar, Pune, Maharashtra 411005',
-          'hello@studioincubator.com',
+          'hello@contagion.co.in',
           '+91 70305 08811',
           'r2',
           ${process.env.R2_BUCKET || 'studio-incubator-media'},
           ${process.env.R2_ACCOUNT_ID || ''},
           ${process.env.R2_ACCESS_KEY_ID || ''},
           ${process.env.R2_SECRET_ACCESS_KEY || ''},
-          ${process.env.R2_CUSTOM_DOMAIN || 'media.studioincubator.com'},
-          ${process.env.R2_PUBLIC_URL || 'https://media.studioincubator.com'},
+          ${process.env.R2_CUSTOM_DOMAIN || 'media.contagion.co.in'},
+          ${process.env.R2_PUBLIC_URL || 'https://media.contagion.co.in'},
           150000,
           120000,
           10000,
@@ -825,8 +825,8 @@ async function runSchemaSync(): Promise<void> {
             ELSE campus_location 
           END,
           support_email = CASE 
-            WHEN support_email = 'admissions@studioincubator.com' 
-            THEN 'hello@studioincubator.com' 
+            WHEN support_email = 'hello@contagion.co.in' 
+            THEN 'hello@contagion.co.in' 
             ELSE support_email 
           END,
           desk_phone = CASE 
@@ -835,32 +835,32 @@ async function runSchemaSync(): Promise<void> {
             ELSE desk_phone 
           END,
           institute_legal_name = CASE 
-            WHEN institute_legal_name = 'Studio Incubator AI Design Institute' 
-            THEN 'Studio Incubator' 
+            WHEN institute_legal_name = 'Contagion AI Design Institute' 
+            THEN 'Contagion' 
             ELSE institute_legal_name 
           END,
           chat_greeting = CASE 
             WHEN chat_greeting LIKE '%16-week%' 
-            THEN 'Hi, I''m SIA — Studio Incubator''s AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!' 
+            THEN 'Hi, I''m SIA — Contagion''s AI assistant. Ask me anything about the 12-week Agentic AI UX programme, our live Pune studio, tuition fees, or booking a free session!' 
             ELSE chat_greeting 
           END,
           smtp_from_name = CASE 
-            WHEN smtp_from_name = 'Studio Incubator Admissions' 
-            THEN 'Studio Incubator' 
+            WHEN smtp_from_name = 'Contagion Admissions' 
+            THEN 'Contagion' 
             ELSE smtp_from_name 
           END,
           smtp_from_email = CASE 
-            WHEN smtp_from_email = 'admissions@studioincubator.com' 
-            THEN 'hello@studioincubator.com' 
+            WHEN smtp_from_email = 'hello@contagion.co.in' 
+            THEN 'hello@contagion.co.in' 
             ELSE smtp_from_email 
           END
         WHERE id = 1 AND (
           campus_location LIKE '%Devi Gaurav%' 
-          OR support_email = 'admissions@studioincubator.com' 
+          OR support_email = 'hello@contagion.co.in' 
           OR desk_phone = '+91 98220 12345' 
-          OR institute_legal_name = 'Studio Incubator AI Design Institute'
+          OR institute_legal_name = 'Contagion AI Design Institute'
           OR chat_greeting LIKE '%16-week%'
-          OR smtp_from_email = 'admissions@studioincubator.com'
+          OR smtp_from_email = 'hello@contagion.co.in'
         );
       `
     }
@@ -873,7 +873,7 @@ async function runSchemaSync(): Promise<void> {
         INSERT INTO custom_admin_users (email, password_hash, name, role, job_title, avatar, bio, status)
         VALUES 
           ('krishna.paralkar@qquench.ai', ${adminHash}, 'Krishna Paralkar', 'developer', 'Developer', NULL, 'Lead Developer & AI Systems Engineer at Qquench.', 'active'),
-          ('jgite@qquench.ai', ${adminHash}, 'Juily Gite', 'faculty', 'Founder, Studio Incubator', '/images/juily-gite.webp', 'Juily has spent 25+ years in design and enterprise learning, and once led creative teams of up to 1,500 designers. She runs the studio and teaches the AI Product Design and Agentic AI programme in person in Pune.', 'active'),
+          ('jgite@qquench.ai', ${adminHash}, 'Juily Gite', 'faculty', 'Founder, Contagion', '/images/juily-gite.webp', 'Juily has spent 25+ years in design and enterprise learning, and once led creative teams of up to 1,500 designers. She runs the studio and teaches the AI Product Design and Agentic AI programme in person in Pune.', 'active'),
           ('jbhavsar@qquench.ai', ${adminHash}, 'Jitendra Bhavsar (JB)', 'faculty', 'Co-faculty, AI build', '/images/jitendra-bhavsar.webp', 'JB leads technical delivery and AI automation at Qquench and teaches the build side of the programme.', 'active')
         ON CONFLICT (email) DO NOTHING;
       `
@@ -963,7 +963,7 @@ async function runSchemaSync(): Promise<void> {
     await sql`DROP TYPE IF EXISTS custom_cohort_status CASCADE;`
     await sql`DROP TYPE IF EXISTS custom_session_status CASCADE;`
 
-    // Auto-clean Studio Incubator defaults in custom_campus_settings
+    // Auto-clean Contagion defaults in custom_campus_settings
     await sql`
       UPDATE custom_campus_settings
       SET

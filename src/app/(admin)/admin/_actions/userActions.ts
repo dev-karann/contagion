@@ -82,7 +82,7 @@ async function ensureDefaultTeamMembers(): Promise<number> {
       email: 'jgite@qquench.ai',
       name: 'Juily Gite',
       role: 'faculty',
-      jobTitle: 'Founder, Studio Incubator',
+      jobTitle: 'Founder, Contagion',
       avatar: '/images/juily-gite.webp',
       bio: 'Juily has spent 25+ years in design and enterprise learning, and once led creative teams of up to 1,500 designers. She runs the studio and teaches the AI Product Design and Agentic AI programme in person in Pune.',
       status: 'active',

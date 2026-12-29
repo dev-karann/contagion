@@ -1242,7 +1242,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
                         S
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-[11px] text-ink font-medium leading-none">Studio Incubator</span>
+                        <span className="text-[11px] text-ink font-medium leading-none">Contagion</span>
                         <span className="text-[10px] text-fg-3 font-mono leading-tight truncate">
                           {activeBaseUrl} › blog › {slug || 'article-slug'}
                         </span>
@@ -1251,7 +1251,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
 
                     {/* Evaluated Title */}
                     {(() => {
-                      const displayTitle = metaTitle.trim() || (title.trim() ? `${title.trim()} | Studio Incubator Pune` : 'Article Title | Studio Incubator Pune')
+                      const displayTitle = metaTitle.trim() || (title.trim() ? `${title.trim()} | Contagion Pune` : 'Article Title | Contagion Pune')
                       const charLimit = serpDevice === 'desktop' ? 60 : 70
                       const isOver = displayTitle.length > charLimit
                       const truncated = isOver ? displayTitle.slice(0, charLimit).trim() + '...' : displayTitle
@@ -1264,7 +1264,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
 
                     {/* Evaluated Description */}
                     {(() => {
-                      const displayDesc = metaDescription.trim() || inShortText.trim() || 'Comprehensive guide and tactical takeaways from Studio Incubator in Pune.'
+                      const displayDesc = metaDescription.trim() || inShortText.trim() || 'Comprehensive guide and tactical takeaways from Contagion in Pune.'
                       const charLimit = serpDevice === 'desktop' ? 160 : 125
                       const isOver = displayDesc.length > charLimit
                       const truncated = isOver ? displayDesc.slice(0, charLimit).trim() + '...' : displayDesc
@@ -1299,7 +1299,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
                     type="text"
                     value={metaTitle}
                     onChange={(e) => setMetaTitle(e.target.value)}
-                    placeholder={title ? `${title} | Studio Incubator Pune` : 'Meta title...'}
+                    placeholder={title ? `${title} | Contagion Pune` : 'Meta title...'}
                     className="w-full rounded-xl border border-[var(--line-2)] p-2.5 text-xs text-ink focus:border-[var(--yellow)] focus:outline-none"
                   />
                   <p className="mt-1 text-[10.5px] text-fg-3">

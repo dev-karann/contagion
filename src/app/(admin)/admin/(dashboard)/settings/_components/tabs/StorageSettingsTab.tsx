@@ -243,7 +243,7 @@ export function StorageSettingsTab({
               disabled={!isEditMode}
               value={formData.r2CustomDomain}
               onChange={(e) => setFormData({ ...formData, r2CustomDomain: e.target.value })}
-              placeholder="https://media.studioincubator.com"
+              placeholder="https://media.contagion.co.in"
               className="w-full px-3.5 py-2 rounded-lg border border-[var(--line-2)] bg-white text-xs text-[var(--ink)] font-mono focus:outline-none focus:border-[var(--yellow)] disabled:bg-[var(--canvas-subtle)]"
             />
             <span className="text-2xs text-[var(--dim)] mt-1 block">

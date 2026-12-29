@@ -1,5 +1,5 @@
 services:
-  app:
+  contagion-app:
     build:
       context: .
       dockerfile: Dockerfile

@@ -731,8 +731,10 @@ export function UserManagerClient({
                             <span>Password</span>
                           </button>
 
-                          {/* Toggle Active / Suspended (Never for superadmin or self) */}
-                          {!isCurrentUser && user.role !== 'superadmin' && (
+                          {/* Toggle Active / Suspended (Allowed for non-self, and superadmin only if >1 superadmin) */}
+                          {!isCurrentUser &&
+                            (user.role !== 'superadmin' ||
+                              users.filter((u) => u.role === 'superadmin').length > 1) && (
                             <button
                               type="button"
                               onClick={() => handleToggleStatus(user)}
@@ -752,8 +754,11 @@ export function UserManagerClient({
                             </button>
                           )}
 
-                          {/* Delete (Never for superadmin or self) */}
-                          {!isCurrentUser && user.role !== 'superadmin' && (
+                          {/* Delete (Allowed for non-self when >1 user, and superadmin only if >1 superadmin) */}
+                          {!isCurrentUser &&
+                            users.length > 1 &&
+                            (user.role !== 'superadmin' ||
+                              users.filter((u) => u.role === 'superadmin').length > 1) && (
                             <button
                               type="button"
                               onClick={() => handleDelete(user.id, user.name)}

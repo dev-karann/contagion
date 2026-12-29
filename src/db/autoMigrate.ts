@@ -865,23 +865,19 @@ async function runSchemaSync(): Promise<void> {
       `
     }
 
-    // 13. Seed default Super Admin & Core Team (hello@studioincubator.com, krishna, juily, jb, ashish) with full bios
-    const adminHash = await bcrypt.hash('Admin@1234', 10)
-    await sql`
-      INSERT INTO custom_admin_users (email, password_hash, name, role, job_title, avatar, bio, status)
-      VALUES 
-        ('hello@studioincubator.com', ${adminHash}, 'Studio Incubator', 'superadmin', 'Faculty & Administrative Staff', '/images/studio-incubator-logo-white.png', 'Official administrative and admissions desk for Studio Incubator, Shivajinagar, Pune.', 'active'),
-        ('krishna.paralkar@qquench.ai', ${adminHash}, 'Krishna Paralkar', 'developer', 'Developer', NULL, 'Lead Developer & AI Systems Engineer at Qquench.', 'active'),
-        ('jgite@qquench.ai', ${adminHash}, 'Juily Gite', 'faculty', 'Founder, Studio Incubator', '/images/juily-gite.webp', 'Juily has spent 25+ years in design and enterprise learning, and once led creative teams of up to 1,500 designers. She runs the studio and teaches the AI Product Design and Agentic AI programme in person in Pune.', 'active'),
-        ('jbhavsar@qquench.ai', ${adminHash}, 'Jitendra Bhavsar (JB)', 'faculty', 'Co-faculty, AI build', '/images/jitendra-bhavsar.webp', 'JB leads technical delivery and AI automation at Qquench and teaches the build side of the programme.', 'active'),
-        ('ashish.b@qquench.ai', ${adminHash}, 'Ashish', 'editor', 'Reviewer & Content Editor', NULL, 'Editorial reviewer and content evaluator at Qquench and Studio Incubator.', 'active')
-      ON CONFLICT (email) DO UPDATE SET
-        name = CASE WHEN custom_admin_users.name = 'Super Admin' THEN 'Studio Incubator' ELSE custom_admin_users.name END,
-        job_title = COALESCE(NULLIF(custom_admin_users.job_title, ''), EXCLUDED.job_title),
-        avatar = COALESCE(NULLIF(custom_admin_users.avatar, ''), EXCLUDED.avatar),
-        bio = COALESCE(NULLIF(custom_admin_users.bio, ''), EXCLUDED.bio),
-        status = 'active';
-    `
+    // 13. Seed Core Team only if custom_admin_users is empty (never re-adds deleted users)
+    const existingAdmins = await sql`SELECT id FROM custom_admin_users LIMIT 1`
+    if (existingAdmins.length === 0) {
+      const adminHash = await bcrypt.hash('Admin@1234', 10)
+      await sql`
+        INSERT INTO custom_admin_users (email, password_hash, name, role, job_title, avatar, bio, status)
+        VALUES 
+          ('krishna.paralkar@qquench.ai', ${adminHash}, 'Krishna Paralkar', 'developer', 'Developer', NULL, 'Lead Developer & AI Systems Engineer at Qquench.', 'active'),
+          ('jgite@qquench.ai', ${adminHash}, 'Juily Gite', 'faculty', 'Founder, Studio Incubator', '/images/juily-gite.webp', 'Juily has spent 25+ years in design and enterprise learning, and once led creative teams of up to 1,500 designers. She runs the studio and teaches the AI Product Design and Agentic AI programme in person in Pune.', 'active'),
+          ('jbhavsar@qquench.ai', ${adminHash}, 'Jitendra Bhavsar (JB)', 'faculty', 'Co-faculty, AI build', '/images/jitendra-bhavsar.webp', 'JB leads technical delivery and AI automation at Qquench and teaches the build side of the programme.', 'active')
+        ON CONFLICT (email) DO NOTHING;
+      `
+    }
 
     // Clean up legacy dummy admin and student seeds
     await sql`DELETE FROM custom_admin_users WHERE email = 'admin@studioincubator.com';`
@@ -999,13 +995,6 @@ async function runSchemaSync(): Promise<void> {
          OR support_email ILIKE '%studioincubator.com%';
     `
 
-    // Auto-clean Studio admin users & seed Contagion admin
-    await sql`DELETE FROM custom_admin_users WHERE email IN ('hello@studioincubator.com', 'admin@studioincubator.com', 'jgite@qquench.ai', 'jbhavsar@qquench.ai');`
-    await sql`
-      INSERT INTO custom_admin_users (email, password_hash, name, role, job_title, status)
-      VALUES ('admin@contagion.com', ${adminHash}, 'Contagion Admin', 'superadmin', 'Administrator', 'active')
-      ON CONFLICT (email) DO NOTHING;
-    `
 
     // Auto-clean Studio media folders & notifications
     await sql`

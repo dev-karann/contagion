@@ -1,6 +1,9 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { eq } from 'drizzle-orm'
+import { db } from '@/db'
+import { pageMetadata } from '@/db/schema'
 import { getPublishedCaseStudyBySlug } from '@/lib/case-studies/queries'
 import { getAllWebsiteSectionsAction } from '@/app/(admin)/_actions/websiteSectionActions'
 import { CaseStudySectionsRenderer } from '@/components/case-study/sections/CaseStudySectionsRenderer'
@@ -20,7 +23,15 @@ const SITE_BASE = (
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const caseStudy = await getPublishedCaseStudyBySlug(slug)
+  const [caseStudy, pageMetaRows] = await Promise.all([
+    getPublishedCaseStudyBySlug(slug),
+    db
+      .select()
+      .from(pageMetadata)
+      .where(eq(pageMetadata.routePath, `/case-study/${slug}`))
+      .limit(1)
+      .catch(() => []),
+  ])
 
   if (!caseStudy) {
     return {
@@ -28,22 +39,38 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const title = caseStudy.metaTitle?.trim() || `${caseStudy.title} | Case Study | Contagion`
+  const pageMeta = pageMetaRows?.[0]
+  const title =
+    pageMeta?.metaTitle?.trim() ||
+    caseStudy.metaTitle?.trim() ||
+    `${caseStudy.title} | Case Study | Contagion`
   const description =
+    pageMeta?.metaDescription?.trim() ||
     caseStudy.metaDescription?.trim() ||
     caseStudy.excerpt?.trim() ||
     `Explore the ${caseStudy.title} case study by Contagion.`
-  const canonical = caseStudy.canonicalUrl?.trim() || `${SITE_BASE}/case-study/${caseStudy.slug}`
-  const rawImage = caseStudy.ogImage?.trim() || caseStudy.coverImage?.trim() || '/images/Home_Banner.webp'
+  const canonical =
+    pageMeta?.canonicalUrl?.trim() ||
+    caseStudy.canonicalUrl?.trim() ||
+    `${SITE_BASE}/case-study/${caseStudy.slug}`
+  const rawImage =
+    pageMeta?.ogImage?.trim() ||
+    caseStudy.ogImage?.trim() ||
+    caseStudy.coverImage?.trim() ||
+    '/images/Home_Banner.webp'
   const ogImage = cdnAsset(rawImage)
 
   return {
     title,
     description,
+    ...(pageMeta?.keywords ? { keywords: pageMeta.keywords } : {}),
+    ...(pageMeta && pageMeta.robotsIndex === false
+      ? { robots: { index: false, follow: false } }
+      : {}),
     alternates: { canonical },
     openGraph: {
-      title,
-      description,
+      title: pageMeta?.ogTitle?.trim() || title,
+      description: pageMeta?.ogDescription?.trim() || description,
       url: canonical,
       siteName: 'Contagion',
       type: 'article',
@@ -51,8 +78,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title,
-      description,
+      title: pageMeta?.ogTitle?.trim() || title,
+      description: pageMeta?.ogDescription?.trim() || description,
       images: [ogImage],
     },
   }

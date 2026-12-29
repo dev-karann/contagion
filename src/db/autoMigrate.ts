@@ -512,6 +512,8 @@ async function runSchemaSync(): Promise<void> {
       );
     `
 
+    await sql`ALTER TABLE custom_form_configs ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
+
     // 11b. Admin In-App Notifications
     await sql`
       CREATE TABLE IF NOT EXISTS custom_admin_notifications (

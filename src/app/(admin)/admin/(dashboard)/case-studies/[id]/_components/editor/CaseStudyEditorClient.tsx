@@ -38,6 +38,13 @@ interface CaseStudyEditorClientProps {
   initialCaseStudy: CaseStudyWithCategories
   categories: CaseStudyCategorySummary[]
   contentBlocks: Array<{ slug: string; name: string; componentType: string }>
+  initialPageSeo?: {
+    metaTitle?: string | null
+    metaDescription?: string | null
+    ogImage?: string | null
+    canonicalUrl?: string | null
+    keywords?: string | null
+  } | null
 }
 
 type EditorTab = 'sections' | 'details' | 'seo'
@@ -46,6 +53,7 @@ export function CaseStudyEditorClient({
   initialCaseStudy,
   categories,
   contentBlocks,
+  initialPageSeo,
 }: CaseStudyEditorClientProps) {
   const router = useRouter()
   const [isSaving, startSaving] = useTransition()
@@ -62,7 +70,7 @@ export function CaseStudyEditorClient({
   const leftScrollRef = useRef<HTMLDivElement>(null)
 
   const [title, setTitle] = useState(initialCaseStudy.title)
-  const [slug] = useState(initialCaseStudy.slug)
+  const [slug, setSlug] = useState(initialCaseStudy.slug)
   const [status, setStatus] = useState<CaseStudyStatus>(
     initialCaseStudy.status === 'published' || initialCaseStudy.status === 'archived'
       ? initialCaseStudy.status
@@ -91,10 +99,11 @@ export function CaseStudyEditorClient({
   })
 
   const [seo, setSeo] = useState({
-    metaTitle: initialCaseStudy.metaTitle || '',
-    metaDescription: initialCaseStudy.metaDescription || '',
-    ogImage: initialCaseStudy.ogImage || '',
-    canonicalUrl: initialCaseStudy.canonicalUrl || '',
+    metaTitle: initialPageSeo?.metaTitle || initialCaseStudy.metaTitle || '',
+    metaDescription: initialPageSeo?.metaDescription || initialCaseStudy.metaDescription || '',
+    ogImage: initialPageSeo?.ogImage || initialCaseStudy.ogImage || '',
+    canonicalUrl: initialPageSeo?.canonicalUrl || initialCaseStudy.canonicalUrl || '',
+    keywords: initialPageSeo?.keywords || '',
   })
 
   const editingSectionIndex = sections.findIndex((s) => s.id === editingSectionId)
@@ -235,6 +244,7 @@ export function CaseStudyEditorClient({
         metaDescription: seo.metaDescription,
         ogImage: seo.ogImage,
         canonicalUrl: seo.canonicalUrl,
+        keywords: seo.keywords,
         status: targetStatus,
         isFeatured: details.isFeatured,
         displayOrder: details.displayOrder,
@@ -437,6 +447,22 @@ export function CaseStudyEditorClient({
 
             {activeTab === 'details' && (
               <CaseStudyDetailsTab
+                caseStudyId={initialCaseStudy.id}
+                title={title}
+                onTitleChange={(val) => {
+                  setTitle(val)
+                  markDirty()
+                }}
+                slug={slug}
+                onSlugChange={(val) => {
+                  setSlug(val)
+                  markDirty()
+                }}
+                status={status}
+                onStatusChange={(val) => {
+                  setStatus(val)
+                  markDirty()
+                }}
                 {...details}
                 categories={categories}
                 onChange={(patch) => {
@@ -449,6 +475,8 @@ export function CaseStudyEditorClient({
             {activeTab === 'seo' && (
               <CaseStudySeoTab
                 slug={slug}
+                title={title}
+                excerpt={details.excerpt}
                 {...seo}
                 onChange={(field, val) => {
                   setSeo((prev) => ({ ...prev, [field]: val }))

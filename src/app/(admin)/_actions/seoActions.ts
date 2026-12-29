@@ -1,6 +1,6 @@
 'use server'
 
-import { eq, desc, and, like, or, ne } from 'drizzle-orm'
+import { eq, desc, and, like, or, ne, isNull } from 'drizzle-orm'
 import { db } from '@/db'
 import {
   campusSettings,
@@ -200,6 +200,8 @@ export async function getSeoOverviewAction(): Promise<SeoOverviewPayload> {
         id: caseStudies.id,
         slug: caseStudies.slug,
         title: caseStudies.title,
+        excerpt: caseStudies.excerpt,
+        coverImage: caseStudies.coverImage,
         status: caseStudies.status,
         metaTitle: caseStudies.metaTitle,
         metaDescription: caseStudies.metaDescription,
@@ -208,7 +210,7 @@ export async function getSeoOverviewAction(): Promise<SeoOverviewPayload> {
         updatedAt: caseStudies.updatedAt,
       })
       .from(caseStudies)
-      .where(ne(caseStudies.status, 'archived'))
+      .where(and(ne(caseStudies.status, 'archived'), isNull(caseStudies.deletedAt)))
       .catch(() => []),
   ])
 
@@ -235,9 +237,11 @@ export async function getSeoOverviewAction(): Promise<SeoOverviewPayload> {
   const discoveredRoutes = scanFilesystemRoutes()
 
   // Map CMS case studies and add them to discoveredRoutes
+  const allCaseStudyMap = new Map<string, typeof allCaseStudies[0]>()
   for (const cs of allCaseStudies) {
     if (!cs.slug || cs.slug.includes('[') || cs.slug === 'preview') continue
     const route = `/case-study/${cs.slug}`
+    allCaseStudyMap.set(route, cs)
     if (!discoveredRoutes.some((d) => d.routePath === route)) {
       discoveredRoutes.push({
         routePath: route,
@@ -306,18 +310,32 @@ export async function getSeoOverviewAction(): Promise<SeoOverviewPayload> {
 
     const existing = dbPageMap.get(disc.routePath)
     const matchingBlog = allBlogMap.get(disc.routePath)
+    const matchingCaseStudy = allCaseStudyMap.get(disc.routePath)
     const attachedSchemasCount =
       (schemaCountByRoute.get(disc.routePath) || 0) + (schemaCountByRoute.get('*') || 0)
     const attachedScriptsCount =
       (scriptCountByRoute.get(disc.routePath) || 0) + (scriptCountByRoute.get('*') || 0)
 
-    const defaultTitle = matchingBlog?.metaTitle || `${disc.pageName} | Studio Incubator Pune`
+    const defaultTitle =
+      matchingBlog?.metaTitle ||
+      matchingCaseStudy?.metaTitle ||
+      `${disc.pageName} | Contagion`
     const defaultDesc =
-      matchingBlog?.metaDescription || matchingBlog?.inShortText || globalSettings.defaultDescription
+      matchingBlog?.metaDescription ||
+      matchingBlog?.inShortText ||
+      matchingCaseStudy?.metaDescription ||
+      matchingCaseStudy?.excerpt ||
+      globalSettings.defaultDescription
     const defaultOgImg =
-      matchingBlog?.ogImage || matchingBlog?.featuredImage || globalSettings.defaultOgImage
+      matchingBlog?.ogImage ||
+      matchingBlog?.featuredImage ||
+      matchingCaseStudy?.ogImage ||
+      matchingCaseStudy?.coverImage ||
+      globalSettings.defaultOgImage
     const defaultCanonical =
-      matchingBlog?.canonicalUrl || `${globalSettings.defaultCanonicalBase}${disc.routePath}`
+      matchingBlog?.canonicalUrl ||
+      matchingCaseStudy?.canonicalUrl ||
+      `${globalSettings.defaultCanonicalBase}${disc.routePath}`
 
     const pageObj: PageMetadataData = {
       id: existing?.id,
@@ -328,15 +346,24 @@ export async function getSeoOverviewAction(): Promise<SeoOverviewPayload> {
       metaDescription: existing?.metaDescription || defaultDesc,
       keywords: existing?.keywords || '',
       canonicalUrl: existing?.canonicalUrl || defaultCanonical,
-      ogTitle: existing?.ogTitle || existing?.metaTitle || matchingBlog?.metaTitle || disc.pageName,
+      ogTitle:
+        existing?.ogTitle ||
+        existing?.metaTitle ||
+        matchingBlog?.metaTitle ||
+        matchingCaseStudy?.metaTitle ||
+        disc.pageName,
       ogDescription: existing?.ogDescription || existing?.metaDescription || defaultDesc,
       ogImage: existing?.ogImage || defaultOgImg,
-      ogType: existing?.ogType || (disc.category === 'blog' ? 'article' : 'website'),
+      ogType:
+        existing?.ogType ||
+        (disc.category === 'blog' || disc.category === 'case_study' ? 'article' : 'website'),
       twitterCard: existing?.twitterCard || 'summary_large_image',
       robotsIndex: existing
         ? existing.robotsIndex
         : matchingBlog
         ? matchingBlog.status === 'published'
+        : matchingCaseStudy
+        ? matchingCaseStudy.status === 'published'
         : disc.category !== 'account' && disc.category !== 'admin',
       robotsFollow: existing ? existing.robotsFollow : true,
       robotsNoArchive: existing ? existing.robotsNoArchive : false,
@@ -712,6 +739,32 @@ export async function savePageMetadataAction(
           revalidatePath('/admin/blogs')
         } catch (blogSyncErr) {
           console.warn('[SEO] Could not sync back to blogPosts:', blogSyncErr)
+        }
+      }
+    }
+
+    // Bidirectional sync: If this page is a case study, sync SEO back to caseStudies table
+    if (data.routePath.startsWith('/case-study/')) {
+      const csSlug = data.routePath.replace(/^\/case-study\//, '').trim()
+      if (csSlug && !csSlug.includes('[') && csSlug !== 'preview') {
+        try {
+          await db
+            .update(caseStudies)
+            .set({
+              ...(data.metaTitle !== undefined ? { metaTitle: data.metaTitle } : {}),
+              ...(data.metaDescription !== undefined
+                ? { metaDescription: data.metaDescription }
+                : {}),
+              ...(data.ogImage !== undefined ? { ogImage: data.ogImage } : {}),
+              ...(data.canonicalUrl !== undefined ? { canonicalUrl: data.canonicalUrl } : {}),
+              updatedAt: new Date(),
+            })
+            .where(eq(caseStudies.slug, csSlug))
+          revalidatePath(`/case-study/${csSlug}`)
+          revalidatePath('/admin/case-studies')
+          revalidatePath('/case-study-sitemap.xml')
+        } catch (csSyncErr) {
+          console.warn('[SEO] Could not sync back to caseStudies:', csSyncErr)
         }
       }
     }

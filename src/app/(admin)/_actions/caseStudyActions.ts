@@ -2,7 +2,7 @@
 
 import crypto from 'node:crypto'
 import { revalidatePath } from 'next/cache'
-import { and, asc, eq, inArray, isNull, ne } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNull, ne, or } from 'drizzle-orm'
 import { db } from '@/db'
 import {
   caseStudies,
@@ -591,6 +591,7 @@ export async function saveCaseStudyFullAction(input: {
   metaDescription?: string | null
   ogImage?: string | null
   canonicalUrl?: string | null
+  keywords?: string | null
   status: CaseStudyStatus
   isFeatured: boolean
   displayOrder: number
@@ -624,11 +625,12 @@ export async function saveCaseStudyFullAction(input: {
       VALID_WORK_TYPES.includes(input.workType) ? input.workType : 'commissioned'
 
     const [existingRow] = await db
-      .select({ publishedAt: caseStudies.publishedAt })
+      .select({ publishedAt: caseStudies.publishedAt, slug: caseStudies.slug })
       .from(caseStudies)
       .where(eq(caseStudies.id, input.id))
       .limit(1)
 
+    const previousSlug = existingRow?.slug
     const publishedAt =
       status === 'published' ? existingRow?.publishedAt || new Date() : existingRow?.publishedAt || null
 
@@ -685,25 +687,45 @@ export async function saveCaseStudyFullAction(input: {
       }
     }
 
-    // Bidirectional SEO sync to custom_page_metadata if a row exists
+    // Bidirectional SEO upsert to custom_page_metadata
     try {
-      await db
-        .update(pageMetadata)
-        .set({
-          pageName: title,
-          ...(input.metaTitle !== undefined ? { metaTitle: input.metaTitle?.trim() || null } : {}),
-          ...(input.metaDescription !== undefined
-            ? { metaDescription: input.metaDescription?.trim() || null }
-            : {}),
-          ...(input.ogImage !== undefined ? { ogImage: input.ogImage?.trim() || null } : {}),
-          ...(input.canonicalUrl !== undefined
-            ? { canonicalUrl: input.canonicalUrl?.trim() || null }
-            : {}),
-          updatedAt: new Date(),
+      const prevRoute = previousSlug ? `/case-study/${previousSlug}` : routePath
+      const [existingMeta] = await db
+        .select({ id: pageMetadata.id })
+        .from(pageMetadata)
+        .where(or(eq(pageMetadata.routePath, routePath), eq(pageMetadata.routePath, prevRoute)))
+        .limit(1)
+
+      const seoPayload = {
+        routePath,
+        pageName: title,
+        category: 'case_study' as const,
+        metaTitle: input.metaTitle?.trim() || null,
+        metaDescription: input.metaDescription?.trim() || null,
+        ...(input.keywords !== undefined ? { keywords: input.keywords?.trim() || null } : {}),
+        ogTitle: input.metaTitle?.trim() || title,
+        ogDescription: input.metaDescription?.trim() || input.excerpt?.trim() || null,
+        ogImage: input.ogImage?.trim() || input.coverImage?.trim() || null,
+        canonicalUrl: input.canonicalUrl?.trim() || null,
+        robotsIndex: status === 'published',
+        sitemapIncluded: status === 'published',
+        isCustomized: true,
+        updatedAt: new Date(),
+      }
+
+      if (existingMeta) {
+        await db.update(pageMetadata).set(seoPayload).where(eq(pageMetadata.id, existingMeta.id))
+      } else {
+        await db.insert(pageMetadata).values({
+          ...seoPayload,
+          sitemapCategory: 'Case Studies',
+          ogType: 'article',
+          sitemapChangefreq: 'monthly',
+          sitemapPriority: '0.8',
         })
-        .where(eq(pageMetadata.routePath, routePath))
-    } catch {
-      // Ignore if no page_metadata row exists yet
+      }
+    } catch (seoSyncErr) {
+      console.warn('[CaseStudy] Could not sync to pageMetadata:', seoSyncErr)
     }
 
     const [enriched] = await attachCategoriesToCaseStudies([updated])

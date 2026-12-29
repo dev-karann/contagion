@@ -11,9 +11,11 @@ export async function ensureBlogSchema(sql: postgres.Sql): Promise<void> {
       parent_id INTEGER,
       display_order INTEGER NOT NULL DEFAULT 0,
       created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-      updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+      updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+      deleted_at TIMESTAMP
     );
   `
+  await sql`ALTER TABLE custom_content_blocks ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
 
   // Ensure parent_id column exists if table was already created
   await sql`
@@ -48,9 +50,11 @@ export async function ensureBlogSchema(sql: postgres.Sql): Promise<void> {
       description TEXT,
       display_order INTEGER NOT NULL DEFAULT 0,
       created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-      updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+      updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+      deleted_at TIMESTAMP
     );
   `
+  await sql`ALTER TABLE custom_content_blocks ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
 
   const defaultTags = [
     { slug: 'ai-agents', name: 'AI agents', order: 1 },
@@ -117,9 +121,11 @@ export async function ensureBlogSchema(sql: postgres.Sql): Promise<void> {
       canonical_url TEXT,
 
       created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-      updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+      updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+      deleted_at TIMESTAMP
     );
   `
+  await sql`ALTER TABLE custom_content_blocks ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
 
   // 3. Ensure uuid column exists on custom_blog_posts and backfill
   await sql`
@@ -187,9 +193,11 @@ export async function ensureBlogSchema(sql: postgres.Sql): Promise<void> {
       is_system BOOLEAN NOT NULL DEFAULT false,
       display_order INTEGER NOT NULL DEFAULT 0,
       created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-      updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+      updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+      deleted_at TIMESTAMP
     );
   `
+  await sql`ALTER TABLE custom_content_blocks ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;`
 
   // Seed default system blocks
   const defaultBlocks = [

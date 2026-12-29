@@ -26,7 +26,8 @@ export default async function GrowMyBrandPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/grow-my-brand.webp')}
+        mobileImageSrc={cdnAsset('/images/grow-my-brand-resp.webp')}
         imageAlt="Grow My Brand"
         eyebrow="SOLUTIONS"
         subtitle="Make every"

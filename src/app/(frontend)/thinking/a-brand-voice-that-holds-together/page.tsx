@@ -151,7 +151,8 @@ export default async function ABrandVoiceThatHoldsTogetherPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/A Brand Voice That Holds Together.webp')}
+        mobileImageSrc={cdnAsset('/images/A Brand Voice That Holds Together-resp.webp')}
         imageAlt="A Brand Voice That Holds Together"
         eyebrow="OUR THINKING"
         subtitle="Your brand should sound like itself even when"

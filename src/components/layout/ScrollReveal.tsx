@@ -19,7 +19,7 @@ export const ScrollReveal = () => {
     if (!io) return
 
     const sel =
-      'main section .wrap > *, main .sh, main .card, main .steps li, main .stat, main .flow .stage, main [data-accordion-item], main figure.vid, main .answer, main .facts-table, main .glass, main .tgroup, main .addon, main .alum, main .acform, main .locked'
+      'section .wrap > *, main .sh, main .card, main .steps li, main .stat, main .flow .stage, main [data-accordion-item], main figure.vid, main .answer, main .facts-table, main .glass, main .tgroup, main .addon, main .alum, main .acform, main .locked, footer .wrap > *'
 
     const cleanupFns: (() => void)[] = []
 

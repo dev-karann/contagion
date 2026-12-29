@@ -57,7 +57,8 @@ export default async function BrandIdentityPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/brand-identity.webp')}
+        mobileImageSrc={cdnAsset('/images/brand-identity-resp.webp')}
         imageAlt="Brand Identity"
         eyebrow="WHAT WE DO"
         subtitle="Look like nobody else."

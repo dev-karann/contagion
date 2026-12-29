@@ -112,7 +112,8 @@ export default async function LifestyleAndHomePage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Lifestyle and Home.webp')}
+        mobileImageSrc={cdnAsset('/images/Lifestyle and Home-resp.webp')}
         imageAlt="Food & Beverage"
         eyebrow="INDUSTRIES"
         subtitle="Give the everyday a"

@@ -98,7 +98,8 @@ export default async function AiNativePage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/ai-native.webp')}
+        mobileImageSrc={cdnAsset('/images/ai-native-resp.webp')}
         imageAlt="AI-Native"
         eyebrow="AI-NATIVE / HUMAN-LED"
         subtitle="The future is not automated."

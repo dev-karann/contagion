@@ -44,7 +44,8 @@ export default async function ApproachPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Approach.webp')}
+        mobileImageSrc={cdnAsset('/images/Approach-resp.webp')}
         imageAlt="Our Approach"
         eyebrow="OUR APPROACH"
         subtitle="We find the wild tribes that"

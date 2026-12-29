@@ -97,7 +97,8 @@ export default async function ResearchLedBrandingPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/research-led-branding.webp')}
+        mobileImageSrc={cdnAsset('/images/research-led-branding-resp.webp')}
         imageAlt="Research-Led Branding"
         eyebrow="OUR THINKING"
         subtitle="The best creative decision is not necessarily"

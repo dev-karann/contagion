@@ -96,7 +96,8 @@ export default async function PackagingPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/packaging.webp')}
+        mobileImageSrc={cdnAsset('/images/packaging-resp.webp')}
         imageAlt="Campaigns"
         eyebrow="WHAT WE DO"
         subtitle="Give the idea a life"

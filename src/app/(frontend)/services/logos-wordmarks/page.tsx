@@ -96,7 +96,8 @@ export default async function LogosAndWordmarksPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/logos-wordmarks.webp')}
+        mobileImageSrc={cdnAsset('/images/logos-wordmarks-resp.webp')}
         imageAlt="Campaigns"
         eyebrow="WHAT WE DO"
         subtitle="One mark."

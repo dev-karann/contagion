@@ -96,7 +96,8 @@ export default async function WebsitesAndDigitalPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/web-digital.webp')}
+        mobileImageSrc={cdnAsset('/images/web-digital-resp.webp')}
         imageAlt="Campaigns"
         eyebrow="WHAT WE DO"
         subtitle="Your brand has to work when"

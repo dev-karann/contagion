@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import PrimaryButton from '@/components/ui/PrimaryButton'
+import styles from './HeroBanner.module.css'
 
 export interface HeroBannerProps {
   imageSrc: string
@@ -52,21 +53,21 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           className="object-cover object-center lg:hidden"
         />
       )}
-      <div className="relative z-10 wrap pb-[50px] lg:pb-[100px] pt-36">
+      <div className={`relative z-10 wrap pb-[50px] lg:pb-[100px] pt-36 ${styles.reveal}`}>
         {eyebrow && (
-          <p className="flex items-start gap-2.5 text-[clamp(16px,1.25vw,18px)] font-normal uppercase text-white mb-3">
+          <div className="flex items-start gap-2.5 text-[clamp(16px,1.25vw,18px)] font-normal uppercase text-white mb-3">
             <span
               className="inline-block h-1.5 w-1.5 rounded-full bg-white shrink-0 mt-[0.45em]"
               aria-hidden="true"
             />
             <span>{eyebrow}</span>
-          </p>
+          </div>
         )}
 
         {subtitle && (
-          <p className="text-[clamp(18px,2.5vw,32px)] font-light text-white leading-snug mb-3">
+          <div className="text-[clamp(18px,2.5vw,32px)] font-light text-white leading-snug mb-3">
             {subtitle}
-          </p>
+          </div>
         )}
 
         <div

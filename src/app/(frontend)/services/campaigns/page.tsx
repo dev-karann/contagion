@@ -96,7 +96,8 @@ export default async function CampaignsPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Campaigns.webp')}
+        mobileImageSrc={cdnAsset('/images/Campaigns-resp.webp')}
         imageAlt="Campaigns"
         eyebrow="WHAT WE DO"
         subtitle="Give the idea a life"

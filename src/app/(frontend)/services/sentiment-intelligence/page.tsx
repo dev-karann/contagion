@@ -96,7 +96,8 @@ export default async function AudienceAndBrandIntelligencePage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/sentiment-intelligence.webp')}
+        mobileImageSrc={cdnAsset('/images/sentiment-intelligence-resp.webp')}
         imageAlt="Campaigns"
         eyebrow="WHAT WE DO"
         subtitle="Listen for what the"

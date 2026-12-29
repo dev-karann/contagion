@@ -143,7 +143,8 @@ export default async function AiCreativeProductionAndFilmsPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/ai-digital-experiences.webp')}
+        mobileImageSrc={cdnAsset('/images/ai-digital-experiences-resp.webp')}
         imageAlt="AI-Ready Digital Experiences"
         eyebrow="AI-NATIVE"
         subtitle="A useful digital experience"

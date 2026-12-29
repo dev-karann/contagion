@@ -112,7 +112,8 @@ export default async function BusinessServicesPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Business Services.webp')}
+        mobileImageSrc={cdnAsset('/images/Business Services-resp.webp')}
         imageAlt="Business Services"
         eyebrow="INDUSTRIES"
         subtitle="Make"

@@ -112,7 +112,8 @@ export default async function TechnologyAndPlatformsPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Technology and Platforms.webp')}
+        mobileImageSrc={cdnAsset('/images/Technology and Platforms-resp.webp')}
         imageAlt="Food & Beverage"
         eyebrow="INDUSTRIES"
         subtitle="Make the complex feel"

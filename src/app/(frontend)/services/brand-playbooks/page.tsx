@@ -96,7 +96,8 @@ export default async function BrandPlaybooksPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/brand-playbooks.webp')}
+        mobileImageSrc={cdnAsset('/images/brand-playbooks-resp.webp')}
         imageAlt="Brand Playbooks"
         eyebrow="WHAT WE DO"
         subtitle="A brand is only consistent when people know how"

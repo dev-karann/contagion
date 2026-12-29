@@ -48,7 +48,8 @@ export default async function ThinkingPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Thinking.webp')}
+        mobileImageSrc={cdnAsset('/images/Thinking-resp.webp')}
         imageAlt="Thinking"
         eyebrow="THINKING"
         subtitle="The question is where the"

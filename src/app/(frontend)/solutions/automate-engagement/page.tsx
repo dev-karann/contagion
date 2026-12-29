@@ -25,7 +25,8 @@ export default async function AutomateCustomerEngagementPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/automate-engagement.webp')}
+        mobileImageSrc={cdnAsset('/images/automate-engagement-resp.webp')}
         imageAlt="Automate Customer Engagement"
         eyebrow="SOLUTIONS"
         subtitle="Make the"

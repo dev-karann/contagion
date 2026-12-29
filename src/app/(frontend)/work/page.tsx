@@ -104,7 +104,8 @@ export default async function WorkPage() {
   return (
     <>
       <HeroBanner
-        imageSrc={cdnAsset('/images/Home_Banner.webp')}
+        imageSrc={cdnAsset('/images/Work.webp')}
+        mobileImageSrc={cdnAsset('/images/Work-resp.webp')}
         imageAlt="Our Work"
         eyebrow="OUR WORK"
         subtitle="Not just what we made."

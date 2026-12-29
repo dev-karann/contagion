@@ -290,13 +290,14 @@ export const CaseStudySectionsPreview: React.FC<CaseStudySectionsPreviewProps> =
         return (
           <React.Fragment key={section.id}>
             <div
+              id={`cs-preview-sec-${section.id}`}
               onClickCapture={(e) => {
                 if ((e.target as HTMLElement)?.closest('a')) {
                   e.preventDefault()
                 }
                 onSelectSection(section.id)
               }}
-              className={`relative group cursor-pointer transition-all ${
+              className={`relative group cursor-pointer transition-all scroll-mt-4 ${
                 isSelected
                   ? 'ring-2 ring-[var(--yellow)] ring-inset'
                   : 'hover:ring-2 hover:ring-[var(--ink)]/30 hover:ring-inset'

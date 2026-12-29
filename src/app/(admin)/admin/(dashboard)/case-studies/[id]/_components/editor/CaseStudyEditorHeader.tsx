@@ -11,6 +11,7 @@ import {
   Save,
   Check,
   Loader2,
+  History,
 } from 'lucide-react'
 import type { CaseStudyStatus } from '../../../_components/types'
 
@@ -25,6 +26,7 @@ export interface CaseStudyEditorHeaderProps {
   lastSavedText?: string
   viewMode: 'split' | 'editor' | 'preview'
   setViewMode: (mode: 'split' | 'editor' | 'preview') => void
+  onOpenRevisions?: () => void
   onSave: (targetStatus: CaseStudyStatus) => void
 }
 
@@ -39,6 +41,7 @@ export const CaseStudyEditorHeader: React.FC<CaseStudyEditorHeaderProps> = ({
   lastSavedText,
   viewMode,
   setViewMode,
+  onOpenRevisions,
   onSave,
 }) => {
   return (
@@ -124,8 +127,19 @@ export const CaseStudyEditorHeader: React.FC<CaseStudyEditorHeaderProps> = ({
         })}
       </div>
 
-      {/* Right: External Links + Save Draft / Publish */}
+      {/* Right: External Links + Revisions + Save Draft / Publish */}
       <div className="flex items-center gap-2">
+        {onOpenRevisions && (
+          <button
+            type="button"
+            onClick={onOpenRevisions}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[var(--line-2)] bg-white text-xs font-semibold text-[var(--fg-2)] hover:text-[var(--ink)] hover:bg-slate-50 transition-colors cursor-pointer"
+            title="View Revision History"
+          >
+            <History className="w-3.5 h-3.5" />
+            <span className="hidden lg:inline">Revisions</span>
+          </button>
+        )}
         {uuid && (
           <a
             href={`/case-study/preview/${uuid}`}

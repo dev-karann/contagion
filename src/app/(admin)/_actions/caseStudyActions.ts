@@ -2,13 +2,15 @@
 
 import crypto from 'node:crypto'
 import { revalidatePath } from 'next/cache'
-import { and, asc, eq, inArray, isNull, ne, or } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, isNull, ne, or } from 'drizzle-orm'
 import { db } from '@/db'
 import {
   caseStudies,
   caseStudyCategories,
   caseStudyCategoryMap,
+  caseStudyRevisions,
   pageMetadata,
+  type CaseStudyRevision,
   type CaseStudySectionInstance,
 } from '@/db/schema'
 import { ensureDatabaseSchema } from '@/db/autoMigrate'
@@ -728,6 +730,94 @@ export async function saveCaseStudyFullAction(input: {
       console.warn('[CaseStudy] Could not sync to pageMetadata:', seoSyncErr)
     }
 
+    // Record revision snapshot & prune beyond latest 30
+    try {
+      await db.insert(caseStudyRevisions).values({
+        caseStudyId: input.id,
+        title,
+        slug,
+        status,
+        sections: compiledSections,
+        metaSnapshot: {
+          clientName: input.clientName?.trim() || '',
+          year: input.year?.trim() || '',
+          workType,
+          excerpt: input.excerpt?.trim() || '',
+          coverImage: input.coverImage?.trim() || '',
+          coverImageAlt: input.coverImageAlt?.trim() || '',
+          hoverImage: input.hoverImage?.trim() || '',
+          deliverables: Array.isArray(input.deliverables) ? input.deliverables : [],
+          categorySlugs: cleanSlugs,
+          primaryCategorySlug: input.primaryCategorySlug?.trim() || '',
+          metaTitle: input.metaTitle?.trim() || '',
+          metaDescription: input.metaDescription?.trim() || '',
+          ogImage: input.ogImage?.trim() || '',
+          canonicalUrl: input.canonicalUrl?.trim() || '',
+          keywords: input.keywords?.trim() || '',
+        },
+        changeSummary: status === 'published' ? 'Published / Updated' : 'Saved Draft',
+        authorName: session.name || 'Admin',
+        authorEmail: session.email || null,
+      })
+
+      const allRevs = await db
+        .select({ id: caseStudyRevisions.id })
+        .from(caseStudyRevisions)
+        .where(eq(caseStudyRevisions.caseStudyId, input.id))
+        .orderBy(desc(caseStudyRevisions.createdAt), desc(caseStudyRevisions.id))
+
+      if (allRevs.length > 30) {
+        const toDelete = allRevs.slice(30).map((r) => r.id)
+        await db.delete(caseStudyRevisions).where(inArray(caseStudyRevisions.id, toDelete))
+      }
+    } catch (revErr) {
+      console.warn('[CaseStudy] Could not save revision snapshot:', revErr)
+    }
+
+    // Record revision snapshot & prune beyond latest 30
+    try {
+      await db.insert(caseStudyRevisions).values({
+        caseStudyId: input.id,
+        title,
+        slug,
+        status,
+        sections: compiledSections,
+        metaSnapshot: {
+          clientName: input.clientName?.trim() || '',
+          year: input.year?.trim() || '',
+          workType,
+          excerpt: input.excerpt?.trim() || '',
+          coverImage: input.coverImage?.trim() || '',
+          coverImageAlt: input.coverImageAlt?.trim() || '',
+          hoverImage: input.hoverImage?.trim() || '',
+          deliverables: Array.isArray(input.deliverables) ? input.deliverables : [],
+          categorySlugs: cleanSlugs,
+          primaryCategorySlug: input.primaryCategorySlug?.trim() || '',
+          metaTitle: input.metaTitle?.trim() || '',
+          metaDescription: input.metaDescription?.trim() || '',
+          ogImage: input.ogImage?.trim() || '',
+          canonicalUrl: input.canonicalUrl?.trim() || '',
+          keywords: input.keywords?.trim() || '',
+        },
+        changeSummary: status === 'published' ? 'Published / Updated' : 'Saved Draft',
+        authorName: session.name || 'Admin',
+        authorEmail: session.email || null,
+      })
+
+      const allRevs = await db
+        .select({ id: caseStudyRevisions.id })
+        .from(caseStudyRevisions)
+        .where(eq(caseStudyRevisions.caseStudyId, input.id))
+        .orderBy(desc(caseStudyRevisions.createdAt), desc(caseStudyRevisions.id))
+
+      if (allRevs.length > 30) {
+        const toDelete = allRevs.slice(30).map((r) => r.id)
+        await db.delete(caseStudyRevisions).where(inArray(caseStudyRevisions.id, toDelete))
+      }
+    } catch (revErr) {
+      console.warn('[CaseStudy] Could not save revision snapshot:', revErr)
+    }
+
     const [enriched] = await attachCategoriesToCaseStudies([updated])
     revalidateCaseStudyPaths(slug)
     revalidatePath(`/admin/case-studies/${input.id}`)
@@ -735,6 +825,29 @@ export async function saveCaseStudyFullAction(input: {
   } catch (error) {
     console.error('[saveCaseStudyFullAction] Failed:', error)
     return { success: false, error: 'Failed to save case study.' }
+  }
+}
+
+export async function getCaseStudyRevisionsAction(
+  caseStudyId: number
+): Promise<{ success: boolean; data: CaseStudyRevision[]; error?: string }> {
+  try {
+    const session = await getAdminSession()
+    if (!session) {
+      return { success: false, data: [], error: 'Unauthorized: Admin authentication required.' }
+    }
+    await ensureDatabaseSchema()
+    const rows = await db
+      .select()
+      .from(caseStudyRevisions)
+      .where(eq(caseStudyRevisions.caseStudyId, caseStudyId))
+      .orderBy(desc(caseStudyRevisions.createdAt), desc(caseStudyRevisions.id))
+      .limit(30)
+
+    return { success: true, data: rows }
+  } catch (error) {
+    console.error('[getCaseStudyRevisionsAction] Failed:', error)
+    return { success: false, data: [], error: 'Failed to load revisions.' }
   }
 }
 

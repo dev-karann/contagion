@@ -1037,6 +1037,36 @@ async function runSchemaSync(): Promise<void> {
     await ensureWebsiteSectionsSchema(sql)
     await ensureDocumentsSchema(sql)
 
+    // Ensure deleted_at exists on all soft-deletable tables
+    await sql`
+      DO $$
+      DECLARE
+        tbl TEXT;
+      BEGIN
+        FOREACH tbl IN ARRAY ARRAY[
+          'custom_admin_users',
+          'custom_email_blasts',
+          'custom_form_configs',
+          'custom_page_schemas',
+          'custom_injected_scripts',
+          'custom_blog_categories',
+          'custom_case_study_categories',
+          'custom_case_studies',
+          'custom_blog_posts',
+          'custom_content_blocks',
+          'custom_seo_redirects',
+          'custom_ai_api_keys',
+          'custom_ai_gateway_settings',
+          'custom_downloadable_documents'
+        ]
+        LOOP
+          IF to_regclass('public.' || tbl) IS NOT NULL THEN
+            EXECUTE format('ALTER TABLE %I ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;', tbl);
+          END IF;
+        END LOOP;
+      END $$;
+    `
+
     isMigrated = true
     await sql.end()
   } catch (err: unknown) {

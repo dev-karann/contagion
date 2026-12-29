@@ -861,6 +861,25 @@ export const caseStudies = pgTable('custom_case_studies', {
 export type CaseStudy = typeof caseStudies.$inferSelect
 export type NewCaseStudy = typeof caseStudies.$inferInsert
 
+// 21d-bis. Case Study Revisions (Snapshots on Save / Publish)
+export const caseStudyRevisions = pgTable('custom_case_study_revisions', {
+  id: serial('id').primaryKey(),
+  caseStudyId: integer('case_study_id')
+    .notNull()
+    .references(() => caseStudies.id, { onDelete: 'cascade' }),
+  title: text('title').notNull(),
+  slug: text('slug').notNull(),
+  status: text('status').default('draft').notNull(),
+  sections: jsonb('sections').$type<CaseStudySectionInstance[]>().default([]).notNull(),
+  metaSnapshot: jsonb('meta_snapshot').$type<Record<string, unknown>>().default({}).notNull(),
+  changeSummary: text('change_summary'),
+  authorName: text('author_name'),
+  authorEmail: text('author_email'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+})
+
+export type CaseStudyRevision = typeof caseStudyRevisions.$inferSelect
+
 // 21e. Case Study <-> Category Join Table (Many-to-Many)
 export const caseStudyCategoryMap = pgTable(
   'custom_case_study_category_map',

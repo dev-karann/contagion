@@ -16,7 +16,7 @@ import {
   EyeOff,
   Trash2,
 } from 'lucide-react'
-import type { CaseStudySectionInstance } from '@/db/schema'
+import type { CaseStudyRevision, CaseStudySectionInstance } from '@/db/schema'
 import { saveCaseStudyFullAction } from '@/app/(admin)/_actions/caseStudyActions'
 import { createSectionInstance } from '@/components/case-study/sections/presets'
 import { useSplitResizer } from '@/app/(admin)/admin/(dashboard)/blogs/_hooks/useSplitResizer'
@@ -33,6 +33,7 @@ import { SectionInspectorForm } from './SectionInspectorForm'
 import { AddSectionModal } from './AddSectionModal'
 import { CaseStudyDetailsTab } from './CaseStudyDetailsTab'
 import { CaseStudySeoTab } from './CaseStudySeoTab'
+import { CaseStudyRevisionsDrawer } from './CaseStudyRevisionsDrawer'
 
 interface CaseStudyEditorClientProps {
   initialCaseStudy: CaseStudyWithCategories
@@ -60,6 +61,7 @@ export function CaseStudyEditorClient({
   const [activeTab, setActiveTab] = useState<EditorTab>('sections')
   const [viewMode, setViewMode] = useState<'split' | 'editor' | 'preview'>('split')
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
+  const [isRevisionsOpen, setIsRevisionsOpen] = useState(false)
   const [isDirty, setIsDirty] = useState(false)
   const [lastSavedText, setLastSavedText] = useState<string | undefined>(undefined)
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(
@@ -282,6 +284,7 @@ export function CaseStudyEditorClient({
         lastSavedText={lastSavedText}
         viewMode={viewMode}
         setViewMode={setViewMode}
+        onOpenRevisions={() => setIsRevisionsOpen(true)}
         onSave={handleSave}
       />
 
@@ -354,6 +357,13 @@ export function CaseStudyEditorClient({
                 sections={sections}
                 selectedId={selectedSectionId}
                 onSelect={(id) => {
+                  setSelectedSectionId(id)
+                  document.getElementById(`cs-preview-sec-${id}`)?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start',
+                  })
+                }}
+                onEdit={(id) => {
                   setSelectedSectionId(id)
                   setEditingSectionId(id)
                 }}
@@ -527,6 +537,61 @@ export function CaseStudyEditorClient({
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         onSelect={handleAddSection}
+      />
+
+      <CaseStudyRevisionsDrawer
+        isOpen={isRevisionsOpen}
+        onClose={() => setIsRevisionsOpen(false)}
+        caseStudyId={initialCaseStudy.id}
+        onRestore={(rev: CaseStudyRevision) => {
+          const snap = (rev.metaSnapshot || {}) as Record<string, unknown>
+          setTitle(rev.title)
+          setSlug(rev.slug)
+          setSections(Array.isArray(rev.sections) ? rev.sections : [])
+          setSelectedSectionId(rev.sections?.[0]?.id || null)
+          setEditingSectionId(null)
+          setDetails((prev) => ({
+            ...prev,
+            clientName: typeof snap.clientName === 'string' ? snap.clientName : prev.clientName,
+            year: typeof snap.year === 'string' ? snap.year : prev.year,
+            workType:
+              snap.workType === 'concept' || snap.workType === 'commissioned'
+                ? snap.workType
+                : prev.workType,
+            excerpt: typeof snap.excerpt === 'string' ? snap.excerpt : prev.excerpt,
+            coverImage: typeof snap.coverImage === 'string' ? snap.coverImage : prev.coverImage,
+            coverImageAlt:
+              typeof snap.coverImageAlt === 'string' ? snap.coverImageAlt : prev.coverImageAlt,
+            hoverImage: typeof snap.hoverImage === 'string' ? snap.hoverImage : prev.hoverImage,
+            deliverables: Array.isArray(snap.deliverables)
+              ? (snap.deliverables as string[])
+              : prev.deliverables,
+            categorySlugs: Array.isArray(snap.categorySlugs)
+              ? (snap.categorySlugs as string[])
+              : prev.categorySlugs,
+            primaryCategorySlug:
+              typeof snap.primaryCategorySlug === 'string'
+                ? snap.primaryCategorySlug
+                : prev.primaryCategorySlug,
+          }))
+          setSeo((prev) => ({
+            ...prev,
+            metaTitle: typeof snap.metaTitle === 'string' ? snap.metaTitle : prev.metaTitle,
+            metaDescription:
+              typeof snap.metaDescription === 'string'
+                ? snap.metaDescription
+                : prev.metaDescription,
+            ogImage: typeof snap.ogImage === 'string' ? snap.ogImage : prev.ogImage,
+            canonicalUrl:
+              typeof snap.canonicalUrl === 'string' ? snap.canonicalUrl : prev.canonicalUrl,
+            keywords: typeof snap.keywords === 'string' ? snap.keywords : prev.keywords,
+          }))
+          markDirty()
+          setFeedback({
+            type: 'success',
+            message: 'Restored revision into editor — review in Live Preview and click Save to keep.',
+          })
+        }}
       />
     </div>
   )

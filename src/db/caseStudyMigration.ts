@@ -177,4 +177,25 @@ export async function ensureCaseStudySchema(sql: postgres.Sql): Promise<void> {
       PRIMARY KEY (case_study_id, category_id)
     );
   `
+
+  // 4. Case Study Revisions
+  await sql`
+    CREATE TABLE IF NOT EXISTS custom_case_study_revisions (
+      id SERIAL PRIMARY KEY,
+      case_study_id INTEGER NOT NULL REFERENCES custom_case_studies(id) ON DELETE CASCADE,
+      title TEXT NOT NULL,
+      slug TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'draft',
+      sections JSONB NOT NULL DEFAULT '[]'::jsonb,
+      meta_snapshot JSONB NOT NULL DEFAULT '{}'::jsonb,
+      change_summary TEXT,
+      author_name TEXT,
+      author_email TEXT,
+      created_at TIMESTAMP NOT NULL DEFAULT NOW()
+    );
+  `
+  await sql`
+    CREATE INDEX IF NOT EXISTS idx_cs_revisions_cs_id
+    ON custom_case_study_revisions(case_study_id, created_at DESC);
+  `
 }

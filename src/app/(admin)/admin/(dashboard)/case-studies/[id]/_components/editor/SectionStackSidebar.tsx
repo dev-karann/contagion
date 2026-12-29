@@ -17,6 +17,7 @@ interface SectionStackSidebarProps {
   sections: CaseStudySectionInstance[]
   selectedId: string | null
   onSelect: (id: string) => void
+  onEdit: (id: string) => void
   onAddClick: () => void
   onInsertAt: (index: number) => void
   onToggleVisibility: (id: string) => void
@@ -29,6 +30,7 @@ export function SectionStackSidebar({
   sections,
   selectedId,
   onSelect,
+  onEdit,
   onAddClick,
   onInsertAt,
   onToggleVisibility,
@@ -135,7 +137,7 @@ export function SectionStackSidebar({
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation()
-                        onSelect(section.id)
+                        onEdit(section.id)
                       }}
                       className="p-1 rounded text-[var(--fg-3)] hover:text-[var(--ink)] hover:bg-slate-100 cursor-pointer"
                       title="Edit Section"
